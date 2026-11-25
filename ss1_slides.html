@@ -391,6 +391,9 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 .cmath sub{font-size:.62em; vertical-align:-.25em}
 .cards3 .card h4 sub{font-size:.6em}
 .slide.title .topics span sub{font-size:.6em}
+/* V̄: a bar centred over the letter (24.11.2026) */
+.vb{display:inline-block; position:relative; font-style:normal; line-height:1}
+.vb::after{content:""; position:absolute; left:.1em; right:.1em; top:-.07em; border-top:.065em solid currentColor}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gi" viewBox="0 0 979 2269"><path d="M224 2010C191 2143 165 2231 100 2231C91 2231 85 2227 85 2219C87 2207 108 2193 108 2169C108 2147 89 2139 70 2139C31 2139 0 2172 0 2215C0 2244 21 2269 72 2269C211 2269 288 2144 333 1963L752 259C784 129 813 38 878 38C887 38 893 42 893 49C891 63 870 73 870 100C870 122 889 130 908 130C947 130 979 97 979 55C979 25 958 0 906 0C764 0 686 135 638 330Z"/></symbol><symbol id="gsum" viewBox="0 0 1112 1450"><path d="M1112 1034H1073C1037 1198 968 1267 829 1267H261L731 654L320 90H697C732 90 775 91 803 95C870 103 937 155 965 286C969 306 976 332 976 351H1012V0H36L557 715L0 1450H1038Z"/></symbol></defs></svg>
@@ -430,10 +433,10 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 <section class="slide" data-part="חלק 1" data-title="שני התיקונים">
   <div class="eyebrow">חלק 1 · ממה שכבר מכירים</div>
   <h2>שני תיקונים לגז האידיאלי</h2>
-  <div class="box idea"><b class="tag">ואן דר ואלס למול אחד</b><span class="mline big">p = RT/(v − b) − a/v²</span></div>
+  <div class="box idea"><b class="tag">ואן דר ואלס למול אחד</b><span class="mline big">p = RT/(<span class="vb">V</span> − b) − a/<span class="vb">V</span>²</span></div>
   <div class="cards3 step" data-ord="1">
     <div class="card" style="--accent:var(--terra)"><h4><span class="m">b</span> — נפח אסור</h4><div class="ln he">כדור אסור ברדיוס <span class="m">σ</span>, חצי לכל מולקולה</div><div class="fin"><span class="m">b ≈ 4N<sub>A</sub>v<sub>mol</sub></span></div></div>
-    <div class="card" style="--accent:var(--navy)"><h4><span class="m">a</span> — משיכה</h4><div class="ln he">משיכה אחורה כפול מספר הפגיעות — כל אחד פרופורציוני ל-<span class="m">ρ</span></div><div class="fin"><span class="m">a/v² = aρ²</span></div></div>
+    <div class="card" style="--accent:var(--navy)"><h4><span class="m">a</span> — משיכה</h4><div class="ln he">משיכה אחורה כפול מספר הפגיעות — כל אחד פרופורציוני ל-<span class="m">ρ</span></div><div class="fin"><span class="m">a/<span class="vb">V</span>² = aρ²</span></div></div>
   </div>
   <div class="box think step" data-ord="2"><b class="tag">שאלה לפני שממשיכים</b>מה היחידות של <span class="m">a</span> ושל <span class="m">b</span>? <span class="step" data-ord="3"><b>תשובה:</b> <span class="m">[b] = L mol⁻¹</span> — נפח מולרי; <span class="m">aρ²</span> הוא לחץ, ולכן <span class="m">[a] = bar L² mol⁻²</span>.</span></div>
 </section>
@@ -442,8 +445,8 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <div class="eyebrow">חלק 1 · לשפה של מפגש 4</div>
   <h2>שלושה צעדים אל <span class="m">Z(T, ρ)</span></h2>
   <div class="chainstrip zoom">
-    <div class="crow"><span class="clab chk">1</span><span class="cmath">RT/(v − b) = RT/(1/ρ − b) = ρRT/(1 − bρ)</span><span class="cd he">מציבים <span class="m">v = 1/ρ</span>, מכפילים מונה ומכנה ב-<span class="m">ρ</span></span></div>
-    <div class="crow step" data-ord="1"><span class="clab chk">2</span><span class="cmath">p = ρRT/(1 − bρ) − aρ²</span><span class="cd he"><span class="m">a/v² = aρ²</span></span></div>
+    <div class="crow"><span class="clab chk">1</span><span class="cmath">RT/(<span class="vb">V</span> − b) = RT/(1/ρ − b) = ρRT/(1 − bρ)</span><span class="cd he">מציבים <span class="m"><span class="vb">V</span> = 1/ρ</span>, מכפילים מונה ומכנה ב-<span class="m">ρ</span></span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">2</span><span class="cmath">p = ρRT/(1 − bρ) − aρ²</span><span class="cd he"><span class="m">a/<span class="vb">V</span>² = aρ²</span></span></div>
     <div class="crow res step" data-ord="2"><span class="clab fin">3</span><span class="cmath">Z = 1/(1 − bρ) − aρ/RT</span><span class="cd he">מחלקים ב-<span class="m">ρRT</span></span></div>
   </div>
   <div class="box key step" data-ord="3"><b class="tag">בדיקה</b>כש-<span class="m">ρ → 0</span>: האיבר הראשון שואף ל-1, השני לאפס ⇒ <span class="m">Z → 1</span>. ✓</div>
@@ -454,7 +457,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <div class="eyebrow">חלק 1 · שאלה לפני שממשיכים</div>
   <h2>באיזו צפיפות <span class="m">Z<sub>vdW</sub></span> מתבדר — ומה המשמעות?</h2>
   <div class="box think"><b class="tag">ועוד אחת</b>איזה איבר ב-<span class="m">Z<sub>vdW</sub></span> גדל עם הטמפרטורה, איזה קטן, ואיזה לא משתנה?</div>
-  <div class="box key step" data-ord="1"><b class="tag">תשובה</b>כש-<span class="m">bρ = 1</span>, כלומר <span class="m">v = b</span>: כל הנפח ״תפוס״, הלחץ שואף לאינסוף. לארגון <span class="m">1/b = 31 mol L⁻¹</span> — קרוב לנוזל.</div>
+  <div class="box key step" data-ord="1"><b class="tag">תשובה</b>כש-<span class="m">bρ = 1</span>, כלומר <span class="m"><span class="vb">V</span> = b</span>: כל הנפח ״תפוס״, הלחץ שואף לאינסוף. לארגון <span class="m">1/b = 31 mol L⁻¹</span> — קרוב לנוזל.</div>
   <div class="box idea step" data-ord="2"><b class="tag">ותשובה שנייה</b><span class="m">1/(1 − bρ)</span> לא תלוי ב-<span class="m">T</span>; <span class="m">aρ/RT</span> <b>קטן</b> כש-<span class="m">T</span> עולה — המשיכה ״חשובה פחות״ כשהמולקולות מהירות. בחום הדחייה מנצחת.</div>
 </section>
 
@@ -629,7 +632,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
     <div class="crow"><span class="clab chk">4</span><span class="cmath">B<sub>2</sub>′ = B<sub>2</sub>/RT,  B<sub>3</sub>′ = (B<sub>3</sub> − B<sub>2</sub>²)/(RT)²</span><span class="cd he">ו-<span class="m">I ≈ B<sub>2</sub>p/RT</span></span></div>
     <div class="crow"><span class="clab chk">5</span><span class="cmath">b = √B<sub>3</sub>,  a = (b − B<sub>2</sub>)RT</span><span class="cd he">תלויים במטרה</span></div>
   </div>
-  <div class="box key step" data-ord="1"><b class="tag">ועכשיו</b>חוברת התרגול לפי הסדר, ואז <b>הבוחן העצמי באתר</b>: שמונה שאלות, וקוד סיום אישי שאותו שולחים לעומרי. עד 16.12.</div>
+  <div class="box key step" data-ord="1"><b class="tag">ועכשיו</b>חוברת התרגול לפי הסדר, ואז <b>הבוחן העצמי באתר</b>: שמונה שאלות, וקוד סיום אישי שאותו שולחים לעומרי. עד 9.12.</div>
 </section>
 
 </div>

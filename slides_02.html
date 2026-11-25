@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>יחידה 2 · משוואות מצב של גזים — מצגת</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* ============ פלטת הבית — תואמת את המערכים המודפסים ============ */
 :root{
@@ -391,6 +394,26 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 .cmath sub{font-size:.62em; vertical-align:-.25em}
 .cards3 .card h4 sub{font-size:.6em}
 .slide.title .topics span sub{font-size:.6em}
+
+/* ---- 90 דקות: פריטים לקריאה עצמית (25.11.2026) ---- */
+.sr{display:inline-block; background:#FBF1D6; border:1.5px solid var(--gold); color:#6E5410;
+    border-radius:8px; padding:0 .45em .05em; font-size:.78em; font-weight:800; line-height:1.5;
+    vertical-align:.08em; white-space:nowrap}
+.box.selfread{background:#FBF4E0; border-inline-start:5px solid var(--gold);
+    font-size:clamp(14px,1.45vw,17px); padding:10px 18px; margin:10px 0}
+.box.selfread b.tag{color:#6E5410}
+.slide.divider.srdiv .big-num{font-size:clamp(46px,7vw,84px)}
+li.srli{color:#6b6b6b}
+
+/* ---- V̄: a bar centred over the letter itself (24.11.2026) ---- */
+.vb{display:inline-block; position:relative; font-style:normal; line-height:1}
+.vb::after{content:""; position:absolute; left:.1em; right:.1em; top:-.07em; border-top:.065em solid currentColor}
+.slide.title .topics .vb, .slide.divider .topics .vb{background:none; border:0; padding:0; border-radius:0; margin:0; box-shadow:none}
+.bp{font-size:1.75em; font-weight:300; vertical-align:-.13em; line-height:.9}
+.mline .frac{font-size:.9em}
+.slide{padding-bottom:46px}
+/* a flex child with overflow-x:auto (.tblwrap) may shrink to zero height when a slide is tight — the table silently vanished at 1280x720 */
+.slide>*{flex-shrink:0}
 </style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gi" viewBox="0 0 979 2269"><path d="M224 2010C191 2143 165 2231 100 2231C91 2231 85 2227 85 2219C87 2207 108 2193 108 2169C108 2147 89 2139 70 2139C31 2139 0 2172 0 2215C0 2244 21 2269 72 2269C211 2269 288 2144 333 1963L752 259C784 129 813 38 878 38C887 38 893 42 893 49C891 63 870 73 870 100C870 122 889 130 908 130C947 130 979 97 979 55C979 25 958 0 906 0C764 0 686 135 638 330Z"/></symbol><symbol id="gsum" viewBox="0 0 1112 1450"><path d="M1112 1034H1073C1037 1198 968 1267 829 1267H261L731 654L320 90H697C732 90 775 91 803 95C870 103 937 155 965 286C969 306 976 332 976 351H1012V0H36L557 715L0 1450H1038Z"/></symbol></defs></svg>
@@ -399,25 +422,25 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <span class="t">יחידה 2 · משוואות מצב של גזים</span>
   <span class="part-chip" id="partchip">שער</span>
   <span class="sp"></span>
-  <a class="simlink" href="sim_realgas.html" target="_blank" rel="noopener">🧪 הסימולציה</a>
+  <a class="simlink" href="https://omrym13.github.io/odyssey-thermo/sim_realgas.html" target="_blank" rel="noopener">🧪 הסימולציה</a>
   <button class="ghost" id="tocbtn">מפת השקפים</button>
 </header>
 <div id="stage">
 <section class="slide title" data-part="שער" data-title="שער היחידה">
   <div class="eyebrow">תרמודינמיקה לכימאים · יחידה 2 · מפגש 4</div>
   <h1>משוואות מצב של גזים</h1>
-  <div class="topics"><span>גז אידיאלי כגבול</span><span>דלטון ו״לחץ חלקי״</span><span>Z = pv/RT</span><span>Z = 1 + B<sub>2</sub>ρ + …</span><span>טמפרטורת בויל</span></div>
+  <div class="topics"><span>גז אידיאלי כגבול</span><span>דלטון ו״לחץ חלקי״</span><span class="ltr">Z = p<span class="vb">V</span>/RT</span><span class="ltr">Z = 1 + B<sub>2</sub>ρ + …</span><span>טמפרטורת בויל</span></div>
   <div class="who">ד״ר עומרי מורג · בית הספר לכימיה · 25.11.2026</div>
 </section>
 
 <section class="slide" data-part="פתיחה" data-title="מתי גז הוא אידיאלי">
-  <div class="eyebrow">פתיחה · כ-8 דקות</div>
+  <div class="eyebrow">פתיחה · 4 דקות</div>
   <h2>חנקן ב-<span class="m">100 bar</span>: מה הנפח המולרי?</h2>
-  <p class="lead">התשובה האוטומטית: <span class="m">v = RT/p</span>. נבדוק מול מדידה בשלוש טמפרטורות.</p>
+  <p class="lead">התשובה האוטומטית: <span class="m"><span class="vb">V</span> = RT/p</span>. נבדוק מול מדידה בשלוש טמפרטורות.</p>
   <div class="tblwrap"><table class="rules">
     <tr><th class="he">חנקן ב-100 בר</th><th>150 K</th><th>200 K</th><th>300 K</th></tr>
     <tr><td>RT/p  [L mol⁻¹]</td><td>0.1247</td><td>0.1663</td><td>0.2494</td></tr>
-    <tr class="step" data-ord="1"><td class="he">v נמדד</td><td>0.0668</td><td>0.1405</td><td>0.2507</td></tr>
+    <tr class="step" data-ord="1"><td class="he"><span class="m"><span class="vb">V</span></span> נמדד</td><td>0.0668</td><td>0.1405</td><td>0.2507</td></tr>
     <tr class="step" data-ord="2"><td class="he">היחס</td><td><b>0.536</b></td><td><b>0.845</b></td><td><b>1.005</b></td></tr>
   </table></div>
   <div class="box think step" data-ord="3"><b class="tag">מה קרה?</b>החנקן לא השתנה. מה שהשתנה זה שהמולקולות התקרבו זו לזו והתחילו להרגיש אחת את השנייה. <b>גז אידיאלי הוא לא סוג של גז — הוא גבול.</b> והשאלה המעניינת: <b>כמה</b> הגז לא אידיאלי, ומה זה מספר על המולקולות.</div>
@@ -426,10 +449,11 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 <section class="slide" data-part="פתיחה" data-title="מפת המפגש">
   <div class="eyebrow">פתיחה · ארבעה חלקים, והמשך בבית</div>
   <h2>מה נבנה היום, ומה נבחן</h2>
+  <p class="lead">לפני שמתחילים: יחידה 1 ממשיכה מ<b>סיכום מפגש 3</b>, ו<b>תרגיל בית 2</b> מוגש ביום חמישי, 3.12, עד 23:59.</p>
   <div class="cards3">
     <div class="card" style="--accent:var(--navy)"><h4>א · ב</h4><div class="ln he"><b>א</b> גז אידיאלי כגבול — וההגדרה של הטמפרטורה</div><div class="ln he"><b>ב</b> תערובות, דלטון, ולמה ״לחץ חלקי״ מטעה</div></div>
     <div class="card step" data-ord="1" style="--accent:var(--terra)"><h4>ג · ד</h4><div class="ln he"><b>ג</b> גורם הדחיסות <span class="m">Z</span> — משיכה מול דחייה</div><div class="ln he"><b>ד</b> הפיתוח הויריאלי, <span class="m">B<sub>2</sub></span>, וטמפרטורת בויל</div></div>
-    <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>בבית</h4><div class="ln he"><b>למידה עצמית 1</b>: ואן דר ואלס, <span class="m">B<sub>2</sub> = b − a/RT</span>, פיתוח בלחץ</div><div class="fin he">יעד 16.12 · נבחן כמו המפגש</div></div>
+    <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>בבית</h4><div class="ln he"><b>למידה עצמית 1</b>: ואן דר ואלס, <span class="m">B<sub>2</sub> = b − a/RT</span>, פיתוח בלחץ</div><div class="ln he">ומה שמסומן היום <span class="sr">לקריאה עצמית</span> — גם הוא חומר</div><div class="fin he">יעד 9.12 · נבחן כמו המפגש</div></div>
   </div>
   <div class="box chem step" data-ord="3"><b class="tag">כבר ראיתם בכימיה כללית 1</b><span class="m">pV = nRT</span>, לחצים חלקיים בחוק דלטון, גורם הדחיסות, ואן דר ואלס עם שני התיקונים, ו-<span class="m">p(V)</span> של ואן דר ואלס בבוחן האמצע. <b>חדש:</b> הגבול האידיאלי, הגדרה מול חוק בלחץ חלקי, קריאת <span class="m">Z</span> אמיתי, והפיתוח הויריאלי.</div>
 </section>
@@ -437,7 +461,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 <section class="slide divider" style="--accent:var(--navy)" data-part="חלק א" data-title="שער חלק א">
   <div class="big-num">א</div>
   <h1>גז אידיאלי כגבול</h1>
-  <div class="sub">והגדרת הטמפרטורה · כ-17 דקות</div>
+  <div class="sub">והגדרת הטמפרטורה · 8 דקות</div>
 </section>
 
 <section class="slide" data-part="חלק א" data-title="הגבול האידיאלי">
@@ -445,20 +469,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <h2>לא ״<span class="m">pV = nRT</span>״ — אלא גבול</h2>
   <div class="box idea"><b class="tag">לכל גז, בכל טמפרטורה</b><span class="mline big">T = lim<sub>ρ→0</sub> p/(ρR)</span>הגבול זהה לכל החומרים. בגבול <span class="m">p = ρRT</span> מדויקת; בכל צפיפות סופית — <b>קירוב</b>.</div>
   <div class="box key step" data-ord="1"><b class="tag">זו ההגדרה של הטמפרטורה</b>מדחום גז: כמות קבועה, מודדים <span class="m">pV/nR</span>. ארגון נותן מספר אחד, הליום — קצת אחר. מי צודק? אף אחד. מדללים, ומדללים — ובגבול כולם מסכימים. המספר שכולם מסכימים עליו <b>הוא</b> הטמפרטורה. לא צריך לדעת כלום על הגז.</div>
-</section>
-
-<section class="slide" data-part="חלק א" data-title="דוגמה 1 — מדחום גז">
-  <div class="eyebrow">חלק א · דוגמה 1</div>
-  <h2>ארגון ב-<span class="m">300 K</span> בדיוק. מה מראה ״מדחום גז אידיאלי״?</h2>
-  <div class="tblwrap"><table class="rules">
-    <tr><th>p [bar]</th><th>10</th><th>20</th><th>50</th></tr>
-    <tr><td>T<sub>id</sub> = pv/R  [K]</td><td>298.2</td><td>296.5</td><td>292.0</td></tr>
-  </table></div>
-  <div class="chainstrip zoom step" data-ord="1">
-    <div class="crow"><span class="clab chk">הטעות</span><span class="cmath">298.2 − 296.5 = 1.7 K</span><span class="cd he">גדלה עם הלחץ; בין 10 ל-20 בר — 1.7 מעלות</span></div>
-    <div class="crow step" data-ord="2"><span class="clab side">אקסטרפולציה</span><span class="cmath">T ≈ 298.2 + 1.7 = 299.9 K</span><span class="cd he">מ-10 בר ל-0 מוסיפים בערך אותו הדבר</span></div>
-  </div>
-  <div class="box chem step" data-ord="3"><b class="tag">שלושה גזים, גבול אחד</b>באותו לחץ, <span class="m">50 bar</span>: ארגון <span class="m">292.0 K</span>, חנקן <span class="m">299.0 K</span>, הליום <span class="m">307.1 K</span>. בגבול <span class="m">p → 0</span> — כולם <span class="m">300 K</span>.</div>
+  <div class="box selfread step" data-ord="2"><b class="tag">לקריאה עצמית — בסוף המצגת</b>מדחום גז של ארגון: שלושה גזים נותנים שלוש קריאות ב-<span class="m">50 bar</span>, ובגבול <span class="m">p → 0</span> כולם מסכימים.</div>
 </section>
 
 <section class="slide" data-part="חלק א" data-title="מה דליל אומר">
@@ -472,30 +483,29 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <div class="box key step" data-ord="2"><b class="tag">״חלקיקים נקודתיים בלי אינטראקציות״</b>זה לא שהמולקולות נקודתיות. הן <b>רחוקות</b> מספיק כדי שהגודל והכוחות לא ישנו כלום. גז אידיאלי הוא תכונה של <b>הצפיפות</b>, לא של המולקולה.</div>
 </section>
 
-<section class="slide" data-part="חלק א" data-title="תרגול בכיתה 1">
-  <div class="eyebrow">חלק א · תרגול בכיתה 1 · 5 דקות</div>
+<section class="slide" style="padding-bottom:44px" data-part="חלק א" data-title="תרגול בכיתה 1">
+  <div class="eyebrow">חלק א · תרגול בכיתה 1 · 2 דקות</div>
   <h2>כמה דליל זה דליל</h2>
-  <ul class="big"><li>(א) המרחק הממוצע בין מולקולות ב-<span class="m">300 K</span> וב-<span class="m">1 bar</span>.</li><li>(ב) באיזה לחץ המרחק שווה ל-<span class="m">1.0 nm</span>?</li><li>(ג) <span class="m">d</span> לחנקן נוזלי (<span class="m">0.807 g mL⁻¹</span>, <span class="m">M<sub>w</sub> = 28.0</span>) מול קוטר <span class="m">0.37 nm</span>.</li></ul>
+  <p class="lead"><span class="m">k<sub>B</sub> = 1.381×10⁻²³ J K⁻¹</span></p>
+  <ul class="big"><li>(א) המרחק הממוצע בין מולקולות ב-<span class="m">300 K</span> וב-<span class="m">1 bar</span>.</li><li class="srli">(ב) באיזה לחץ המרחק שווה ל-<span class="m">1.0 nm</span>? <span class="sr">לקריאה עצמית</span></li><li class="srli">(ג) <span class="m">d</span> לחנקן נוזלי, מול קוטר המולקולה <span class="sr">לקריאה עצמית</span></li></ul>
   <div class="chainstrip zoom tight step" data-ord="1">
     <div class="crow"><span class="clab chk">(א)</span><span class="cmath">k<sub>B</sub>T/p = 4.14×10⁻²⁶ m³ ⇒ d = 3.46 nm</span><span class="cd he">הנפח למולקולה, בחזקת שליש</span></div>
-    <div class="crow"><span class="clab chk">(ב)</span><span class="cmath">p = k<sub>B</sub>T/d³ = 4.14×10⁶ Pa = 41 bar</span><span class="cd he">פי 3.46 במרחק = פי 41 בלחץ</span></div>
-    <div class="crow"><span class="clab chk">(ג)</span><span class="cmath">v = 34.7 mL mol⁻¹ ⇒ d = 0.39 nm</span><span class="cd he">קוטר אחד — בנוזל המולקולות נוגעות</span></div>
   </div>
-  <div class="box think step" data-ord="2"><b class="tag">עצרו וחשבו</b>יש ״גבול אידיאלי״ גם לנוזל? — לא. אי אפשר לדלל נוזל בלי שיפסיק להיות נוזל. לכן רק לגז יש משוואת מצב אוניברסלית. הפתרון המלא — תרגיל 1 בחוברת.</div>
+  <div class="box think step" data-ord="2"><b class="tag">עצרו וחשבו</b>יש ״גבול אידיאלי״ גם לנוזל? — לא: אי אפשר לדלל נוזל בלי שיפסיק להיות נוזל, ולכן רק לגז יש משוואת מצב אוניברסלית. ובנוזל המרחק שווה כמעט בדיוק לקוטר המולקולה — הן נוגעות. (ב) ו-(ג) — לקריאה עצמית, חוברת תרגיל 1.</div>
 </section>
 
 <section class="slide divider" style="--accent:var(--terra)" data-part="חלק ב" data-title="שער חלק ב">
   <div class="big-num">ב</div>
   <h1>תערובות, דלטון ו״לחץ חלקי״</h1>
-  <div class="sub">כ-18 דקות</div>
+  <div class="sub">10 דקות</div>
 </section>
 
 <section class="slide" data-part="חלק ב" data-title="חוק דלטון">
   <div class="eyebrow">חלק ב · תערובת אידיאלית</div>
   <h2>לחץ התערובת = סכום הלחצים של כל רכיב <b>לבדו</b></h2>
-  <div class="box idea"><b class="tag">חוק דלטון</b><span class="mline big">p = n<sub>1</sub>RT/V + n<sub>2</sub>RT/V + … = RT Σρ<sub>i</sub></span><b>זה איננו חוק כללי.</b> נכון רק בגבול של תערובת אידיאלית.</div>
+  <div class="box idea"><b class="tag">חוק דלטון</b><span class="mline big">p = n<sub>1</sub>RT/V + n<sub>2</sub>RT/V + … = RT Σρ<sub>i</sub></span><b>זה איננו חוק כללי.</b> מובטח רק בגבול של תערובת אידיאלית.</div>
   <div class="box chem step" data-ord="1"><b class="tag">כבר ראיתם בכימיה כללית 1</b>בגובה 5000 מטר: <span class="m">p = 54019 Pa</span>, 21% חמצן ⇒ <span class="m">0.21 × 54019 = 11.3 kPa</span> — כמעט חצי מפני הים. החישוב נשאר נכון. היום נבין <b>מה</b> חישבנו.</div>
-  <div class="box quote step" data-ord="2"><b class="tag">💬 קטנוני לרגע</b>לחץ הוא כוח על דופן. הדופן לא יודעת איזו מולקולה פגעה בה. אין מכשיר שמראה ״לחץ של חמצן״. וביחידה 1: הלחץ צמוד לנפח של <b>המערכת</b>. למערכת יש לחץ אחד.</div>
+  <div class="box quote step" data-ord="2"><b class="tag">💬 קטנוני לרגע</b>לחץ הוא כוח על דופן, והדופן לא יודעת איזו מולקולה פגעה בה — אין מכשיר שמראה ״לחץ של חמצן״. וביחידה 1: הלחץ צמוד לנפח של <b>המערכת</b>, ולמערכת יש לחץ אחד.</div>
 </section>
 
 <section class="slide" data-part="חלק ב" data-title="הגדרה מול חוק">
@@ -503,58 +513,33 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <h2>״לחץ חלקי״: מה הגדרה ומה חוק</h2>
   <div class="cards3">
     <div class="card" style="--accent:var(--navy)"><h4>הגדרה — תמיד נכונה</h4><div class="ln"><span class="m">p<sub>i</sub> ≡ x<sub>i</sub> p</span></div><div class="ln he">ולכן <span class="m">Σp<sub>i</sub> = p</span>, כי סכום שברי המול הוא 1</div></div>
-    <div class="card step" data-ord="1" style="--accent:var(--terra)"><h4>חוק דלטון — רק באידיאלי</h4><div class="ln"><span class="m">p<sub>i</sub> = n<sub>i</sub>RT/V</span></div><div class="ln he">הלחץ החלקי = הלחץ שהרכיב היה מפעיל לבדו</div></div>
+    <div class="card step" data-ord="1" style="--accent:var(--terra)"><h4>חוק דלטון — מובטח רק באידיאלי</h4><div class="ln"><span class="m">p<sub>i</sub> = n<sub>i</sub>RT/V</span></div><div class="ln he">הלחץ החלקי = הלחץ שהרכיב היה מפעיל לבדו</div></div>
     <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>למה נכשל בצפיפות</h4><div class="ln he">מגעים חנקן–חנקן, ארגון–ארגון <b>וחנקן–ארגון</b></div><div class="fin he">את הסוג השלישי אף גז טהור לא ״מכיר״</div></div>
   </div>
   <div class="box key step" data-ord="3"><b class="tag">בתרגיל הבית (חלק ד)</b>בגז ויריאלי תראו בדיוק כמה דלטון נכשל — וכל הטעות שלו תבוא מהמקדם של המפגשים ה״מעורבים״.</div>
 </section>
 
-<section class="slide" data-part="חלק ב" data-title="דוגמה 2 — הממברנה">
-  <div class="eyebrow">חלק ב · דוגמה 2</div>
-  <h2>אם אין מכשיר שמודד לחץ חלקי — מה כן נמדד?</h2>
-  <div class="cols"><div class="txt">
-    <p class="lead">פלדיום: רק מימן עובר דרכו. תערובת מימן וחנקן (<span class="m">10 bar</span>, <span class="m">x<sub>H₂</sub> = 0.30</span>) מחוברת דרך פלדיום לתא של מימן טהור.</p>
-    <div class="box idea step" data-ord="1"><b class="tag">מה משתווה</b>מגע דיפוזיבי למימן בלבד (יחידה 1) ⇒ משתווה <b>הפוטנציאל הכימי של המימן</b>, לא הלחץ.</div>
-    <div class="box key step" data-ord="2"><b class="tag">באידיאלי</b>המימן ״לא מרגיש״ את החנקן ⇒ מתנהג כאילו לבד ב-<span class="m">x<sub>H₂</sub>p</span>: <span class="m">p<sub>H₂</sub> = 0.30 × 10 = 3.0 bar</span>. זו המשמעות המדידה של ״לחץ חלקי״. בתערובת לא אידיאלית — יחידה 11, ״פוגסיות״.</div>
-  </div><div class="fig">
-    <svg viewBox="0 0 400 260" aria-label="תא תערובת ותא מימן מופרדים בדופן פלדיום">
-      <rect x="20" y="40" width="170" height="170" rx="8" fill="#EEF2FA" stroke="#1F4E79" stroke-width="2"/>
-      <rect x="210" y="40" width="170" height="170" rx="8" fill="#EAF4F2" stroke="#2A9D8F" stroke-width="2"/>
-      <rect x="190" y="40" width="20" height="170" fill="#D9A441" opacity=".8"/>
-      <g style="fill:#1F4E79"><circle cx="50" cy="80" r="7"/><circle cx="100" cy="70" r="7"/><circle cx="150" cy="95" r="7"/><circle cx="70" cy="140" r="7"/><circle cx="130" cy="150" r="7"/><circle cx="60" cy="185" r="7"/><circle cx="160" cy="180" r="7"/></g>
-      <g style="fill:#C0553A"><circle cx="90" cy="110" r="4"/><circle cx="160" cy="130" r="4"/><circle cx="40" cy="120" r="4"/></g>
-      <g style="fill:#C0553A"><circle cx="250" cy="90" r="4"/><circle cx="330" cy="150" r="4"/></g>
-      <text x="105" y="30" class="lbl" text-anchor="middle" style="fill:#1F4E79">תערובת</text><text x="295" y="30" class="lbl" text-anchor="middle" style="fill:#1E7A6E">מימן טהור</text>
-      <text x="200" y="232" class="lbl" text-anchor="middle" style="fill:#A8781C">פלדיום</text>
-      <text x="105" y="252" class="num" text-anchor="middle" style="fill:#1F4E79">10 bar</text>
-      <g class="step" data-ord="2"><text x="295" y="252" class="num" text-anchor="middle" style="fill:#1E7A6E">3.0 bar</text></g>
-    </svg>
-  </div></div>
-  <div class="box think step" data-ord="3"><b class="tag">עצרו וחשבו</b>10 בר מול 3 בר — למה המימן לא זורם מהלחץ הגבוה לנמוך? — כי במגע דיפוזיבי חומר זורם מה-<span class="m">μ</span> הגבוה לנמוך, לא מה-<span class="m">p</span> הגבוה לנמוך.</div>
-</section>
-
 <section class="slide" data-part="חלק ב" data-title="תרגול בכיתה 2">
-  <div class="eyebrow">חלק ב · תרגול בכיתה 2 · 6 דקות</div>
+  <div class="eyebrow">חלק ב · תרגול בכיתה 2 · 2 דקות</div>
   <h2>לחץ חלקי — הגדרה, חוק ומדידה</h2>
-  <ul class="big"><li>(א) אוויר ב-<span class="m">1.013 bar</span>: <span class="m">x = 0.781, 0.209, 0.0093</span>. הלחצים החלקיים — מה הגדרה ומה חוק?</li><li>(ב) מכל צלילה: <span class="m">80.0 mol</span> חנקן ב-<span class="m">10.0 L</span>, <span class="m">300 K</span>. אידיאלי? נמדד <span class="m">213.6 bar</span>. מה <span class="m">Z</span>?</li><li>(ג) מוסיפים חנקן לתא התערובת. הלחץ בתא המימן ישתנה?</li></ul>
+  <div class="box selfread"><b class="tag">לקריאה עצמית — בסוף המצגת</b>אם אין מכשיר שמודד לחץ חלקי, מה כן נמדד? דוגמת הממברנה (פלדיום) וסעיף (ג) שנשען עליה; וסעיף (ב) — מכל צלילה שבו חנקן טהור סוטה ב-7% מאידיאלי, ולכן אין סיבה לסמוך שם על דלטון.</div>
+  <ul class="big"><li>(א) אוויר ב-<span class="m">1.013 bar</span>: <span class="m">x = 0.781, 0.209, 0.0093</span>. הלחצים החלקיים — מה הגדרה ומה חוק?</li><li class="srli">(ב) מכל צלילה: מה <span class="m">Z</span>, ומה זה אומר על דלטון? <span class="sr">לקריאה עצמית</span></li><li class="srli">(ג) מוסיפים חנקן לתא התערובת של דוגמת הממברנה. הלחץ בתא המימן ישתנה? <span class="sr">לקריאה עצמית</span></li></ul>
   <div class="chainstrip zoom tight step" data-ord="1">
     <div class="crow"><span class="clab chk">(א)</span><span class="cmath">0.791, 0.212, 0.0094 bar</span><span class="cd he">הכפל <span class="m">x<sub>i</sub>p</span> — הגדרה; ״הלחץ לבד״ — דלטון</span></div>
-    <div class="crow"><span class="clab chk">(ב)</span><span class="cmath">p<sub>id</sub> = 199.5 bar, Z = 1.071</span><span class="cd he">ב-200 בר גם חנקן טהור סוטה ב-7% מאידיאלי</span></div>
-    <div class="crow"><span class="clab chk">(ג)</span><span class="cmath">x<sub>H₂</sub>p = n<sub>H₂</sub>RT/V</span><span class="cd he">לא ישתנה — באידיאלי המימן לא מרגיש את החנקן</span></div>
   </div>
 </section>
 
 <section class="slide divider" style="--accent:var(--green)" data-part="חלק ג" data-title="שער חלק ג">
   <div class="big-num">ג</div>
   <h1>גורם הדחיסות</h1>
-  <div class="sub">מדד אחד לסטייה · כ-25 דקות</div>
+  <div class="sub">מדד אחד לסטייה · 22 דקות</div>
 </section>
 
 <section class="slide" data-part="חלק ג" data-title="הגדרת Z">
   <div class="eyebrow">חלק ג · ההגדרה</div>
   <h2>מספר אחד שאומר כמה הגז לא אידיאלי</h2>
-  <div class="box idea"><b class="tag">גורם הדחיסות</b><span class="mline big">Z ≡ pV/nRT = pv/RT = p/ρRT</span><span class="m">Z = 1</span> לגז אידיאלי.</div>
-  <div class="box key step" data-ord="1"><b class="tag">משמעות פשוטה</b><span class="m">Z = v/v<sub>id</sub></span>, כאשר <span class="m">v<sub>id</sub> = RT/p</span> — הנפח האמיתי חלקי הנפח שהיה לגז אידיאלי <b>באותם</b> <span class="m">T</span> ו-<span class="m">p</span>.</div>
+  <div class="box idea"><b class="tag">גורם הדחיסות</b><span class="mline big">Z ≡ pV/nRT = p<span class="vb">V</span>/RT = p/ρRT</span><span class="m">Z = 1</span> לגז אידיאלי. כאן <span class="m"><span class="vb">V</span> = V/n</span> הוא הנפח המולרי, ו-<span class="m">ρ = 1/<span class="vb">V</span></span>.</div>
+  <div class="box key step" data-ord="1"><b class="tag">משמעות פשוטה</b><span class="m">Z = <span class="vb">V</span>/<span class="vb">V</span><sub>id</sub></span>, כאשר <span class="m"><span class="vb">V</span><sub>id</sub> = RT/p</span> — הנפח האמיתי חלקי הנפח שהיה לגז אידיאלי <b>באותם</b> <span class="m">T</span> ו-<span class="m">p</span>.</div>
   <div class="cards3 step" data-ord="2">
     <div class="card" style="--accent:var(--navy)"><h4><span class="m">Z &lt; 1</span></h4><div class="ln he">צפוף מאידיאלי</div></div>
     <div class="card" style="--accent:var(--muted)"><h4><span class="m">Z = 1</span></h4><div class="ln he">כמו אידיאלי</div></div>
@@ -566,7 +551,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <div class="eyebrow">חלק ג · נתוני חנקן אמיתיים (78% מהאוויר)</div>
   <h2>תסתכלו דקה לפני שאני אומר מילה</h2>
   <div class="cols"><div class="fig">
-<svg viewBox="0 0 560 350" aria-label="גורם הדחיסות של חנקן כפונקציה של הלחץ">
+<svg viewBox="0 0 600 350" aria-label="גורם הדחיסות של חנקן כפונקציה של הלחץ">
 <line x1="60" y1="290" x2="540" y2="290" stroke="#6B7280" stroke-width="1.5"/><line x1="60" y1="290" x2="60" y2="20" stroke="#6B7280" stroke-width="1.5"/>
 <line x1="60.0" y1="290" x2="60.0" y2="295" stroke="#6B7280"/><text x="60.0" y="310" class="num" text-anchor="middle" style="font-size:13px">0</text>
 <line x1="140.0" y1="290" x2="140.0" y2="295" stroke="#6B7280"/><text x="140.0" y="310" class="num" text-anchor="middle" style="font-size:13px">100</text>
@@ -585,15 +570,15 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 <line x1="55" y1="38.0" x2="60" y2="38.0" stroke="#6B7280"/><text x="51" y="42.0" class="num" text-anchor="end" style="font-size:13px">1.8</text>
 <line x1="60" y1="182.0" x2="540" y2="182.0" stroke="#6B7280" stroke-dasharray="5 4"/>
 <text x="300.0" y="332" class="num" text-anchor="middle" style="font-size:13px;font-style:italic">p [bar]</text><text x="66" y="24" class="num" style="font-size:14px;font-style:italic">Z</text>
-<g><polyline points="60.0,182.0 80.0,210.0 100.0,242.3 120.0,266.5 140.0,265.5 160.0,255.6 180.0,243.6 200.0,230.9 220.0,218.1 240.0,205.2 260.0,192.4 280.0,179.8 300.0,167.2 320.0,154.7 340.0,142.4 360.0,130.2 380.0,118.0 400.0,106.0 420.0,94.1 440.0,82.2 460.0,70.5 480.0,58.8 500.0,47.3 520.0,35.8 540.0,24.4" fill="none" stroke="#1F4E79" stroke-width="3"/><text x="436.0" y="59.6" class="num" style="fill:#1F4E79;font-size:13px">150 K</text></g>
-<g class="step" data-ord="2"><polyline points="60.0,182.0 80.0,191.3 100.0,199.6 120.0,206.1 140.0,210.0 160.0,210.9 180.0,208.9 200.0,204.8 220.0,199.1 240.0,192.3 260.0,184.8 280.0,176.8 300.0,168.5 320.0,160.0 340.0,151.4 360.0,142.7 380.0,133.9 400.0,125.2 420.0,116.4 440.0,107.6 460.0,98.9 480.0,90.2 500.0,81.5 520.0,72.8 540.0,64.2" fill="none" stroke="#7B9ACC" stroke-width="3"/><text x="472.0" y="92.0" class="num" style="fill:#7B9ACC;font-size:13px">200 K</text></g>
-<g class="step" data-ord="3"><polyline points="60.0,182.0 80.0,182.6 100.0,182.6 120.0,182.1 140.0,181.1 160.0,179.5 180.0,177.4 200.0,174.8 220.0,171.8 240.0,168.4 260.0,164.6 280.0,160.6 300.0,156.3 320.0,151.8 340.0,147.1 360.0,142.2 380.0,137.3 400.0,132.2 420.0,127.0 440.0,121.8 460.0,116.5 480.0,111.2 500.0,105.8 520.0,100.4 540.0,95.0" fill="none" stroke="#2A9D8F" stroke-width="3"/><text x="492.0" y="115.4" class="num" style="fill:#2A9D8F;font-size:13px">300 K</text></g>
-<g class="step" data-ord="4"><polyline points="60.0,182.0 80.0,180.1 100.0,178.2 120.0,176.1 140.0,173.9 160.0,171.7 180.0,169.3 200.0,166.9 220.0,164.4 240.0,161.8 260.0,159.2 280.0,156.5 300.0,153.7 320.0,150.9 340.0,148.1 360.0,145.2 380.0,142.3 400.0,139.3 420.0,136.3 440.0,133.3 460.0,130.3 480.0,127.2 500.0,124.2 520.0,121.1 540.0,118.0" fill="none" stroke="#D9A441" stroke-width="3"/><text x="492.0" y="133.4" class="num" style="fill:#D9A441;font-size:13px">500 K</text></g>
-<g class="step" data-ord="5"><polyline points="60.0,182.0 80.0,180.4 100.0,178.9 120.0,177.3 140.0,175.7 160.0,174.1 180.0,172.5 200.0,170.9 220.0,169.3 240.0,167.7 260.0,166.1 280.0,164.5 300.0,162.9 320.0,161.3 340.0,159.7 360.0,158.1 380.0,156.5 400.0,154.8 420.0,153.2 440.0,151.6 460.0,150.0 480.0,148.3 500.0,146.7 520.0,145.1 540.0,143.5" fill="none" stroke="#C0553A" stroke-width="3"/><text x="488.0" y="156.8" class="num" style="fill:#C0553A;font-size:13px">1000 K</text></g>
+<g><polyline points="60.0,182.0 80.0,210.0 100.0,242.3 120.0,266.5 140.0,265.5 160.0,255.6 180.0,243.6 200.0,230.9 220.0,218.1 240.0,205.2 260.0,192.4 280.0,179.8 300.0,167.2 320.0,154.7 340.0,142.4 360.0,130.2 380.0,118.0 400.0,106.0 420.0,94.1 440.0,82.2 460.0,70.5 480.0,58.8 500.0,47.3 520.0,35.8 540.0,24.4" fill="none" stroke="#1F4E79" stroke-width="3"/><text x="546" y="28.4" class="num" style="fill:#1F4E79;font-size:13px">150 K</text></g>
+<g class="step" data-ord="2"><polyline points="60.0,182.0 80.0,191.3 100.0,199.6 120.0,206.1 140.0,210.0 160.0,210.9 180.0,208.9 200.0,204.8 220.0,199.1 240.0,192.3 260.0,184.8 280.0,176.8 300.0,168.5 320.0,160.0 340.0,151.4 360.0,142.7 380.0,133.9 400.0,125.2 420.0,116.4 440.0,107.6 460.0,98.9 480.0,90.2 500.0,81.5 520.0,72.8 540.0,64.2" fill="none" stroke="#7B9ACC" stroke-width="3"/><text x="546" y="68.2" class="num" style="fill:#5A7DB5;font-size:13px">200 K</text></g>
+<g class="step" data-ord="3"><polyline points="60.0,182.0 80.0,182.6 100.0,182.6 120.0,182.1 140.0,181.1 160.0,179.5 180.0,177.4 200.0,174.8 220.0,171.8 240.0,168.4 260.0,164.6 280.0,160.6 300.0,156.3 320.0,151.8 340.0,147.1 360.0,142.2 380.0,137.3 400.0,132.2 420.0,127.0 440.0,121.8 460.0,116.5 480.0,111.2 500.0,105.8 520.0,100.4 540.0,95.0" fill="none" stroke="#2A9D8F" stroke-width="3"/><text x="546" y="99.0" class="num" style="fill:#1E7A6E;font-size:13px">300 K</text></g>
+<g class="step" data-ord="4"><polyline points="60.0,182.0 80.0,180.1 100.0,178.2 120.0,176.1 140.0,173.9 160.0,171.7 180.0,169.3 200.0,166.9 220.0,164.4 240.0,161.8 260.0,159.2 280.0,156.5 300.0,153.7 320.0,150.9 340.0,148.1 360.0,145.2 380.0,142.3 400.0,139.3 420.0,136.3 440.0,133.3 460.0,130.3 480.0,127.2 500.0,124.2 520.0,121.1 540.0,118.0" fill="none" stroke="#D9A441" stroke-width="3"/><text x="546" y="122.0" class="num" style="fill:#B8862A;font-size:13px">500 K</text></g>
+<g class="step" data-ord="5"><polyline points="60.0,182.0 80.0,180.4 100.0,178.9 120.0,177.3 140.0,175.7 160.0,174.1 180.0,172.5 200.0,170.9 220.0,169.3 240.0,167.7 260.0,166.1 280.0,164.5 300.0,162.9 320.0,161.3 340.0,159.7 360.0,158.1 380.0,156.5 400.0,154.8 420.0,153.2 440.0,151.6 460.0,150.0 480.0,148.3 500.0,146.7 520.0,145.1 540.0,143.5" fill="none" stroke="#C0553A" stroke-width="3"/><text x="546" y="147.5" class="num" style="fill:#C0553A;font-size:13px">1000 K</text></g>
 </svg>
   </div><div class="txt">
     <div class="box idea step" data-ord="5"><b class="tag">ארבעה דברים</b>(1) בלחץ אפס <span class="m">Z = 1</span> תמיד. (2) בלחץ גבוה <span class="m">Z &gt; 1</span> תמיד. (3) בקור — בור; ב-<span class="m">150 K</span> עד <span class="m">0.53</span>. (4) בחום — אין בור.</div>
-    <div class="box think step" data-ord="6"><b class="tag">ותסתכלו על 300 K</b>כמעט שטוח עד 100 בר. משהו מיוחד קורה שם — נחזור אליו בחלק ד.</div>
+    <div class="box think step" data-ord="6"><b class="tag">ותסתכלו על <span class="m">300 K</span></b>כמעט שטוח עד 100 בר. משהו מיוחד קורה שם — נחזור אליו בחלק&nbsp;ד.</div>
   </div></div>
 </section>
 
@@ -601,54 +586,129 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   <div class="eyebrow">חלק ג · המקור המולקולרי</div>
   <h2>משיכה מול דחייה — והטמפרטורה מכריעה</h2>
   <div class="cards3">
-    <div class="card" style="--accent:var(--navy)"><h4>משיכה</h4><div class="ln he">בטווח של כמה קטרים. מושכת שכנות פנימה, הלחץ על הדופן קטן</div><div class="fin he"><span class="m">Z &lt; 1</span></div></div>
+    <div class="card" style="--accent:var(--navy)"><h4>משיכה</h4><div class="ln he">בטווח של כמה קטרים. כל מולקולה מושכת את שכנותיה פנימה, והלחץ על הדופן קטן</div><div class="fin he"><span class="m">Z &lt; 1</span></div></div>
     <div class="card step" data-ord="1" style="--accent:var(--terra)"><h4>דחייה</h4><div class="ln he">במגע. המולקולות לא חודרות זו לזו — חלק מהנפח ״תפוס״</div><div class="fin he"><span class="m">Z &gt; 1</span></div></div>
-    <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>מי מנצח</h4><div class="ln he">בחום — האנרגיה הקינטית גדולה מבור המשיכה, נשארת דחייה</div><div class="fin he">בלחץ גבוה מאוד — דחייה תמיד</div></div>
+    <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>מי מנצח</h4><div class="ln he">בחום — האנרגיה הקינטית גדולה מעומק בור המשיכה, נשארת דחייה</div><div class="fin he">בלחץ גבוה מאוד — דחייה תמיד</div></div>
   </div>
   <div class="box quote step" data-ord="3"><b class="tag">💬 מסיבה</b>חברים טובים נצמדים בקבוצות — בחדר נכנסים יותר אנשים: משיכה. אבל שניים לא עומדים באותו מקום — כשהחדר מלא: דחייה. ומגבירים את המוזיקה: כולם רוקדים מהר, אף אחד לא נעצר לדבר — זו טמפרטורה גבוהה.</div>
-</section>
-
-<section class="slide" data-part="חלק ג" data-title="דוגמה 3 — CO₂">
-  <div class="eyebrow">חלק ג · דוגמה 3</div>
-  <h2>פחמן דו-חמצני ב-<span class="m">350 K</span> וב-<span class="m">150 bar</span>: <span class="m">v = 0.09797 L mol⁻¹</span></h2>
-  <div class="chainstrip zoom">
-    <div class="crow"><span class="clab chk">Z</span><span class="cmath">Z = pv/RT = (150 × 0.09797)/(0.083145 × 350)</span><span class="cd he">מציבים</span></div>
-    <div class="crow step" data-ord="1"><span class="clab side">=</span><span class="cmath">14.70 / 29.10 = 0.505</span><span class="cd he">חצי מהנפח האידיאלי</span></div>
-  </div>
-  <div class="box idea step" data-ord="2"><b class="tag">למה CO₂ ולא חנקן</b>משיכה חזקה בהרבה (מולקולה גדולה, מומנט קוודרופול). ב-<span class="m">350 K</span> הוא עדיין ״קר״ ביחס לבור שלו; חנקן באותה טמפרטורה כבר ״חם״.</div>
-  <div class="box chem step" data-ord="3"><b class="tag">מהמעבדה</b>הוצאת קפאין מקפה ב-CO₂ על-קריטי, בערך <span class="m">300 bar</span> ו-<span class="m">350 K</span>: <span class="m">Z = 0.60</span> — צפיפות קרובה לנוזל, ממיס קפאין, ונעלם בלי שאריות כשמורידים לחץ. מי שמתכנן עם <span class="m">pV = nRT</span> מחמיץ שליש מהחומר.</div>
+  <div class="box selfread step" data-ord="4"><b class="tag">לקריאה עצמית — בסוף המצגת</b>פחמן דו-חמצני ב-<span class="m">350 K</span>: הבור העמוק, ו-<span class="m">CO₂</span> על-קריטי בהוצאת קפאין מקפה.</div>
 </section>
 
 <section class="slide" data-part="חלק ג" data-title="תרגול בכיתה 3">
   <div class="eyebrow">חלק ג · תרגול בכיתה 3 · 7 דקות</div>
   <h2>לקרוא <span class="m">Z</span> מנתונים — חנקן ב-<span class="m">200 K</span></h2>
+  <p class="lead">(א) <span class="m">Z</span> בכל נקודה (<span class="m">R = 0.083145 L bar mol⁻¹ K⁻¹</span>) · (ב) איפה משיכה, איפה דחייה, ואיפה <span class="m">Z</span> חוזר ל-1? · (ג) הליום ב-<span class="m">300 K</span>: <span class="m">Z &gt; 1</span> מההתחלה. מה זה אומר, ויהיה לו בור?</p>
   <div class="tblwrap"><table class="rules">
     <tr><th>p [bar]</th><th>50</th><th>100</th><th>150</th><th>250</th><th>400</th></tr>
-    <tr><td>v [L mol⁻¹]</td><td>0.3000</td><td>0.1405</td><td>0.09427</td><td>0.06550</td><td>0.05268</td></tr>
+    <tr><td><span class="m"><span class="vb">V</span> [L mol⁻¹]</span></td><td>0.3000</td><td>0.1405</td><td>0.09427</td><td>0.06550</td><td>0.05268</td></tr>
     <tr class="step" data-ord="1"><td>Z</td><td>0.902</td><td>0.845</td><td>0.850</td><td>0.985</td><td>1.267</td></tr>
   </table></div>
-  <div class="box key step" data-ord="2"><b class="tag">(ב)</b>משיכה שולטת עד כ-<span class="m">260 bar</span> (מינימום בין 100 ל-150), מעל — דחייה. <b>(ג)</b> הליום ב-<span class="m">300 K</span>: <span class="m">Z &gt; 1</span> מההתחלה — המשיכה חלשה מאוד ביחס ל-<span class="m">k<sub>B</sub>T</span>; בכמה עשרות קלווין יש בור גם לו.</div>
-  <a class="simbanner step" data-ord="3" href="sim_realgas.html#a" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשוניות א ו-ב</b><span>Z של גזים אמיתיים, וחלקיקים אמיתיים עם משיכה ודחייה — הלחץ נמדד מהחלקיקים</span></span><span class="go">פתחו</span></a>
+  <div class="box key step" data-ord="2"><b class="tag">(ב)</b>משיכה שולטת עד כ-<span class="m">260 bar</span> (מינימום בין 100 ל-150), מעל — דחייה. <b>(ג)</b> הליום ב-<span class="m">300 K</span>: <span class="m">Z &gt; 1</span> מההתחלה — המשיכה חלשה מאוד ביחס ל-<span class="m">k<sub>B</sub>T</span>; רק בקירור עמוק מאוד, מתחת לכ-<span class="m">23 K</span>, יש בור גם לו — את המספר נבין בחלק ד.</div>
+  <a class="simbanner step" data-ord="3" href="https://omrym13.github.io/odyssey-thermo/sim_realgas.html#a" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשוניות א ו-ב</b><span>Z של גזים אמיתיים, וחלקיקים אמיתיים עם משיכה ודחייה — הלחץ נמדד מהחלקיקים</span></span><span class="go">פתחו</span></a>
 </section>
 
 <section class="slide divider" style="--accent:var(--gold)" data-part="חלק ד" data-title="שער חלק ד">
   <div class="big-num">ד</div>
   <h1>הפיתוח הויריאלי</h1>
-  <div class="sub">מבט ראשון · כ-30 דקות</div>
+  <div class="sub">מאיפה הוא בא, ומה הוא אומר · 38 דקות</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="טיילור סביב צפיפות אפס">
+  <div class="eyebrow">חלק ד · מאיפה בא הטור</div>
+  <h2>טור טיילור — כמו ביחידה 0, סביב צפיפות אפס</h2>
+  <div class="box key"><b class="tag">ביחידה 0 — טור טיילור סביב <span class="m">x = 0</span></b><span class="mline">f(x) = f(0) + f′(0) x + <span class="frac"><span class="nu">1</span><span class="de">2</span></span> f″(0) x<sup>2</sup> + ⋯</span></div>
+  <div class="box idea step" data-ord="1"><b class="tag">צעד 1 — הפונקציה</b><span class="m">Z</span> תלוי ב-<span class="m">T</span> וב-<span class="m">ρ</span>. מקבעים את <span class="m">T</span>, ו-<span class="m">Z</span> הוא פונקציה של <span class="m">ρ</span> בלבד — לכן כל הנגזרות חלקיות, ב-<span class="m">T</span> קבוע.</div>
+  <div class="box idea step" data-ord="2"><b class="tag">צעד 2 — סביב <span class="m">ρ = 0</span>, כי שם מכירים את הגז: מחליפים <span class="m">f</span> ב-<span class="m">Z</span> ו-<span class="m">x</span> ב-<span class="m">ρ</span></b><span class="mline">Z(T, ρ) = Z(T, 0) + <span class="bp">(</span><span class="frac"><span class="nu">∂Z</span><span class="de">∂ρ</span></span><span class="bp">)</span><sub>T, ρ=0</sub> ρ + <span class="frac"><span class="nu">1</span><span class="de">2</span></span> <span class="bp">(</span><span class="frac"><span class="nu">∂<sup>2</sup>Z</span><span class="de">∂ρ<sup>2</sup></span></span><span class="bp">)</span><sub>T, ρ=0</sub> ρ<sup>2</sup> + ⋯</span></div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="מנגזרות למקדמים">
+  <div class="eyebrow">חלק ד · מאיפה בא הטור</div>
+  <h2>מנגזרות — לשני מספרים</h2>
+  <div class="box idea step" data-ord="1"><b class="tag">צעד 3 — האיבר הראשון</b>מחלק א: בגבול הדליל כל גז אידיאלי, ולכן <span class="m">Z(T, 0) = 1</span>. מציבים:<span class="mline">Z(T, ρ) = 1 + <span class="bp">(</span><span class="frac"><span class="nu">∂Z</span><span class="de">∂ρ</span></span><span class="bp">)</span><sub>T, ρ=0</sub> ρ + <span class="frac"><span class="nu">1</span><span class="de">2</span></span> <span class="bp">(</span><span class="frac"><span class="nu">∂<sup>2</sup>Z</span><span class="de">∂ρ<sup>2</sup></span></span><span class="bp">)</span><sub>T, ρ=0</sub> ρ<sup>2</sup> + ⋯</span></div>
+  <div class="box idea step" data-ord="2"><b class="tag">צעד 4 — נותנים שמות למקדמים</b><span class="mline">B<sub>2</sub>(T) ≡ <span class="bp">(</span><span class="frac"><span class="nu">∂Z</span><span class="de">∂ρ</span></span><span class="bp">)</span><sub>T, ρ=0</sub> ,&#8195;&#8195;B<sub>3</sub>(T) ≡ <span class="frac"><span class="nu">1</span><span class="de">2</span></span> <span class="bp">(</span><span class="frac"><span class="nu">∂<sup>2</sup>Z</span><span class="de">∂ρ<sup>2</sup></span></span><span class="bp">)</span><sub>T, ρ=0</sub></span></div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="הפיתוח הויריאלי — התוצאה">
+  <div class="eyebrow">חלק ד · מאיפה בא הטור</div>
+  <h2>צעד 5: מציבים את השמות</h2>
+  <div class="box key"><b class="tag">הפיתוח הויריאלי</b><span class="mline big">Z(T, ρ) = 1 + B<sub>2</sub>(T) ρ + B<sub>3</sub>(T) ρ<sup>2</sup> + ⋯</span><span class="m">B<sub>2</sub></span>, <span class="m">B<sub>3</sub></span> — המקדם הויריאלי השני והשלישי.</div>
+  <div class="box think step" data-ord="1"><b class="tag">למה הם תלויים רק ב-<span class="m">T</span>?</b>כל מקדם הוא נגזרת שמחושבת <b>בנקודה אחת</b>, <span class="m">ρ = 0</span>. הצבנו בה מספר, ולכן לא נשאר בה <span class="m">ρ</span> — נשארו רק הטמפרטורה וסוג הגז. לכן <span class="m">B<sub>2</sub>(T)</span> ולא <span class="m">B<sub>2</sub>(T, ρ)</span>.</div>
+  <div class="box idea step" data-ord="2"><b class="tag">ובגרף</b><span class="m">B<sub>2</sub></span> הוא השיפוע של <span class="m">Z</span> כפונקציה של <span class="m">ρ</span> ב-<span class="m">ρ = 0</span>; <span class="m">B<sub>3</sub></span> הוא חצי מהנגזרת השנייה שם.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="קטן — ביחס למה?">
+  <div class="eyebrow">חלק ד · שאלה טובה</div>
+  <h2>״קטן״ — ביחס למה?</h2>
+  <div class="box idea"><b class="tag">1 · סביב איזו נקודה</b>טיילור אפשר לפתח סביב כל נקודה <span class="m">a</span> שמכירים בה את הפונקציה:<span class="mline">f(x) = f(a) + f′(a)(x − a) + <span class="frac"><span class="nu">1</span><span class="de">2</span></span> f″(a)(x − a)<sup>2</sup> + ⋯</span>מה שצריך להיות קטן הוא <b>המרחק מהנקודה</b>, <span class="m">x − a</span>. אצלנו <span class="m">a = 0</span>, כי רק שם יודעים ש-<span class="m">Z = 1</span>, ולכן המרחק הוא <span class="m">ρ</span> עצמו.</div>
+  <div class="box think step" data-ord="1"><b class="tag">2 · רק גודל חסר יחידות יכול להיות ״קטן״</b><span class="m">0.04 mol L⁻¹ = 40 mol m⁻³</span> — אותה צפיפות. לכן ״<span class="m">ρ</span> קטן״ לא אומר כלום; <span class="m">B<sub>2</sub>ρ ≪ 1</span> כן: <span class="m">ρ</span> קטן בהרבה מ-<span class="m">1/|B<sub>2</sub>|</span>.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="קטן — הצצה לוואן דר ואלס">
+  <div class="eyebrow">חלק ד · שאלה טובה</div>
+  <h2>״קטן״ — הצצה ללמידה העצמית</h2>
+  <div class="box key"><b class="tag">3 · ואן דר ואלס: הטור ההנדסי</b><span class="mline"><span class="frac"><span class="nu">1</span><span class="de">1 − bρ</span></span> = 1 + bρ + (bρ)<sup>2</sup> + ⋯</span>מחברים <span class="m">1</span>, <span class="m">bρ</span> ו-<span class="m">(bρ)<sup>2</sup></span> — מותר רק כי <span class="m">bρ</span> חסר יחידות. והטור מתכנס רק כש-<span class="m">bρ &lt; 1</span>, כלומר <span class="m"><span class="vb">V</span> &gt; b</span>: הנפח המולרי גדול מנפח המולקולות עצמן.</div>
 </section>
 
 <section class="slide" data-part="חלק ד" data-title="הפיתוח הויריאלי">
-  <div class="eyebrow">חלק ד · כשאין משוואה — טור</div>
-  <h2>מפתחים סביב המקום שבו מבינים את הגז: צפיפות אפס</h2>
-  <div class="box idea"><b class="tag">הפיתוח הויריאלי</b><span class="mline big">Z(T, ρ) = 1 + B<sub>2</sub>(T) ρ + B<sub>3</sub>(T) ρ² + ⋯</span><span class="m">B<sub>2</sub>, B<sub>3</sub></span> — תלויים <b>בטמפרטורה ובסוג הגז בלבד</b>, לא בצפיפות. נמדדים בניסוי. <span class="m">[B<sub>2</sub>] = cm³ mol⁻¹</span>, <span class="m">[B<sub>3</sub>] = cm⁶ mol⁻²</span>.</div>
-  <div class="box key step" data-ord="1"><b class="tag">למה חזקות של ρ</b>כמה מולקולות ״קרוב״ למולקולה נתונה? פרופורציוני ל-<span class="m">ρ</span> ⇒ תיקון של <b>זוגות</b>: <span class="m">B<sub>2</sub>ρ</span>. שלוש קרובות — נדיר יותר, <span class="m">ρ²</span>: <span class="m">B<sub>3</sub>ρ²</span>. לכן <span class="m">B<sub>2</sub></span> מספר על האינטראקציה בין <b>שתי</b> מולקולות.</div>
+  <div class="eyebrow">חלק ד · מה יש בטור</div>
+  <h2>יחידות, ומתי הטור שימושי</h2>
+  <div class="box idea"><b class="tag">המקדמים</b><span class="m">B<sub>2</sub></span>, <span class="m">B<sub>3</sub></span> — תלויים <b>בטמפרטורה ובסוג הגז בלבד</b>, לא בצפיפות, ונמדדים בניסוי.</div>
+  <div class="chainstrip zoom tight step" data-ord="1">
+    <div class="crow"><span class="clab chk">1</span><span class="cmath">[B<sub>2</sub>ρ] = 1</span><span class="cd he"><span class="m">Z</span> חסר יחידות — ולכן כל איבר בטור</span></div>
+    <div class="crow"><span class="clab chk">2</span><span class="cmath">[B<sub>2</sub>] = <span class="frac"><span class="nu">1</span><span class="de">[ρ]</span></span> = <span class="frac"><span class="nu">1</span><span class="de">mol cm⁻³</span></span> = cm³ mol⁻¹</span><span class="cd he">מחלקים ביחידות של <span class="m">ρ</span></span></div>
+    <div class="crow"><span class="clab chk">3</span><span class="cmath">[B<sub>3</sub>] = <span class="frac"><span class="nu">1</span><span class="de">[ρ]<sup>2</sup></span></span> = <span class="frac"><span class="nu">1</span><span class="de">mol<sup>2</sup> cm⁻⁶</span></span> = cm⁶ mol⁻²</span><span class="cd he">אותו דבר מ-<span class="m">[B<sub>3</sub>ρ<sup>2</sup>] = 1</span></span></div>
+  </div>
+  <div class="box key step" data-ord="2"><b class="tag">מתי הטור שימושי</b>כאשר <span class="m">B<sub>2</sub>ρ ≪ 1</span> — כל איבר קטן מקודמו. אלה הצפיפויות הנמוכות.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="אותו טור — שלוש צורות">
+  <div class="eyebrow">חלק ד · בצפיפות, בנפח המולרי, ללחץ</div>
+  <h2>אותו טור, שלוש צורות</h2>
+  <div class="chainstrip tight">
+    <div class="crow"><span class="clab chk">צורה 1</span><span class="cmath">Z = 1 + B<sub>2</sub>ρ + B<sub>3</sub>ρ<sup>2</sup> + ⋯</span><span class="cd he">בצפיפות</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">צורה 2</span><span class="cmath">Z = 1 + <span class="frac"><span class="nu">B<sub>2</sub></span><span class="de"><span class="vb">V</span></span></span> + <span class="frac"><span class="nu">B<sub>3</sub></span><span class="de"><span class="vb">V</span><sup>2</sup></span></span> + ⋯</span><span class="cd he">מציבים <span class="m">ρ = n/V = 1/<span class="vb">V</span></span></span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">צורה 3</span><span class="cmath"><span class="frac"><span class="nu">p<span class="vb">V</span></span><span class="de">RT</span></span> = 1 + <span class="frac"><span class="nu">B<sub>2</sub></span><span class="de"><span class="vb">V</span></span></span> + <span class="frac"><span class="nu">B<sub>3</sub></span><span class="de"><span class="vb">V</span><sup>2</sup></span></span> + ⋯</span><span class="cd he">משמאל מציבים <span class="m">Z = p<span class="vb">V</span>/RT</span></span></div>
+    <div class="crow step" data-ord="3"><span class="clab side">⇓</span><span class="cmath">p = <span class="frac"><span class="nu">RT</span><span class="de"><span class="vb">V</span></span></span> + <span class="frac"><span class="nu">RT B<sub>2</sub></span><span class="de"><span class="vb">V</span><sup>2</sup></span></span> + <span class="frac"><span class="nu">RT B<sub>3</sub></span><span class="de"><span class="vb">V</span><sup>3</sup></span></span> + ⋯</span><span class="cd he">כופלים את שני האגפים ב-<span class="m">RT/<span class="vb">V</span></span></span></div>
+    <div class="crow step" data-ord="4"><span class="clab side">⇓</span><span class="cmath">p = RTρ + RT B<sub>2</sub>ρ<sup>2</sup> + RT B<sub>3</sub>ρ<sup>3</sup> + ⋯</span><span class="cd he">מחזירים <span class="m">1/<span class="vb">V</span> = ρ</span>. האיבר הראשון — הגז האידיאלי</span></div>
+  </div>
+  <div class="box think step" data-ord="5"><b class="tag">ומכאן המוסכמה</b>יש מקומות שבהם כתוב <span class="m">p = RTρ + B<sub>2</sub>ρ<sup>2</sup> + B<sub>3</sub>ρ<sup>3</sup> + ⋯</span>. השוו לשורה האחרונה: שם ה-<span class="m">B<sub>2</sub></span> הוא <span class="m">RT B<sub>2</sub></span> שלנו — ביחידות <span class="m">L² bar mol⁻²</span> ולא <span class="m">L mol⁻¹</span>. אותה פיזיקה; בודקים תמיד את היחידות.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="כמה גדול התיקון">
+  <div class="eyebrow">חלק ד · ארגון, <span class="m">300 K</span>, <span class="m">1 bar</span></div>
+  <h2>כמה גדול התיקון בלחץ של החדר?</h2>
+  <p class="lead">נתון: <span class="m">B<sub>2</sub> = −15.2 cm³ mol⁻¹</span> — בעוד רגע נראה מאיפה. <span class="m">R = 0.083145 L bar mol⁻¹ K⁻¹</span>.</p>
+  <div class="chainstrip zoom tight">
+    <div class="crow step" data-ord="1"><span class="clab chk">צעד 1</span><span class="cmath">ρ ≈ <span class="frac"><span class="nu">p</span><span class="de">RT</span></span> = <span class="frac"><span class="nu">1</span><span class="de">0.083145 × 300</span></span> = <span class="frac"><span class="nu">1</span><span class="de">24.94</span></span> = 0.04009 mol L⁻¹</span><span class="cd he">ב-<span class="m">1 bar</span> הגז כמעט אידיאלי — לתיקון קטן מספיק <span class="m">ρ ≈ p/RT</span></span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">צעד 2</span><span class="cmath">B<sub>2</sub> = −15.2 × 10⁻³ L mol⁻¹ = −0.0152 L mol⁻¹</span><span class="cd he">אותן יחידות: <span class="m">1 cm³ = 10⁻³ L</span></span></div>
+    <div class="crow step" data-ord="3"><span class="clab chk">צעד 3</span><span class="cmath">B<sub>2</sub>ρ = (−0.0152 L mol⁻¹) × (0.04009 mol L⁻¹) = −6.09 × 10⁻⁴</span><span class="cd he">היחידות מצטמצמות — מספר טהור</span></div>
+    <div class="crow step" data-ord="4"><span class="clab chk">צעד 4</span><span class="cmath">Z ≈ 1 − 0.0006 = 0.9994</span><span class="cd he">מוסיפים את התיקון ל-1</span></div>
+  </div>
+  <div class="box key step" data-ord="5"><b class="tag">המשמעות</b>בלחץ של החדר ארגון שונה מאידיאלי בשש מאיות האחוז — לכן <span class="m">pV = nRT</span> עבד לכם בכימיה 1. ב-<span class="m">100 bar</span> הצפיפות גדלה בערך פי 100, והאיבר <span class="m">B<sub>2</sub>ρ</span> כבר כ-6% — ושם צריך כבר גם את <span class="m">B<sub>3</sub></span>. זה מה ש-<span class="m">B<sub>2</sub>ρ ≪ 1</span> אומר.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="שתי דרכים לתקן">
+  <div class="eyebrow">חלק ד · טור או מודל</div>
+  <h2>שתי דרכים לתקן את הגז האידיאלי</h2>
+  <div class="cards3">
+    <div class="card" style="--accent:var(--navy)"><h4>פיתוח שיטתי — הטור הויריאלי</h4><div class="ln he"><b>נשלט:</b> יודעים מה האיבר הבא, ולכן יודעים כמה טועים — בגודל האיבר הראשון שהזנחנו</div><div class="ln he">רוצים דיוק? מוסיפים איבר</div><div class="fin he">רק בצפיפות נמוכה, ולא מספר <b>למה</b> <span class="m">B<sub>2</sub></span> הוא מה שהוא</div></div>
+    <div class="card step" data-ord="1" style="--accent:var(--terra)"><h4>מודל — למשל ואן דר ואלס</h4><div class="ln he">מנחשים את הפיזיקה החשובה, דחייה ומשיכה, בשני פרמטרים</div><div class="ln he">אין הנחה שהצפיפות קטנה, והפרמטרים מספרים על המולקולות</div><div class="fin he">לא מתאים לניסוי? אין מתכון לשפר אותו</div></div>
+    <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>היום ובבית</h4><div class="ln he"><b>היום</b> — הדרך הראשונה</div><div class="ln he"><b>בבית</b> — השנייה, והגשר ביניהן</div><div class="fin he">מפתחים את המודל לטור ומקבלים את המקדמים <b>שהוא חוזה</b></div></div>
+  </div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="למה חזקות של ρ">
+  <div class="eyebrow">חלק ד · למה דווקא חזקות של ρ</div>
+  <h2>זוגות, שלישיות — וכל אחד בחזקה משלו</h2>
+<div class="box key"><b class="tag">זוגות ושלישיות</b>כמה מולקולות ״קרוב״ למולקולה נתונה? פרופורציוני ל-<span class="m">ρ</span> ⇒ תיקון של <b>זוגות</b>: <span class="m">B<sub>2</sub>ρ</span>. שלוש קרובות — נדיר יותר, <span class="m">ρ²</span>: <span class="m">B<sub>3</sub>ρ²</span>.</div>
+  <div class="box think step" data-ord="1"><b class="tag">ולכן</b><span class="m">B<sub>2</sub></span> הוא המקדם החשוב ביותר: הוא התיקון הראשון, והוא מספר על <b>זוג</b> מולקולות — המשיכה והדחייה ביניהן.</div>
 </section>
 
 <section class="slide" data-part="חלק ד" data-title="למצוא את B₂">
   <div class="eyebrow">חלק ד · איך מוצאים את B₂ מנתונים</div>
   <h2>מעבירים את ה-1 ומחלקים ב-<span class="m">ρ</span></h2>
   <div class="cols"><div class="txt">
-    <div class="box idea"><b class="tag">ישר</b><span class="mline big">(Z − 1)/ρ = B<sub>2</sub> + B<sub>3</sub> ρ + ⋯</span>החיתוך עם הציר (ב-<span class="m">ρ → 0</span>) הוא <span class="m">B<sub>2</sub></span>, והשיפוע הוא <span class="m">B<sub>3</sub></span>.</div>
+    <div class="box idea"><b class="tag">מחסירים 1, ואז מחלקים ב-<span class="m">ρ</span></b><span class="mline">Z − 1 = B<sub>2</sub>ρ + B<sub>3</sub>ρ<sup>2</sup> + ⋯</span><span class="mline big"><span class="frac"><span class="nu">Z − 1</span><span class="de">ρ</span></span> = B<sub>2</sub> + B<sub>3</sub> ρ + ⋯</span>החיתוך עם הציר (ב-<span class="m">ρ → 0</span>) הוא <span class="m">B<sub>2</sub></span>, והשיפוע הוא <span class="m">B<sub>3</sub></span>.</div>
     <div class="box key step" data-ord="1"><b class="tag">ביחידה 0</b><span class="m">B<sub>2</sub> = lim<sub>ρ→0</sub>(Z − 1)/ρ</span> — <b>השיפוע ההתחלתי</b> של <span class="m">Z</span> כפונקציה של <span class="m">ρ</span>.</div>
   </div><div class="fig">
 <svg viewBox="0 0 480 300" aria-label="(Z-1)/rho כנגד rho לארגון">
@@ -673,7 +733,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 </section>
 
 <section class="slide" data-part="חלק ד" data-title="B₂ של ארגון">
-  <div class="eyebrow">חלק ד · B₂(T) של ארגון</div>
+  <div class="eyebrow">חלק ד · <span class="m">B₂(T)</span> של ארגון</div>
   <h2>שלילי בקור, חיובי בחום — ואפס ב-<span class="m">408 K</span></h2>
   <div class="cols"><div class="fig">
 <svg viewBox="0 0 520 320" aria-label="המקדם הויריאלי השני של ארגון כפונקציה של הטמפרטורה">
@@ -695,7 +755,7 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
 <polyline points="111.0,243.2 131.4,146.3 151.9,108.0 172.4,87.6 192.9,75.2 213.3,66.8 233.8,60.8 254.3,56.4 274.8,53.0 315.7,48.1 356.7,44.9 397.6,42.6 479.5,39.6" fill="none" stroke="#1F4E79" stroke-width="3"/>
 <circle cx="111.0" cy="243.2" r="3.5" style="fill:#1F4E79"/><circle cx="131.4" cy="146.3" r="3.5" style="fill:#1F4E79"/><circle cx="151.9" cy="108.0" r="3.5" style="fill:#1F4E79"/><circle cx="172.4" cy="87.6" r="3.5" style="fill:#1F4E79"/><circle cx="192.9" cy="75.2" r="3.5" style="fill:#1F4E79"/><circle cx="213.3" cy="66.8" r="3.5" style="fill:#1F4E79"/><circle cx="233.8" cy="60.8" r="3.5" style="fill:#1F4E79"/><circle cx="254.3" cy="56.4" r="3.5" style="fill:#1F4E79"/><circle cx="274.8" cy="53.0" r="3.5" style="fill:#1F4E79"/><circle cx="315.7" cy="48.1" r="3.5" style="fill:#1F4E79"/><circle cx="356.7" cy="44.9" r="3.5" style="fill:#1F4E79"/><circle cx="397.6" cy="42.6" r="3.5" style="fill:#1F4E79"/><circle cx="479.5" cy="39.6" r="3.5" style="fill:#1F4E79"/>
 <g class="step" data-ord="1"><line x1="237.1" y1="20" x2="237.1" y2="260" stroke="#C0553A" stroke-width="2" stroke-dasharray="6 4"/><text x="245.1" y="180.0" class="lbl" style="fill:#C0553A">טמפרטורת בויל</text><text x="245.1" y="200.0" class="num" style="fill:#C0553A">408 K</text></g>
-<g class="step" data-ord="2"><text x="151.9" y="70.0" class="lbl" text-anchor="middle" style="fill:#1F4E79">משיכה</text><text x="397.6" y="80.0" class="lbl" text-anchor="middle" style="fill:#1F4E79">דחייה</text></g>
+<g class="step" data-ord="2"><text x="151.9" y="70.0" class="lbl" text-anchor="middle" style="fill:#1F4E79">משיכה</text><text x="397.6" y="30.0" class="lbl" text-anchor="middle" style="fill:#1F4E79">דחייה</text></g>
 </svg>
   </div><div class="txt">
     <div class="box idea step" data-ord="3"><b class="tag">טמפרטורת בויל</b><span class="m">B<sub>2</sub>(T<sub>B</sub>) = 0</span>. התיקון הראשון נעלם, והגז ״אידיאלי״ על תחום לחצים רחב — <span class="m">pV</span> כמעט קבוע, חוק בויל מתקיים הכי טוב. זה מה שראינו בחנקן ב-<span class="m">300 K</span>.</div>
@@ -706,31 +766,42 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
   </div></div>
 </section>
 
-<section class="slide" data-part="חלק ד" data-title="דוגמה 4 — כמה B₂ שווה">
-  <div class="eyebrow">חלק ד · דוגמה 4</div>
-  <h2>ארגון ב-<span class="m">300 K</span> וב-<span class="m">10 bar</span>, <span class="m">B<sub>2</sub> = −15.2 cm³ mol⁻¹</span>. מה <span class="m">Z</span>?</h2>
-  <div class="box think"><b class="tag">הבעיה</b>הטור ב-<span class="m">ρ</span>, נתון <span class="m">p</span>. <b>הפתרון:</b> <span class="m">ρ = p/(ZRT)</span>, ו-<span class="m">Z</span> שונה מ-1 בתיקון קטן. אם נציב <span class="m">ρ ≈ p/RT</span> <b>בתוך התיקון</b> — נטעה רק ב״תיקון של תיקון״, מסדר <span class="m">ρ²</span>.</div>
-  <div class="chainstrip zoom step" data-ord="1">
-    <div class="crow"><span class="clab chk">Z</span><span class="cmath">Z ≈ 1 + B<sub>2</sub>p/RT = 1 + (−0.0152 × 10)/(0.083145 × 300)</span><span class="cd he"><span class="m">B<sub>2</sub></span> בליטר למול</span></div>
-    <div class="crow step" data-ord="2"><span class="clab side">=</span><span class="cmath">1 − 0.152/24.94 = 1 − 0.0061 = 0.9939</span><span class="cd he">נמדד: <span class="m">0.9941</span></span></div>
-  </div>
-  <div class="box key step" data-ord="3"><b class="tag">איבר אחד, שתי ספרות של הסטייה</b>את הקשר המדויק בין פיתוח בצפיפות לפיתוח בלחץ — בלמידה העצמית. <b>ועצרו וחשבו:</b> <span class="m">−15 cm³ mol⁻¹</span> הוא בסדר גודל של נפח מול ארגון נוזלי (<span class="m">28 cm³</span>) — כי <span class="m">B<sub>2</sub></span> הוא ״נפח אפקטיבי״ של זוג.</div>
-</section>
-
 <section class="slide" data-part="חלק ד" data-title="תרגול בכיתה 4">
-  <div class="eyebrow">חלק ד · תרגול בכיתה 4 · 10 דקות — כמו במעבדה</div>
+  <div class="eyebrow">חלק ד · תרגול בכיתה 4 · 9 דקות — כמו במעבדה</div>
   <h2>ארגון ב-<span class="m">300 K</span>: לחלץ את <span class="m">B<sub>2</sub></span> ו-<span class="m">B<sub>3</sub></span></h2>
+  <p class="lead">(א) <span class="m">Z</span> ו-<span class="m">(Z − 1)/ρ</span> בכל נקודה · (ב) ישר: חיתוך ושיפוע · (ג) מעל <span class="m">T<sub>B</sub></span> או מתחתיה? · <span class="srli">(ד) <span class="m">Z</span> ב-<span class="m">100 bar</span> מ-<span class="m">B<sub>2</sub></span> ו-<span class="m">B<sub>3</sub></span> <span class="sr">לקריאה עצמית</span></span></p>
+  <div class="box think"><b class="tag">שימו לב לדיוק</b><span class="m">Z − 1</span> הוא הפרש של מספרים קרובים — חמש ספרות אחרי הנקודה, אחרת <span class="m">(Z − 1)/ρ</span> יוצא רעש. (<span class="m">R = 0.083145 L bar mol⁻¹ K⁻¹</span>; לקבלת <span class="m">cm³ mol⁻¹</span> — כפול 1000.)</div>
   <div class="tblwrap"><table class="rules">
     <tr><th>p [bar]</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th></tr>
     <tr><td>ρ [mol L⁻¹]</td><td>0.40331</td><td>0.81123</td><td>1.22349</td><td>1.63973</td><td>2.05955</td><td>2.48252</td></tr>
+  </table></div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="תרגול 4 — התוצאות">
+  <div class="eyebrow">חלק ד · תרגול בכיתה 4 · התוצאות</div>
+  <h2>מה יצא: <span class="m">Z</span>, <span class="m">(Z − 1)/ρ</span>, ואז ישר</h2>
+  <div class="tblwrap"><table class="rules">
+    <tr><th>p [bar]</th><th>10</th><th>20</th><th>30</th><th>40</th><th>50</th><th>60</th></tr>
+    <tr><td>ρ [mol L⁻¹]</td><td>0.40331</td><td>0.81123</td><td>1.22349</td><td>1.63973</td><td>2.05955</td><td>2.48252</td></tr>
+    <tr class="step" data-ord="1"><td>Z</td><td>0.99404</td><td>0.98839</td><td>0.98302</td><td>0.97798</td><td>0.97329</td><td>0.96895</td></tr>
     <tr class="step" data-ord="1"><td>(Z − 1)/ρ</td><td>−14.78</td><td>−14.31</td><td>−13.88</td><td>−13.43</td><td>−12.97</td><td>−12.51</td></tr>
   </table></div>
   <div class="chainstrip zoom tight step" data-ord="2">
     <div class="crow"><span class="clab chk">(ב)</span><span class="cmath">B<sub>2</sub> = −15.2 cm³ mol⁻¹,  B<sub>3</sub> = 1.09×10³ cm⁶ mol⁻²</span><span class="cd he">חיתוך ושיפוע — ישר כמעט מושלם</span></div>
     <div class="crow"><span class="clab chk">(ג)</span><span class="cmath">B<sub>2</sub> &lt; 0</span><span class="cd he">מתחת ל-<span class="m">T<sub>B</sub></span>; <span class="m">Z</span> יורד עם <span class="m">ρ</span></span></div>
-    <div class="crow"><span class="clab chk">(ד)</span><span class="cmath">Z(100 bar) ≈ 1 − 0.0638 + 0.0191 = 0.9553</span><span class="cd he">נמדד <span class="m">0.9556</span>; בלי <span class="m">B<sub>3</sub></span> — <span class="m">0.9362</span></span></div>
   </div>
-  <div class="box think step" data-ord="3"><b class="tag">שימו לב לדיוק</b><span class="m">Z − 1</span> הוא הפרש של מספרים קרובים — חמש ספרות אחרי הנקודה, אחרת <span class="m">(Z − 1)/ρ</span> יוצא רעש. (<span class="m">R = 0.083145 L bar mol⁻¹ K⁻¹</span>, וכפול 1000 ל-cm³.)</div>
+  <div class="box think step" data-ord="3"><b class="tag">עצרו וחשבו</b><span class="m">B<sub>2</sub> = −15 cm³ mol⁻¹</span>, ומול אחד של ארגון נוזלי תופס כ-<span class="m">28 cm³</span>. הגיוני? — כן: <span class="m">B<sub>2</sub></span> הוא ״נפח אפקטיבי״ שזוג מולקולות תופס או ״חוסך״, בסדר גודל של נפח המולקולות עצמן.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="בשביל מה זה טוב?">
+  <div class="eyebrow">חלק ד · איפה הטור עובד, ומה הוא נותן</div>
+  <h2>בשביל מה זה טוב?</h2>
+  <div class="cards3">
+    <div class="card" style="--accent:var(--green)"><h4 class="he">צפיפות נמוכה</h4><div class="ln he">מספיק <span class="m">B<sub>2</sub></span> לבדו</div><div class="fin he">כלל אצבע: עד בערך חצי מהצפיפות הקריטית</div></div>
+    <div class="card step" data-ord="1" style="--accent:var(--gold)"><h4 class="he">צפיפות בינונית</h4><div class="ln he">מוסיפים את <span class="m">B<sub>3</sub></span></div><div class="fin he">כמה זה עוזר ב-<span class="m">100 bar</span> — סעיף 4(ד)</div></div>
+    <div class="card step" data-ord="2" style="--accent:var(--terra)"><h4 class="he">צפיפות גבוהה ונוזל</h4><div class="ln he">הטור לא עוזר: <span class="m">B<sub>2</sub>ρ</span> כבר לא קטן, וטור קטוע לא מתאר מעבר מגז לנוזל</div><div class="fin he">שם: משוואות מצב כמו ואן דר ואלס, או נתונים מדודים</div></div>
+  </div>
+  <div class="box key step" data-ord="3"><b class="tag">ובכל זאת — חלון אל המולקולות</b><b>שיטתי</b> — יודעים כמה טועים. <b><span class="m">B<sub>2</sub></span> נקבע כולו מהאינטראקציה בין שתי מולקולות</b> — מודדים <span class="m">B<sub>2</sub>(T)</span> ומסיקים כמה עמוק בור המשיכה וכמה גדולה המולקולה. <b>מבחן לכל מודל</b> — כל משוואת מצב חייבת לתת את <span class="m">B<sub>2</sub></span> הנכון; בבית: ואן דר ואלס. <b>תערובות</b> — <span class="m">B<sub>12</sub></span> קובע מתי דלטון נכון: תרגיל בית 3.</div>
 </section>
 
 <section class="slide" data-part="חלק ד" data-title="הקדימון">
@@ -742,28 +813,125 @@ table.rules th.he{direction:rtl; unicode-bidi:isolate}
     <div class="card" style="--accent:var(--terra)"><h4>הניסוי</h4><div class="ln"><span class="m">T<sub>B</sub> = 408 K</span></div></div>
     <div class="card" style="--accent:var(--green)"><h4>בבית</h4><div class="ln he">מאיפה 509, ולמה הוא לא נכון</div></div>
   </div>
-  <a class="simbanner step" data-ord="2" href="sim_realgas.html#c" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשוניות ג ו-ד</b><span>B₂(T) של ארגון וטמפרטורת בויל; איזותרמות של ואן דר ואלס עם a ו-b בזמן אמת</span></span><span class="go">פתחו</span></a>
+  <a class="simbanner step" data-ord="2" href="https://omrym13.github.io/odyssey-thermo/sim_realgas.html#c" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשוניות ג ו-ד</b><span><span class="m">B₂(T)</span> של ארגון וטמפרטורת בויל; איזותרמות של ואן דר ואלס עם <span class="m">a</span> ו-<span class="m">b</span> בזמן אמת</span></span><span class="go">פתחו</span></a>
+  <div class="box selfread step" data-ord="3"><b class="tag">לקריאה עצמית — בסוף המצגת</b>כמה <span class="m">B<sub>2</sub></span> לבדו שווה: <span class="m">Z</span> של ארגון ב-<span class="m">10 bar</span> מאיבר אחד בטור. ההמשך — בחבילת הלמידה העצמית.</div>
 </section>
 
 <section class="slide" data-part="טעויות" data-title="טעויות קלאסיות">
-  <div class="eyebrow">טעויות קלאסיות · 7 דקות</div>
-  <h2>ארבע טעויות שחוזרות בכל בוחן</h2>
+  <div class="eyebrow">טעויות קלאסיות · 4 דקות</div>
+  <h2>שלוש טעויות נפוצות — משפט לכל אחת</h2>
   <div class="box mistake"><b class="tag">״הגז הזה אידיאלי״</b>יש רק <b>תנאים</b> שבהם גז קרוב לאידיאלי: אותו חנקן — <span class="m">Z = 1.005</span> או <span class="m">0.536</span>.</div>
-  <div class="box mistake step" data-ord="1"><b class="tag">״הלחץ שהחמצן מפעיל״</b>למערכת לחץ אחד. <span class="m">x<sub>i</sub>p</span> — הגדרה; ״לבדו״ — דלטון, רק באידיאלי.</div>
-  <div class="box mistake step" data-ord="2"><b class="tag">״נדחס יותר מדי״</b><span class="m">Z &lt; 1</span> היא תכונה של המצב: משיכה גוברת, הנפח קטן מהאידיאלי באותם <span class="m">T</span> ו-<span class="m">p</span>.</div>
-  <div class="box mistake step" data-ord="3"><b class="tag">״אפס פירושו אידיאלי״</b><span class="m">B<sub>2</sub> = 0</span>: רק התיקון הראשון נעלם; חנקן ב-<span class="m">300 K</span>, <span class="m">600 bar</span>: <span class="m">Z = 1.48</span>.</div>
+  <div class="box mistake step" data-ord="1"><b class="tag">״הלחץ שהחמצן מפעיל״</b>למערכת לחץ אחד. <span class="m">x<sub>i</sub>p</span> — הגדרה; ״לבדו״ — דלטון, מובטח רק באידיאלי.</div>
+  <div class="box mistake step" data-ord="2"><b class="tag">״<span class="m">B<sub>2</sub> = 0</span> פירושו אידיאלי״</b><span class="m">B<sub>2</sub> = 0</span>: רק התיקון הראשון נעלם; חנקן ב-<span class="m">300 K</span>, <span class="m">600 bar</span>: <span class="m">Z = 1.48</span>.</div>
+  <div class="box selfread step" data-ord="3"><b class="tag">לקריאה עצמית — בסוף המצגת</b>עוד שלוש: ״נדחס יותר מדי״, יחידות של <span class="m">B<sub>2</sub></span>, ו-<span class="m">B<sub>2</sub></span> כ״קבוע של הגז״.</div>
 </section>
 
 <section class="slide" data-part="סיכום" data-title="סיכום">
-  <div class="eyebrow">סיכום · למידה עצמית 1 ותרגיל בית 3</div>
+  <div class="eyebrow">סיכום · למידה עצמית 1 ותרגיל בית 3 · 4 דקות</div>
   <h2>ארבע שורות — והמשך בבית</h2>
   <div class="chainstrip zoom tight">
     <div class="crow"><span class="clab chk">1</span><span class="cmath">T = lim<sub>ρ→0</sub> p/ρR</span><span class="cd he">גז אידיאלי הוא גבול — וההגדרה של הטמפרטורה</span></div>
-    <div class="crow step" data-ord="1"><span class="clab chk">2</span><span class="cmath">p<sub>i</sub> ≡ x<sub>i</sub>p</span><span class="cd he">הגדרה; דלטון רק באידיאלי; בממברנה משתווה μ</span></div>
-    <div class="crow step" data-ord="2"><span class="clab chk">3</span><span class="cmath">Z = pv/RT</span><span class="cd he">מתחת ל-1 משיכה, מעל — דחייה</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">2</span><span class="cmath">p<sub>i</sub> ≡ x<sub>i</sub>p</span><span class="cd he">הגדרה; דלטון מובטח רק באידיאלי; בממברנה משתווה μ</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">3</span><span class="cmath">Z = p<span class="vb">V</span>/RT</span><span class="cd he">מתחת ל-1 משיכה, מעל — דחייה</span></div>
     <div class="crow step" data-ord="3"><span class="clab chk">4</span><span class="cmath">Z = 1 + B<sub>2</sub>ρ + B<sub>3</sub>ρ² + ⋯</span><span class="cd he"><span class="m">B<sub>2</sub></span> — זוגות; חיתוך של <span class="m">(Z−1)/ρ</span>; מחליף סימן ב-<span class="m">T<sub>B</sub></span></span></div>
   </div>
-  <div class="box key step" data-ord="4"><b class="tag">הערב באתר</b><b>למידה עצמית 1</b>: מפת דרכים, מערך מורחב, מצגת בקצב שלכם, תרגול מדורג, ובוחן עצמי עם קוד סיום — יעד 16.12. <b>תרגיל בית 3</b> (הגשה 16.12): המפגש והלמידה העצמית; חלק ג — ״הגז המסתורי״ בלשונית המשחק.</div>
+  <div class="box key step" data-ord="4"><b class="tag">הערב באתר ובמודל</b><b>למידה עצמית 1</b>: מפת דרכים, מערך מורחב, מצגת בקצב שלכם, תרגול ובוחן עצמי עם קוד סיום — יעד רביעי, 9.12. <b>תרגיל בית 3</b> (המפגש והלמידה העצמית; חלק ג — ״הגז המסתורי״): במודל, עד <b>יום חמישי, 10.12, 23:59</b>.</div>
+  <div class="box selfread step" data-ord="5"><b class="tag">ועוד</b><span class="sr">לקריאה עצמית</span> — חומר לבוחן: בסוף המצגת ובחוברת. מה נבחן — בשקף האחרון. <b>תרגיל בית 2</b> — חמישי, 3.12, 23:59. בשבוע הבא — החוק הראשון.</div>
+</section>
+
+<section class="slide divider srdiv" style="--accent:var(--gold)" data-part="לקריאה עצמית" data-title="שער — לקריאה עצמית">
+  <div class="big-num">✎</div>
+  <h1>לקריאה עצמית</h1>
+  <div class="sub">לא נלמד בכיתה — אבל חלק מהחומר, וגם הוא בבוחן.<br>הפתרונות המלאים בחוברת הפתרונות של יחידה 2.</div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="מדחום גז של ארגון">
+  <div class="eyebrow">לקריאה עצמית · מחלק א</div>
+  <h2>ארגון ב-<span class="m">300 K</span> בדיוק. מה מראה ״מדחום גז אידיאלי״?</h2>
+  <div class="tblwrap"><table class="rules">
+    <tr><th>p [bar]</th><th>10</th><th>20</th><th>50</th></tr>
+    <tr><td><span class="m">T<sub>id</sub> = p<span class="vb">V</span>/R  [K]</span></td><td>298.2</td><td>296.5</td><td>292.0</td></tr>
+  </table></div>
+  <div class="chainstrip zoom step" data-ord="1">
+    <div class="crow"><span class="clab chk">גידול הטעות</span><span class="cmath">298.2 − 296.5 = 1.7 K</span><span class="cd he">בין 10 ל-20 בר הטעות גדלה ב-<span class="m">1.7 K</span></span></div>
+    <div class="crow step" data-ord="2"><span class="clab side">אקסטרפולציה</span><span class="cmath">T ≈ 298.2 + 1.7 = 299.9 K</span><span class="cd he">מ-10 בר ל-0 מוסיפים בערך אותו הדבר</span></div>
+  </div>
+  <div class="box chem step" data-ord="3"><b class="tag">שלושה גזים, גבול אחד</b>באותו לחץ, <span class="m">50 bar</span>: ארגון <span class="m">292.0 K</span>, חנקן <span class="m">299.0 K</span>, הליום <span class="m">307.1 K</span>. בגבול <span class="m">p → 0</span> — כולם <span class="m">300 K</span>.</div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="הממברנה">
+  <div class="eyebrow">לקריאה עצמית · מחלק ב</div>
+  <h2>אם אין מכשיר שמודד לחץ חלקי — מה כן נמדד?</h2>
+  <div class="cols"><div class="txt">
+    <p class="lead">פלדיום: רק מימן עובר דרכו. תערובת מימן וחנקן (<span class="m">10 bar</span>, <span class="m">x<sub>H₂</sub> = 0.30</span>) מחוברת דרך פלדיום לתא של מימן טהור.</p>
+    <div class="box idea step" data-ord="1"><b class="tag">מה משתווה</b>מגע דיפוזיבי למימן בלבד (יחידה 1) ⇒ משתווה <b>הפוטנציאל הכימי של המימן</b>, לא הלחץ.</div>
+    <div class="box key step" data-ord="2"><b class="tag">באידיאלי</b>המימן ״לא מרגיש״ את החנקן ⇒ מתנהג כאילו לבד ב-<span class="m">x<sub>H₂</sub>p</span>: <span class="m">p<sub>H₂</sub> = 0.30 × 10 = 3.0 bar</span>. זו המשמעות המדידה של ״לחץ חלקי״. בתערובת לא אידיאלית — יחידה 11, ״פוגסיות״.</div>
+  </div><div class="fig">
+    <svg viewBox="0 0 400 260" style="max-height:33vh" aria-label="תא תערובת ותא מימן מופרדים בדופן פלדיום">
+      <rect x="20" y="40" width="170" height="170" rx="8" fill="#EEF2FA" stroke="#1F4E79" stroke-width="2"/>
+      <rect x="210" y="40" width="170" height="170" rx="8" fill="#EAF4F2" stroke="#2A9D8F" stroke-width="2"/>
+      <rect x="190" y="40" width="20" height="170" fill="#D9A441" opacity=".8"/>
+      <g style="fill:#1F4E79"><circle cx="50" cy="80" r="7"/><circle cx="100" cy="70" r="7"/><circle cx="150" cy="95" r="7"/><circle cx="70" cy="140" r="7"/><circle cx="130" cy="150" r="7"/><circle cx="60" cy="185" r="7"/><circle cx="160" cy="180" r="7"/></g>
+      <g style="fill:#C0553A"><circle cx="90" cy="110" r="4"/><circle cx="160" cy="130" r="4"/><circle cx="40" cy="120" r="4"/></g>
+      <g style="fill:#C0553A"><circle cx="250" cy="90" r="4"/><circle cx="330" cy="150" r="4"/><circle cx="290" cy="185" r="4"/></g>
+      <text x="105" y="30" class="lbl" text-anchor="middle" style="fill:#1F4E79">תערובת</text><text x="295" y="30" class="lbl" text-anchor="middle" style="fill:#1E7A6E">מימן טהור</text>
+      <text x="200" y="232" class="lbl" text-anchor="middle" style="fill:#A8781C">פלדיום</text>
+      <text x="105" y="252" class="num" text-anchor="middle" style="fill:#1F4E79">10 bar</text>
+      <g class="step" data-ord="2"><text x="295" y="252" class="num" text-anchor="middle" style="fill:#1E7A6E">3.0 bar</text></g>
+    </svg>
+
+  <div class="box think step" data-ord="3" style="margin:10px 0 0"><b class="tag">עצרו וחשבו</b>10 בר מול 3 בר — למה המימן לא זורם מהלחץ הגבוה לנמוך? — במגע דיפוזיבי חומר זורם מ-<span class="m">μ</span> גבוה לנמוך, לא מ-<span class="m">p</span> גבוה לנמוך.</div>
+  </div></div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="CO₂ ב-350 K">
+  <div class="eyebrow">לקריאה עצמית · מחלק ג</div>
+  <h2>פחמן דו-חמצני ב-<span class="m">350 K</span> וב-<span class="m">150 bar</span>: <span class="m"><span class="vb">V</span> = 0.09797 L mol⁻¹</span></h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">Z</span><span class="cmath">Z = p<span class="vb">V</span>/RT = (150 × 0.09797)/(0.083145 × 350)</span><span class="cd he">מציבים</span></div>
+    <div class="crow step" data-ord="1"><span class="clab side">=</span><span class="cmath">14.70 / 29.10 = 0.505</span><span class="cd he">חצי מהנפח האידיאלי</span></div>
+  </div>
+  <div class="box idea step" data-ord="2"><b class="tag">למה <span class="m">CO₂</span> ולא חנקן</b>משיכה חזקה בהרבה (מולקולה גדולה, מומנט קוודרופול). ב-<span class="m">350 K</span> הוא עדיין ״קר״ ביחס לבור שלו; חנקן באותה טמפרטורה כבר ״חם״.</div>
+  <div class="box chem step" data-ord="3"><b class="tag">מהמעבדה</b>הוצאת קפאין מקפה ב-<span class="m">CO₂</span> על-קריטי, בערך <span class="m">300 bar</span> ו-<span class="m">350 K</span>: <span class="m">Z = 0.60</span> — צפיפות קרובה לנוזל, ממיס קפאין, ונעלם בלי שאריות כשמורידים לחץ. מי שמתכנן עם <span class="m">pV = nRT</span> מחמיץ 40% מהחומר — הוא צופה רק 60% ממנו.</div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="כמה B₂ לבדו שווה">
+  <div class="eyebrow">לקריאה עצמית · מחלק ד</div>
+  <h2>ארגון ב-<span class="m">300 K</span> וב-<span class="m">10 bar</span>, <span class="m">B<sub>2</sub> = −15.2 cm³ mol⁻¹</span>. מה <span class="m">Z</span>?</h2>
+  <div class="box think"><b class="tag">הבעיה</b>הטור ב-<span class="m">ρ</span>, נתון <span class="m">p</span>. <b>הפתרון:</b> <span class="m">ρ = p/(ZRT)</span>, ו-<span class="m">Z</span> שונה מ-1 בתיקון קטן. אם נציב <span class="m">ρ ≈ p/RT</span> <b>בתוך התיקון</b> — נטעה רק ב״תיקון של תיקון״, מסדר <span class="m">ρ²</span>.</div>
+  <div class="chainstrip zoom step" data-ord="1">
+    <div class="crow"><span class="clab chk">Z</span><span class="cmath">Z ≈ 1 + B<sub>2</sub>p/RT = 1 + (−0.0152 × 10)/(0.083145 × 300)</span><span class="cd he"><span class="m">B<sub>2</sub></span> בליטר למול</span></div>
+    <div class="crow step" data-ord="2"><span class="clab side">=</span><span class="cmath">1 − 0.152/24.94 = 1 − 0.0061 = 0.9939</span><span class="cd he">נמדד: <span class="m">0.9941</span></span></div>
+  </div>
+  <div class="box key step" data-ord="3"><b class="tag">איבר אחד, שתי ספרות של הסטייה</b>את הקשר המדויק בין פיתוח בצפיפות לפיתוח בלחץ — בלמידה העצמית.</div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="סעיפים מהתרגולים">
+  <div class="eyebrow">לקריאה עצמית · חמישה סעיפים מהתרגולים</div>
+  <h2>מה שלא פתרנו בכיתה</h2>
+  <div class="chainstrip zoom tight">
+    <div class="crow"><span class="clab chk">1(ב)</span><span class="cmath">p = k<sub>B</sub>T/d³ = 4.14×10⁶ Pa = 41 bar</span><span class="cd he">באיזה לחץ המרחק הממוצע ב-<span class="m">300 K</span> הוא <span class="m">1.0 nm</span>? פי 3.46 במרחק = פי 41 בלחץ · חוברת, תרגיל 1</span></div>
+    <div class="crow"><span class="clab chk">1(ג)</span><span class="cmath"><span class="vb">V</span> = 34.7 mL mol⁻¹ ⇒ d = 0.39 nm</span><span class="cd he">חנקן נוזלי (<span class="m">0.807 g mL⁻¹</span>, <span class="m">M<sub>w</sub> = 28.0 g mol⁻¹</span>): קוטר אחד — בנוזל המולקולות נוגעות · חוברת, תרגיל 1</span></div>
+    <div class="crow"><span class="clab chk">2(ב)</span><span class="cmath">p<sub>id</sub> = 199.5 bar, Z = 1.071</span><span class="cd he">מכל צלילה, <span class="m">80.0 mol</span> חנקן ב-<span class="m">10.0 L</span> וב-<span class="m">300 K</span>, נמדד <span class="m">213.6 bar</span>: חנקן טהור סוטה ב-7% — אין סיבה לסמוך על דלטון בתערובת · חוברת, תרגיל 2</span></div>
+    <div class="crow"><span class="clab chk">2(ג)</span><span class="cmath">x<sub>H₂</sub>p = n<sub>H₂</sub>RT/V</span><span class="cd he">מוסיפים חנקן לתא התערובת: הלחץ בתא המימן לא ישתנה — באידיאלי המימן לא מרגיש את החנקן · חוברת, תרגיל 2</span></div>
+    <div class="crow"><span class="clab chk">4(ד)</span><span class="cmath">Z(100 bar) ≈ 1 − 0.0638 + 0.0192 = 0.9554</span><span class="cd he">חיזוי מ-<span class="m">B<sub>2</sub></span> ו-<span class="m">B<sub>3</sub></span>; נמדד <span class="m">0.9556</span>, בלי <span class="m">B<sub>3</sub></span> — <span class="m">0.9362</span> · חוברת, תרגיל 4</span></div>
+  </div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="עוד שלוש טעויות">
+  <div class="eyebrow">לקריאה עצמית · טעויות נפוצות</div>
+  <h2>עוד שלוש טעויות נפוצות</h2>
+<div class="box mistake"><b class="tag">״נדחס יותר מדי״</b><span class="m">Z &lt; 1</span> היא תכונה של המצב: משיכה גוברת, הנפח קטן מהאידיאלי באותם <span class="m">T</span> ו-<span class="m">p</span>.</div>
+  <div class="box mistake"><b class="tag">יחידות של <span class="m">B<sub>2</sub></span></b><span class="m">cm³ mol⁻¹</span> מול <span class="m">L mol⁻¹</span> — פקטור 1000. תמיד לבדוק ש-<span class="m">B<sub>2</sub>ρ</span> יוצא מספר טהור וקטן.</div>
+  <div class="box mistake"><b class="tag">״<span class="m">B<sub>2</sub></span> הוא קבוע של הגז״</b><span class="m">B<sub>2</sub></span> תלוי בטמפרטורה, ובחוזקה: לארגון מ-<span class="m">−183</span> ב-<span class="m">100 K</span> עד <span class="m">+20</span> ב-<span class="m">1000 K</span>.</div>
+</section>
+
+<section class="slide" data-part="לקראת הבוחן" data-title="לקראת הבוחן">
+  <div class="eyebrow">לקראת הבוחן · יחידה 2 ולמידה עצמית 1</div>
+  <h2>מה יודעים בעל פה</h2>
+  <div class="box key"><b class="tag">מהמפגש</b><span class="m">Z = p<span class="vb">V</span>/RT</span> ומשמעות <span class="m">Z &lt; 1</span> ו-<span class="m">Z &gt; 1</span>; ההבדל בין ההגדרה <span class="m">p<sub>i</sub> = x<sub>i</sub>p</span> לחוק דלטון; הפיתוח הויריאלי בצפיפות ומשמעות <span class="m">B<sub>2</sub></span>; ההגדרה של טמפרטורת בויל.</div>
+  <div class="box idea"><b class="tag">מהלמידה העצמית</b><span class="m">B<sub>2</sub> = b − a/RT</span> של ואן דר ואלס, <span class="m">T<sub>B</sub> = a/Rb</span>, והמעבר בין הפיתוח בצפיפות לפיתוח בלחץ.</div>
+  <div class="box think"><b class="tag">שאלת הפיתוח הטיפוסית</b>״נתונה משוואת מצב — מצאו את שני המקדמים הויריאליים הראשונים ואת טמפרטורת בויל.״</div>
 </section>
 
 </div>

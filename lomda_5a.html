@@ -1,0 +1,1533 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>שלושה תהליכים בגז אידיאלי · לומדה 5א</title>
+<style>
+:root{
+  --bg:#FBF8F1; --panel:#FFFFFF; --primary:#1F4E79; --accent:#2A9D8F; --accentdk:#1E7A6E;
+  --gold:#D9A441; --goldtx:#8A6414; --warn:#C0553A; --sky:#7B9ACC; --green:#2E6F40;
+  --ink:#1A1A1A; --muted:#6B7280; --line:#DDE3EC; --soft:#EEF2FA;
+}
+[data-theme="dark"]{
+  --bg:#12181f; --panel:#182029; --primary:#8FC1E8; --accent:#5FD0C0; --accentdk:#7FE0D0;
+  --gold:#E7C455; --goldtx:#E7C455; --warn:#E8886B; --sky:#9DB6E0; --green:#6FBF83;
+  --ink:#E9EEF4; --muted:#9AA7B4; --line:#2B3644; --soft:#1e2833;
+}
+*{box-sizing:border-box}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--ink); font:15px/1.6 "Heebo",system-ui,-apple-system,sans-serif;
+  padding:12px clamp(10px,2.5vw,28px) 40px; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+header.top h1{font-size:clamp(18px,2.4vw,25px); margin:0; color:var(--primary); font-weight:900}
+header.top .sub{color:var(--muted); font-size:13.5px}
+header.top .sp{flex:1}
+button{font:inherit; cursor:pointer}
+.ghost{background:var(--panel); color:var(--ink); border:1.5px solid var(--line);
+  border-radius:9px; padding:7px 13px; font-weight:700; min-height:38px}
+.ghost:hover{border-color:var(--primary)}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; border-bottom:2px solid var(--line); padding-bottom:8px}
+.tabs button{background:transparent; color:var(--muted); border:none; border-bottom:3px solid transparent;
+  padding:8px 12px; min-height:44px; font-weight:800; font-size:14px; border-radius:6px 6px 0 0}
+.tabs button .k{display:inline-block; background:var(--line); color:var(--ink); border-radius:999px;
+  padding:1px 9px; margin-inline-end:6px; font-size:12.5px}
+.tabs button[aria-selected="true"]{color:var(--primary); border-bottom-color:var(--gold)}
+.tabs button[aria-selected="true"] .k{background:var(--gold); color:#2f2607}
+.tabs button.game{color:var(--accentdk)}
+.pane{display:none}
+.pane.on{display:block}
+.fnbar{background:var(--panel); border:1.5px solid var(--line); border-right:6px solid var(--primary);
+  border-radius:14px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.fnbar .lab{font-size:13px; font-weight:800; color:var(--muted); white-space:nowrap}
+.fnbar .expr{flex:1; text-align:center; direction:ltr; unicode-bidi:isolate;
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(18px,2.6vw,27px); font-weight:700; color:var(--primary); line-height:1.35}
+.wrap{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr);
+  gap:clamp(10px,1.8vw,20px); align-items:start}
+@media (max-width:900px){ .wrap{grid-template-columns:1fr} }
+.card{background:var(--panel); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px}
+.card h3{margin:0 0 8px; font-size:15px; color:var(--primary); font-weight:800}
+.card h3 .hint{font-weight:600; color:var(--muted); font-size:12.5px}
+/* גובה קבוע ב-CSS — חובה. בלעדיו הקנבס מכפיל את עצמו בכל ציור מחדש. */
+canvas{width:100%; height:clamp(320px,52vh,460px); display:block; border-radius:10px; touch-action:none}
+@media (max-width:900px){ canvas{height:clamp(300px,48vh,400px)} }
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.chips button{font-weight:700; font-size:13.5px; min-height:40px; background:var(--panel);
+  color:var(--ink); border:1.5px solid var(--line); border-radius:9px; padding:6px 11px;
+  direction:ltr; font-family:"STIX Two Math",Georgia,serif}
+.chips button[aria-pressed="true"]{background:var(--primary); color:#fff; border-color:var(--primary)}
+[data-theme="dark"] .chips button[aria-pressed="true"]{color:#12181f}
+.seg{display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap}
+.seg button{flex:1; min-height:42px; border-radius:9px; border:1.6px solid var(--line); background:var(--panel);
+  color:var(--muted); font-weight:800; font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.ctl{margin:10px 0}
+.ctl label{display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:14px; color:var(--primary)}
+.ctl label .v{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-weight:700; color:var(--warn); font-size:15px}
+.ctl input[type=range]{width:100%; margin-top:4px; accent-color:var(--primary); height:30px}
+.reads{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.rd{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.rd .t{font-size:12px; color:var(--muted); font-weight:700}
+.rd .n{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-size:clamp(16px,1.9vw,21px); font-weight:800; color:var(--primary); line-height:1.3}
+.rd.gold{background:color-mix(in srgb, var(--gold) 16%, var(--panel)); border-color:var(--gold)}
+.rd.gold .n{color:var(--goldtx)}
+.rd.warn .n{color:var(--warn)} .rd.green .n{color:var(--green)} .rd.acc .n{color:var(--accentdk)}
+.rd.wide{grid-column:1 / -1}
+.bigbtn{width:100%; margin-top:9px; min-height:46px; border-radius:11px; font-weight:800;
+  font-size:15px; border:2px solid var(--gold); background:var(--gold); color:#3a2f08}
+.resetb{width:100%; margin-top:7px; min-height:40px; border-radius:10px; font-weight:700;
+  border:1.5px dashed var(--line); background:transparent; color:var(--muted)}
+.note{margin-top:11px; background:color-mix(in srgb, var(--primary) 6%, var(--panel));
+  border-right:4px solid var(--primary); border-radius:9px; padding:9px 12px; font-size:13.5px;
+  line-height:1.65; min-height:70px}
+.note b{color:var(--primary)}
+.note .m, .m{direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:"STIX Two Math",Georgia,serif; font-size:1.06em}
+.verdict{margin-top:8px; border-radius:10px; padding:9px 12px; font-weight:800; text-align:center; font-size:15px}
+.verdict.ok{background:color-mix(in srgb, var(--green) 14%, var(--panel)); color:var(--green); border:1.5px solid var(--green)}
+.verdict.bad{background:color-mix(in srgb, var(--warn) 12%, var(--panel)); color:var(--warn); border:1.5px solid var(--warn)}
+.legend{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:12.5px; color:var(--muted)}
+.legend i{display:inline-block; width:15px; height:9px; border-radius:2px; vertical-align:middle; margin-inline-end:5px}
+.foot{margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center}
+.num{display:flex; align-items:center; gap:10px; margin:6px 0 10px}
+.num input{width:90px; font:inherit; font-size:18px; font-weight:800; padding:6px 10px; border:2px solid var(--primary);
+  border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.num label{font-weight:800; color:var(--primary)}
+textarea{width:100%; min-height:150px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; direction:ltr;
+  border:1.5px solid var(--line); border-radius:10px; padding:8px; background:var(--bg); color:var(--ink); margin-top:8px}
+.station{display:none} .station.on{display:block}
+.pill{direction:ltr; unicode-bidi:isolate; display:inline-block; background:var(--soft); color:var(--primary); border-radius:999px; padding:2px 10px; font-weight:800; font-size:12.5px}
+.bigbtn.alt{background:var(--accent); border-color:var(--accent); color:#fff}
+.seg.col{flex-direction:column} .seg.col button{flex:none; text-align:right}
+.rd .t sub, .fnbar sub{font-size:0.75em}
+.hint2{font-size:12.5px; color:var(--muted); font-weight:700; margin-top:10px}
+#a-speed{margin-top:8px}
+@media (max-width:620px){ #cv-a{height:calc(56vw + 74px)} }
+.bigbtn.alt{background:var(--accent); border-color:var(--accent); color:#fff}
+.seg.col{flex-direction:column} .seg.col button{flex:none; text-align:right; padding:8px 12px; line-height:1.45}
+.hint2{font-size:12.5px; color:var(--muted); font-weight:700; margin-top:10px}
+.intro{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:1100px}
+@media (max-width:900px){ .intro{grid-template-columns:1fr} }
+.intro p{margin:0 0 8px; line-height:1.7}
+.tiny{font-size:13px; color:var(--muted)}
+.steps{margin:4px 0 6px; padding-inline-start:20px; line-height:1.75}
+.steps li{margin-bottom:5px}
+.card.gold{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 9%, var(--panel))}
+.fnbar .chips{flex:1}
+.tblwrap{overflow-x:auto}
+table.res{border-collapse:collapse; width:100%; min-width:560px; font-size:14px}
+table.res th{background:var(--soft); color:var(--primary); font-weight:800; padding:7px 8px; border-bottom:2px solid var(--line)}
+table.res td{padding:6px 8px; border-bottom:1px solid var(--line); text-align:center}
+table.res td.lb{text-align:right; font-weight:700; white-space:nowrap}
+table.res td.q{color:var(--muted); font-weight:800}
+table.res tr.lg-A td.lb{border-right:5px solid var(--accent)} table.res tr.lg-B td.lb{border-right:5px solid var(--gold)}
+table.res tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary) 6%, var(--panel)); border-bottom:2px solid var(--line)}
+table.res .m{font-size:1.02em}
+
+.card.mystery{border:2px solid var(--accent); background:color-mix(in srgb, var(--accent) 7%, var(--panel))}
+.card.mystery h3{color:var(--accentdk); font-size:16.5px}
+.card.mystery p{margin:0 0 8px; line-height:1.7}
+.card.mystery p.big{font-size:17px; font-weight:800; color:var(--primary)}
+.card.mystery p.formula{font-size:15.5px; background:var(--panel); border:1.5px dashed var(--accent); border-radius:10px; padding:8px 12px; text-align:center}
+.hints{display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:start} .hints .note{grid-column:1 / -1; min-height:0; margin-top:0}
+@media (max-width:620px){ .hints{grid-template-columns:1fr} }
+.simbtn{display:inline-block; margin-top:4px; background:var(--primary); color:#fff; font-weight:800; text-decoration:none; border-radius:10px; padding:9px 16px}
+[data-theme="dark"] .simbtn{color:#12181f}
+
+/* ---------- תוספות הלומדה ---------- */
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; direction:ltr; margin:0 2px; line-height:1.15}
+.frac > .nu{border-bottom:1.4px solid currentColor; padding:0 .3em 1px}
+.frac > .de{padding:1px .3em 0}
+.sqrt{display:inline-flex; align-items:stretch; direction:ltr}
+.sqrt::before{content:'√'; padding-inline-end:1px}
+.sqrt > .rad{border-top:1.4px solid currentColor; padding:0 .15em}
+.intg{display:inline-flex; align-items:center; direction:ltr}
+.intg .sg{font-size:1.45em; line-height:1}
+.intg .lim{display:inline-flex; flex-direction:column; justify-content:space-between; font-size:.68em; line-height:1.05; align-self:stretch; padding:1px 2px 0 1px}
+.eq{direction:ltr; unicode-bidi:isolate; text-align:center; font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(16px,2vw,19px); color:var(--primary); margin:8px 0; line-height:1.8}
+.eq .tag{color:var(--muted); font-size:.78em; margin-inline-start:12px}
+.lesson{max-width:1100px; margin:0 auto 14px}
+.lesson p{margin:0 0 9px; line-height:1.78}
+.lesson h3{font-size:16.5px}
+.lesson h4{margin:14px 0 6px; color:var(--primary); font-size:15px}
+.step{display:flex; gap:10px; align-items:flex-start; margin:8px 0}
+.step .no{flex:none; width:26px; height:26px; border-radius:50%; background:var(--primary); color:#fff; font-weight:800;
+  display:flex; align-items:center; justify-content:center; font-size:13px; margin-top:2px}
+[data-theme="dark"] .step .no{color:#12181f}
+.step .tx{flex:1; min-width:0}
+.box{border-radius:11px; padding:10px 14px; margin:10px 0; line-height:1.72}
+.box .bt{font-weight:800; display:block; margin-bottom:4px}
+.box.bridge{background:color-mix(in srgb, var(--accent) 10%, var(--panel)); border-right:5px solid var(--accent)}
+.box.bridge .bt{color:var(--accentdk)}
+.box.def{background:var(--panel); border:1.6px solid var(--primary)}
+.box.def .bt{color:var(--primary)}
+.box.trap{background:color-mix(in srgb, var(--warn) 9%, var(--panel)); border-right:5px solid var(--warn)}
+.box.trap .bt{color:var(--warn)}
+.box.fence{background:color-mix(in srgb, var(--muted) 9%, var(--panel)); border-right:5px solid var(--muted)}
+.box.fence .bt{color:var(--muted)}
+.box.stop{background:color-mix(in srgb, var(--gold) 13%, var(--panel)); border-right:5px solid var(--gold)}
+.box.stop .bt{color:var(--goldtx)}
+.reveal{display:none; margin-top:8px; background:color-mix(in srgb, var(--green) 9%, var(--panel)); border-right:4px solid var(--green);
+  border-radius:9px; padding:9px 12px; line-height:1.75}
+.reveal.on{display:block}
+.revbtn{background:var(--panel); border:1.6px solid var(--green); color:var(--green); border-radius:9px; padding:7px 14px;
+  font-weight:800; min-height:42px; margin-top:6px; margin-inline-end:6px}
+.revbtn[aria-pressed="true"]{background:var(--green); color:#fff}
+canvas.scene{height:200px}
+@media (max-width:620px){ canvas.scene{height:190px} }
+.ctl input[type=range]{touch-action:pan-y}
+.mode-note{font-size:12.5px; color:var(--muted); font-weight:700; margin:-4px 0 8px}
+.donebar{display:flex; align-items:center; justify-content:center; gap:10px; margin:6px auto 18px; max-width:1100px}
+.donebtn{min-height:46px; border-radius:11px; padding:8px 18px; font-weight:800; border:2px solid var(--accent);
+  background:var(--panel); color:var(--accentdk)}
+.donebtn[aria-pressed="true"]{background:var(--accent); color:#fff}
+.nextbtn{min-height:46px; border-radius:11px; padding:8px 18px; font-weight:800; border:2px solid var(--primary); background:var(--primary); color:#fff}
+[data-theme="dark"] .nextbtn{color:#12181f}
+.prog{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.prog span{border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:800; background:var(--soft); color:var(--muted); border:1.4px solid var(--line)}
+.prog span.ok{background:var(--accent); color:#fff; border-color:var(--accent)}
+.tabs button.done .k{background:var(--accent); color:#fff}
+.tabs button.love{color:var(--warn)}
+.plan{width:100%; border-collapse:collapse; font-size:14.5px}
+.plan td,.plan th{border-bottom:1px solid var(--line); padding:7px 8px; text-align:right; vertical-align:top}
+.plan th{color:var(--primary); background:var(--soft)}
+.trans{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
+@media (max-width:620px){ .trans{grid-template-columns:1fr} }
+.trans .col{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
+.trans .col h5{margin:0 0 6px; color:var(--primary); font-size:14px}
+.trans .row{display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px dashed var(--line)}
+.trans .row:last-child{border-bottom:none}
+.trans .row .v{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-weight:800}
+.numin{width:90px; font:inherit; font-weight:800; padding:5px 8px; border:1.6px solid var(--line); border-radius:8px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.pq{margin-bottom:12px}
+.pq .qh{display:flex; gap:8px; align-items:baseline; margin-bottom:6px}
+.pq .qn{flex:none; background:var(--gold); color:#3a2f08; font-weight:900; border-radius:8px; padding:1px 9px; font-size:13.5px}
+.pq .qn.ch{background:var(--warn); color:#fff}
+.pq .qt{font-weight:800; color:var(--primary)}
+.pq p{margin:0 0 6px; line-height:1.75}
+table.vt{border-collapse:collapse; width:100%; font-size:14px; margin-top:8px}
+table.vt th{background:var(--soft); color:var(--primary); font-weight:800; padding:6px; border-bottom:2px solid var(--line)}
+table.vt td{padding:5px 6px; border-bottom:1px solid var(--line); text-align:center}
+table.vt td .m, table.vt th .m{font-size:1em}
+table.vt td.lb{font-weight:800; text-align:right}
+table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary) 6%, var(--panel))}
+.swatch{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-inline-end:5px}
+.chk{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.chk button{min-height:40px; border-radius:9px; border:1.6px solid var(--line); background:var(--panel); font-weight:800; font-size:13.5px; padding:6px 11px; color:var(--muted)}
+.chk button[aria-pressed="true"]{color:#fff}
+.lovehead{background:linear-gradient(90deg, color-mix(in srgb, var(--warn) 14%, var(--panel)), color-mix(in srgb, var(--gold) 14%, var(--panel)));
+  border:1.6px solid var(--warn); border-radius:14px; padding:12px 16px; margin-bottom:12px; line-height:1.75}
+.lovehead b.big{font-size:17px; color:var(--warn)}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>שלושה תהליכים בגז אידיאלי</h1>
+  <span class="sub">לומדה ללמידה עצמית · יחידה 5א · איזוכורי, איזוברי ואיזותרמי · תרמודינמיקה לכימאים</span>
+  <span class="sp"></span>
+  <button class="ghost" id="themeb">מצב כהה</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-tab="o" aria-selected="true"><span class="k">0</span>מפת הדרכים</button>
+  <button role="tab" data-tab="a" aria-selected="false"><span class="k">א</span>ארגז הכלים</button>
+  <button role="tab" data-tab="b" aria-selected="false"><span class="k">ב</span>איזוכורי</button>
+  <button role="tab" data-tab="c" aria-selected="false"><span class="k">ג</span>איזוברי</button>
+  <button role="tab" data-tab="d" aria-selected="false"><span class="k">ד</span>איזותרמי</button>
+  <button role="tab" data-tab="e" aria-selected="false"><span class="k">ה</span>אטלס התהליכים</button>
+  <button role="tab" data-tab="h" aria-selected="false"><span class="k">ו</span>גז אמיתי ומסלול כללי</button>
+  <button role="tab" data-tab="f" aria-selected="false"><span class="k">ז</span>תרגול</button>
+  <button role="tab" data-tab="g" aria-selected="false" class="love"><span class="k">♥</span>מטלת האהבה</button>
+</div>
+
+<!-- ======================= 0 מפת הדרכים ======================= -->
+<div class="pane on" id="pane-o">
+  <div class="intro">
+    <div class="card">
+      <h3>למה לומדה, ולמה עכשיו</h3>
+      <p>ב-2.12 לא נפגשנו, כי לימדתם את שנה א׳. ב-9.12 חנוכה. זאת אומרת, שבועיים בלי מפגש. אז את הנושא הבא אתם לומדים לבד: <b>שלושה תהליכים בגז אידיאלי</b>. איזוכורי, בנפח קבוע. איזוברי, בלחץ קבוע. ואיזותרמי, בטמפרטורה קבועה.</p>
+      <p>בחרתי בו כי זה הנושא הכי טכני שיש לנו בסמסטר הזה: ארבעה גדלים, שלושה תהליכים, טבלה אחת. ובחרתי בו כי את רובו כבר עשיתם איתי בשנה שעברה. כאן אנחנו מסדרים אותו, מכלילים אותו, ושמים לו את המתמטיקה.</p>
+      <p class="tiny">בערך ארבעה ערבים של שעה וחצי: שלושה ללומדה ואחד למטלה. יש לכם שבועיים.</p>
+    </div>
+    <div class="card">
+      <h3>סדר העבודה</h3>
+      <table class="plan">
+        <tr><th>מתי</th><th>מה</th></tr>
+        <tr><td>ערב 1</td><td>תחנה א׳, ארגז הכלים · תחנה ב׳, איזוכורי · תחנה ג׳, איזוברי</td></tr>
+        <tr><td>ערב 2</td><td>תחנה ד׳, איזותרמי · תחנה ה׳, האטלס · תחנה ו׳, גז אמיתי ומסלול כללי</td></tr>
+        <tr><td>ערב 3</td><td>תחנה ז׳, תרגול: חימום, ואחריו שאלות ברמת הקורס, עם פתרונות מלאים</td></tr>
+        <tr><td>ערב 4</td><td>♥ מטלת האהבה: מספר התלמיד, המעגל האישי שלכם, והגשה במודל</td></tr>
+      </table>
+      <p class="tiny" style="margin-top:8px">בכל תחנה: קודם ההסבר, אחר כך הסימולציה, ובסוף שאלת בדיקה קטנה. כשסיימתם תחנה, סמנו אותה. ההתקדמות נשמרת רק בדפדפן שלכם.</p>
+      <div class="prog" id="o-prog"></div>
+    </div>
+    <div class="card">
+      <div class="box bridge" style="margin-top:0"><span class="bt">כבר ראיתם בכימיה כללית 1</span>
+        בהרצאה 3, התרמוכימיה: עבודת לחץ־נפח, הפיך מול בלתי הפיך, החוק הראשון, האנרגיה הפנימית מול האנתלפיה, ו-<span class="m">C<sub>V</sub> = <span class="frac"><span class="nu">3R</span><span class="de">2</span></span></span>, <span class="m">C<sub>p</sub> = <span class="frac"><span class="nu">5R</span><span class="de">2</span></span></span> לגז חד-אטומי. במטלת ההנפצה פתרתם מעגל מלבני של שני שלבים איזוכוריים ושני שלבים איזובריים, עם טבלת <span class="m">Q, W, ΔU, ΔH</span>. ואת תרגיל הבוכנה עם ארבע המשקולות שחזרנו ביחידה 1.</div>
+      <p><b>מה חדש עכשיו:</b></p>
+      <ol class="steps">
+        <li>הגז לא חייב להיות חד-אטומי. נכתוב <span class="m">U = αnRT</span>, ו-<span class="m">α</span> יגיד לנו איזה גז יש לנו.</li>
+        <li>הפרדה חדה: מה נקבע רק מהמצב ההתחלתי והסופי, ומה תלוי בדרך. ובפרט, <b>מתי ההפיכות משנה את העבודה ומתי לא</b>.</li>
+        <li><span class="m">C<sub>p</sub> − C<sub>V</sub> = nR</span> כמסקנה שאתם מפתחים, לא כנוסחה שזוכרים.</li>
+      </ol>
+    </div>
+    <div class="card gold">
+      <h3>♥ מטלת האהבה · תרגיל בית 4</h3>
+      <p>בשנה שעברה קראנו לזה מטלת הנפצה. אתם כבר שנה ב׳, וההנפצה הפכה לאהבה.</p>
+      <p>חמש שאלות. השאלה המרכזית יושבת על לשונית ♥ בלומדה: אתם מקלידים מספר תלמיד ומקבלים מעגל משולש משלכם.</p>
+      <p><b>הגשה:</b> במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״ — <b>עד יום חמישי, 17.12, בשעה 23:59</b>. קובץ סרוק אחד עם הפתרון המלא, ואת ״ייצוא הנתונים שלי״ מדביקים בתיבת הטקסט של המטלה. ביום שישי, 18.12, בשמונה בבוקר, המטלה נסגרת והפתרון עולה לאתר.</p>
+      <a class="simbtn" href="hw04.pdf" target="_blank" rel="noopener">📄 לדף המטלה</a>
+    </div>
+    <div class="card">
+      <div class="box fence" style="margin-top:0"><span class="bt">מה לא כאן</span>
+        גז שמתפשט בלי שום חום, תהליך אדיאבטי, הוא הנושא של 23.12. שם גם נפגוש את <span class="m">γ</span> באמת. בלומדה לא תמצאו אותו, ובמטלה לא תצטרכו אותו.</div>
+      <div class="box stop"><span class="bt">ומה יהיה ב-16.12</span>
+        בכיתה נבנה את החוק הראשון מהיסוד: חוק האפס, האנרגיה הפנימית כפונקציית מצב, קיבולי החום באופן כללי, והמערכת הביתית שלנו. מה שכאן קיבלתם כארגז כלים, שם נבנה מאפס. בואו עם השאלות שנשארו לכם פתוחות.</div>
+      <button class="nextbtn" data-go="a">מתחילים · לתחנה א׳</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= א ארגז הכלים ======================= -->
+<div class="pane" id="pane-a">
+  <div class="card lesson">
+    <h3>א׳ · ארגז הכלים</h3>
+    <p>לפני שנוגעים בתהליך אחד, ארבעה כלים. את כולם תפגשו שוב ב-16.12, בצורה הכללית. כאן אני נותן לכם רק מה שצריך בשביל גז אידיאלי.</p>
+
+    <h4>כלי 1 · מי מחזיק את הפנקס: מוסכמת הסימן</h4>
+    <p>בקורס הזה <span class="m">W</span> היא העבודה שנעשית <b>על</b> הגז, ו-<span class="m">Q</span> הוא החום שנכנס <b>אל</b> הגז. אני דוחס את הגז — אני עושה עליו עבודה — <span class="m">W &gt; 0</span>. הגז מתפשט ודוחף את הסביבה — <span class="m">W &lt; 0</span>. ואז החוק הראשון:</p>
+    <div class="eq">ΔU = Q + W</div>
+    <p>ואתם תגידו לי, עומרי, בתרגיל הבית לחופשת הסמסטר כתבנו <span class="m">ΔU = Q − w</span>. נכון. שם <span class="m">w</span> הייתה העבודה שהגז מבצע. זה אותו חוק ואותו גז, רק שמישהו אחר מחזיק את הפנקס:</p>
+    <div class="eq">W = −w</div>
+    <p>ומה שהעבודה היא בפועל:</p>
+    <div class="eq">W = −<span class="intg"><span class="sg">∫</span><span class="lim"><span>V₂</span><span>V₁</span></span></span> p<sub>ex</sub> dV</div>
+    <p>שימו לב ל-<span class="m">p<sub>ex</sub></span>: הלחץ <b>החיצוני</b>, מה שהבוכנה מרגישה מבחוץ. לא הלחץ של הגז. רק בתהליך הפיך, שבו הגז בשיווי משקל בכל רגע, מותר לכתוב במקומו <span class="m"><span class="frac"><span class="nu">nRT</span><span class="de">V</span></span></span>. את זה ראיתם ביחידה 1, עם המשקולות.</p>
+
+    <div class="card" style="background:var(--bg)">
+      <h3>המתרגם · תרגמו משפט מכימיה 1 לשפה של הקורס</h3>
+      <div class="seg" id="a-dir"><button data-v="exp" aria-pressed="true">הגז מתפשט</button><button data-v="cmp" aria-pressed="false">הגז נדחס</button></div>
+      <div class="seg" id="a-heat"><button data-v="in" aria-pressed="true">חום נכנס לגז</button><button data-v="out" aria-pressed="false">חום יוצא מהגז</button></div>
+      <div class="num"><label for="a-w">גודל העבודה, בג׳אול:</label><input class="numin" id="a-w" type="number" value="250" min="0" step="10"></div>
+      <div class="num"><label for="a-q">גודל החום, בג׳אול:</label><input class="numin" id="a-q" type="number" value="400" min="0" step="10"></div>
+      <div class="trans">
+        <div class="col"><h5>בשפה של הקורס</h5>
+          <div class="row"><span>העבודה על הגז</span><span class="v" id="a-W"></span></div>
+          <div class="row"><span>החום אל הגז</span><span class="v" id="a-Q"></span></div>
+          <div class="row"><span>השינוי באנרגיה</span><span class="v" id="a-dU1"></span></div></div>
+        <div class="col"><h5>בשפה של תרגיל החופשה</h5>
+          <div class="row"><span>העבודה שהגז מבצע</span><span class="v" id="a-w2"></span></div>
+          <div class="row"><span>החום אל הגז</span><span class="v" id="a-q2"></span></div>
+          <div class="row"><span>השינוי באנרגיה</span><span class="v" id="a-dU2"></span></div></div>
+      </div>
+      <div class="note" id="a-tnote" style="min-height:0"></div>
+    </div>
+
+    <h4>כלי 2 · שתי התכונות של גז אידיאלי</h4>
+    <p>הראשונה מוכרת לכם: <span class="m">pV = nRT</span>. השנייה היא משוואת האנרגיה הפנימית:</p>
+    <div class="eq">U = αnRT</div>
+    <p><span class="m">α</span> הוא מספר טהור. הוא סופר בכמה דרכים מולקולה יכולה לאגור אנרגיה, חצי <span class="m">RT</span> לכל דרך, למול. ארגון הוא אטום בודד: שלושה כיווני תנועה, ולכן <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span>. חנקן, <span class="m">N₂</span>, הוא משקולת קטנה: שלושה כיווני תנועה ועוד שני צירי סיבוב, ולכן <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>.</p>
+    <div class="box fence"><span class="bt">גדר</span>
+      ולמה לא סופרים את הרטט של הקשר בחנקן? כי בטמפרטורת החדר הוא כמעט לא משתתף. הסיבה קוונטית, ואת הספירה הזו נעשה כמו שצריך בסמסטר ב׳, ביחידה 7. כאן <span class="m">α</span> נתון לכם תמיד, ולא תתבקשו לנמק אותו במטלה.</div>
+    <p>ומה הדבר הכי חשוב בנוסחה? מה שלא כתוב בה. אין בה <span class="m">V</span> ואין בה <span class="m">p</span>. האנרגיה הפנימית של גז אידיאלי תלויה <b>רק בטמפרטורה</b>, כי אין משיכה ואין דחייה בין המולקולות. ולכן, בכל תהליך, הפיך או לא:</p>
+    <div class="eq">ΔU = αnRΔT</div>
+
+    <h4>כלי 3 · האנתלפיה</h4>
+    <p>ההגדרה <span class="m">H = U + pV</span>. לגז אידיאלי אני מציב <span class="m">pV = nRT</span>:</p>
+    <div class="eq">H = αnRT + nRT = (α + 1)nRT &nbsp;&nbsp;⟹&nbsp;&nbsp; ΔH = (α + 1)nRΔT</div>
+    <p>בואו נבדוק שהנוסחה הגיונית. לארגון <span class="m">α + 1 = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>, וזה בדיוק <span class="m">C<sub>p</sub> = <span class="frac"><span class="nu">5R</span><span class="de">2</span></span></span> שזכרתם מכימיה 1. גם <span class="m">H</span>, כמו <span class="m">U</span>, תלויה רק ב-<span class="m">T</span>.</p>
+
+    <h4>כלי 4 · איך מתארים תהליך</h4>
+    <div class="box def"><span class="bt">תהליך = שלושה דברים</span>
+      מצב התחלתי, <b>אילוץ</b> שנשמר לאורך כל הדרך (נפח קבוע, לחץ חיצוני קבוע, מגע עם אמבט), ופרט אחד על המצב הסופי. מרגע שהמצב הסופי ידוע, <span class="m">ΔU</span> ו-<span class="m">ΔH</span> ידועים, כי הם פונקציות מצב. <span class="m">W</span> ו-<span class="m">Q</span>? בשבילם צריך לדעת מה קרה בדרך.</div>
+    <table class="vt">
+      <tr><th>הגודל</th><th>נקבע רק מהמצב ההתחלתי והסופי?</th></tr>
+      <tr><td class="lb"><span class="m">ΔU</span>, <span class="m">ΔH</span></td><td>כן, תמיד</td></tr>
+      <tr><td class="lb"><span class="m">W</span>, <span class="m">Q</span></td><td>לא תמיד. בתחנות ב׳–ד׳ נגלה מתי כן</td></tr>
+    </table>
+
+    <div class="box stop"><span class="bt">בדקו את עצמכם</span>
+      גז אידיאלי עבר תהליך כלשהו ובסופו חזר בדיוק לטמפרטורה שבה התחיל. על מה אפשר להתחייב: <span class="m">ΔU</span>? <span class="m">ΔH</span>? <span class="m">W</span>? <span class="m">Q</span>?
+      <br><button class="revbtn" data-rev="a-r1">הצג תשובה</button>
+      <div class="reveal" id="a-r1"><span class="m">ΔU = 0</span> ו-<span class="m">ΔH = 0</span>, כי שניהם תלויים רק ב-<span class="m">T</span>. על <span class="m">W</span> ועל <span class="m">Q</span> לבד אי אפשר להתחייב. אבל מהחוק הראשון <span class="m">Q + W = 0</span>, זאת אומרת <span class="m">Q = −W</span>: כל ג׳אול של עבודה שהגז נתן, הוא קיבל בחזרה כחום. כמה בדיוק — תלוי בדרך.</div>
+    </div>
+  </div>
+  <div class="donebar"><button class="donebtn" data-done="a">סיימתי את תחנה א׳</button><button class="nextbtn" data-go="b">לתחנה ב׳ · איזוכורי</button></div>
+</div>
+
+<!-- ======================= ב איזוכורי ======================= -->
+<div class="pane" id="pane-b">
+  <div class="card lesson">
+    <h3>ב׳ · איזוכורי — נפח קבוע</h3>
+    <p>האילוץ: <span class="m">V</span> קבוע. כלי קשיח, בלי בוכנה. שום דבר לא זז. הדוגמה: <b>מול אחד של חנקן</b>, <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>, בכלי של <span class="m">20.0 L</span>, ואני מחמם אותו מ-<span class="m">300 K</span> ל-<span class="m">400 K</span>.</p>
+    <div class="step"><span class="no">1</span><div class="tx">הלחץ, לפני ואחרי. <span class="m">R = 0.08314 L·bar·mol⁻¹·K⁻¹</span>:
+      <div class="eq">p₁ = <span class="frac"><span class="nu">nRT₁</span><span class="de">V</span></span> = <span class="frac"><span class="nu">(1.00)(0.08314)(300)</span><span class="de">20.0</span></span> = 1.247 bar &nbsp;&nbsp; p₂ = <span class="frac"><span class="nu">(1.00)(0.08314)(400)</span><span class="de">20.0</span></span> = 1.663 bar</div>
+      הלחץ עלה פי <span class="m"><span class="frac"><span class="nu">4</span><span class="de">3</span></span></span>, בדיוק כמו הטמפרטורה. הגיוני: באותו נפח, <span class="m">p</span> יחסי ל-<span class="m">T</span>.</div></div>
+    <div class="step"><span class="no">2</span><div class="tx">העבודה. <span class="m">dV = 0</span> בכל רגע, ולכן כל האינטגרל אפס:
+      <div class="eq">W = 0</div>
+      ולא משנה אם חיממתי לאט לאט, או זרקתי את הכלי בבת אחת לאמבט רותח. אין תזוזה, אין עבודה.</div></div>
+    <div class="step"><span class="no">3</span><div class="tx">האנרגיה הפנימית, מכלי 2:
+      <div class="eq">ΔU = αnRΔT = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)(1.00 mol)(8.314 J·mol⁻¹·K⁻¹)(100 K) = 2078.5 J</div></div></div>
+    <div class="step"><span class="no">4</span><div class="tx">החום, מהחוק הראשון:
+      <div class="eq">Q = ΔU − W = 2078.5 J</div>
+      כל החום שנכנס הולך לאנרגיה הפנימית. אין לו לאן לברוח.</div></div>
+    <div class="step"><span class="no">5</span><div class="tx">האנתלפיה, מכלי 3:
+      <div class="eq">ΔH = (α + 1)nRΔT = (<span class="frac"><span class="nu">7</span><span class="de">2</span></span>)(1.00)(8.314)(100) = 2909.9 J</div></div></div>
+    <div class="box trap"><span class="bt">רגע, ולמה <span class="m">Q ≠ ΔH</span>?</span>
+      ואתם תגידו לי, עומרי, בכימיה 1 למדנו ש-<span class="m">Q = ΔH</span>. אז למה פה החום קטן מהאנתלפיה ב-<span class="m">831.4 J</span>? כי <span class="m">Q = ΔH</span> רק <b>בלחץ קבוע</b>, ופה הלחץ עלה. ההפרש הוא בדיוק השינוי ב-<span class="m">pV</span>:
+      <div class="eq">ΔH − ΔU = Δ(pV) = VΔp = (20.0 L)(0.4157 bar) = 8.314 L·bar = 831.4 J</div>
+      והיחידות: ליטר כפול בר זה מאה ג׳אול. <span class="m">1 L·bar = 10⁻³ m³ × 10⁵ Pa = 100 J</span>. היחידות עובדות.</div>
+    <div class="box def"><span class="bt">קיבול החום בנפח קבוע</span>
+      החום לכל מעלה, כשהנפח קבוע: <span class="m">C<sub>V</sub> = <span class="frac"><span class="nu">Q</span><span class="de">ΔT</span></span> = αnR</span>. לחנקן <span class="m">20.8 J·K⁻¹</span> למול, לארגון <span class="m">12.5 J·K⁻¹</span> למול.</div>
+    <div class="box bridge"><span class="bt">כבר עשיתם את זה</span> במטלת ההנפצה, השלבים <span class="m">1→2</span> ו-<span class="m">3→4</span> של המעגל המלבני היו בדיוק זה.</div>
+  </div>
+
+  <div class="fnbar"><span class="lab">איזוכורי · <span class="m">V</span> קבוע</span><span class="expr">W = 0 &nbsp;·&nbsp; Q = ΔU = αnRΔT &nbsp;·&nbsp; ΔH = (α+1)nRΔT</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור <span class="m">p–V</span> <span class="hint">· הקו האנכי הוא התהליך</span></h3>
+      <canvas id="cv-b-pv" aria-label="מישור לחץ-נפח של התהליך האיזוכורי"></canvas>
+      <div class="legend"><span><i id="b-lg1"></i>התהליך</span><span><i style="background:var(--muted)"></i>איזותרמות <span class="m">T₁</span> ו-<span class="m">T₂</span></span></div>
+    </div>
+    <div class="card">
+      <div class="seg" id="b-gas"><button data-v="N2" aria-pressed="true">חנקן · <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span></button><button data-v="Ar" aria-pressed="false">ארגון · <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span></button></div>
+      <div class="seg" id="b-mode"><button data-v="rev" aria-pressed="true">הפיך · מחממים לאט</button><button data-v="irr" aria-pressed="false">בבת אחת · לאמבט חם</button></div>
+      <div class="ctl"><label><span>כמות הגז, <span class="m">n</span></span> <span class="v" id="b-nv"></span></label><input type="range" id="b-n" min="0.2" max="2" step="0.05" value="1"></div>
+      <div class="ctl"><label><span>נפח הכלי, <span class="m">V</span></span> <span class="v" id="b-Vv"></span></label><input type="range" id="b-V" min="5" max="40" step="0.5" value="20"></div>
+      <div class="ctl"><label><span>טמפרטורה התחלתית, <span class="m">T₁</span></span> <span class="v" id="b-T1v"></span></label><input type="range" id="b-T1" min="200" max="500" step="5" value="300"></div>
+      <div class="ctl"><label><span>טמפרטורה סופית, <span class="m">T₂</span></span> <span class="v" id="b-T2v"></span></label><input type="range" id="b-T2" min="200" max="600" step="5" value="400"></div>
+      <canvas class="scene" id="cv-b-s" aria-label="הכלי הקשיח ומאזן האנרגיה"></canvas>
+      <button class="bigbtn" id="b-go">▶ הפעל את התהליך</button>
+      <button class="resetb" id="b-reset">חזרה לדוגמה: מול חנקן, 20 ליטר, <span class="m">300 → 400 K</span></button>
+      <div class="reads" id="b-reads"></div>
+      <div class="note" id="b-note"></div>
+    </div>
+  </div>
+  <div class="card lesson" style="margin-top:12px">
+    <div class="box stop" style="margin-top:0"><span class="bt">בדקו את עצמכם</span>
+      אותו כלי, אותה כמות, אותן טמפרטורות, אבל ממלאים אותו בארגון במקום בחנקן. מה משתנה בטבלה, ומה לא? ענו לפני שאתם מחליפים את הגז בסימולציה.
+      <br><button class="revbtn" data-rev="b-r1">הצג תשובה</button>
+      <div class="reveal" id="b-r1">הלחצים לא משתנים, כי <span class="m">pV = nRT</span> לא יודע מה זה <span class="m">α</span>. <span class="m">W = 0</span> כמו קודם. <span class="m">ΔU = Q</span> יורדים ל-<span class="m">(<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)(8.314)(100) = 1247.1 J</span>, ו-<span class="m">ΔH</span> ל-<span class="m">2078.5 J</span>. וההפרש <span class="m">ΔH − ΔU = 831.4 J</span>? לא זז. הוא <span class="m">nRΔT</span>, ואין בו <span class="m">α</span> בכלל.</div>
+    </div>
+  </div>
+  <div class="donebar"><button class="donebtn" data-done="b">סיימתי את תחנה ב׳</button><button class="nextbtn" data-go="c">לתחנה ג׳ · איזוברי</button></div>
+</div>
+
+<!-- ======================= ג איזוברי ======================= -->
+<div class="pane" id="pane-c">
+  <div class="card lesson">
+    <h3>ג׳ · איזוברי — לחץ חיצוני קבוע</h3>
+    <p>האילוץ: <span class="m">p<sub>ex</sub></span> קבוע. משקולת על בוכנה, או פשוט האטמוספירה. הדוגמה: <b>מול אחד של ארגון</b>, <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span>, בלחץ של <span class="m">1.00 bar</span>, ואני מחמם מ-<span class="m">300 K</span> ל-<span class="m">400 K</span>.</p>
+    <div class="step"><span class="no">1</span><div class="tx">הנפחים:
+      <div class="eq">V₁ = <span class="frac"><span class="nu">nRT₁</span><span class="de">p</span></span> = <span class="frac"><span class="nu">(1.00)(0.08314)(300)</span><span class="de">1.00</span></span> = 24.94 L &nbsp;&nbsp; V₂ = 33.26 L</div>
+      <span class="m">24.94 L</span>, הנפח המולרי בבר אחד ו-<span class="m">300 K</span>, נכון?</div></div>
+    <div class="step"><span class="no">2</span><div class="tx">העבודה. <span class="m">p<sub>ex</sub></span> קבוע, אז הוא יוצא מהאינטגרל:
+      <div class="eq">W = −p<sub>ex</sub>(V₂ − V₁) = −(1.00 bar)(8.314 L) = −8.314 L·bar = −831.4 J</div>
+      מינוס: הגז דחף את הבוכנה למעלה, הוא עשה עבודה על הסביבה. ובגז אידיאלי <span class="m">pΔV = nRΔT</span>, ולכן:
+      <div class="eq">W = −nRΔT</div>
+      ואין כאן <span class="m">α</span>. העבודה לא יודעת אם הגז חד-אטומי.</div></div>
+    <div class="step"><span class="no">3</span><div class="tx">האנרגיה הפנימית והחום:
+      <div class="eq">ΔU = (<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)(1.00)(8.314)(100) = 1247.1 J &nbsp;&nbsp; Q = ΔU − W = 1247.1 + 831.4 = 2078.5 J</div></div></div>
+    <div class="step"><span class="no">4</span><div class="tx">האנתלפיה: <span class="m">ΔH = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)(1.00)(8.314)(100) = 2078.5 J</span>. בדיוק <span class="m">Q</span>. וזה לא מקרה:
+      <div class="eq">Q = ΔU − W = ΔU + p<sub>ex</sub>ΔV = Δ(U + pV) = ΔH</div>
+      <span class="m">H</span> הוגדרה בדיוק כדי שזה יקרה. בלחץ קבוע, <span class="m">Q = ΔH</span>.</div></div>
+    <div class="box trap"><span class="bt">והחשוב באמת: גם בלתי הפיך</span>
+      ואתם תגידו לי, עומרי, ואם לא חיממתי לאט? הכנסתי את הכלי בבת אחת לאמבט של <span class="m">400 K</span>, הגז התחמם בסערה, עם מערבולות. אז מה? <span class="m">p<sub>ex</sub></span> היה קבוע כל הזמן, ולכן <span class="m">W = −p<sub>ex</sub>ΔV</span> מחושב בלי לדעת מה קרה בפנים. אותו <span class="m">W</span>, אותו <span class="m">Q</span>. בסימולציה, החליפו בין ״הפיך״ ל״בבת אחת״ ותראו שהטבלה לא זזה.</div>
+    <h4>ומכאן, <span class="m">C<sub>p</sub> − C<sub>V</sub> = nR</span></h4>
+    <p>אני לוקח את אותו גז ומחמם אותו באותן מעלות, פעם בנפח קבוע ופעם בלחץ קבוע. <span class="m">ΔU</span> זהה בשתי הפעמים, כי הוא תלוי רק ב-<span class="m">ΔT</span>. אבל בלחץ קבוע הגז גם מתפשט ומשלם <span class="m">nRΔT</span> עבודה לסביבה. את זה מישהו צריך לממן, והחום מממן:</p>
+    <div class="eq">C<sub>p</sub>ΔT = C<sub>V</sub>ΔT + nRΔT &nbsp;&nbsp;⟹&nbsp;&nbsp; C<sub>p</sub> − C<sub>V</sub> = nR</div>
+    <p>הבנתם? ההפרש בין שני קיבולי החום הוא העבודה שהגז עושה כשהוא מתפשט. זו לא תכונה של המולקולה, ולכן גם אין בו <span class="m">α</span>. ולכל גז אידיאלי <span class="m">C<sub>p</sub> = (α + 1)nR</span>.</p>
+    <div class="box fence"><span class="bt">גדר</span>
+      שהקשר הזה הוא מקרה פרטי של קשר שתקף לכל חומר, גם לנוזל ולמוצק — זה נושא של קשרי מקסוול, בסמסטר ב׳. בבוחן של סמסטר א׳ תצטרכו אותו רק לגז אידיאלי.</div>
+  </div>
+
+  <div class="fnbar"><span class="lab">איזוברי · <span class="m">p<sub>ex</sub></span> קבוע</span><span class="expr">W = −nRΔT &nbsp;·&nbsp; ΔU = αnRΔT &nbsp;·&nbsp; Q = ΔH = (α+1)nRΔT</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור <span class="m">p–V</span> <span class="hint">· השטח הצבוע הוא <span class="m">|W|</span></span></h3>
+      <canvas id="cv-c-pv" aria-label="מישור לחץ-נפח של התהליך האיזוברי"></canvas>
+      <div class="legend"><span><i id="c-lg1"></i>התהליך</span><span><i style="background:var(--muted)"></i>איזותרמות <span class="m">T₁</span> ו-<span class="m">T₂</span></span></div>
+    </div>
+    <div class="card">
+      <div class="seg" id="c-gas"><button data-v="Ar" aria-pressed="true">ארגון · <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span></button><button data-v="N2" aria-pressed="false">חנקן · <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span></button></div>
+      <div class="seg" id="c-mode"><button data-v="rev" aria-pressed="true">הפיך · מחממים לאט</button><button data-v="irr" aria-pressed="false">בבת אחת · לאמבט חם</button></div>
+      <div class="ctl"><label><span>כמות הגז, <span class="m">n</span></span> <span class="v" id="c-nv"></span></label><input type="range" id="c-n" min="0.2" max="2" step="0.05" value="1"></div>
+      <div class="ctl"><label><span>הלחץ החיצוני, <span class="m">p<sub>ex</sub></span></span> <span class="v" id="c-pv"></span></label><input type="range" id="c-p" min="0.5" max="3" step="0.05" value="1"></div>
+      <div class="ctl"><label><span>טמפרטורה התחלתית, <span class="m">T₁</span></span> <span class="v" id="c-T1v"></span></label><input type="range" id="c-T1" min="200" max="500" step="5" value="300"></div>
+      <div class="ctl"><label><span>טמפרטורה סופית, <span class="m">T₂</span></span> <span class="v" id="c-T2v"></span></label><input type="range" id="c-T2" min="200" max="600" step="5" value="400"></div>
+      <canvas class="scene" id="cv-c-s" aria-label="הבוכנה עם המשקולת ומאזן האנרגיה"></canvas>
+      <button class="bigbtn" id="c-go">▶ הפעל את התהליך</button>
+      <button class="resetb" id="c-reset">חזרה לדוגמה: מול ארגון, בר אחד, <span class="m">300 → 400 K</span></button>
+      <div class="reads" id="c-reads"></div>
+      <div class="note" id="c-note"></div>
+    </div>
+  </div>
+  <div class="card lesson" style="margin-top:12px">
+    <div class="box stop" style="margin-top:0"><span class="bt">בדקו את עצמכם</span>
+      מול אחד של חנקן, בלחץ קבוע, מ-<span class="m">300 K</span> ל-<span class="m">400 K</span>. מצאו <span class="m">W</span>, <span class="m">Q</span>, <span class="m">ΔU</span>, <span class="m">ΔH</span> רק מהמספרים שכבר יש לכם בתחנות ב׳ ו-ג׳, בלי לחשב מחדש.
+      <br><button class="revbtn" data-rev="c-r1">הצג תשובה</button>
+      <div class="reveal" id="c-r1"><span class="m">W = −831.4 J</span>, כמו לארגון, כי ב-<span class="m">W = −nRΔT</span> אין <span class="m">α</span>. <span class="m">ΔU = 2078.5 J</span>, כמו בכלי הקשיח של תחנה ב׳, כי זה אותו גז ואותו <span class="m">ΔT</span>. <span class="m">Q = ΔH = 2909.9 J</span>, שוב כמו <span class="m">ΔH</span> בתחנה ב׳. זאת אומרת, שני הגדלים שתלויים רק בטמפרטורה עברו כמו שהם מתחנה לתחנה, ורק <span class="m">W</span> ו-<span class="m">Q</span> התחלפו.</div>
+    </div>
+  </div>
+  <div class="donebar"><button class="donebtn" data-done="c">סיימתי את תחנה ג׳</button><button class="nextbtn" data-go="d">לתחנה ד׳ · איזותרמי</button></div>
+</div>
+
+<!-- ======================= ד איזותרמי ======================= -->
+<div class="pane" id="pane-d">
+  <div class="card lesson">
+    <h3>ד׳ · איזותרמי — טמפרטורה קבועה</h3>
+    <p>האילוץ: הגז במגע עם אמבט גדול, וב-<span class="m">T</span> שלו מתחיל ונגמר. בגז אידיאלי זה אומר מיד:</p>
+    <div class="eq">ΔU = 0 &nbsp;&nbsp; ΔH = 0 &nbsp;&nbsp; ⟹ &nbsp;&nbsp; Q = −W</div>
+    <p>כל ג׳אול שהגז נותן כעבודה, האמבט משלם לו בחום. ואתם תגידו לי, עומרי, הטמפרטורה לא זזה ובכל זאת נכנס חום? כן. חום איננו טמפרטורה. חום הוא אנרגיה בתנועה, והיא יכולה להיכנס ולצאת מיד כעבודה.</p>
+    <p>הדוגמה: <b>מול אחד</b> של גז אידיאלי ב-<span class="m">300 K</span>, מתפשט מ-<span class="m">10.0 L</span> ל-<span class="m">20.0 L</span>. <span class="m">p₁ = 2.494 bar</span> ו-<span class="m">p₂ = 1.247 bar</span>.</p>
+    <div class="step"><span class="no">1</span><div class="tx"><b>הפיך.</b> בכל רגע <span class="m">p<sub>ex</sub> = p = <span class="frac"><span class="nu">nRT</span><span class="de">V</span></span></span>, ואני מציב באינטגרל:
+      <div class="eq">W = −<span class="intg"><span class="sg">∫</span><span class="lim"><span>V₂</span><span>V₁</span></span></span> <span class="frac"><span class="nu">nRT</span><span class="de">V</span></span> dV = −nRT ln<span class="frac"><span class="nu">V₂</span><span class="de">V₁</span></span> = −(1.00)(8.314)(300) ln 2 = −1728.8 J</div>
+      ו-<span class="m">Q = +1728.8 J</span>.</div></div>
+    <div class="step"><span class="no">2</span><div class="tx"><b>בצעד אחד.</b> אני מוריד בבת אחת משקולות, כך ש-<span class="m">p<sub>ex</sub></span> קופץ מיד ל-<span class="m">p₂</span> ונשאר שם:
+      <div class="eq">W = −p₂(V₂ − V₁) = −(1.247 bar)(10.0 L) = −12.47 L·bar = −1247.1 J</div>
+      ו-<span class="m">Q = +1247.1 J</span>.</div></div>
+    <p>אותו מצב התחלתי, אותו מצב סופי, <span class="m">ΔU = 0</span> בשניהם, ו-<span class="m">W</span> שונה. <b>כאן, ורק כאן מבין שלושת התהליכים, ההפיכות משנה את העבודה</b>. ככל שמחלקים לעוד צעדים, הגז מוציא יותר עבודה:</p>
+    <table class="vt">
+      <tr><th>מספר צעדים</th><th>1</th><th>2</th><th>4</th><th>הפיך</th></tr>
+      <tr><td class="lb"><span class="m">W</span>, ג׳אול, מעוגל</td><td><span class="m">−1247</span></td><td><span class="m">−1455</span></td><td><span class="m">−1583</span></td><td><span class="m">−1729</span></td></tr>
+    </table>
+    <p style="margin-top:8px">בהתפשטות, ההפיך הוא המקסימום שאפשר להוציא. ובדחיסה בחזרה? בצעד אחד מול <span class="m">p₁</span> אני משלם <span class="m">W = −p₁(V₁ − V₂) = +2494.2 J</span>, ובדרך ההפיכה רק <span class="m">+1728.8 J</span>. בדחיסה ההפיך הוא המינימום שתשלמו.</p>
+    <div class="box bridge"><span class="bt">כבר עשיתם את זה</span> זה תרגיל ארבע המשקולות מיחידה 1, וזה התרגיל של ״ההפיך המקסימלי״ מכימיה 1. מה שחדש: ראינו שבאיזוכורי ובאיזוברי ההפיכות לא משנה את <span class="m">W</span>, ורק פה היא משנה.</div>
+    <div class="box def"><span class="bt">ולמה אין כאן <span class="m">α</span>?</span>
+      <span class="m">ΔU = 0</span> לכל גז אידיאלי, ו-<span class="m">W</span> נקבע מ-<span class="m">p<sub>ex</sub></span> ומהנפחים. בסימולציה יש כפתור גז, ותראו שהוא לא משנה אף מספר בתחנה הזו.</div>
+  </div>
+
+  <div class="fnbar"><span class="lab">איזותרמי · <span class="m">T</span> קבועה</span><span class="expr">ΔU = ΔH = 0 &nbsp;·&nbsp; Q = −W &nbsp;·&nbsp; W<sub>rev</sub> = −nRT ln(V₂ ÷ V₁)</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור <span class="m">p–V</span> <span class="hint">· השטח הצבוע הוא <span class="m">|W|</span></span></h3>
+      <canvas id="cv-d-pv" aria-label="מישור לחץ-נפח של התהליך האיזותרמי"></canvas>
+      <div class="legend"><span><i style="background:var(--accent)"></i>האיזותרמה, הדרך ההפיכה</span><span><i style="background:var(--primary)"></i><span class="m">p<sub>ex</sub></span> בצעדים</span></div>
+    </div>
+    <div class="card">
+      <div class="seg" id="d-k"><button data-v="1" aria-pressed="true">צעד אחד</button><button data-v="2" aria-pressed="false">2 צעדים</button><button data-v="4" aria-pressed="false">4 צעדים</button><button data-v="0" aria-pressed="false">הפיך</button></div>
+      <div class="seg" id="d-gas"><button data-v="Ar" aria-pressed="true">ארגון</button><button data-v="N2" aria-pressed="false">חנקן</button></div>
+      <div class="ctl"><label><span>כמות הגז, <span class="m">n</span></span> <span class="v" id="d-nv"></span></label><input type="range" id="d-n" min="0.2" max="2" step="0.05" value="1"></div>
+      <div class="ctl"><label><span>טמפרטורת האמבט, <span class="m">T</span></span> <span class="v" id="d-Tv"></span></label><input type="range" id="d-T" min="200" max="600" step="5" value="300"></div>
+      <div class="ctl"><label><span>נפח התחלתי, <span class="m">V₁</span></span> <span class="v" id="d-V1v"></span></label><input type="range" id="d-V1" min="4" max="40" step="0.5" value="10"></div>
+      <div class="ctl"><label><span>נפח סופי, <span class="m">V₂</span></span> <span class="v" id="d-V2v"></span></label><input type="range" id="d-V2" min="4" max="40" step="0.5" value="20"></div>
+      <p class="mode-note"><span class="m">V₂</span> גדול מ-<span class="m">V₁</span>: התפשטות. <span class="m">V₂</span> קטן מ-<span class="m">V₁</span>: דחיסה.</p>
+      <canvas class="scene" id="cv-d-s" aria-label="הבוכנה עם המשקולות באמבט ומאזן האנרגיה"></canvas>
+      <button class="bigbtn" id="d-go">▶ הפעל את התהליך</button>
+      <button class="resetb" id="d-reset">חזרה לדוגמה: מול אחד, <span class="m">300 K</span>, <span class="m">10 → 20 L</span></button>
+      <div class="reads" id="d-reads"></div>
+      <div class="note" id="d-note"></div>
+    </div>
+  </div>
+  <div class="card lesson" style="margin-top:12px">
+    <div class="box stop" style="margin-top:0"><span class="bt">בדקו את עצמכם</span>
+      מעגל: הגז מתפשט בצעד אחד מ-<span class="m">10 L</span> ל-<span class="m">20 L</span>, ומיד נדחס בחזרה בצעד אחד. מה <span class="m">W</span> על כל המעגל? מה <span class="m">Q</span>? ולאן זה הלך? (בסימולציה: הריצו צעד אחד קדימה, ואז החליפו בין <span class="m">V₁</span> ל-<span class="m">V₂</span>.)
+      <br><button class="revbtn" data-rev="d-r1">הצג תשובה</button>
+      <div class="reveal" id="d-r1"><span class="m">W = −1247.1 + 2494.2 = +1247.1 J</span> ו-<span class="m">Q = −1247.1 J</span>. על כל המעגל אני עשיתי עבודה על הגז, וכולה יצאה כחום לאמבט. הגז חזר בדיוק למצב שבו התחיל, <span class="m">ΔU = 0</span>. הסביבה לא חזרה: המשקולות ירדו, והאמבט התחמם קצת. ובשני הכיוונים בדרך ההפיכה? <span class="m">−1728.8 + 1728.8 = 0</span>. רק שם הכול חוזר.</div>
+    </div>
+  </div>
+  <div class="donebar"><button class="donebtn" data-done="d">סיימתי את תחנה ד׳</button><button class="nextbtn" data-go="e">לתחנה ה׳ · האטלס</button></div>
+</div>
+
+<!-- ======================= ה האטלס ======================= -->
+<div class="pane" id="pane-e">
+  <div class="card lesson">
+    <h3>ה׳ · אטלס התהליכים — שלושתם מאותה נקודה</h3>
+    <p>שלושה תהליכים יוצאים מאותו מצב 1. האיזוכורי והאיזוברי מחממים ל-<span class="m">T₂</span>, ולכן <b>שניהם נוחתים על אותה איזותרמה</b>. אותה טמפרטורה סופית, אותו <span class="m">ΔU</span>, אותו <span class="m">ΔH</span>, למרות שהגיעו לנקודות שונות לגמרי במישור. האיזותרמי נשאר על האיזותרמה של <span class="m">T₁</span>, ובחרתי שיגיע לאותו נפח של האיזוברי.</p>
+    <p><b>המשימה:</b> החליפו בין ארגון לחנקן והסתכלו בטבלה. מה זז ומה לא? באחת השורות שום דבר לא זז. ובשורה אחרת יש עמודה אחת שלא זזה. מצאו אותן, ונסחו לעצמכם למה.</p>
+  </div>
+  <div class="fnbar"><span class="lab">מאותו מצב 1</span><span class="expr" id="e-expr"></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור <span class="m">p–V</span></h3>
+      <canvas id="cv-e-pv" aria-label="שלושת התהליכים במישור לחץ-נפח"></canvas>
+      <div class="legend"><span><i style="background:var(--sky)"></i>איזוכורי</span><span><i style="background:var(--gold)"></i>איזוברי</span><span><i style="background:var(--accent)"></i>איזותרמי</span><span><i style="background:var(--muted)"></i>איזותרמות</span></div>
+    </div>
+    <div class="card">
+      <div class="chk" id="e-show"><button data-v="V" aria-pressed="true">✓ איזוכורי</button><button data-v="P" aria-pressed="true">✓ איזוברי</button><button data-v="T" aria-pressed="true">✓ איזותרמי</button></div>
+      <div class="seg" id="e-gas"><button data-v="Ar" aria-pressed="true">ארגון · <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span></button><button data-v="N2" aria-pressed="false">חנקן · <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span></button></div>
+      <div class="seg" id="e-mode"><button data-v="rev" aria-pressed="true">כולם הפיכים</button><button data-v="irr" aria-pressed="false">כולם בבת אחת</button></div>
+      <div class="ctl"><label><span>כמות הגז, <span class="m">n</span></span> <span class="v" id="e-nv"></span></label><input type="range" id="e-n" min="0.2" max="2" step="0.05" value="1"></div>
+      <div class="ctl"><label><span>לחץ התחלתי, <span class="m">p₁</span></span> <span class="v" id="e-p1v"></span></label><input type="range" id="e-p1" min="0.5" max="3" step="0.05" value="1"></div>
+      <div class="ctl"><label><span>טמפרטורה התחלתית, <span class="m">T₁</span></span> <span class="v" id="e-T1v"></span></label><input type="range" id="e-T1" min="200" max="400" step="5" value="300"></div>
+      <div class="ctl"><label><span>טמפרטורת היעד, <span class="m">T₂</span></span> <span class="v" id="e-T2v"></span></label><input type="range" id="e-T2" min="250" max="600" step="5" value="400"></div>
+    </div>
+  </div>
+  <div class="card lesson" style="margin-top:12px">
+    <div class="tblwrap"><table class="vt" id="e-table"></table></div>
+    <div class="note" id="e-note" style="min-height:0"></div>
+    <div class="box stop"><span class="bt">התשובה למשימה</span>
+      <button class="revbtn" data-rev="e-r1">הצג תשובה</button>
+      <div class="reveal" id="e-r1">השורה שלא זזה בכלל: <b>האיזותרמי</b>. <span class="m">ΔU = ΔH = 0</span> לכל גז אידיאלי, ו-<span class="m">W</span> נקבע מ-<span class="m">nRT</span> ומהנפחים. העמודה שלא זזה: <span class="m">W</span> של <b>האיזוברי</b>, <span class="m">−nRΔT</span>, בלי <span class="m">α</span>. ועוד משהו קטן: בשורה של האיזוכורי <span class="m">W = 0</span> תמיד. ומה קורה במעבר ל״בבת אחת״? רק שורה אחת משתנה, זו של האיזותרמי.</div>
+    </div>
+  </div>
+  <div class="donebar"><button class="donebtn" data-done="e">סיימתי את תחנה ה׳</button><button class="nextbtn" data-go="h">לתחנה ו׳ · גז אמיתי</button></div>
+</div>
+
+<!-- ======================= ו מעבר לאידיאלי ======================= -->
+<div class="pane" id="pane-h">
+  <div class="card lesson">
+    <h3>ו׳ · מעבר לשלושת התהליכים: מסלול כללי, וגז אמיתי</h3>
+    <p>עד עכשיו כל תהליך החזיק משהו אחד קבוע: נפח, לחץ או טמפרטורה. בעולם, ובמבחן, הגז לא תמיד כל כך מנומס. בתחנה הזו שני צעדים קדימה, ושניהם דורשים רק את מה שכבר יש לכם: <span class="m">W = −∫p<sub>ex</sub> dV</span>, החוק הראשון, ומשוואת מצב.</p>
+
+    <h4>חלק 1 · מסלול ישר במישור p–V</h4>
+    <p>מול אחד של ארגון עובר בדרך הפיכה ממצב A, <span class="m">(3.00 bar, 10.0 L)</span>, למצב B, <span class="m">(1.00 bar, 30.0 L)</span>, <b>לאורך קו ישר</b> במישור. שימו לב לשני דברים לפני שמתחילים: <span class="m">p<sub>A</sub>V<sub>A</sub> = p<sub>B</sub>V<sub>B</sub> = 30.0 L·bar</span>. זאת אומרת, A ו-B על אותה איזותרמה, <span class="m">T<sub>A</sub> = T<sub>B</sub> = 360.8 K</span>. אבל הקו הישר הוא לא האיזותרמה.</p>
+    <div class="step"><span class="no">1</span><div class="tx">משוואת הקו. השיפוע <span class="m">s = (1.00 − 3.00) ÷ (30.0 − 10.0) = −0.100 bar·L⁻¹</span>, ולכן
+      <div class="eq">p(V) = 4.00 − 0.100 V</div>כש-<span class="m">p</span> בבר ו-<span class="m">V</span> בליטרים.</div></div>
+    <div class="step"><span class="no">2</span><div class="tx">העבודה. השטח מתחת לקו הוא טרפז:
+      <div class="eq">W = −<span class="frac"><span class="nu">p<sub>A</sub> + p<sub>B</sub></span><span class="de">2</span></span>(V<sub>B</sub> − V<sub>A</sub>) = −(2.00 bar)(20.0 L) = −40.0 L·bar = −4000 J</div>
+      ו-<span class="m">ΔU = 0</span>, כי <span class="m">T<sub>A</sub> = T<sub>B</sub></span>. לכן <span class="m">Q = −W = +4000 J</span>. בדרך האיזותרמית ההפיכה הגז היה נותן רק <span class="m">nRT ln 3 = 3296 J</span>. הקו הישר עובר מעל האיזותרמה, ולכן השטח מתחתיו גדול יותר.</div></div>
+    <div class="step"><span class="no">3</span><div class="tx">הטמפרטורה לאורך הדרך: <span class="m">T(V) = p(V)·V ÷ nR = (4.00V − 0.100V²) ÷ nR</span>. גוזרים ומשווים לאפס:
+      <div class="eq"><span class="frac"><span class="nu">dT</span><span class="de">dV</span></span> = <span class="frac"><span class="nu">4.00 − 0.200V</span><span class="de">nR</span></span> = 0 &nbsp;⟹&nbsp; V* = 20.0 L, &nbsp;&nbsp; T* = <span class="frac"><span class="nu">(2.00)(20.0)</span><span class="de">0.08314</span></span> = 481.1 K</div>
+      הגז יצא מ-<span class="m">360.8 K</span>, התחמם ל-<span class="m">481.1 K</span> באמצע הדרך, וחזר ל-<span class="m">360.8 K</span>.</div></div>
+    <div class="step"><span class="no">4</span><div class="tx">ועכשיו השאלה הקשה: <b>איפה החום נכנס, ואיפה יוצא?</b> ואתם תגידו לי, עומרי, ברור: נכנס כשהגז מתחמם ויוצא כשהוא מתקרר. לא. בואו נחשב. לכל צעד קטן, מהחוק הראשון:
+      <div class="eq">đQ = dU − đW = αnR dT + p dV</div>
+      על הקו, <span class="m">nR dT = d(pV) = (p + V·<span class="frac"><span class="nu">dp</span><span class="de">dV</span></span>) dV = (4.00 − 0.200V) dV</span>, ולכן
+      <div class="eq"><span class="frac"><span class="nu">đQ</span><span class="de">dV</span></span> = α(4.00 − 0.200V) + (4.00 − 0.100V)</div>ולארגון, <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span>:<div class="eq"><span class="frac"><span class="nu">đQ</span><span class="de">dV</span></span> = 10.0 − 0.400V</div>
+      זה מתאפס ב-<span class="m">V = 25.0 L</span>, לא ב-<span class="m">20.0 L</span>. בין 20 ל-25 ליטר הגז <b>מתקרר ובכל זאת מקבל חום</b>: הוא נותן עבודה מהר יותר ממה שהחום נכנס, וההפרש יוצא מ-<span class="m">U</span>. ההתחלפות מגיעה רק ב-25 ליטר.
+      <div class="eq">Q<sub>נכנס</sub> = <span class="intg"><span class="sg">∫</span><span class="lim"><span>25</span><span>10</span></span></span>(10.0 − 0.400V) dV = 45.0 L·bar = 4500 J &nbsp;&nbsp; Q<sub>יוצא</sub> = <span class="intg"><span class="sg">∫</span><span class="lim"><span>30</span><span>25</span></span></span>(10.0 − 0.400V) dV = −500 J</div>
+      בדיקה: <span class="m">4500 − 500 = 4000 J = Q</span>. מסתדר.</div></div>
+    <div class="box trap"><span class="bt">המלכודת</span> ״נקודת הטמפרטורה המקסימלית״ ו״הנקודה שבה החום מחליף כיוון״ הן שתי נקודות שונות. חום איננו טמפרטורה. בסימולציה למטה שתיהן מסומנות, ותראו שהמרחק ביניהן תלוי ב-<span class="m">α</span>.</div>
+
+    <h4>חלק 2 · גז ואן דר ואלס על האיזותרמה</h4>
+    <p>ביחידה 2 פגשתם את משוואת המצב:</p>
+    <div class="eq">p = <span class="frac"><span class="nu">nRT</span><span class="de">V − nb</span></span> − <span class="frac"><span class="nu">an²</span><span class="de">V²</span></span></div>
+    <p>בשביל החוק הראשון צריך עוד דבר: האנרגיה הפנימית. לגז ואן דר ואלס היא</p>
+    <div class="eq">U = αnRT − <span class="frac"><span class="nu">an²</span><span class="de">V</span></span></div>
+    <div class="box fence"><span class="bt">גדר</span> למה בדיוק הביטוי הזה? את זה נוכיח בסמסטר ב׳, מקשרי מקסוול. כאן הוא נתון, ובכל שאלה שתצטרכו אותו הוא יינתן. מה שכן צריך להבין כבר עכשיו: האיבר <span class="m">−<span class="frac"><span class="nu">an²</span><span class="de">V</span></span></span> הוא אנרגיית המשיכה בין המולקולות. כשהגז דחוס הן קרובות ונמשכות זו לזו, והאנרגיה נמוכה יותר. כשהוא מתפשט, צריך להשקיע אנרגיה כדי להרחיק אותן.</div>
+    <p>הדוגמה: <b>מול אחד של פחמן דו-חמצני</b>, <span class="m">a = 3.640 L²·bar·mol⁻²</span>, <span class="m">b = 0.04267 L·mol⁻¹</span>, מתפשט בדרך הפיכה ב-<span class="m">300 K</span> מ-<span class="m">1.00 L</span> ל-<span class="m">10.0 L</span>.</p>
+    <div class="step"><span class="no">1</span><div class="tx">העבודה. <span class="m">p<sub>ex</sub> = p</span> בכל רגע, ואני מציב את משוואת המצב:
+      <div class="eq">W = −<span class="intg"><span class="sg">∫</span><span class="lim"><span>V₂</span><span>V₁</span></span></span>(<span class="frac"><span class="nu">nRT</span><span class="de">V − nb</span></span> − <span class="frac"><span class="nu">an²</span><span class="de">V²</span></span>) dV = −nRT ln<span class="frac"><span class="nu">V₂ − nb</span><span class="de">V₁ − nb</span></span> − an²(<span class="frac"><span class="nu">1</span><span class="de">V₂</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V₁</span></span>)</div>
+      <div class="eq">W = −(2494.2 J)(ln 10.401) − (3.640)(0.100 − 1.000) L·bar = −5841.2 J + 327.6 J = −5513.6 J</div>
+      גז אידיאלי היה נותן <span class="m">−5743.1 J</span>. ואן דר ואלס נותן פחות: המשיכה ״מחזיקה״ את המולקולות, והלחץ שלהן על הבוכנה נמוך יותר.</div></div>
+    <div class="step"><span class="no">2</span><div class="tx">האנרגיה הפנימית. <span class="m">T</span> קבועה, אז רק האיבר של המשיכה משתנה:
+      <div class="eq">ΔU = −an²(<span class="frac"><span class="nu">1</span><span class="de">V₂</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V₁</span></span>) = (3.640)(0.900) L·bar = +327.6 J</div>
+      בגז אידיאלי האיזותרמה נותנת <span class="m">ΔU = 0</span>. בגז אמיתי לא: הרחקנו מולקולות שנמשכות זו לזו.</div></div>
+    <div class="step"><span class="no">3</span><div class="tx">החום:
+      <div class="eq">Q = ΔU − W = 327.6 + 5513.6 = +5841.2 J = nRT ln<span class="frac"><span class="nu">V₂ − nb</span><span class="de">V₁ − nb</span></span></div>
+      יפה, נכון? האיבר של <span class="m">a</span> מתבטל לגמרי. בעבודה הוא חוסך, ובאנרגיה הפנימית הוא עולה, בדיוק אותו סכום. החום על האיזותרמה תלוי רק בנפח האסור <span class="m">b</span>.</div></div>
+    <div class="box bridge"><span class="bt">ומה עם איזוכורי?</span> בנפח קבוע האיבר <span class="m">−<span class="frac"><span class="nu">an²</span><span class="de">V</span></span></span> לא זז, ולכן <span class="m">ΔU = αnRΔT</span> כמו בגז אידיאלי, ו-<span class="m">C<sub>V</sub> = αnR</span> לא מרגיש את המשיכה. רק הלחץ שונה.</div>
+  </div>
+
+  <div class="fnbar"><span class="lab" id="h-lab">מסלול ישר</span><span class="expr" id="h-expr"></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור <span class="m">p–V</span></h3>
+      <canvas id="cv-h-pv" aria-label="מסלול ישר או גז ואן דר ואלס במישור לחץ-נפח"></canvas>
+      <div class="legend" id="h-legend"></div>
+    </div>
+    <div class="card">
+      <div class="seg" id="h-mode"><button data-v="line" aria-pressed="true">מסלול ישר</button><button data-v="vdw" aria-pressed="false">ואן דר ואלס</button></div>
+      <div id="h-line">
+        <div class="seg" id="h-gas"><button data-v="Ar" aria-pressed="true">ארגון · <span class="m">α = <span class="frac"><span class="nu">3</span><span class="de">2</span></span></span></button><button data-v="N2" aria-pressed="false">חנקן · <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span></button></div>
+        <div class="ctl"><label><span>לחץ בנקודה A, <span class="m">p<sub>A</sub></span></span> <span class="v" id="h-pAv"></span></label><input type="range" id="h-pA" min="1" max="5" step="0.1" value="3"></div>
+        <div class="ctl"><label><span>נפח בנקודה A, <span class="m">V<sub>A</sub></span></span> <span class="v" id="h-VAv"></span></label><input type="range" id="h-VA" min="4" max="20" step="0.5" value="10"></div>
+        <div class="ctl"><label><span>לחץ בנקודה B, <span class="m">p<sub>B</sub></span></span> <span class="v" id="h-pBv"></span></label><input type="range" id="h-pB" min="0.5" max="4" step="0.1" value="1"></div>
+        <div class="ctl"><label><span>נפח בנקודה B, <span class="m">V<sub>B</sub></span></span> <span class="v" id="h-VBv"></span></label><input type="range" id="h-VB" min="10" max="40" step="0.5" value="30"></div>
+        <button class="resetb" id="h-reset1">חזרה לדוגמה: <span class="m">(3.00 bar, 10.0 L) → (1.00 bar, 30.0 L)</span></button>
+      </div>
+      <div id="h-vdw" style="display:none">
+        <div class="seg" id="h-vgas"><button data-v="CO2" aria-pressed="true"><span class="m">CO₂</span></button><button data-v="N2" aria-pressed="false"><span class="m">N₂</span></button><button data-v="Ar" aria-pressed="false"><span class="m">Ar</span></button></div>
+        <div class="ctl"><label><span>טמפרטורה, <span class="m">T</span></span> <span class="v" id="h-Tv"></span></label><input type="range" id="h-T" min="220" max="600" step="5" value="300"></div>
+        <div class="ctl"><label><span>נפח התחלתי, <span class="m">V₁</span></span> <span class="v" id="h-V1v"></span></label><input type="range" id="h-V1" min="0.2" max="5" step="0.05" value="1"></div>
+        <div class="ctl"><label><span>נפח סופי, <span class="m">V₂</span></span> <span class="v" id="h-V2v"></span></label><input type="range" id="h-V2" min="0.5" max="20" step="0.1" value="10"></div>
+        <p class="mode-note">מול אחד. הערכים של <span class="m">a</span> ו-<span class="m">b</span> לכל גז מופיעים בכותרת.</p>
+        <button class="resetb" id="h-reset2">חזרה לדוגמה: מול <span class="m">CO₂</span>, <span class="m">300 K</span>, <span class="m">1.00 → 10.0 L</span></button>
+      </div>
+      <div class="reads" id="h-reads"></div>
+      <div class="note" id="h-note"></div>
+    </div>
+  </div>
+  <div class="card lesson" style="margin-top:12px">
+    <div class="box stop" style="margin-top:0"><span class="bt">בדקו את עצמכם</span>
+      במסלול הישר של הדוגמה מחליפים את הארגון בחנקן, <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>. האם <span class="m">W</span> משתנה? <span class="m">Q</span>? איפה עכשיו החום מחליף כיוון? חשבו, ורק אז בדקו בסימולציה.
+      <br><button class="revbtn" data-rev="h-r1">הצג תשובה</button>
+      <div class="reveal" id="h-r1"><span class="m">W = −4000 J</span> לא משתנה, כי הוא רק השטח מתחת לקו. <span class="m">ΔU = 0</span> עדיין, כי A ו-B על אותה איזותרמה, ולכן גם <span class="m">Q = +4000 J</span> לא משתנה. מה שזז הוא נקודת ההתחלפות: <span class="m"><span class="frac"><span class="nu">đQ</span><span class="de">dV</span></span> = α(4.00 − 0.200V) + (4.00 − 0.100V) = 14.0 − 0.600V</span>, שמתאפס ב-<span class="m">V = 23.3 L</span>. ככל ש-<span class="m">α</span> גדול יותר, ההתחלפות מתקרבת לנקודת הטמפרטורה המקסימלית ב-<span class="m">20.0 L</span>: לגז שאוגר יותר אנרגיה בכל מעלה, הקירור ״מחזיר״ יותר אנרגיה. בגבול <span class="m">α → ∞</span> שתי הנקודות מתלכדות.</div>
+    </div>
+  </div>
+  <div class="donebar"><button class="donebtn" data-done="h">סיימתי את תחנה ו׳</button><button class="nextbtn" data-go="f">לתחנה ז׳ · תרגול</button></div>
+</div>
+
+<!-- ======================= ו תרגול ======================= -->
+<div class="pane" id="pane-f">
+  <div class="card lesson">
+    <h3>ז׳ · תרגול</h3>
+    <p>שני חלקים. שמונה שאלות חימום, ואחריהן תשע שאלות ברמת הקורס. כתבו פתרון במחברת, ורק אחר כך פתחו. לכל שאלה יש שני כפתורים: התשובה הסופית, אם אתם רק רוצים לבדוק מספר, והפתרון המלא, עם כל הדרך. <span class="m">R = 8.314 J·mol⁻¹·K⁻¹ = 0.08314 L·bar·mol⁻¹·K⁻¹</span>, ו-<span class="m">1 L·bar = 100 J</span>.</p>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">1</span><span class="qt">מתרגמים מכימיה 1</span></div>
+    <p>(א) ״גז התפשט וביצע עבודה של <span class="m">250 J</span>, ובאותו זמן קלט <span class="m">400 J</span> חום.״ (ב) ״על גז נעשתה עבודה דחיסה של <span class="m">300 J</span>, והוא פלט <span class="m">500 J</span> חום.״ בכל משפט: מה <span class="m">W</span>, <span class="m">Q</span> ו-<span class="m">ΔU</span> במוסכמה של הקורס?</p>
+    <button class="revbtn" data-rev="f1a">תשובה סופית</button><button class="revbtn" data-rev="f1b">פתרון מלא</button>
+    <div class="reveal" id="f1a">(א) <span class="m">W = −250 J</span>, <span class="m">Q = +400 J</span>, <span class="m">ΔU = +150 J</span>. (ב) <span class="m">W = +300 J</span>, <span class="m">Q = −500 J</span>, <span class="m">ΔU = −200 J</span>.</div>
+    <div class="reveal" id="f1b">(א) הגז ביצע עבודה, זאת אומרת העבודה <b>עליו</b> שלילית: <span class="m">W = −250 J</span>. חום נכנס: <span class="m">Q = +400 J</span>. <span class="m">ΔU = Q + W = 400 − 250 = +150 J</span>. בדיקה בשפה של תרגיל החופשה: <span class="m">w = +250</span>, <span class="m">ΔU = q − w = 400 − 250 = 150</span>. אותו מספר. (ב) עבודה נעשתה על הגז: <span class="m">W = +300 J</span>. חום יצא: <span class="m">Q = −500 J</span>. <span class="m">ΔU = −500 + 300 = −200 J</span>. הגז איבד אנרגיה, כי פלט יותר משקיבל.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">2</span><span class="qt">איזוכורי בחנקן</span></div>
+    <p>שני מולים של חנקן (<span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>) בכלי קשיח של <span class="m">15.0 L</span> מחוממים מ-<span class="m">280 K</span> ל-<span class="m">350 K</span>. מצאו את הלחץ ההתחלתי והסופי, ואת <span class="m">W</span>, <span class="m">Q</span>, <span class="m">ΔU</span>, <span class="m">ΔH</span>. מה ההפרש <span class="m">ΔH − Q</span>, ומאיפה הוא בא?</p>
+    <button class="revbtn" data-rev="f2a">תשובה סופית</button><button class="revbtn" data-rev="f2b">פתרון מלא</button>
+    <div class="reveal" id="f2a"><span class="m">p₁ = 3.104 bar</span>, <span class="m">p₂ = 3.880 bar</span>, <span class="m">W = 0</span>, <span class="m">Q = ΔU = 2909.9 J</span>, <span class="m">ΔH = 4073.9 J</span>, <span class="m">ΔH − Q = 1164.0 J</span>.</div>
+    <div class="reveal" id="f2b"><span class="m">p₁ = <span class="frac"><span class="nu">nRT₁</span><span class="de">V</span></span> = <span class="frac"><span class="nu">(2.00)(0.08314)(280)</span><span class="de">15.0</span></span> = 3.104 bar</span>. <span class="m">p₂ = <span class="frac"><span class="nu">(2.00)(0.08314)(350)</span><span class="de">15.0</span></span> = 3.880 bar</span>. הנפח לא זז, ולכן <span class="m">W = 0</span>. <span class="m">ΔT = 70 K</span>. <span class="m">ΔU = αnRΔT = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)(2.00)(8.314)(70) = 2909.9 J</span>, ו-<span class="m">Q = ΔU − W = 2909.9 J</span>. <span class="m">ΔH = (<span class="frac"><span class="nu">7</span><span class="de">2</span></span>)(2.00)(8.314)(70) = 4073.9 J</span>. ההפרש <span class="m">ΔH − Q = 1164.0 J</span> הוא <span class="m">Δ(pV) = VΔp = (15.0 L)(0.776 bar) = 11.64 L·bar = 1164 J</span>. וזה גם <span class="m">nRΔT = (2.00)(8.314)(70) = 1164.0 J</span>. שתי דרכים, אותו מספר. <span class="m">Q ≠ ΔH</span> כי הלחץ לא קבוע.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">3</span><span class="qt">איזוברי בארגון, ושתי דרכים לחמם</span></div>
+    <p><span class="m">0.80 mol</span> ארגון בלחץ חיצוני קבוע של <span class="m">1.50 bar</span> מחוממים מ-<span class="m">290 K</span> ל-<span class="m">420 K</span>. (א) מצאו <span class="m">V₁</span>, <span class="m">V₂</span>, <span class="m">W</span>, <span class="m">ΔU</span>, <span class="m">Q</span>, <span class="m">ΔH</span>. (ב) עכשיו את אותו חימום עושים בבת אחת: מכניסים את הגליל לאמבט של <span class="m">420 K</span>, והלחץ החיצוני עדיין <span class="m">1.50 bar</span>. אילו מהמספרים משתנים?</p>
+    <button class="revbtn" data-rev="f3a">תשובה סופית</button><button class="revbtn" data-rev="f3b">פתרון מלא</button>
+    <div class="reveal" id="f3a">(א) <span class="m">V₁ = 12.86 L</span>, <span class="m">V₂ = 18.62 L</span>, <span class="m">W = −864.7 J</span>, <span class="m">ΔU = 1297.0 J</span>, <span class="m">Q = ΔH = 2161.6 J</span>. (ב) אף אחד.</div>
+    <div class="reveal" id="f3b">(א) <span class="m">V₁ = <span class="frac"><span class="nu">(0.80)(0.08314)(290)</span><span class="de">1.50</span></span> = 12.86 L</span>, <span class="m">V₂ = <span class="frac"><span class="nu">(0.80)(0.08314)(420)</span><span class="de">1.50</span></span> = 18.62 L</span>. <span class="m">W = −p<sub>ex</sub>(V₂ − V₁) = −(1.50)(5.765 L) = −8.647 L·bar = −864.7 J</span>. בדיקה: <span class="m">−nRΔT = −(0.80)(8.314)(130) = −864.7 J</span>. <span class="m">ΔU = (<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)(0.80)(8.314)(130) = 1297.0 J</span>. <span class="m">Q = ΔU − W = 1297.0 + 864.7 = 2161.6 J</span>. ו-<span class="m">ΔH = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)(0.80)(8.314)(130) = 2161.6 J = Q</span>, כמו שצריך בלחץ קבוע. (ב) המצב ההתחלתי והסופי זהים, אז <span class="m">ΔU</span> ו-<span class="m">ΔH</span> לא זזים. <span class="m">p<sub>ex</sub></span> היה קבוע לאורך כל הדרך, ולכן גם <span class="m">W = −p<sub>ex</sub>ΔV</span> לא זז, ומהחוק הראשון גם <span class="m">Q</span>. בתהליך איזוברי ההפיכות לא משנה כלום בטבלה.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">4</span><span class="qt">מי הגז?</span></div>
+    <p>מחממים מול אחד של גז אידיאלי לא ידוע בלחץ קבוע, ב-<span class="m">50 K</span>. נמדד שנדרש לשם כך <span class="m">1455 J</span>. (א) מה <span class="m">C<sub>p</sub></span> המולרי, ומה <span class="m">α</span>? חד-אטומי או דו-אטומי? (ב) כמה חום יידרש לאותו חימום בנפח קבוע?</p>
+    <button class="revbtn" data-rev="f4a">תשובה סופית</button><button class="revbtn" data-rev="f4b">פתרון מלא</button>
+    <div class="reveal" id="f4a">(א) <span class="m">C<sub>p</sub> = 29.1 J·mol⁻¹·K⁻¹ = 3.50R</span>, <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>, דו-אטומי. (ב) <span class="m">1039.3 J</span>.</div>
+    <div class="reveal" id="f4b">(א) בלחץ קבוע <span class="m">Q = ΔH = C<sub>p</sub>ΔT</span>, ולכן <span class="m">C<sub>p</sub> = 1455 J ÷ 50 K = 29.1 J·K⁻¹</span> למול. מחלקים ב-<span class="m">R</span>: <span class="m">29.1 ÷ 8.314 = 3.50</span>. וכי <span class="m">C<sub>p</sub> = (α + 1)R</span> למול, <span class="m">α = 2.50 = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>: דו-אטומי. (ב) <span class="m">C<sub>V</sub> = C<sub>p</sub> − R = 29.1 − 8.314 = 20.79 J·K⁻¹</span> למול, ולכן <span class="m">Q = (20.79)(50) = 1039.3 J</span>. ההפרש, <span class="m">1455 − 1039 = 416 J</span>, הוא בדיוק <span class="m">nRΔT = (8.314)(50)</span>, העבודה שהגז עשה כשהתפשט בלחץ הקבוע.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">5</span><span class="qt">דחיסה איזותרמית, בשתי דרכים</span></div>
+    <p><span class="m">0.50 mol</span> גז אידיאלי ב-<span class="m">350 K</span>, במגע עם אמבט, נדחסים מ-<span class="m">1.00 bar</span> ל-<span class="m">3.00 bar</span>. (א) דחיסה הפיכה: מצאו <span class="m">W</span>, <span class="m">Q</span>, <span class="m">ΔU</span>, <span class="m">ΔH</span>. (ב) דחיסה בצעד אחד: הלחץ החיצוני קופץ מיד ל-<span class="m">3.00 bar</span>. מצאו <span class="m">W</span> ו-<span class="m">Q</span>. איזו דרך זולה יותר?</p>
+    <button class="revbtn" data-rev="f5a">תשובה סופית</button><button class="revbtn" data-rev="f5b">פתרון מלא</button>
+    <div class="reveal" id="f5a">(א) <span class="m">W = +1598.4 J</span>, <span class="m">Q = −1598.4 J</span>, <span class="m">ΔU = ΔH = 0</span>. (ב) <span class="m">W = +2909.9 J</span>, <span class="m">Q = −2909.9 J</span>. ההפיכה זולה יותר.</div>
+    <div class="reveal" id="f5b">(א) <span class="m">V₁ = <span class="frac"><span class="nu">(0.50)(0.08314)(350)</span><span class="de">1.00</span></span> = 14.55 L</span>, <span class="m">V₂ = 14.55 ÷ 3 = 4.850 L</span>. בתהליך איזותרמי <span class="m"><span class="frac"><span class="nu">V₂</span><span class="de">V₁</span></span> = <span class="frac"><span class="nu">p₁</span><span class="de">p₂</span></span></span>, ולכן <span class="m">W = −nRT ln<span class="frac"><span class="nu">V₂</span><span class="de">V₁</span></span> = nRT ln<span class="frac"><span class="nu">p₂</span><span class="de">p₁</span></span> = (0.50)(8.314)(350) ln 3 = (1454.95)(1.0986) = +1598.4 J</span>. חיובי, כי דחסנו. <span class="m">ΔU = ΔH = 0</span>, ו-<span class="m">Q = −W = −1598.4 J</span>: האמבט קיבל את כל העבודה כחום. (ב) <span class="m">W = −p<sub>ex</sub>(V₂ − V₁) = −(3.00 bar)(4.850 − 14.55) L = +29.10 L·bar = +2909.9 J</span>, ו-<span class="m">Q = −2909.9 J</span>. בצעד אחד שילמנו כמעט פי שניים. בדחיסה ההפיך הוא המינימום.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">6</span><span class="qt">זהו את התהליך</span></div>
+    <p>מול אחד של ארגון יוצא מ-<span class="m">300 K</span>. ארבע שורות, בג׳אולים. בשלוש מהן, אחד משלושת התהליכים שלמדתם. אחת בלתי אפשרית. איזו היא איזו?</p>
+    <div class="tblwrap"><table class="vt" style="min-width:420px">
+      <tr><th></th><th><span class="m">Q</span></th><th><span class="m">W</span></th><th><span class="m">ΔU</span></th><th><span class="m">ΔH</span></th></tr>
+      <tr><td class="lb">א</td><td><span class="m">+2078.5</span></td><td><span class="m">−831.4</span></td><td><span class="m">+1247.1</span></td><td><span class="m">+2078.5</span></td></tr>
+      <tr><td class="lb">ב</td><td><span class="m">+1728.8</span></td><td><span class="m">−1728.8</span></td><td><span class="m">0</span></td><td><span class="m">0</span></td></tr>
+      <tr><td class="lb">ג</td><td><span class="m">+1000</span></td><td><span class="m">−500</span></td><td><span class="m">+600</span></td><td><span class="m">+1000</span></td></tr>
+      <tr><td class="lb">ד</td><td><span class="m">+1247.1</span></td><td><span class="m">0</span></td><td><span class="m">+1247.1</span></td><td><span class="m">+2078.5</span></td></tr>
+    </table></div>
+    <button class="revbtn" data-rev="f6a">תשובה סופית</button><button class="revbtn" data-rev="f6b">פתרון מלא</button>
+    <div class="reveal" id="f6a">א — איזוברי. ב — איזותרמי. ג — בלתי אפשרית. ד — איזוכורי.</div>
+    <div class="reveal" id="f6b">קודם החוק הראשון, בכל שורה: <span class="m">Q + W = ΔU</span>? ב-ג: <span class="m">1000 − 500 = 500 ≠ 600</span>. שורה שמפרה את החוק הראשון היא לא תהליך. ב-א: <span class="m">W ≠ 0</span> ו-<span class="m">Q = ΔH</span>, זה איזוברי. ומאיזה <span class="m">ΔT</span>? <span class="m">ΔU = (<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)RΔT</span> נותן <span class="m">ΔT = 100 K</span>. ב-ב: <span class="m">ΔU = 0</span>, זה איזותרמי. <span class="m">W = −RT ln 2</span>, זאת אומרת הנפח הוכפל בדרך הפיכה. ב-ד: <span class="m">W = 0</span>, זה איזוכורי, ושוב <span class="m">ΔT = 100 K</span>. שימו לב שב-א ובד-ד <span class="m">ΔU</span> ו-<span class="m">ΔH</span> זהים: אותו <span class="m">ΔT</span>, אותה איזותרמה סופית.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">7</span><span class="qt">המעגל שלא מחזיר כלום</span></div>
+    <p>מול אחד ב-<span class="m">300 K</span>, במגע עם אמבט. מתפשט בצעד אחד מ-<span class="m">10.0 L</span> ל-<span class="m">20.0 L</span>, ואז נדחס בצעד אחד בחזרה ל-<span class="m">10.0 L</span>. מצאו <span class="m">W</span> ו-<span class="m">Q</span> של כל שלב ושל המעגל כולו. הגז חזר בדיוק לאותו מצב. מה לא חזר?</p>
+    <button class="revbtn" data-rev="f7a">תשובה סופית</button><button class="revbtn" data-rev="f7b">פתרון מלא</button>
+    <div class="reveal" id="f7a">התפשטות: <span class="m">W = −1247.1 J</span>, <span class="m">Q = +1247.1 J</span>. דחיסה: <span class="m">W = +2494.2 J</span>, <span class="m">Q = −2494.2 J</span>. המעגל: <span class="m">W = +1247.1 J</span>, <span class="m">Q = −1247.1 J</span>.</div>
+    <div class="reveal" id="f7b"><span class="m">p₁ = <span class="frac"><span class="nu">(1.00)(0.08314)(300)</span><span class="de">10.0</span></span> = 2.494 bar</span>, <span class="m">p₂ = 1.247 bar</span>. התפשטות מול <span class="m">p₂</span>: <span class="m">W = −(1.247)(10.0) = −12.47 L·bar = −1247.1 J</span>. דחיסה מול <span class="m">p₁</span>: <span class="m">W = −(2.494)(10.0 − 20.0) = +24.94 L·bar = +2494.2 J</span>. בכל שלב <span class="m">ΔU = 0</span>, ולכן <span class="m">Q = −W</span>. על המעגל: <span class="m">W = +1247.1 J</span>, <span class="m">Q = −1247.1 J</span>. הגז חזר לגמרי: <span class="m">ΔU = ΔH = 0</span>, וגם <span class="m">p</span>, <span class="m">V</span>, <span class="m">T</span>. מה שלא חזר הוא הסביבה: המשקולות ירדו בסופו של דבר, והאמבט קיבל <span class="m">1247 J</span> חום. זה סימן ההיכר של תהליך בלתי הפיך. נחזור לזה עם האנטרופיה, ב-30.12.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">8</span><span class="qt">איפה לעצור באמצע?</span></div>
+    <p>מול אחד ב-<span class="m">300 K</span> מתפשט איזותרמית מ-<span class="m">p₁ = 4.00 bar</span> ל-<span class="m">p₂ = 1.00 bar</span> <b>בשני צעדים</b>: קודם הלחץ החיצוני יורד ל-<span class="m">p<sub>m</sub></span> והגז מגיע לשיווי משקל, ואחר כך הלחץ יורד ל-<span class="m">p₂</span>. (א) הראו ש-<span class="m">W = −nRT(2 − <span class="frac"><span class="nu">p<sub>m</sub></span><span class="de">p₁</span></span> − <span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub></span></span>)</span>. (ב) איזה <span class="m">p<sub>m</sub></span> מוציא מהגז הכי הרבה עבודה? (ג) השוו את <span class="m">W</span> האופטימלי לצעד אחד ולדרך ההפיכה.</p>
+    <button class="revbtn" data-rev="f8a">תשובה סופית</button><button class="revbtn" data-rev="f8b">פתרון מלא</button>
+    <div class="reveal" id="f8a">(ב) <span class="m">p<sub>m</sub> = <span class="sqrt"><span class="rad">p₁p₂</span></span> = 2.00 bar</span>. (ג) שני צעדים אופטימליים <span class="m">−2494.2 J</span>, צעד אחד <span class="m">−1870.65 J</span>, הפיך <span class="m">−3457.7 J</span>.</div>
+    <div class="reveal" id="f8b">(א) בצעד הראשון הגז מתפשט מ-<span class="m">V₁ = <span class="frac"><span class="nu">nRT</span><span class="de">p₁</span></span></span> ל-<span class="m">V<sub>m</sub> = <span class="frac"><span class="nu">nRT</span><span class="de">p<sub>m</sub></span></span></span> מול <span class="m">p<sub>m</sub></span>: <span class="m">W₁ = −p<sub>m</sub>(V<sub>m</sub> − V₁) = −nRT(1 − <span class="frac"><span class="nu">p<sub>m</sub></span><span class="de">p₁</span></span>)</span>. בצעד השני, מ-<span class="m">V<sub>m</sub></span> ל-<span class="m">V₂ = <span class="frac"><span class="nu">nRT</span><span class="de">p₂</span></span></span> מול <span class="m">p₂</span>: <span class="m">W₂ = −p₂(V₂ − V<sub>m</sub>) = −nRT(1 − <span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub></span></span>)</span>. מחברים, ומקבלים את הביטוי. (ב) הכי הרבה עבודה = <span class="m">W</span> הכי שלילי = <span class="m">f(p<sub>m</sub>) = <span class="frac"><span class="nu">p<sub>m</sub></span><span class="de">p₁</span></span> + <span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub></span></span></span> הכי קטן. גוזרים לפי <span class="m">p<sub>m</sub></span>: <span class="m">f′ = <span class="frac"><span class="nu">1</span><span class="de">p₁</span></span> − <span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub>²</span></span> = 0</span>, ולכן <span class="m">p<sub>m</sub>² = p₁p₂</span>, <span class="m">p<sub>m</sub> = <span class="sqrt"><span class="rad">p₁p₂</span></span> = <span class="sqrt"><span class="rad">(4.00)(1.00)</span></span> = 2.00 bar</span>. <span class="m">f″ = <span class="frac"><span class="nu">2p₂</span><span class="de">p<sub>m</sub>³</span></span> &gt; 0</span>, אז זה מינימום של <span class="m">f</span>. הממוצע הגאומטרי, לא החשבוני: <span class="m">2.5 bar</span> נותן רק <span class="m">−2431.8 J</span>. (ג) <span class="m">nRT = 2494.2 J</span>. שני צעדים: <span class="m">f = 0.5 + 0.5 = 1</span>, <span class="m">W = −2494.2(2 − 1) = −2494.2 J</span>. צעד אחד: <span class="m">W = −nRT(1 − <span class="frac"><span class="nu">1</span><span class="de">4</span></span>) = −1870.65 J</span>. הפיך: <span class="m">W = −nRT ln 4 = −3457.7 J</span>. כל צעד נוסף מקרב אותנו לגבול ההפיך, וזה הגבול שאי אפשר לעבור.</div>
+  </div>
+
+  <div class="card lesson" style="border:2px solid var(--warn)">
+    <h3>שאלות ברמת הקורס</h3>
+    <p>עד כאן חימום. מכאן השאלות בנויות כמו שאלה במבחן של הקורס: כמה סעיפים שבונים זה על זה, משוואת מצב או אנרגיה פנימית שנתונות לכם, ומצבים שצריך קודם למצוא. הכלים הם אותם כלים: <span class="m">W = −∫p<sub>ex</sub> dV</span>, <span class="m">ΔU</span> מפונקציית מצב, ו-<span class="m">Q</span> מהחוק הראשון. שלוש האחרונות מסומנות בכוכב, והאחרונה היא אתגר.</p>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">9</span><span class="qt">תערובת משתי מדידות</span></div>
+    <p>לדוגמה של תערובת ארגון וחנקן לא יודעים את הכמות ולא את ההרכב. כדי לחמם אותה ב-<span class="m">50.0 K</span> בנפח קבוע נדרשו <span class="m">1309.5 J</span>. כדי לחמם את אותה דוגמה באותם <span class="m">50.0 K</span> בלחץ חיצוני קבוע נדרשו <span class="m">1933.0 J</span>. התערובת אידיאלית, והאנרגיה הפנימית שלה היא סכום האנרגיות של שני הרכיבים. (א) מצאו את <span class="m">n</span> בלי לדעת את ההרכב. (ב) מצאו את השבר המולי של הארגון ואת מסת הדוגמה, עם <span class="m">M<sub>w</sub>(Ar) = 39.95</span> ו-<span class="m">M<sub>w</sub>(N₂) = 28.01 g·mol⁻¹</span>. (ג) החימום בלחץ קבוע נעשה ב-<span class="m">1.00 bar</span> מ-<span class="m">300 K</span>. מה <span class="m">W</span>? הראו שהוא לא תלוי בהרכב.</p>
+    <button class="revbtn" data-rev="g9a">תשובה סופית</button><button class="revbtn" data-rev="g9b">פתרון מלא</button>
+    <div class="reveal" id="g9a">(א) <span class="m">n = 1.50 mol</span>. (ב) <span class="m">x<sub>Ar</sub> = 0.400</span>, <span class="m">m = 49.2 g</span>. (ג) <span class="m">W = −623.6 J</span>.</div>
+    <div class="reveal" id="g9b">(א) <span class="m">ΔU</span> זהה בשתי המדידות, כי זה אותו <span class="m">ΔT</span> ו-<span class="m">U</span> תלויה רק ב-<span class="m">T</span>. ההפרש בין שני החומים הוא העבודה של ההתפשטות בלחץ הקבוע: <span class="m">Q<sub>p</sub> − Q<sub>V</sub> = nRΔT</span>. לכן <span class="m">n = (1933.0 − 1309.5) ÷ (8.314 × 50.0) = 623.5 ÷ 415.7 = 1.50 mol</span>. (ב) <span class="m">Q<sub>V</sub> = α<sub>mix</sub>nRΔT</span>, ולכן <span class="m">α<sub>mix</sub> = 1309.5 ÷ (1.50 × 8.314 × 50.0) = 2.10</span>. מצד שני <span class="m">α<sub>mix</sub> = x·(<span class="frac"><span class="nu">3</span><span class="de">2</span></span>) + (1 − x)(<span class="frac"><span class="nu">5</span><span class="de">2</span></span>) = <span class="frac"><span class="nu">5</span><span class="de">2</span></span> − x</span>, ולכן <span class="m">x<sub>Ar</sub> = 0.400</span>. המסה: <span class="m">m = 1.50 × (0.400 × 39.95 + 0.600 × 28.01) = 49.2 g</span>. (ג) <span class="m">V₁ = <span class="frac"><span class="nu">(1.50)(0.08314)(300)</span><span class="de">1.00</span></span> = 37.41 L</span>, <span class="m">V₂ = 37.41 × <span class="frac"><span class="nu">350</span><span class="de">300</span></span> = 43.65 L</span>, <span class="m">W = −(1.00 bar)(6.236 L) = −6.236 L·bar = −623.6 J</span>. וזה <span class="m">−nRΔT</span>: אין בו <span class="m">α</span>, ולכן גם לא את ההרכב. בדיוק העבודה שפתרה את סעיף (א).</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">10</span><span class="qt">פחמן דו-חמצני אמיתי</span></div>
+    <p><span class="m">88.0 g</span> של <span class="m">CO₂</span> (<span class="m">M<sub>w</sub> = 44.0 g·mol⁻¹</span>) מתנהגים כגז אידיאלי מבחינת <span class="m">pV = nRT</span>. מחממים אותם בלחץ חיצוני קבוע של <span class="m">1.00 bar</span>, מ-<span class="m">300 K</span> עד שהנפח מוכפל. קיבול החום המולרי הנמדד בלחץ קבוע בתחום הזה:</p>
+    <div class="eq">C̄<sub>p</sub>(T) = A + BT + <span class="frac"><span class="nu">C</span><span class="de">T²</span></span>, &nbsp; A = 44.22 J·mol⁻¹·K⁻¹, &nbsp; B = 8.79×10⁻³ J·mol⁻¹·K⁻², &nbsp; C = −8.62×10⁵ J·K·mol⁻¹</div>
+    <p>(א) מה הטמפרטורה הסופית? חשבו <span class="m">V₁</span>, <span class="m">V₂</span> ו-<span class="m">W</span>. (ב) חשבו <span class="m">Q = ΔH</span> באינטגרציה של <span class="m">C̄<sub>p</sub></span>, ואת <span class="m">ΔU</span>. (ג) השוו למודל <span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>, שבו מולקולה קווית רק נעה ומסתובבת: פי כמה המודל טועה? חשבו <span class="m">α<sub>eff</sub> = <span class="frac"><span class="nu">C̄<sub>p</sub></span><span class="de">R</span></span> − 1</span> ב-<span class="m">300 K</span> וב-<span class="m">600 K</span>. ולמה בכל זאת <span class="m">C̄<sub>p</sub> − C̄<sub>V</sub> = R</span>?</p>
+    <button class="revbtn" data-rev="g10a">תשובה סופית</button><button class="revbtn" data-rev="g10b">פתרון מלא</button>
+    <div class="reveal" id="g10a">(א) <span class="m">600 K</span>, <span class="m">V₁ = 49.88 L</span>, <span class="m">V₂ = 99.77 L</span>, <span class="m">W = −4988.4 J</span>. (ב) <span class="m">ΔH = 26.03 kJ</span>, <span class="m">ΔU = 21.04 kJ</span>. (ג) המודל נותן <span class="m">17.46 kJ</span>, האמת גדולה פי <span class="m">1.49</span>; <span class="m">α<sub>eff</sub> = 3.48</span> ו-<span class="m">4.67</span>.</div>
+    <div class="reveal" id="g10b">(א) <span class="m">n = 88.0 ÷ 44.0 = 2.00 mol</span>. בלחץ קבוע <span class="m">V ∝ T</span>, ולכן נפח כפול פירושו <span class="m">T₂ = 600 K</span>. <span class="m">V₁ = <span class="frac"><span class="nu">(2.00)(0.08314)(300)</span><span class="de">1.00</span></span> = 49.88 L</span>, <span class="m">V₂ = 99.77 L</span>, <span class="m">W = −pΔV = −49.88 L·bar = −4988.4 J = −nRΔT</span>. (ב) למול: <span class="m">∫C̄<sub>p</sub>dT = A(T₂ − T₁) + (<span class="frac"><span class="nu">B</span><span class="de">2</span></span>)(T₂² − T₁²) − C(<span class="frac"><span class="nu">1</span><span class="de">T₂</span></span> − <span class="frac"><span class="nu">1</span><span class="de">T₁</span></span>)</span> = <span class="m">13266.0 + 1186.7 − 1436.7 = 13016.0 J·mol⁻¹</span>. שימו לב לסימן של האיבר השלישי: <span class="m">∫T⁻²dT = −<span class="frac"><span class="nu">1</span><span class="de">T</span></span></span>. לשני מולים <span class="m">ΔH = Q = 26032.0 J</span>, ו-<span class="m">ΔU = Q + W = 26032.0 − 4988.4 = 21043.6 J</span>. (ג) המודל: <span class="m">ΔH = (<span class="frac"><span class="nu">7</span><span class="de">2</span></span>)(2.00)(8.314)(300) = 17459.4 J</span>. האמת גדולה פי <span class="m">1.491</span>, המודל מפספס <span class="m">8.6 kJ</span>. <span class="m">C̄<sub>p</sub>(300) = 44.22 + 2.64 − 9.58 = 37.28</span>, ולכן <span class="m">α<sub>eff</sub> = <span class="frac"><span class="nu">37.28</span><span class="de">8.314</span></span> − 1 = 3.48</span>. <span class="m">C̄<sub>p</sub>(600) = 47.10</span>, ו-<span class="m">α<sub>eff</sub> = 4.67</span>. ל-<span class="m">CO₂</span> יש תנודות כיפוף שמתעוררות בהדרגה עם הטמפרטורה, ולכן <span class="m">α</span> גדל. את הספירה הזו נעשה כמו שצריך בסמסטר ב׳. ובכל זאת <span class="m">C̄<sub>p</sub> − C̄<sub>V</sub> = R</span>, כי <span class="m">U</span> תלויה רק ב-<span class="m">T</span> ו-<span class="m">H − U = pV = nRT</span>. ההפרש הוא תכונה של משוואת המצב, לא של המולקולה.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">11</span><span class="qt">גז של אור</span></div>
+    <p>חלל שהדפנות שלו מוחזקות בטמפרטורה <span class="m">T</span> מתמלא בקרינה תרמית, ״גז של פוטונים״. האנרגיה והלחץ שלו:</p>
+    <div class="eq">U = aVT⁴, &nbsp;&nbsp; p = <span class="frac"><span class="nu">aT⁴</span><span class="de">3</span></span>, &nbsp;&nbsp; a = 7.566×10⁻¹⁶ J·m⁻³·K⁻⁴</div>
+    <p>לחלל יש בוכנה, והדפנות מוחזקות ב-<span class="m">T = 1.00×10⁶ K</span>. הנפח גדל בדרך הפיכה מ-<span class="m">1.00 L</span> ל-<span class="m">3.00 L</span>. (א) הראו שהתהליך האיזותרמי הזה הוא גם איזוברי. חשבו את <span class="m">p</span> בבר, ואת <span class="m">W</span>, <span class="m">ΔU</span> ו-<span class="m">Q</span>. (ב) הראו שבכל התפשטות איזותרמית של הגז הזה <span class="m">Q = −4W</span>, לעומת <span class="m">Q = −W</span> בגז אידיאלי. לאן הולכים שלושת הרבעים הנוספים? (ג) חשבו <span class="m">H = U + pV</span> והראו ש-<span class="m">Q = ΔH</span>. האם אפשר לחמם גז של פוטונים בלחץ קבוע? מה זה אומר על <span class="m">C<sub>p</sub></span> שלו?</p>
+    <button class="revbtn" data-rev="g11a">תשובה סופית</button><button class="revbtn" data-rev="g11b">פתרון מלא</button>
+    <div class="reveal" id="g11a">(א) <span class="m">p = 2522 bar</span>, <span class="m">W = −5.044×10⁵ J</span>, <span class="m">ΔU = 1.513×10⁶ J</span>, <span class="m">Q = 2.018×10⁶ J</span>. (ב) <span class="m">Q = −4W</span>. (ג) <span class="m">H = (<span class="frac"><span class="nu">4</span><span class="de">3</span></span>)aVT⁴</span>, <span class="m">C<sub>p</sub> → ∞</span>.</div>
+    <div class="reveal" id="g11b">(א) <span class="m">p</span> תלוי רק ב-<span class="m">T</span>, ולכן <span class="m">T</span> קבועה פירושה גם <span class="m">p</span> קבוע. <span class="m">aT⁴ = 7.566×10⁻¹⁶ × 10²⁴ = 7.566×10⁸ J·m⁻³</span>, ולכן <span class="m">p = 2.522×10⁸ Pa = 2522 bar</span>. <span class="m">ΔV = 2.00×10⁻³ m³</span>. <span class="m">W = −pΔV = −5.044×10⁵ J</span>. <span class="m">ΔU = aT⁴ΔV = 1.513×10⁶ J</span>. <span class="m">Q = ΔU − W = 2.018×10⁶ J</span>. (ב) באופן כללי <span class="m">W = −(<span class="frac"><span class="nu">aT⁴</span><span class="de">3</span></span>)ΔV</span> ו-<span class="m">ΔU = aT⁴ΔV</span>, ולכן <span class="m">Q = (<span class="frac"><span class="nu">4</span><span class="de">3</span></span>)aT⁴ΔV = −4W</span>. בגז אידיאלי <span class="m">U</span> לא תלויה ב-<span class="m">V</span>. כאן צפיפות האנרגיה <span class="m"><span class="frac"><span class="nu">U</span><span class="de">V</span></span> = aT⁴</span> נקבעת רק מהטמפרטורה: כשהנפח גדל, הדפנות ממלאות אותו בפוטונים חדשים באותה צפיפות. האמבט משלם גם על העבודה וגם על ״מילוי״ הנפח החדש, והמילוי עולה פי שלושה מהעבודה. (ג) <span class="m">H = aVT⁴ + (<span class="frac"><span class="nu">1</span><span class="de">3</span></span>)aVT⁴ = (<span class="frac"><span class="nu">4</span><span class="de">3</span></span>)aVT⁴</span>, ולכן <span class="m">ΔH = (<span class="frac"><span class="nu">4</span><span class="de">3</span></span>)aT⁴ΔV = Q</span>. זה חייב לצאת כך: <span class="m">p<sub>ex</sub> = p</span> קבוע, ולכן <span class="m">Q = ΔU + pΔV = Δ(U + pV)</span>. לחמם בלחץ קבוע אי אפשר, כי לחץ קבוע פירושו טמפרטורה קבועה. חום שמכניסים בלחץ קבוע רק מגדיל את הנפח, כמו מים רותחים באטמוספירה אחת: <span class="m">C<sub>p</sub> = <span class="frac"><span class="nu">Q</span><span class="de">ΔT</span></span> → ∞</span>.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">12</span><span class="qt">בוכנה על קפיץ</span></div>
+    <p>בגליל אופקי בוכנה בשטח <span class="m">A = 0.0500 m²</span>. מאחורי הבוכנה ריק, והיא מחוברת לקפיץ עם <span class="m">k = 1.00×10⁴ N·m⁻¹</span>, שרפוי כשהבוכנה בתחתית הגליל, זאת אומרת ב-<span class="m">V = 0</span>. בגליל מול אחד של חנקן (<span class="m">α = <span class="frac"><span class="nu">5</span><span class="de">2</span></span></span>) ב-<span class="m">300 K</span>, בשיווי משקל. מחממים לאט עד שהנפח מוכפל. (א) הראו שהלחץ שהקפיץ מפעיל הוא <span class="m">p<sub>ex</sub> = (<span class="frac"><span class="nu">k</span><span class="de">A²</span></span>)V</span>. מצאו <span class="m">V₁</span> ו-<span class="m">p₁</span>. מה צורת התהליך במישור <span class="m">p–V</span>? (ב) מצאו <span class="m">T₂</span>. חשבו <span class="m">W</span>, <span class="m">ΔU</span>, <span class="m">Q</span> ו-<span class="m">ΔH</span>, הראו שבכל תהליך כזה <span class="m">W = −<span class="frac"><span class="nu">nRΔT</span><span class="de">2</span></span></span>, ובדקו שהעבודה נאגרה בקפיץ. (ג) הראו שהחום לכל מעלה לאורך הדרך הזו הוא <span class="m">(α + <span class="frac"><span class="nu">1</span><span class="de">2</span></span>)nR</span>. הכלילו לדרך שבה <span class="m">pV<sup>m</sup></span> קבוע, עם <span class="m">m ≠ 1</span>, והראו ש-<span class="m"><span class="frac"><span class="nu">Q</span><span class="de">ΔT</span></span> = nR(α − <span class="frac"><span class="nu">1</span><span class="de">m − 1</span></span>)</span>. בדקו את <span class="m">m = 0</span> ואת <span class="m">m → ∞</span>.</p>
+    <button class="revbtn" data-rev="g12a">תשובה סופית</button><button class="revbtn" data-rev="g12b">פתרון מלא</button>
+    <div class="reveal" id="g12a">(א) <span class="m">V₁ = 24.97 L</span>, <span class="m">p₁ = 0.9988 bar</span>, קו ישר דרך הראשית. (ב) <span class="m">T₂ = 1200 K</span>, <span class="m">W = −3741.3 J</span>, <span class="m">ΔU = 18706.5 J</span>, <span class="m">Q = 22447.8 J</span>, <span class="m">ΔH = 26189.1 J</span>. (ג) <span class="m"><span class="frac"><span class="nu">Q</span><span class="de">ΔT</span></span> = 24.94 J·K⁻¹ = 3.00R</span>.</div>
+    <div class="reveal" id="g12b">(א) כוח הקפיץ <span class="m">kx</span>, והנפח <span class="m">V = Ax</span>. לכן <span class="m">p<sub>ex</sub> = <span class="frac"><span class="nu">kx</span><span class="de">A</span></span> = (<span class="frac"><span class="nu">k</span><span class="de">A²</span></span>)V ≡ λV</span>, עם <span class="m">λ = 1.00×10⁴ ÷ (0.0500)² = 4.00×10⁶ Pa·m⁻³</span>. בשיווי משקל <span class="m">p₁ = λV₁</span> וגם <span class="m">p₁V₁ = nRT₁</span>, ולכן <span class="m">λV₁² = nRT₁</span> ו-<span class="m">V₁ = (2494.2 ÷ 4.00×10⁶)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup> = 2.497×10⁻² m³ = 24.97 L</span>, <span class="m">p₁ = λV₁ = 0.9988 bar</span>. החימום איטי, ולכן <span class="m">p = λV</span> בכל רגע: קו ישר שעובר דרך הראשית. (ב) <span class="m">V₂ = 2V₁</span>, <span class="m">p₂ = 2p₁</span>, ולכן <span class="m">T₂ = <span class="frac"><span class="nu">p₂V₂</span><span class="de">nR</span></span> = 4T₁ = 1200 K</span>. <span class="m">W = −∫λV dV = −(<span class="frac"><span class="nu">λ</span><span class="de">2</span></span>)(V₂² − V₁²) = −<span class="frac"><span class="nu">p₂V₂ − p₁V₁</span><span class="de">2</span></span> = −<span class="frac"><span class="nu">nRΔT</span><span class="de">2</span></span> = −<span class="frac"><span class="nu">(8.314)(900)</span><span class="de">2</span></span> = −3741.3 J</span>. <span class="m">ΔU = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)(8.314)(900) = 18706.5 J</span>, <span class="m">Q = ΔU − W = 22447.8 J</span>, <span class="m">ΔH = (<span class="frac"><span class="nu">7</span><span class="de">2</span></span>)(8.314)(900) = 26189.1 J</span>. <span class="m">Q &lt; ΔH</span> כי הלחץ לא קבוע. האנרגיה בקפיץ: <span class="m">(<span class="frac"><span class="nu">k</span><span class="de">2</span></span>)(x₂² − x₁²) = (<span class="frac"><span class="nu">λ</span><span class="de">2</span></span>)(V₂² − V₁²) = 3741.3 J = −W</span>. (ג) <span class="m"><span class="frac"><span class="nu">Q</span><span class="de">ΔT</span></span> = 22447.8 ÷ 900 = 24.94 J·K⁻¹ = 3.00R = (α + <span class="frac"><span class="nu">1</span><span class="de">2</span></span>)R</span>. לדרך <span class="m">pV<sup>m</sup> = C</span>: <span class="m">W = −∫CV<sup>−m</sup>dV = <span class="frac"><span class="nu">p₂V₂ − p₁V₁</span><span class="de">m − 1</span></span> = <span class="frac"><span class="nu">nRΔT</span><span class="de">m − 1</span></span></span>, ולכן <span class="m">Q = ΔU − W = nRΔT(α − <span class="frac"><span class="nu">1</span><span class="de">m − 1</span></span>)</span>. הקפיץ הוא <span class="m">m = −1</span>: יוצא <span class="m">α + <span class="frac"><span class="nu">1</span><span class="de">2</span></span></span>. <span class="m">m = 0</span> הוא איזוברי: <span class="m">α + 1</span>. <span class="m">m → ∞</span> הוא איזוכורי: <span class="m">α</span>. שלושת התהליכים שלמדתם הם מקרים פרטיים של משפחה אחת. ואם <span class="m">1 &lt; m &lt; 1 + <span class="frac"><span class="nu">1</span><span class="de">α</span></span></span>, החום לכל מעלה שלילי: הגז מתקרר בזמן שחום נכנס אליו. את הגבול <span class="m">m = 1 + <span class="frac"><span class="nu">1</span><span class="de">α</span></span></span> תפגשו ב-23.12.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">13</span><span class="qt">ואן דר ואלס מתפשט באמבט</span></div>
+    <p>מול אחד של חנקן בגליל עם בוכנה, במגע עם אמבט של <span class="m">300 K</span>, מתואר במשוואת ואן דר ואלס עם <span class="m">a = 1.370 L²·bar·mol⁻²</span> ו-<span class="m">b = 0.0387 L·mol⁻¹</span>, ו-<span class="m">U = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)nRT − <span class="frac"><span class="nu">an²</span><span class="de">V</span></span></span>. הגז מתפשט בדרך הפיכה מ-<span class="m">0.250 L</span> ל-<span class="m">2.50 L</span>. (א) פתחו ביטוי ל-<span class="m">W</span>, חשבו אותו והשוו לגז אידיאלי. (ב) חשבו <span class="m">ΔU</span> ו-<span class="m">Q</span>. למה כאן <span class="m">Q ≠ −W</span>? (ג) בצפיפות נמוכה <span class="m">B₂ = b − <span class="frac"><span class="nu">a</span><span class="de">RT</span></span></span>. הראו שבסדר ראשון בצפיפות <span class="m">W ≈ −nRT ln<span class="frac"><span class="nu">V₂</span><span class="de">V₁</span></span> − n²RT·B₂(<span class="frac"><span class="nu">1</span><span class="de">V₁</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V₂</span></span>)</span>. באיזו טמפרטורה העבודה של הגז הממשי שווה, בסדר הזה, לזו של גז אידיאלי? וב-<span class="m">300 K</span>, הגז הממשי נותן יותר עבודה או פחות?</p>
+    <button class="revbtn" data-rev="g13a">תשובה סופית</button><button class="revbtn" data-rev="g13b">פתרון מלא</button>
+    <div class="reveal" id="g13a">(א) <span class="m">W = −5630.5 J</span>, מול <span class="m">−5743.1 J</span> לגז אידיאלי. (ב) <span class="m">ΔU = +493.2 J</span>, <span class="m">Q = +6123.7 J</span>. (ג) <span class="m">T<sub>B</sub> = 425.8 K</span>; ב-<span class="m">300 K</span> פחות עבודה, תיקון של <span class="m">+145.7 J</span>.</div>
+    <div class="reveal" id="g13b">(א) <span class="m">p<sub>ex</sub> = p</span> בכל רגע: <span class="m">W = −nRT ln<span class="frac"><span class="nu">V₂ − nb</span><span class="de">V₁ − nb</span></span> − an²(<span class="frac"><span class="nu">1</span><span class="de">V₂</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V₁</span></span>)</span>. ב-<span class="m">L·bar</span>: <span class="m">nRT = 24.942</span>, <span class="m">V₁ − nb = 0.2113</span>, <span class="m">V₂ − nb = 2.4613</span>, היחס <span class="m">11.648</span> ו-<span class="m">ln = 2.45517</span>. האיבר הראשון <span class="m">−61.237</span>, השני <span class="m">−1.370(0.400 − 4.000) = +4.932</span>. סך הכול <span class="m">W = −56.305 L·bar = −5630.5 J</span>. לגז אידיאלי <span class="m">−24.942 ln 10 = −5743.1 J</span>. הגז הממשי נותן <span class="m">112.6 J</span> פחות. ובדיקה: ב-<span class="m">V₁</span> הלחץ הממשי <span class="m">96.12 bar</span>, מול <span class="m">99.77 bar</span> אידיאלי. המשיכה מורידה את הלחץ. (ב) <span class="m">T</span> קבועה, ולכן רק האיבר של <span class="m">a</span> זז: <span class="m">ΔU = an²(<span class="frac"><span class="nu">1</span><span class="de">V₁</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V₂</span></span>) = 1.370 × 3.600 = 4.932 L·bar = 493.2 J</span>. <span class="m">Q = ΔU − W = 4.932 + 56.305 = 61.237 L·bar = 6123.7 J</span>. זה בדיוק <span class="m">nRT ln<span class="frac"><span class="nu">V₂ − nb</span><span class="de">V₁ − nb</span></span></span>: שוב האיבר של <span class="m">a</span> מתבטל בחום. <span class="m">Q ≠ −W</span> כי <span class="m">ΔU &gt; 0</span>: הרחקנו מולקולות שנמשכות זו לזו, והאמבט משלם על זה. (ג) <span class="m"><span class="frac"><span class="nu">1</span><span class="de">V − nb</span></span> ≈ (<span class="frac"><span class="nu">1</span><span class="de">V</span></span>)(1 + <span class="frac"><span class="nu">nb</span><span class="de">V</span></span>)</span>, ולכן <span class="m">p ≈ <span class="frac"><span class="nu">nRT</span><span class="de">V</span></span> + n²<span class="frac"><span class="nu">RTb − a</span><span class="de">V²</span></span> = (<span class="frac"><span class="nu">nRT</span><span class="de">V</span></span>)(1 + <span class="frac"><span class="nu">nB₂</span><span class="de">V</span></span>)</span>. באינטגרל: <span class="m">W ≈ −nRT ln<span class="frac"><span class="nu">V₂</span><span class="de">V₁</span></span> − n²RT·B₂∫<span class="frac"><span class="nu">dV</span><span class="de">V²</span></span> = −nRT ln<span class="frac"><span class="nu">V₂</span><span class="de">V₁</span></span> − n²RT·B₂(<span class="frac"><span class="nu">1</span><span class="de">V₁</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V₂</span></span>)</span>. התיקון מתאפס כש-<span class="m">B₂ = 0</span>, בטמפרטורת בויל מיחידה 2: <span class="m">T<sub>B</sub> = <span class="frac"><span class="nu">a</span><span class="de">Rb</span></span> = 1.370 ÷ (0.08314 × 0.0387) = 425.8 K</span>. ב-<span class="m">300 K</span>: <span class="m">B₂ = 0.0387 − <span class="frac"><span class="nu">1.370</span><span class="de">24.942</span></span> = −0.01623 L·mol⁻¹</span>, והתיקון <span class="m">−(24.942)(−0.01623)(3.600) = +1.457 L·bar = +145.7 J</span>: העבודה פחות שלילית, הגז נותן <b>פחות</b>, כי המשיכה גוברת. ההפרש המדויק מסעיף (א) הוא <span class="m">+112.6 J</span>: הסימן וסדר הגודל נכונים, והשאר הם סדרים גבוהים יותר, כי <span class="m">0.250 L</span> זה צפוף. מעל <span class="m">T<sub>B</sub></span> זה מתהפך.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">14</span><span class="qt">קו ישר במישור p–T, ושני מסלולים עוקפים</span></div>
+    <p>מול אחד של ארגון עובר בדרך הפיכה מ-<span class="m">(1.00 bar, 300 K)</span> ל-<span class="m">(3.00 bar, 600 K)</span>, לאורך קו ישר במישור <span class="m">p–T</span>. (א) הראו שלגז אידיאלי <span class="m">đW = −nR dT + (<span class="frac"><span class="nu">nRT</span><span class="de">p</span></span>) dp</span>, והראו בקריטריון אוילר שזה דיפרנציאל לא שלם. (ב) כתבו את הקו בצורה <span class="m">p = aT + b</span>, וחשבו לאורכו <span class="m">W</span>, <span class="m">ΔU</span> ו-<span class="m">Q</span>. (ג) חשבו <span class="m">W</span> ו-<span class="m">Q</span> בשני מסלולים אחרים: I — חימום איזוברי ב-<span class="m">1.00 bar</span> ל-<span class="m">600 K</span> ואחריו דחיסה איזותרמית הפיכה ל-<span class="m">3.00 bar</span>; II — דחיסה איזותרמית הפיכה ב-<span class="m">300 K</span> ל-<span class="m">3.00 bar</span> ואחריה חימום איזוברי. סדרו את שלוש העבודות לפי הגודל.</p>
+    <button class="revbtn" data-rev="g14a">תשובה סופית</button><button class="revbtn" data-rev="g14b">פתרון מלא</button>
+    <div class="reveal" id="g14a">(ב) <span class="m">W = +1370.1 J</span>, <span class="m">ΔU = 3741.3 J</span>, <span class="m">Q = 2371.2 J</span>. (ג) I: <span class="m">W = 2986.1 J</span>, <span class="m">Q = 755.2 J</span>; II: <span class="m">W = 246.0 J</span>, <span class="m">Q = 3495.3 J</span>. <span class="m">W<sub>II</sub> &lt; W<sub>קו</sub> &lt; W<sub>I</sub></span>.</div>
+    <div class="reveal" id="g14b">(א) <span class="m">V = <span class="frac"><span class="nu">nRT</span><span class="de">p</span></span></span>, ולכן <span class="m">dV = (<span class="frac"><span class="nu">nR</span><span class="de">p</span></span>)dT − (<span class="frac"><span class="nu">nRT</span><span class="de">p²</span></span>)dp</span> ו-<span class="m">đW = −p dV = −nR dT + (<span class="frac"><span class="nu">nRT</span><span class="de">p</span></span>) dp</span>. המקדמים <span class="m">M = −nR</span> ו-<span class="m">N = <span class="frac"><span class="nu">nRT</span><span class="de">p</span></span></span>: <span class="m"><span class="frac"><span class="nu">∂M</span><span class="de">∂p</span></span> = 0</span> אבל <span class="m"><span class="frac"><span class="nu">∂N</span><span class="de">∂T</span></span> = <span class="frac"><span class="nu">nR</span><span class="de">p</span></span> ≠ 0</span>. לא שלם, כמו שראיתם ביחידה 0. (ב) <span class="m">a = <span class="frac"><span class="nu">3.00 − 1.00</span><span class="de">600 − 300</span></span> = <span class="frac"><span class="nu">1</span><span class="de">150</span></span> bar·K⁻¹</span>, <span class="m">b = 1.00 − 2.00 = −1.00 bar</span>. על הקו <span class="m">dp = a dT</span>, ולכן <span class="m">đW = nR(−1 + <span class="frac"><span class="nu">aT</span><span class="de">aT + b</span></span>)dT = −<span class="frac"><span class="nu">nRb</span><span class="de">aT + b</span></span> dT</span>, ומכאן <span class="m">W = −(<span class="frac"><span class="nu">nRb</span><span class="de">a</span></span>) ln<span class="frac"><span class="nu">p₂</span><span class="de">p₁</span></span> = 8.314 × 150 × ln 3 = +1370.1 J</span>. חיובית, כי הנפח קטן מ-<span class="m">24.94 L</span> ל-<span class="m">16.63 L</span>. <span class="m">ΔU = (<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)(8.314)(300) = 3741.3 J</span>, <span class="m">Q = 3741.3 − 1370.1 = 2371.2 J</span>. (ג) I: <span class="m">W = −nR(300) + nR(600) ln 3 = −2494.2 + 5480.3 = 2986.1 J</span>, <span class="m">Q = 3741.3 − 2986.1 = 755.2 J</span>. II: <span class="m">W = nR(300) ln 3 − nR(300) = 2740.2 − 2494.2 = 246.0 J</span>, <span class="m">Q = 3495.3 J</span>. במסלול I הדחיסה נעשית על האיזותרמה החמה, שבה הלחץ גבוה יותר בכל נפח, ולכן העבודה הגדולה ביותר. ב-II על הקרה. <span class="m">ΔU</span> זהה בשלושתם, ו-<span class="m">Q</span> משלים כל פעם.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">15 ★</span><span class="qt">איזה לחץ ביניים?</span></div>
+    <p>מול אחד של גז אידיאלי במגע עם אמבט של <span class="m">300 K</span> מתפשט מ-<span class="m">2.00 bar</span> ל-<span class="m">0.500 bar</span> בשני צעדים: קודם הלחץ החיצוני יורד ל-<span class="m">p<sub>m</sub></span> והגז מגיע לשיווי משקל, ואחר כך ל-<span class="m">0.500 bar</span>. החום שהגז קלט נמדד: <span class="m">2.40 kJ</span>. (א) מצאו את <span class="m">p<sub>m</sub></span>. הראו שיש שתי תשובות, ושהמכפלה שלהן <span class="m">p₁p₂</span>. (ב) הראו שבשני צעדים הגז לא יכול לקלוט יותר מ-<span class="m">nRT(2 − 2(<span class="frac"><span class="nu">p₂</span><span class="de">p₁</span></span>)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup>)</span>. סטודנטית טוענת שמדדה <span class="m">2.80 kJ</span> בשני צעדים. אפשרי? (ג) ב-<span class="m">N</span> צעדים שבכל אחד הלחץ קטן באותו יחס, הראו ש-<span class="m">Q<sub>N</sub> = nRT·N(1 − (<span class="frac"><span class="nu">p₂</span><span class="de">p₁</span></span>)<sup><span class="frac"><span class="nu">1</span><span class="de">N</span></span></sup>)</span>. מה מספר הצעדים המינימלי לקליטת <span class="m">2.80 kJ</span>? הראו ש-<span class="m">Q<sub>N</sub> → nRT ln<span class="frac"><span class="nu">p₁</span><span class="de">p₂</span></span></span>.</p>
+    <button class="revbtn" data-rev="g15a">תשובה סופית</button><button class="revbtn" data-rev="g15b">פתרון מלא</button>
+    <div class="reveal" id="g15a">(א) <span class="m">p<sub>m</sub> = 1.3152 bar</span> או <span class="m">0.7603 bar</span>. (ב) המקסימום <span class="m">2494.2 J</span>: לא אפשרי. (ג) ארבעה צעדים: <span class="m">2922.1 J</span>; בשלושה רק <span class="m">2768.9 J</span>.</div>
+    <div class="reveal" id="g15b">(א) <span class="m">Q = −W = nRT(2 − <span class="frac"><span class="nu">p<sub>m</sub></span><span class="de">p₁</span></span> − <span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub></span></span>)</span>, <span class="m">nRT = 2494.2 J</span>, ולכן <span class="m">q = <span class="frac"><span class="nu">Q</span><span class="de">nRT</span></span> = 0.96223</span>. מכפילים ב-<span class="m">p₁p<sub>m</sub></span>: <span class="m">p<sub>m</sub>² − p₁(2 − q)p<sub>m</sub> + p₁p₂ = 0</span>, זאת אומרת <span class="m">p<sub>m</sub>² − 2.07554p<sub>m</sub> + 1.000 = 0</span>. הדיסקרימיננטה <span class="m">0.30786</span>, ולכן <span class="m">p<sub>m</sub> = 1.3152</span> או <span class="m">0.7603 bar</span>. המכפלה, לפי וייטה, <span class="m">p₁p₂ = 1.000 bar²</span>. ולמה? ההחלפה <span class="m">p<sub>m</sub> → <span class="frac"><span class="nu">p₁p₂</span><span class="de">p<sub>m</sub></span></span></span> מחליפה בין <span class="m"><span class="frac"><span class="nu">p<sub>m</sub></span><span class="de">p₁</span></span></span> ל-<span class="m"><span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub></span></span></span>, ו-<span class="m">Q</span> לא משתנה. נקודת השבת של ההחלפה היא <span class="m">(p₁p₂)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup></span>, וזה האופטימום מתרגיל 8. (ב) מאי-שוויון הממוצעים, <span class="m"><span class="frac"><span class="nu">p<sub>m</sub></span><span class="de">p₁</span></span> + <span class="frac"><span class="nu">p₂</span><span class="de">p<sub>m</sub></span></span> ≥ 2(<span class="frac"><span class="nu">p₂</span><span class="de">p₁</span></span>)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup></span>, ולכן <span class="m">Q ≤ nRT(2 − 2 × 0.5) = 2494.2 J &lt; 2800 J</span>. בשני צעדים זה בלתי אפשרי. בדרך הפיכה <span class="m">nRT ln 4 = 3457.7 J</span>, אז עם מספיק צעדים אפשר. (ג) עם <span class="m">x = <span class="frac"><span class="nu">p₂</span><span class="de">p₁</span></span> = 0.25</span>, כל צעד תורם <span class="m">nRT(1 − x<sup><span class="frac"><span class="nu">1</span><span class="de">N</span></span></sup>)</span>. <span class="m">N = 3</span>: <span class="m">3(1 − 0.62996) = 1.1101</span>, זאת אומרת <span class="m">2768.9 J &lt; 2800</span>. <span class="m">N = 4</span>: <span class="m">4(1 − 0.70711) = 1.1716</span>, <span class="m">2922.1 J ≥ 2800</span>. לכן ארבעה. ו״מינימלי״ במקומו: לכל <span class="m">N</span> היחסים השווים הם האופטימום, כי גזירה לפי כל לחץ ביניים נותנת <span class="m">p<sub>k</sub>² = p<sub>k−1</sub>p<sub>k+1</sub></span>. הגבול: <span class="m">x<sup><span class="frac"><span class="nu">1</span><span class="de">N</span></span></sup> = e<sup><span class="frac"><span class="nu">ln x</span><span class="de">N</span></span></sup> ≈ 1 + <span class="frac"><span class="nu">ln x</span><span class="de">N</span></span></span>, ולכן <span class="m">N(1 − x<sup><span class="frac"><span class="nu">1</span><span class="de">N</span></span></sup>) → −ln x = ln<span class="frac"><span class="nu">p₁</span><span class="de">p₂</span></span></span>.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn">16 ★</span><span class="qt">כדורים קשים: כש-<span class="m">C<sub>p</sub> − C<sub>V</sub> ≠ R</span></span></div>
+    <p>ארגון צפוף מתואר במודל של כדורים קשים, יש דחייה ואין משיכה: <span class="m">p = (<span class="frac"><span class="nu">RT</span><span class="de">V̄</span></span>)(1 + <span class="frac"><span class="nu">b</span><span class="de">V̄</span></span>)</span>, עם <span class="m">b = 0.0320 L·mol⁻¹</span>, ובמודל הזה <span class="m">U = (<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)nRT</span> תלויה רק ב-<span class="m">T</span>. (א) מול אחד ב-<span class="m">300 K</span> מתפשט בדרך איזותרמית הפיכה מ-<span class="m">V̄ = 0.200</span> ל-<span class="m">2.00 L·mol⁻¹</span>. חשבו <span class="m">W</span> ו-<span class="m">Q</span>, והשוו לגז אידיאלי. (ב) מול אחד מחומם בלחץ חיצוני קבוע של <span class="m">100 bar</span> מ-<span class="m">300 K</span> ל-<span class="m">400 K</span>. מצאו את <span class="m">V̄</span> בשתי הטמפרטורות, מתוך משוואה ריבועית. חשבו <span class="m">W</span>, <span class="m">ΔU</span> ו-<span class="m">Q</span>, והשוו את <span class="m">W</span> ל-<span class="m">−nRΔT</span>. (ג) הראו שלכל חומר שבו <span class="m">U</span> תלויה רק ב-<span class="m">T</span> מתקיים <span class="m">C<sub>p</sub> − C<sub>V</sub> = p(<span class="frac"><span class="nu">∂V</span><span class="de">∂T</span></span>)<sub>p</sub></span>, ושבמודל הזה <span class="m">C̄<sub>p</sub> − C̄<sub>V</sub> = R<span class="frac"><span class="nu">(V̄ + b)²</span><span class="de">V̄(V̄ + 2b)</span></span></span>. חשבו ב-<span class="m">300 K</span> וב-<span class="m">100 bar</span>.</p>
+    <button class="revbtn" data-rev="g16a">תשובה סופית</button><button class="revbtn" data-rev="g16b">פתרון מלא</button>
+    <div class="reveal" id="g16a">(א) <span class="m">W = −6102.3 J</span>, <span class="m">Q = +6102.3 J</span>, מול <span class="m">−5743.1 J</span> אידיאלי. (ב) <span class="m">V̄ = 0.27812</span> ו-<span class="m">0.36196 L·mol⁻¹</span>, <span class="m">W = −838.4 J</span>, <span class="m">ΔU = 1247.1 J</span>, <span class="m">Q = 2085.5 J</span>. (ג) <span class="m">1.0108R = 8.404 J·mol⁻¹·K⁻¹</span>.</div>
+    <div class="reveal" id="g16b">(א) <span class="m">W = −∫p dV̄ = −RT[ln<span class="frac"><span class="nu">V̄₂</span><span class="de">V̄₁</span></span> + b(<span class="frac"><span class="nu">1</span><span class="de">V̄₁</span></span> − <span class="frac"><span class="nu">1</span><span class="de">V̄₂</span></span>)] = −24.942 × (2.30259 + 0.0320 × 4.50) = −61.02 L·bar = −6102.3 J</span>. גז אידיאלי: <span class="m">−5743.1 J</span>. הדחייה דוחפת חזק יותר, ולכן הגז נותן יותר עבודה. <span class="m">ΔU = 0</span>, כי <span class="m">U</span> תלויה רק ב-<span class="m">T</span>, ולכן <span class="m">Q = +6102.3 J</span>. (ב) <span class="m">pV̄² − RTV̄ − RTb = 0</span>, ולכן <span class="m">V̄ = <span class="frac"><span class="nu">RT + ((RT)² + 4pRTb)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup></span><span class="de">2p</span></span></span>. ב-<span class="m">300 K</span>: <span class="m"><span class="frac"><span class="nu">24.942 + (622.10 + 319.26)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup></span><span class="de">200</span></span> = 0.27812 L·mol⁻¹</span>, לעומת <span class="m">0.24942</span> אידיאלי. ב-<span class="m">400 K</span>: <span class="m"><span class="frac"><span class="nu">33.256 + (1105.96 + 425.68)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup></span><span class="de">200</span></span> = 0.36196 L·mol⁻¹</span>. <span class="m">W = −100 × 0.08384 = −8.384 L·bar = −838.4 J</span>, מול <span class="m">−nRΔT = −831.4 J</span>. <span class="m">ΔU = (<span class="frac"><span class="nu">3</span><span class="de">2</span></span>)(8.314)(100) = 1247.1 J</span>, <span class="m">Q = ΔH = 2085.5 J</span>. (ג) בלחץ קבוע <span class="m">đQ = dU + p dV</span>, ו-<span class="m">U = U(T)</span>, ולכן <span class="m">C<sub>p</sub> = <span class="frac"><span class="nu">dU</span><span class="de">dT</span></span> + p(<span class="frac"><span class="nu">∂V</span><span class="de">∂T</span></span>)<sub>p</sub> = C<sub>V</sub> + p(<span class="frac"><span class="nu">∂V</span><span class="de">∂T</span></span>)<sub>p</sub></span>. גוזרים את <span class="m">p = RT<span class="frac"><span class="nu">V̄ + b</span><span class="de">V̄²</span></span></span> ב-<span class="m">p</span> קבוע: <span class="m">0 = R<span class="frac"><span class="nu">V̄ + b</span><span class="de">V̄²</span></span> dT + RT[<span class="frac"><span class="nu">1</span><span class="de">V̄²</span></span> − 2<span class="frac"><span class="nu">V̄ + b</span><span class="de">V̄³</span></span>]dV̄</span>, ומכאן <span class="m">(<span class="frac"><span class="nu">∂V̄</span><span class="de">∂T</span></span>)<sub>p</sub> = V̄<span class="frac"><span class="nu">V̄ + b</span><span class="de">T(V̄ + 2b)</span></span></span>. מכפילים ב-<span class="m">p</span> ומציבים את <span class="m">p</span>: <span class="m">R<span class="frac"><span class="nu">(V̄ + b)²</span><span class="de">V̄(V̄ + 2b)</span></span></span>. ב-<span class="m">V̄ = 0.27812</span>: <span class="m">0.096174 ÷ 0.095150 = 1.0108</span>, זאת אומרת <span class="m">8.404 J·mol⁻¹·K⁻¹</span>, ומסתדר עם הממוצע מ-(ב): <span class="m"><span class="frac"><span class="nu">Q − ΔU</span><span class="de">ΔT</span></span> = 8.384</span>. היחס הוא <span class="m">1 + <span class="frac"><span class="nu">b²</span><span class="de">V̄(V̄ + 2b)</span></span></span>, ושואף ל-1 כש-<span class="m"><span class="frac"><span class="nu">b</span><span class="de">V̄</span></span> → 0</span>. גם ב-<span class="m">100 bar</span> התיקון רק אחוז אחד.</div>
+  </div>
+
+  <div class="card lesson pq">
+    <div class="qh"><span class="qn ch">17 ★ · אתגר</span><span class="qt">מנוע המשקולות</span></div>
+    <p>מול אחד של חנקן בגליל עם בוכנה. יש שני אמבטים, קר ב-<span class="m">T<sub>c</sub> = 300 K</span> וחם ב-<span class="m">T<sub>h</sub> = 600 K</span>. הלחץ החיצוני <span class="m">p<sub>L</sub> = 1.00 bar</span> בלי משקולות, או <span class="m">p<sub>H</sub></span> עם משקולות; <span class="m">r = <span class="frac"><span class="nu">p<sub>H</sub></span><span class="de">p<sub>L</sub></span></span></span>. כל השלבים מול לחץ חיצוני קבוע. A: במצב 1 הגליל באמבט הקר, ב-<span class="m">p<sub>L</sub></span>; מניחים את המשקולות בבת אחת, והגז נדחס עד שיווי משקל: מצב 2. B: מעבירים לאמבט החם, המשקולות נשארות, והגז מתפשט עד שיווי משקל: מצב 3. C: מורידים את המשקולות בבת אחת, והגז מתפשט באמבט החם: מצב 4. D: מחזירים לאמבט הקר, והגז מתכווץ ב-<span class="m">p<sub>L</sub></span> חזרה למצב 1. (א) עבור <span class="m">r = 1.50</span>: מצאו את ארבעת הנפחים, ואת <span class="m">W</span> ו-<span class="m">Q</span> בכל שלב. (ב) הראו ש-<span class="m">W<sub>מעגל</sub> = (r − 1)nR(T<sub>c</sub> − <span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">r</span></span>)</span>. לאילו <span class="m">r</span> זה מנוע? איזה <span class="m">r</span> מפיק הכי הרבה עבודה, וכמה? (ג) חשבו את היעילות ב-<span class="m">r = 1.50</span>, כשהחום נכנס בשלבים B ו-C. מה ״עלה״ את רוב החום?</p>
+    <button class="revbtn" data-rev="g17a">תשובה סופית</button><button class="revbtn" data-rev="g17b">פתרון מלא</button>
+    <div class="reveal" id="g17a">(א) <span class="m">24.94</span>, <span class="m">16.63</span>, <span class="m">33.26</span>, <span class="m">49.88 L</span>; המעגל <span class="m">W = −415.7 J</span>. (ב) מנוע כש-<span class="m">1 &lt; r &lt; 2</span>; <span class="m">r* = (<span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">T<sub>c</sub></span></span>)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup> = 1.414</span>, <span class="m">W<sub>max</sub> = −427.9 J</span>. (ג) <span class="m">η = 0.040</span>.</div>
+    <div class="reveal" id="g17b">(א) <span class="m">V₁ = <span class="frac"><span class="nu">RT<sub>c</sub></span><span class="de">p<sub>L</sub></span></span> = 24.94 L</span>, <span class="m">V₂ = <span class="frac"><span class="nu">RT<sub>c</sub></span><span class="de">p<sub>H</sub></span></span> = 16.63 L</span>, <span class="m">V₃ = <span class="frac"><span class="nu">RT<sub>h</sub></span><span class="de">p<sub>H</sub></span></span> = 33.26 L</span>, <span class="m">V₄ = <span class="frac"><span class="nu">RT<sub>h</sub></span><span class="de">p<sub>L</sub></span></span> = 49.88 L</span>. A: <span class="m">W = −p<sub>H</sub>(V₂ − V₁) = +1247.1 J</span>, <span class="m">ΔU = 0</span> (אותה <span class="m">T</span>), <span class="m">Q = −1247.1 J</span>. B: <span class="m">W = −p<sub>H</sub>(V₃ − V₂) = −2494.2 J</span>, <span class="m">ΔU = (<span class="frac"><span class="nu">5</span><span class="de">2</span></span>)R(300) = 6235.5 J</span>, <span class="m">Q = 8729.7 J</span>, שהוא <span class="m">ΔH = (<span class="frac"><span class="nu">7</span><span class="de">2</span></span>)R(300)</span>, כי הלחץ החיצוני קבוע. C: <span class="m">W = −p<sub>L</sub>(V₄ − V₃) = −1662.8 J</span>, <span class="m">Q = +1662.8 J</span>. D: <span class="m">W = −p<sub>L</sub>(V₁ − V₄) = +2494.2 J</span>, <span class="m">Q = −8729.7 J</span>. המעגל: <span class="m">W = −415.7 J</span>, <span class="m">Q = +415.7 J</span>. (ב) בעזרת <span class="m">r</span>: <span class="m">W<sub>A</sub> = nRT<sub>c</sub>(r − 1)</span>, <span class="m">W<sub>B</sub> = −nR(T<sub>h</sub> − T<sub>c</sub>)</span>, <span class="m">W<sub>C</sub> = −nRT<sub>h</sub>(1 − <span class="frac"><span class="nu">1</span><span class="de">r</span></span>)</span>, <span class="m">W<sub>D</sub> = +nR(T<sub>h</sub> − T<sub>c</sub>)</span>. הסכום: <span class="m">(r − 1)nR(T<sub>c</sub> − <span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">r</span></span>)</span>. שלילי כש-<span class="m">1 &lt; r &lt; <span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">T<sub>c</sub></span></span> = 2</span>. ב-<span class="m">r = 3</span>, למשל, המעגל צורך <span class="m">1662.8 J</span>. ממקסמים את <span class="m">f(r) = (r − 1)(<span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">r</span></span> − T<sub>c</sub>)</span>: <span class="m">f′ = −T<sub>c</sub> + <span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">r²</span></span> = 0</span>, ולכן <span class="m">r* = (<span class="frac"><span class="nu">T<sub>h</sub></span><span class="de">T<sub>c</sub></span></span>)<sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup> = 1.414</span>. שוב ממוצע גאומטרי. <span class="m">W<sub>max</sub> = −nR(T<sub>h</sub><sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup> − T<sub>c</sub><sup><span class="frac"><span class="nu">1</span><span class="de">2</span></span></sup>)² = −8.314 × (7.1744)² = −427.9 J</span>. (ג) <span class="m">η = <span class="frac"><span class="nu">415.7</span><span class="de">8729.7 + 1662.8</span></span> = 0.040</span>. רוב החום הנכנס הוא <span class="m">ΔH</span> של החימום על המשקולות בשלב B, וכולו יוצא שוב בשלב D. החימום והקירור בלחץ קבוע הם הבזבוז הגדול של המנוע הזה. אם A ו-C היו איזותרמות הפיכות באותם לחצים, היינו מקבלים <span class="m">W = −nR(T<sub>h</sub> − T<sub>c</sub>) ln r = −1011.3 J</span> ו-<span class="m">η = 0.094</span>.</div>
+  </div>
+
+  <div class="donebar"><button class="donebtn" data-done="f">סיימתי את תחנה ז׳</button><button class="nextbtn" data-go="g">♥ למטלת האהבה</button></div>
+</div>
+
+<!-- ======================= ♥ מטלת האהבה ======================= -->
+<div class="pane" id="pane-g">
+  <div class="lovehead">
+    <b class="big">♥ מטלת האהבה · תרגיל בית 4</b> · הגשה עד יום חמישי, 17.12, 23:59, במודל.
+    <br>הקלידו את מספר התלמיד וקבלו מעגל משולש משלכם: <span class="m">1→2</span> התפשטות איזותרמית הפיכה, <span class="m">2→3</span> דחיסה איזוברית, <span class="m">3→1</span> חימום איזוכורי. את השאלות עצמן תמצאו בשאלה 4 בדף המטלה. חשבו ביד ורק אחר כך השוו: הקריאות כאן הן התשובה שאתם צריכים להגיע אליה, לא במקומה.
+  </div>
+  <div class="fnbar"><span class="lab">המעגל שלכם</span><span class="expr" id="g-expr">?</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור <span class="m">p–V</span> <span class="hint">· השטח הכלוא הוא <span class="m">|W|</span> של המעגל</span></h3>
+      <canvas id="cv-g-pv" aria-label="המעגל המשולש האישי במישור לחץ-נפח"></canvas>
+      <div class="legend"><span><i style="background:var(--accent)"></i><span class="m">1→2</span> איזותרמי</span><span><i style="background:var(--gold)"></i><span class="m">2→3</span> איזוברי</span><span><i style="background:var(--sky)"></i><span class="m">3→1</span> איזוכורי</span></div>
+    </div>
+    <div class="card">
+      <div class="num"><label for="g-num">מספר התלמיד (1 עד 50):</label><input type="number" id="g-num" min="1" max="50" step="1" placeholder="—"></div>
+      <div class="seg" id="g-leg"><button data-v="rev" aria-pressed="true"><span class="m">1→2</span> הפיך</button><button data-v="one" aria-pressed="false"><span class="m">1→2</span> בצעד אחד מול <span class="m">p₂</span> · לסעיף ה</button></div>
+      <button class="bigbtn" id="g-go">▶ הרץ את המעגל</button>
+      <div class="tblwrap"><table class="vt" id="g-states"></table></div>
+      <div class="tblwrap"><table class="vt" id="g-legs"></table></div>
+      <button class="bigbtn alt" id="g-export">ייצוא הנתונים שלי</button>
+      <textarea id="g-out" readonly placeholder="כאן יופיע סיכום הנתונים, להדבקה בתיבת הטקסט של המטלה במודל"></textarea>
+      <div class="note" id="g-note">הקלידו מספר תלמיד. הגז, כמות הגז, הטמפרטורה החמה, יחס הנפחים והלחץ ההתחלתי נקבעים לפי המספר.</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">תרמודינמיקה לכימאים · לומדה 5א · ד״ר עומרי מורג · עובדת גם בלי אינטרנט · קישור לתחנה: <span class="m">#A</span> עד <span class="m">#H</span></div>
+
+<script>
+'use strict';
+/* ============================================================
+   לומדה 5א — שלושה תהליכים בגז אידיאלי
+   מוסכמה: W היא העבודה שנעשית על הגז; ΔU = Q + W.
+   R = 8.314 J/(mol·K) = 0.08314 L·bar/(mol·K); 1 L·bar = 100 J.
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const R = 8.314, RL = 0.08314;
+const ALPHA = { Ar: 1.5, N2: 2.5 };
+const GASNAME = { Ar: 'ארגון', N2: 'חנקן' };
+
+function setupCanvas(canvas){
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 2 || rect.height < 2) return null; /* לשונית מוסתרת */
+  const cssW = Math.max(10, Math.floor(rect.width)), cssH = Math.max(10, Math.floor(rect.height));
+  if(canvas.width !== Math.round(cssW*dpr) || canvas.height !== Math.round(cssH*dpr)){ canvas.width=Math.round(cssW*dpr); canvas.height=Math.round(cssH*dpr); }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,cssW,cssH);
+  return { ctx, w:cssW, h:cssH };
+}
+/* עברית ומספרים לעולם לא באותה מחרוזת; הכיוון נקבע במפורש בכל fillText */
+function heT(ctx,t,x,y,a){ ctx.save(); ctx.direction='rtl'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+function ltrT(ctx,t,x,y,a){ ctx.save(); ctx.direction='ltr'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+function fmt(v,d){ if(!Number.isFinite(v)) return '—'; return v.toFixed(d===undefined?3:d); }
+function fmtS(v,d){ if(!Number.isFinite(v)) return '—'; const s=Math.abs(v).toFixed(d===undefined?3:d); return (v<0 && +s!==0?'-':'')+s; }
+function fmtP(v,d){ if(!Number.isFinite(v)) return '—'; const s=fmtS(v,d); return (v>0 && +Math.abs(v).toFixed(d)!==0?'+':'')+s; }
+/* ב-HTML: מינוס אמיתי, ובתוך span של מתמטיקה */
+const mJ = (v,d) => '<span class="m">'+fmtP(v,d===undefined?1:d).replace('-','−')+'</span>';
+const mN = (v,d) => '<span class="m">'+fmtS(v,d).replace('-','−')+'</span>';
+function niceTicks(a,b,px,per){
+  const n=Math.max(2, Math.floor(px/per)); const raw=(b-a)/n;
+  const p=Math.pow(10,Math.floor(Math.log10(raw))); const m=raw/p;
+  const step=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;
+  const out=[]; for(let t=Math.ceil(a/step-1e-9)*step; t<=b+1e-9; t+=step) out.push(+t.toFixed(10));
+  return out;
+}
+function plot(x0,x1,y0,y1,xr,yr){
+  return { x0,x1,y0,y1, xr, yr, X:x=>x0+(x-xr[0])/(xr[1]-xr[0])*(x1-x0), Y:y=>y0-(y-yr[0])/(yr[1]-yr[0])*(y0-y1) };
+}
+function frame(ctx,P,opt){
+  opt=opt||{}; const xr=P.xr, yr=P.yr;
+  ctx.save(); ctx.textBaseline='middle'; ctx.font='700 11.5px Heebo, system-ui, sans-serif';
+  ctx.strokeStyle=css('--line'); ctx.lineWidth=1; ctx.beginPath();
+  const xt=niceTicks(xr[0],xr[1],P.x1-P.x0,70), yt=niceTicks(yr[0],yr[1],P.y0-P.y1,48);
+  for(const t of xt){ ctx.moveTo(P.X(t),P.y1); ctx.lineTo(P.X(t),P.y0); }
+  for(const t of yt){ ctx.moveTo(P.x0,P.Y(t)); ctx.lineTo(P.x1,P.Y(t)); }
+  ctx.stroke();
+  ctx.strokeStyle=css('--muted'); ctx.lineWidth=1.2; ctx.strokeRect(P.x0,P.y1,P.x1-P.x0,P.y0-P.y1);
+  ctx.fillStyle=css('--muted');
+  const dec = a => { const s=a.length>1?Math.abs(a[1]-a[0]):1; return s>=1?0:s>=0.1?1:2; };
+  const dx=dec(xt), dy=dec(yt);
+  for(const t of xt) ltrT(ctx, t.toFixed(dx), P.X(t), P.y0+11);
+  for(const t of yt){ if(t===0) continue; ltrT(ctx, t.toFixed(dy), P.x0-5, P.Y(t), 'right'); }
+  ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif';
+  ltrT(ctx,'V (L)',(P.x0+P.x1)/2,P.y0+27);
+  ctx.save(); ctx.translate(P.x0-38,(P.y0+P.y1)/2); ctx.rotate(-Math.PI/2); ltrT(ctx,'p (bar)',0,0); ctx.restore();
+  ctx.restore();
+}
+function pvPlot(ctx,w,h,xmax,ymax){
+  const P=plot(58, w-14, h-46, 18, [0,xmax], [0,ymax]); frame(ctx,P); return P;
+}
+function clip(ctx,P){ ctx.save(); ctx.beginPath(); ctx.rect(P.x0,P.y1,P.x1-P.x0,P.y0-P.y1); ctx.clip(); }
+function subT(ctx,base,sub,x,y){ ctx.save(); ctx.direction='ltr'; ctx.textAlign='left'; const f=ctx.font; const w1=ctx.measureText(base).width;
+  const fs=parseFloat((f.match(/(\d+(?:\.\d+)?)px/)||[0,12])[1]); ctx.font=f.replace(/\d+(?:\.\d+)?px/, (fs*0.72).toFixed(1)+'px'); const w2=ctx.measureText(sub).width;
+  const x0=x-(w1+w2)/2; ctx.font=f; ctx.fillText(base,x0,y); ctx.font=f.replace(/\d+(?:\.\d+)?px/, (fs*0.72).toFixed(1)+'px'); ctx.fillText(sub,x0+w1+0.5,y+fs*0.28); ctx.restore(); }
+function dot(ctx,x,y,r,color){ ctx.fillStyle=color; ctx.beginPath(); ctx.arc(x,y,Math.max(1,r),0,2*Math.PI); ctx.fill(); ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke(); }
+function arrowHead(ctx,x0,y0,x1,y1,color){ const a=Math.atan2(y1-y0,x1-x0), L=9; ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(x1,y1);
+  ctx.lineTo(x1-L*Math.cos(a-0.42),y1-L*Math.sin(a-0.42)); ctx.lineTo(x1-L*Math.cos(a+0.42),y1-L*Math.sin(a+0.42)); ctx.closePath(); ctx.fill(); }
+function polyline(ctx,P,pts,col,lw,dash){ if(pts.length<2) return; ctx.save(); ctx.strokeStyle=col; ctx.lineWidth=lw||3; ctx.setLineDash(dash||[]); ctx.beginPath();
+  pts.forEach((q,i)=>{ const X=P.X(q[0]),Y=P.Y(q[1]); i?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }); ctx.stroke(); ctx.restore(); }
+function shadeUnder(ctx,P,pts,col,alpha){
+  if(pts.length<2) return; ctx.save(); ctx.globalAlpha=alpha||0.2; ctx.fillStyle=col; ctx.beginPath();
+  ctx.moveTo(P.X(pts[0][0]),P.Y(0)); for(const q of pts) ctx.lineTo(P.X(q[0]),P.Y(q[1])); ctx.lineTo(P.X(pts[pts.length-1][0]),P.Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
+}
+/* איזותרמה מקווקוות עם תווית טמפרטורה בקצה הימני, בתוך שטח הגרף */
+function isotherm(ctx,P,n,T,col,labelAtV){
+  clip(ctx,P);
+  ctx.strokeStyle=col; ctx.lineWidth=1.3; ctx.setLineDash([4,5]); ctx.beginPath();
+  const xr=P.xr; let first=true;
+  for(let i=0;i<=240;i++){ const V=xr[0]+(xr[1]-xr[0])*(0.02+0.98*i/240); const p=n*RL*T/V; const Y=P.Y(p); if(!Number.isFinite(Y)) continue; first?ctx.moveTo(P.X(V),Y):ctx.lineTo(P.X(V),Y); first=false; }
+  ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  const Vl = labelAtV || xr[1]*0.9; const pl=n*RL*T/Vl;
+  if(pl < P.yr[1]*0.97){ ctx.save(); ctx.fillStyle=col; ctx.font='700 11.5px Heebo, system-ui, sans-serif'; ctx.textBaseline='bottom';
+    ltrT(ctx, Math.round(T)+' K', Math.min(P.X(Vl), P.x1-24), P.Y(pl)-4, 'center'); ctx.restore(); }
+}
+/* צבע הגז לפי הטמפרטורה: תכלת קר → חמרה חם */
+function tcol(T,a){
+  const t=Math.max(0,Math.min(1,(T-150)/450));
+  const c0=[123,154,204], c1=[192,85,58];
+  const c=c0.map((v,i)=>Math.round(v+(c1[i]-v)*t));
+  return 'rgba('+c[0]+','+c[1]+','+c[2]+','+(a===undefined?0.55:a)+')';
+}
+
+/* ============================================================
+   הסצנה: כלי/בוכנה/אמבט + מאזן האנרגיה (4 עמודות)
+   ============================================================ */
+function drawScene(ctx,w,h,o){
+  const vw=Math.min(170, Math.max(118, w*0.40));
+  const vx1=w-12, vx0=vx1-vw;                    /* אזור הכלי, בצד ימין */
+  const top=16, bot=h-34;
+  /* אמבט */
+  if(o.bathT!==null && o.bathT!==undefined){
+    ctx.fillStyle=tcol(o.bathT,0.28); ctx.strokeStyle=css('--line'); ctx.lineWidth=1.2;
+    ctx.beginPath(); ctx.roundRect ? ctx.roundRect(vx0, bot-46, vw, 46, 8) : ctx.rect(vx0, bot-46, vw, 46); ctx.fill(); ctx.stroke();
+    ctx.fillStyle=css('--muted'); ctx.font='700 11px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+    heT(ctx,'אמבט',vx0+22,bot-34,'center'); ltrT(ctx,Math.round(o.bathT)+' K',vx0+22,bot-20,'center');
+  }
+  /* הצילינדר */
+  const cx0=vx0+44, cx1=vx1-14, cw=cx1-cx0;
+  const cyBot=bot-8, cyTop=top+4;
+  const H=cyBot-cyTop;
+  const gasTop = o.kind==='rigid' ? cyTop+H*0.30 : cyBot - H*Math.max(0.08,Math.min(0.86,o.frac));
+  /* גז */
+  ctx.fillStyle = (o.Tgas===null) ? 'rgba(150,150,150,0.25)' : tcol(o.Tgas);
+  ctx.fillRect(cx0, gasTop, cw, cyBot-gasTop);
+  if(o.Tgas===null){ /* לא בשיווי משקל: פסים אלכסוניים */
+    ctx.save(); ctx.beginPath(); ctx.rect(cx0,gasTop,cw,cyBot-gasTop); ctx.clip(); ctx.strokeStyle='rgba(120,120,120,0.45)'; ctx.lineWidth=1;
+    for(let x=cx0-80;x<cx1+80;x+=9){ ctx.beginPath(); ctx.moveTo(x,cyBot); ctx.lineTo(x+60,gasTop); ctx.stroke(); } ctx.restore();
+  }
+  /* דפנות */
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=3; ctx.beginPath();
+  ctx.moveTo(cx0,cyTop); ctx.lineTo(cx0,cyBot); ctx.lineTo(cx1,cyBot); ctx.lineTo(cx1,cyTop); ctx.stroke();
+  if(o.kind==='rigid'){
+    ctx.fillStyle=css('--primary'); ctx.fillRect(cx0-2, gasTop-6, cw+4, 6);
+    /* מד לחץ קטן על המכסה */
+    const gx=(cx0+cx1)/2, gy=gasTop-20, r=Math.max(6, Math.min(13, cw*0.12));
+    ctx.strokeStyle=css('--primary'); ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(gx,gasTop-6); ctx.lineTo(gx,gy+r); ctx.stroke();
+    ctx.fillStyle=css('--panel'); ctx.beginPath(); ctx.arc(gx,gy,r,0,2*Math.PI); ctx.fill(); ctx.stroke();
+    const ang=-Math.PI*0.85 + Math.PI*0.7*Math.max(0,Math.min(1,(o.gauge||0)));
+    ctx.strokeStyle=css('--warn'); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(gx,gy); ctx.lineTo(gx+(r-3)*Math.cos(ang), gy+(r-3)*Math.sin(ang)); ctx.stroke();
+  } else {
+    /* בוכנה + משקולות */
+    ctx.fillStyle=css('--muted'); ctx.fillRect(cx0+2, gasTop-8, cw-4, 8);
+    ctx.fillRect((cx0+cx1)/2-3, gasTop-16, 6, 8);
+    const slabs=o.slabs||0, base=gasTop-16; const sw=cw*0.62, sx=(cx0+cx1)/2-sw/2;
+    if(o.sand){ const sh=Math.max(0,o.sand)*34; ctx.fillStyle=css('--gold'); ctx.beginPath(); ctx.moveTo(sx,base); ctx.lineTo(sx+sw,base); ctx.lineTo(sx+sw*0.62,base-sh); ctx.lineTo(sx+sw*0.38,base-sh); ctx.closePath(); ctx.fill(); }
+    for(let i=0;i<slabs;i++){ const y=base-(i+1)*Math.min(9, 34/Math.max(1,slabs)); ctx.fillStyle=i%2?css('--gold'):css('--goldtx'); ctx.fillRect(sx, y, sw, Math.min(9,34/Math.max(1,slabs))-1); }
+    if(o.block){ ctx.fillStyle=css('--goldtx'); ctx.fillRect(sx, base-18, sw, 18); }
+  }
+  /* קריאות מתחת לכלי — רק מספרים, בלי עברית */
+  ctx.fillStyle=css('--ink'); ctx.font='800 12px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+  const tx=(cx0+cx1)/2;
+  if(o.Tgas===null){ ltrT(ctx,'T = ?   p = ?',tx,bot+13,'center'); }
+  else { ltrT(ctx,'T = '+Math.round(o.Tgas)+' K',tx,bot+6,'center'); ltrT(ctx,'p = '+fmt(o.pgas,3)+' bar',tx,bot+21,'center'); }
+  if(o.Tgas===null){ ctx.fillStyle=css('--warn'); ctx.font='800 11.5px Heebo, system-ui, sans-serif'; heT(ctx,'לא בשיווי משקל',tx,gasTop+14,'center'); }
+
+  /* מאזן האנרגיה */
+  const bx0=12, bx1=vx0-12; if(bx1-bx0<120) return;
+  const by0=top+30, by1=bot+4, mid=(by0+by1)/2, half=(by1-by0)/2-14;
+  ctx.fillStyle=css('--primary'); ctx.font='800 12.5px Heebo, system-ui, sans-serif';
+  heT(ctx,'מאזן האנרגיה · ג׳אול',(bx0+bx1)/2,top+4,'center');
+  ctx.strokeStyle=css('--muted'); ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(bx0,mid); ctx.lineTo(bx1,mid); ctx.stroke();
+  const keys=['W','Q','dU','dH'], lbl={W:'W',Q:'Q',dU:'ΔU',dH:'ΔH'};
+  const cols={W:css('--primary'),Q:css('--warn'),dU:css('--green'),dH:css('--goldtx')};
+  const slot=(bx1-bx0)/4, bw=Math.min(34, slot*0.5);
+  const M=Math.max(1, o.barMax||1);
+  keys.forEach((k,i)=>{
+    const xc=bx0+slot*(i+0.5); const v=o.bars?o.bars[k]:null;
+    ctx.fillStyle=cols[k]; ctx.font='800 12.5px Heebo, system-ui, sans-serif';
+    if(v!==null && Number.isFinite(v)){
+      const hh=Math.max(0,Math.min(half, Math.abs(v)/M*half));
+      ctx.fillRect(xc-bw/2, v>=0?mid-hh:mid, bw, hh);
+      ctx.font='700 11px Heebo, system-ui, sans-serif';
+      const vy = v>=0 ? mid-hh-8 : mid+hh+8;
+      ltrT(ctx, fmtP(v,0), xc, Math.max(top+16, Math.min(by1+4, vy)), 'center');
+    }
+    ctx.fillStyle=cols[k]; ctx.font='800 12.5px Heebo, system-ui, sans-serif';
+    ltrT(ctx, lbl[k], xc, v!==null && v<0 ? by0-2 : by1+12, 'center');
+  });
+}
+
+/* ============================================================
+   אנימציה
+   ============================================================ */
+const ANIMS=[];
+function animate(S, dur, draw, tmax){
+  tmax=tmax||1; if(S.anim) cancelAnimationFrame(S.anim);
+  const t0=performance.now(); S.t=0;
+  const step=now=>{ S.t=Math.min(tmax,(now-t0)/dur*tmax); try{ draw(); }catch(e){ console.error(e); }
+    if(S.t<tmax) S.anim=requestAnimationFrame(step); else S.anim=null; };
+  S.anim=requestAnimationFrame(step);
+  if(!ANIMS.includes(S)) ANIMS.push(S);
+}
+function stopAnims(){ for(const S of ANIMS){ if(S.anim){ cancelAnimationFrame(S.anim); S.anim=null; S.t=S.tmax||1; } } }
+
+function reads(el, items){
+  $(el).innerHTML = items.map(it=>'<div class="rd '+(it.c||'')+'"><div class="t">'+it.t+'</div><div class="n">'+it.v+'</div></div>').join('');
+}
+const U = s => '<span class="m">'+s+'</span>';
+const FR = (a,b) => '<span class="frac"><span class="nu">'+a+'</span><span class="de">'+b+'</span></span>';
+const AL = g => g==='Ar'?FR('3','2'):FR('5','2');
+
+/* ============================================================
+   ב — איזוכורי
+   ============================================================ */
+const SB={gas:'N2', mode:'rev', n:1, V:20, T1:300, T2:400, t:1, anim:null};
+function calcB(){ const a=ALPHA[SB.gas], n=SB.n, dT=SB.T2-SB.T1;
+  return { a, p1:n*RL*SB.T1/SB.V, p2:n*RL*SB.T2/SB.V, W:0, dU:a*n*R*dT, dH:(a+1)*n*R*dT, Q:a*n*R*dT }; }
+function drawB(){
+  const C=calcB(); const t=SB.t, irr=SB.mode==='irr';
+  $('b-nv').innerHTML=U(fmt(SB.n,2)+' mol'); $('b-Vv').innerHTML=U(fmt(SB.V,1)+' L'); $('b-T1v').innerHTML=U(SB.T1+' K'); $('b-T2v').innerHTML=U(SB.T2+' K');
+  $('b-lg1').style.background=css('--sky');
+  const g=setupCanvas($('cv-b-pv'));
+  if(g){ const {ctx,w,h}=g; const ymax=Math.max(C.p1,C.p2)*1.35, xmax=Math.max(10, SB.V*1.7);
+    const P=pvPlot(ctx,w,h,xmax,ymax);
+    isotherm(ctx,P,SB.n,SB.T1,css('--muted'),xmax*0.86); isotherm(ctx,P,SB.n,SB.T2,css('--muted'),xmax*0.86);
+    const X=P.X(SB.V);
+    if(!irr){ const pc=C.p1+(C.p2-C.p1)*t; clip(ctx,P); polyline(ctx,P,[[SB.V,C.p1],[SB.V,pc]],css('--sky'),4); ctx.restore();
+      if(t>=1) arrowHead(ctx,X,P.Y(C.p1),X,P.Y(C.p2),css('--sky')); dot(ctx,X,P.Y(pc),6,css('--sky')); }
+    else if(t>=1){ polyline(ctx,P,[[SB.V,C.p1],[SB.V,C.p2]],css('--sky'),2,[5,6]);
+      ctx.fillStyle=css('--muted'); ctx.font='700 11.5px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+      const lx=Math.min(P.x1-60, X+64); heT(ctx,'רק התחלה וסוף',lx,(P.Y(C.p1)+P.Y(C.p2))/2,'center'); }
+    dot(ctx,X,P.Y(C.p1),6.5,css('--primary')); if(t>=1) dot(ctx,X,P.Y(C.p2),6.5,css('--primary'));
+    ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+    ltrT(ctx,'1',X-12,P.Y(C.p1)); if(t>=1) ltrT(ctx,'2',X-12,P.Y(C.p2));
+  }
+  const s=setupCanvas($('cv-b-s'));
+  if(s){ const {ctx,w,h}=s; const Tg = irr ? (t>=1?SB.T2:(t===0?SB.T1:null)) : SB.T1+(SB.T2-SB.T1)*t;
+    const f = irr ? (t>=1?1:0) : t;
+    const pg = Tg===null?null:SB.n*RL*Tg/SB.V;
+    const bars={W:0, Q:C.Q*f, dU:C.dU*f, dH:C.dH*f};
+    drawScene(ctx,w,h,{kind:'rigid', Tgas:Tg, pgas:pg, bathT: irr?(t>0?SB.T2:SB.T1):Tg, gauge: pg===null?0.5:pg/(Math.max(C.p1,C.p2)*1.2),
+      bars, barMax:Math.max(Math.abs(C.dH),Math.abs(C.Q),1)});
+  }
+  reads('b-reads',[
+    {t:U('p₁ [bar]'), v:fmt(C.p1,3)}, {t:U('p₂ [bar]'), v:fmt(C.p2,3)},
+    {t:U('W [J]'), v:fmtP(C.W,1)}, {t:U('Q [J]'), v:fmtP(C.Q,1), c:'warn'},
+    {t:U('ΔU [J]'), v:fmtP(C.dU,1), c:'green'}, {t:U('ΔH [J]'), v:fmtP(C.dH,1), c:'gold'},
+    {t:'ההפרש '+U('ΔH − Q')+' '+U('[J]'), v:fmtP(C.dH-C.Q,1)+'  =  nRΔT', c:'wide acc'} ]);
+  const cool=SB.T2<SB.T1;
+  $('b-note').innerHTML = (irr
+    ? '<b>בבת אחת:</b> הכלי נכנס לאמבט של '+U(SB.T2+' K')+'. באמצע הדרך לגז אין טמפרטורה אחת ואין לחץ אחד, ולכן אין לו נקודה במישור, רק התחלה וסוף. ובכל זאת שום מספר בטבלה לא השתנה: '+U('W = 0')+' כי שום דבר לא זז, ו-'+U('ΔU')+' תלוי רק בקצוות.'
+    : '<b>הפיך:</b> אני מעלה את טמפרטורת האמבט לאט לאט, והגז עוקב אחריו. כל רגע הוא נקודה על הקו האנכי.')
+    + (cool?' <b>שימו לב:</b> '+U('T₂ &lt; T₁')+', זאת אומרת קירור. כל הסימנים התהפכו: חום יצא, '+U('Q &lt; 0')+'.':'')
+    + ' החליפו גז, ותראו מה זז ומה לא.';
+}
+function runB(){ animate(SB, 2200, drawB); }
+
+/* ============================================================
+   ג — איזוברי
+   ============================================================ */
+const SC={gas:'Ar', mode:'rev', n:1, p:1, T1:300, T2:400, t:1, anim:null};
+function calcC(){ const a=ALPHA[SC.gas], n=SC.n, dT=SC.T2-SC.T1; const V1=n*RL*SC.T1/SC.p, V2=n*RL*SC.T2/SC.p;
+  const W=-SC.p*(V2-V1)*100; return { a, V1, V2, W, dU:a*n*R*dT, dH:(a+1)*n*R*dT, Q:a*n*R*dT - W }; }
+function drawC(){
+  const C=calcC(); const t=SC.t, irr=SC.mode==='irr';
+  $('c-nv').innerHTML=U(fmt(SC.n,2)+' mol'); $('c-pv').innerHTML=U(fmt(SC.p,2)+' bar'); $('c-T1v').innerHTML=U(SC.T1+' K'); $('c-T2v').innerHTML=U(SC.T2+' K');
+  $('c-lg1').style.background=css('--gold');
+  const g=setupCanvas($('cv-c-pv'));
+  const Vt=C.V1+(C.V2-C.V1)*t;
+  if(g){ const {ctx,w,h}=g; const xmax=Math.max(C.V1,C.V2)*1.35, ymax=SC.p*1.9;
+    const P=pvPlot(ctx,w,h,xmax,ymax);
+    isotherm(ctx,P,SC.n,SC.T1,css('--muted'),xmax*0.25); isotherm(ctx,P,SC.n,SC.T2,css('--muted'),xmax*0.25);
+    shadeUnder(ctx,P,[[C.V1,SC.p],[Vt,SC.p]],css('--primary'),0.18);
+    if(!irr){ polyline(ctx,P,[[C.V1,SC.p],[Vt,SC.p]],css('--gold'),4); if(t>=1) arrowHead(ctx,P.X(C.V1),P.Y(SC.p),P.X(C.V2),P.Y(SC.p),css('--gold')); dot(ctx,P.X(Vt),P.Y(SC.p),6,css('--gold')); }
+    else { polyline(ctx,P,[[C.V1,SC.p],[Vt,SC.p]],css('--primary'),2,[6,5]);
+      ctx.fillStyle=css('--primary'); ctx.font='800 12px Heebo, system-ui, sans-serif'; ctx.textBaseline='bottom'; subT(ctx,'p','ex',P.X((C.V1+Vt)/2),P.Y(SC.p)-8); }
+    dot(ctx,P.X(C.V1),P.Y(SC.p),6.5,css('--primary')); if(t>=1) dot(ctx,P.X(C.V2),P.Y(SC.p),6.5,css('--primary'));
+    ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+    ltrT(ctx,'1',P.X(C.V1),P.Y(SC.p)+16); if(t>=1) ltrT(ctx,'2',P.X(C.V2),P.Y(SC.p)+16);
+    ctx.fillStyle=css('--primary'); ctx.font='800 12.5px Heebo, system-ui, sans-serif';
+    const yl=P.Y(SC.p*0.45); heT(ctx,'השטח',P.X((C.V1+C.V2)/2),yl-8,'center'); ltrT(ctx,'|W| = '+fmt(Math.abs(C.W)*t,0)+' J',P.X((C.V1+C.V2)/2),yl+8,'center');
+  }
+  const s=setupCanvas($('cv-c-s'));
+  if(s){ const {ctx,w,h}=s;
+    const Tg = irr ? (t>=1?SC.T2:(t===0?SC.T1:null)) : SC.T1+(SC.T2-SC.T1)*t;
+    const Vmax=Math.max(C.V1,C.V2)*1.25;
+    const bars = irr ? (t>=1?{W:C.W,Q:C.Q,dU:C.dU,dH:C.dH}:{W:C.W*t,Q:null,dU:null,dH:null}) : {W:C.W*t,Q:C.Q*t,dU:C.dU*t,dH:C.dH*t};
+    drawScene(ctx,w,h,{kind:'piston', frac:Vt/Vmax*0.86, Tgas:Tg, pgas:SC.p, bathT: irr?(t>0?SC.T2:SC.T1):Tg, block:true,
+      bars, barMax:Math.max(Math.abs(C.dH),Math.abs(C.W),1)});
+  }
+  reads('c-reads',[
+    {t:U('V₁ [L]'), v:fmt(C.V1,2)}, {t:U('V₂ [L]'), v:fmt(C.V2,2)},
+    {t:U('W [J]'), v:fmtP(C.W,1)}, {t:U('Q [J]'), v:fmtP(C.Q,1), c:'warn'},
+    {t:U('ΔU [J]'), v:fmtP(C.dU,1), c:'green'}, {t:U('ΔH [J]'), v:fmtP(C.dH,1), c:'gold'},
+    {t:U('C<sub>p</sub> − C<sub>V</sub> [J·K⁻¹]'), v:fmt((C.Q-C.dU)/(SC.T2-SC.T1||1),3), c:'acc'}, {t:U('nR [J·K⁻¹]'), v:fmt(SC.n*R,3), c:'acc'} ]);
+  const cool=SC.T2<SC.T1;
+  $('c-note').innerHTML = (irr
+    ? '<b>בבת אחת:</b> הגליל נכנס לאמבט של '+U(SC.T2+' K')+'. הבוכנה זזה מול אותו לחץ חיצוני, ולכן השטח הצבוע, '+U('|W|')+', זהה. באמצע הדרך לגז אין מצב מוגדר, אבל לבוכנה יש מקום, וזה מה שהעבודה צריכה.'
+    : '<b>הפיך:</b> האמבט מתחמם לאט, והגז עוקב: כל רגע נקודה על הקו האופקי.')
+    + (cool?' <b>קירור:</b> הגז מתכווץ, הסביבה עושה עליו עבודה, '+U('W &gt; 0')+', וחום יוצא, '+U('Q &lt; 0')+'.':'')
+    + ' שתי הקריאות התחתונות תמיד שוות: זה '+U('C<sub>p</sub> − C<sub>V</sub> = nR')+', מכל גז.';
+}
+function runC(){ animate(SC, 2200, drawC); }
+
+/* ============================================================
+   ד — איזותרמי
+   ============================================================ */
+const SD={gas:'Ar', k:1, n:1, T:300, V1:10, V2:20, t:1, anim:null};
+function calcD(){ const nRT=SD.n*RL*SD.T; const p1=nRT/SD.V1, p2=nRT/SD.V2;
+  const Wrev=-SD.n*R*SD.T*Math.log(SD.V2/SD.V1);
+  const steps=[]; let W=0;
+  if(SD.k>0){ let Vp=SD.V1; for(let j=1;j<=SD.k;j++){ const pj=p1+(p2-p1)*j/SD.k; const Vj=nRT/pj; const Wj=-pj*(Vj-Vp)*100; steps.push({p:pj,Va:Vp,Vb:Vj,W:Wj}); W+=Wj; Vp=Vj; } }
+  else W=Wrev;
+  return { p1,p2,Wrev,W,Q:-W,steps,nRT }; }
+function drawD(){
+  const C=calcD(); const t=SD.t; const k=SD.k;
+  $('d-nv').innerHTML=U(fmt(SD.n,2)+' mol'); $('d-Tv').innerHTML=U(SD.T+' K'); $('d-V1v').innerHTML=U(fmt(SD.V1,1)+' L'); $('d-V2v').innerHTML=U(fmt(SD.V2,1)+' L');
+  /* התקדמות: t ב-[0,1]. בצעדים — כל צעד חלק שווה */
+  let Wt=0, Vcur=SD.V1, pex=C.p1, sand=0, slabsLeft=k, defined=true;
+  const g=setupCanvas($('cv-d-pv'));
+  const xmax=Math.max(SD.V1,SD.V2)*1.3, ymax=Math.max(C.p1,C.p2)*1.3;
+  if(k===0){ Vcur=SD.V1*Math.pow(SD.V2/SD.V1,t); Wt=-SD.n*R*SD.T*Math.log(Vcur/SD.V1); pex=C.nRT/Vcur; }
+  else { const u=t*k; const jdone=Math.floor(u+1e-9); const fr=u-jdone; Wt=0; Vcur=SD.V1; pex=C.p1;
+    for(let j=0;j<k;j++){ const S=C.steps[j]; if(j<jdone){ Wt+=S.W; Vcur=S.Vb; pex=S.p; } else if(j===jdone){ if(fr>0){ pex=S.p; Vcur=S.Va+(S.Vb-S.Va)*fr; Wt+=-S.p*(Vcur-S.Va)*100; defined=false; } break; } }
+    slabsLeft = SD.V2>SD.V1 ? k-Math.min(k,Math.ceil(u-1e-9)) : Math.min(k,Math.ceil(u-1e-9)); }
+  if(g){ const {ctx,w,h}=g; const P=pvPlot(ctx,w,h,xmax,ymax);
+    /* האיזותרמה המלאה, מעומעמת, והקטע בין V1 ל-V2 מודגש */
+    clip(ctx,P);
+    const iso=[]; const va=Math.min(SD.V1,SD.V2), vb=Math.max(SD.V1,SD.V2); for(let i=0;i<=120;i++){ const V=va+(vb-va)*i/120; iso.push([V,C.nRT/V]); }
+    const full=[]; for(let i=0;i<=200;i++){ const V=xmax*(0.04+0.96*i/200); full.push([V,C.nRT/V]); }
+    polyline(ctx,P,full,css('--accent'),1.2,[4,5]);
+    if(k===0){ const pts=[]; for(let i=0;i<=120;i++){ const V=SD.V1*Math.pow(Vcur/SD.V1,i/120); pts.push([V,C.nRT/V]); } shadeUnder(ctx,P,pts,css('--accent'),0.22); polyline(ctx,P,pts,css('--accent'),4); }
+    else { polyline(ctx,P,iso,css('--accent'),2.5);
+      /* מדרגות p_ex עד הנקודה הנוכחית */
+      const st=[]; let lastV=SD.V1;
+      for(const S of C.steps){ if((SD.V2>SD.V1 && S.Va>=Vcur-1e-9) || (SD.V2<SD.V1 && S.Va<=Vcur+1e-9)) break; const Vend=(SD.V2>SD.V1)?Math.min(S.Vb,Vcur):Math.max(S.Vb,Vcur); st.push([S.Va,S.p],[Vend,S.p]); lastV=Vend; }
+      void lastV; if(st.length){ shadeUnder(ctx,P,st,css('--primary'),0.2); polyline(ctx,P,st,css('--primary'),3); }
+      /* קווי ירידה/עלייה אנכיים של p_ex, מקווקווים */
+      ctx.save(); ctx.strokeStyle=css('--primary'); ctx.lineWidth=1.4; ctx.setLineDash([3,4]); let pPrev=C.p1;
+      for(const S of C.steps){ if((SD.V2>SD.V1 && S.Va>=Vcur-1e-9) || (SD.V2<SD.V1 && S.Va<=Vcur+1e-9)) break; ctx.beginPath(); ctx.moveTo(P.X(S.Va),P.Y(pPrev)); ctx.lineTo(P.X(S.Va),P.Y(S.p)); ctx.stroke(); pPrev=S.p; }
+      ctx.restore(); }
+    ctx.restore();
+    dot(ctx,P.X(SD.V1),P.Y(C.p1),6.5,css('--primary'));
+    if(t>=1) dot(ctx,P.X(SD.V2),P.Y(C.p2),6.5,css('--primary'));
+    else if(k===0) dot(ctx,P.X(Vcur),P.Y(C.nRT/Vcur),5.5,css('--accent'));
+    ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+    ltrT(ctx,'1',P.X(SD.V1)+10,P.Y(C.p1)-13); if(t>=1) ltrT(ctx,'2',P.X(SD.V2)+10,P.Y(C.p2)-13);
+    ctx.font='800 12.5px Heebo, system-ui, sans-serif';
+    const lx=P.X((SD.V1+SD.V2)/2), ly=P.Y(Math.min(C.p1,C.p2)*0.42);
+    heT(ctx,'השטח',lx,ly-8,'center'); ltrT(ctx,'|W| = '+fmt(Math.abs(Wt),0)+' J',lx,ly+8,'center');
+  }
+  const s=setupCanvas($('cv-d-s'));
+  if(s){ const {ctx,w,h}=s; const Vmax=Math.max(SD.V1,SD.V2)*1.25;
+    const pmin=Math.min(C.p1,C.p2), pmax=Math.max(C.p1,C.p2);
+    const opt={kind:'piston', frac:Vcur/Vmax*0.86, Tgas: defined?SD.T:null, pgas:C.nRT/Vcur, bathT:SD.T,
+      bars:{W:Wt,Q:-Wt,dU:0,dH:0}, barMax:Math.max(Math.abs(C.Wrev),Math.abs(C.W),Math.abs(C.steps.length?C.steps.reduce((s,x)=>s+Math.abs(x.W),0):0),1)};
+    if(k===0) opt.sand=(pex-pmin)/(pmax-pmin||1); else opt.slabs=slabsLeft;
+    drawScene(ctx,w,h,opt);
+  }
+  const dir = SD.V2>SD.V1 ? 'exp' : SD.V2<SD.V1 ? 'cmp' : 'none';
+  reads('d-reads',[
+    {t:U('p₁ [bar]'), v:fmt(C.p1,3)}, {t:U('p₂ [bar]'), v:fmt(C.p2,3)},
+    {t:U('W [J]'), v:fmtP(C.W,1)}, {t:U('Q [J]'), v:fmtP(C.Q,1), c:'warn'},
+    {t:U('ΔU [J]'), v:'0', c:'green'}, {t:U('ΔH [J]'), v:'0', c:'gold'},
+    {t:U('W')+' בדרך ההפיכה, להשוואה '+U('[J]'), v:fmtP(C.Wrev,1), c:'wide acc'} ]);
+  const kname = k===0?'בדרך ההפיכה':k===1?'בצעד אחד':'ב-'+k+' צעדים';
+  let note='';
+  if(dir==='none') note='[[V₂ = V₁]]: אין תהליך. הזיזו את אחד הנפחים.';
+  else if(dir==='exp') note='<b>התפשטות '+kname+'.</b> '+(k===0?'זה המקסימום שאפשר להוציא מהגז בין שני המצבים האלה.':'הגז הוציא '+U(fmt(Math.abs(C.W),0)+' J')+', מתוך '+U(fmt(Math.abs(C.Wrev),0)+' J')+' שאפשר היה להוציא בדרך ההפיכה. הוסיפו צעדים ותראו את הפער נסגר.');
+  else note='<b>דחיסה '+kname+'.</b> '+(k===0?'זה המינימום שצריך לשלם כדי לדחוס בין שני המצבים האלה.':'שילמתם '+U(fmt(C.W,0)+' J')+', כשבדרך ההפיכה מספיק '+U(fmt(C.Wrev,0)+' J')+'. בדחיסה, כל צעד מיותר עולה כסף.');
+  note+=' ובכל מקרה '+U('Q = −W')+': האמבט משלם, או מקבל, את כל העבודה. הכפתור של הגז לא משנה כאן אף מספר.';
+  $('d-note').innerHTML=note.replace('[[V₂ = V₁]]',U('V₂ = V₁'));
+}
+function runD(){ animate(SD, SD.k===0?2400:900*Math.max(1,SD.k), drawD); }
+
+/* ============================================================
+   ה — האטלס
+   ============================================================ */
+const SE={gas:'Ar', mode:'rev', n:1, p1:1, T1:300, T2:400, show:{V:true,P:true,T:true}};
+function calcE(){ const a=ALPHA[SE.gas], n=SE.n, dT=SE.T2-SE.T1;
+  const V1=n*RL*SE.T1/SE.p1; const Vb=V1*SE.T2/SE.T1; const pV=SE.p1*SE.T2/SE.T1; const pT=SE.p1*SE.T1/SE.T2;
+  const isoV={W:0, dU:a*n*R*dT, dH:(a+1)*n*R*dT}; isoV.Q=isoV.dU;
+  const isoP={W:-n*R*dT, dU:a*n*R*dT, dH:(a+1)*n*R*dT}; isoP.Q=isoP.dU-isoP.W;
+  const WTrev=-n*R*SE.T1*Math.log(Vb/V1), WTirr=-pT*(Vb-V1)*100;
+  const isoT={W: SE.mode==='irr'?WTirr:WTrev, dU:0, dH:0}; isoT.Q=-isoT.W;
+  return {a,V1,Vb,pV,pT,isoV,isoP,isoT}; }
+function drawE(){
+  const C=calcE();
+  $('e-nv').innerHTML=U(fmt(SE.n,2)+' mol'); $('e-p1v').innerHTML=U(fmt(SE.p1,2)+' bar'); $('e-T1v').innerHTML=U(SE.T1+' K'); $('e-T2v').innerHTML=U(SE.T2+' K');
+  $('e-expr').textContent='n = '+fmt(SE.n,2)+' mol · p₁ = '+fmt(SE.p1,2)+' bar · T₁ = '+SE.T1+' K · V₁ = '+fmt(C.V1,2)+' L';
+  const g=setupCanvas($('cv-e-pv'));
+  if(g){ const {ctx,w,h}=g; const xmax=Math.max(C.V1,C.Vb)*1.35, ymax=Math.max(SE.p1,C.pV,C.pT)*1.3;
+    const P=pvPlot(ctx,w,h,xmax,ymax);
+    isotherm(ctx,P,SE.n,SE.T1,css('--muted'),xmax*0.92); isotherm(ctx,P,SE.n,SE.T2,css('--muted'),xmax*0.92);
+    clip(ctx,P);
+    if(SE.show.V){ polyline(ctx,P,[[C.V1,SE.p1],[C.V1,C.pV]],css('--sky'),4); }
+    if(SE.show.P){ polyline(ctx,P,[[C.V1,SE.p1],[C.Vb,SE.p1]],css('--gold'),4); }
+    if(SE.show.T){ if(SE.mode==='rev'){ const pts=[]; for(let i=0;i<=100;i++){ const V=C.V1+(C.Vb-C.V1)*i/100; pts.push([V,SE.n*RL*SE.T1/V]); } polyline(ctx,P,pts,css('--accent'),4); }
+      else { polyline(ctx,P,[[C.V1,SE.p1],[C.V1,C.pT],[C.Vb,C.pT]],css('--accent'),3,[7,5]); } }
+    ctx.restore();
+    dot(ctx,P.X(C.V1),P.Y(SE.p1),7,css('--primary'));
+    if(SE.show.V) dot(ctx,P.X(C.V1),P.Y(C.pV),6,css('--sky'));
+    if(SE.show.P) dot(ctx,P.X(C.Vb),P.Y(SE.p1),6,css('--gold'));
+    if(SE.show.T) dot(ctx,P.X(C.Vb),P.Y(C.pT),6,css('--accent'));
+    ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+    ltrT(ctx,'1',P.X(C.V1)-12,P.Y(SE.p1)+12);
+  }
+  const row=(nm,col,o,on)=>'<tr'+(on?'':' style="opacity:.35"')+'><td class="lb"><span class="swatch" style="background:'+col+'"></span>'+nm+'</td><td>'+mJ(o.Q)+'</td><td>'+mJ(o.W)+'</td><td>'+mJ(o.dU)+'</td><td>'+mJ(o.dH)+'</td></tr>';
+  $('e-table').innerHTML='<tr><th>התהליך</th><th>'+U('Q [J]')+'</th><th>'+U('W [J]')+'</th><th>'+U('ΔU [J]')+'</th><th>'+U('ΔH [J]')+'</th></tr>'
+    + row('איזוכורי, עד '+U(SE.T2+' K'),css('--sky'),C.isoV,SE.show.V)
+    + row('איזוברי, עד '+U(SE.T2+' K'),css('--gold'),C.isoP,SE.show.P)
+    + row('איזותרמי, '+(SE.mode==='irr'?'בצעד אחד':'הפיך')+', עד '+U(fmt(C.Vb,2)+' L'),css('--accent'),C.isoT,SE.show.T);
+  $('e-note').innerHTML='גז: <b>'+GASNAME[SE.gas]+'</b>, '+U('α = '+AL(SE.gas))+'. האיזוכורי והאיזוברי נוחתים על האיזותרמה של '+U(SE.T2+' K')+', ולכן העמודות של '+U('ΔU')+' ושל '+U('ΔH')+' שלהם זהות. ההבדל ביניהם כולו ב-'+U('W')+' וב-'+U('Q')+'.'
+    + (SE.T2===SE.T1?' כרגע '+U('T₂ = T₁')+', ולכן כל התהליכים מתנוונים לנקודה.':'');
+}
+
+
+/* ============================================================
+   ו — מסלול ישר, וגז ואן דר ואלס
+   ============================================================ */
+const VDW={CO2:{a:3.640,b:0.04267,nm:'CO₂'}, N2:{a:1.370,b:0.0387,nm:'N₂'}, Ar:{a:1.355,b:0.0320,nm:'Ar'}};
+const SH={mode:'line', gas:'Ar', pA:3, VA:10, pB:1, VB:30, vgas:'CO2', T:300, V1:1, V2:10};
+function calcLine(){ const a=ALPHA[SH.gas], n=1, pA=SH.pA, VA=SH.VA, pB=SH.pB, VB=SH.VB;
+  const TA=pA*VA/(n*RL), TB=pB*VB/(n*RL); const W=-(pA+pB)/2*(VB-VA)*100; const dU=a*(pB*VB-pA*VA)*100; const Q=dU-W;
+  let s=null, c=null, Vq=null, Vs=null, Ts=null, Qin=0, Qout=0;
+  if(Math.abs(VB-VA)>1e-9){ s=(pB-pA)/(VB-VA); c=pA-s*VA;
+    const F=V=>((a+1)*c*V+(2*a+1)*s*V*V/2)*100;
+    const lo=Math.min(VA,VB), hi=Math.max(VA,VB);
+    if(Math.abs(s)>1e-12){ const r=-(a+1)*c/((2*a+1)*s); if(r>lo+1e-9 && r<hi-1e-9) Vq=r; const vs=-c/(2*s); if(vs>lo+1e-9 && vs<hi-1e-9){ Vs=vs; Ts=(c+s*vs)*vs/(n*RL); } }
+    const pts=[VA]; if(Vq!==null) pts.push(Vq); pts.push(VB);
+    for(let i=0;i<pts.length-1;i++){ const q=F(pts[i+1])-F(pts[i]); if(q>=0) Qin+=q; else Qout+=q; }
+  } else { if(Q>=0) Qin=Q; else Qout=Q; }
+  return {a,TA,TB,W,dU,Q,s,c,Vq,Vs,Ts,Qin,Qout}; }
+function calcVdw(){ const g=VDW[SH.vgas], n=1, T=SH.T, V1=SH.V1, V2=SH.V2; const nRT=n*R*T;
+  const lnB=Math.log((V2-n*g.b)/(V1-n*g.b)); const W=-(nRT*lnB + g.a*n*n*(1/V2-1/V1)*100); const dU=g.a*n*n*(1/V1-1/V2)*100;
+  const Wid=-nRT*Math.log(V2/V1); const pv=V=>n*RL*T/(V-n*g.b)-g.a*n*n/(V*V);
+  return {g,W,dU,Q:dU-W,Wid,Qid:-Wid,p1:pv(V1),p2:pv(V2),p1id:n*RL*T/V1,p2id:n*RL*T/V2,pv,Tc:8*g.a/(27*RL*g.b)}; }
+function drawH(){
+  const line=SH.mode==='line';
+  $('h-line').style.display=line?'':'none'; $('h-vdw').style.display=line?'none':'';
+  const g=setupCanvas($('cv-h-pv'));
+  if(line){
+    $('h-pAv').innerHTML=U(fmt(SH.pA,2)+' bar'); $('h-VAv').innerHTML=U(fmt(SH.VA,1)+' L'); $('h-pBv').innerHTML=U(fmt(SH.pB,2)+' bar'); $('h-VBv').innerHTML=U(fmt(SH.VB,1)+' L');
+    const C=calcLine();
+    $('h-lab').innerHTML='מסלול ישר · מול '+GASNAME[SH.gas];
+    $('h-expr').innerHTML=C.s===null?'V = '+fmt(SH.VA,1)+' L':'p(V) = '+fmt(C.c,3)+' '+(C.s<0?'−':'+')+' '+fmt(Math.abs(C.s),4)+'·V';
+    $('h-legend').innerHTML='<span><i style="background:var(--warn)"></i>חום נכנס</span><span><i style="background:var(--sky)"></i>חום יוצא</span><span><i style="background:var(--gold)"></i>הטמפרטורה הקיצונית</span><span><i style="background:var(--muted)"></i>איזותרמות</span>';
+    if(g){ const {ctx,w,h}=g; const xmax=Math.max(SH.VA,SH.VB)*1.25, ymax=Math.max(SH.pA,SH.pB)*1.3;
+      const P=pvPlot(ctx,w,h,xmax,ymax);
+      isotherm(ctx,P,1,C.TA,css('--muted'),xmax*0.9); if(Math.abs(C.TB-C.TA)>3) isotherm(ctx,P,1,C.TB,css('--muted'),xmax*0.8);
+      if(C.Ts!==null && C.Ts>Math.max(C.TA,C.TB)+3) isotherm(ctx,P,1,C.Ts,css('--gold'),xmax*0.9);
+      shadeUnder(ctx,P,[[SH.VA,SH.pA],[SH.VB,SH.pB]],css('--primary'),0.13);
+      /* צביעת הקו לפי כיוון החום */
+      const N=160; const a=C.a;
+      for(let i=0;i<N;i++){ const l0=i/N, l1=(i+1)/N; const Vm=SH.VA+(SH.VB-SH.VA)*(l0+l1)/2;
+        let sign; if(C.s===null){ sign=Math.sign(SH.pB-SH.pA); } else { sign=Math.sign(((a+1)*C.c+(2*a+1)*C.s*Vm)*(SH.VB-SH.VA)); }
+        polyline(ctx,P,[[SH.VA+(SH.VB-SH.VA)*l0, SH.pA+(SH.pB-SH.pA)*l0],[SH.VA+(SH.VB-SH.VA)*l1, SH.pA+(SH.pB-SH.pA)*l1]], sign>=0?css('--warn'):css('--sky'), 4.5); }
+      arrowHead(ctx,P.X(SH.VA+(SH.VB-SH.VA)*0.45),P.Y(SH.pA+(SH.pB-SH.pA)*0.45),P.X(SH.VA+(SH.VB-SH.VA)*0.55),P.Y(SH.pA+(SH.pB-SH.pA)*0.55),css('--primary'));
+      if(C.Vs!==null){ const ps=C.c+C.s*C.Vs; dot(ctx,P.X(C.Vs),P.Y(ps),6.5,css('--gold')); }
+      if(C.Vq!==null){ const pq=C.c+C.s*C.Vq; ctx.save(); ctx.strokeStyle=css('--ink'); ctx.lineWidth=2.2; ctx.beginPath(); ctx.arc(P.X(C.Vq),P.Y(pq),8,0,2*Math.PI); ctx.stroke(); ctx.restore(); }
+      dot(ctx,P.X(SH.VA),P.Y(SH.pA),6.5,css('--primary')); dot(ctx,P.X(SH.VB),P.Y(SH.pB),6.5,css('--primary'));
+      ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+      ltrT(ctx,'A',P.X(SH.VA)+12,P.Y(SH.pA)-12); ltrT(ctx,'B',P.X(SH.VB)+12,P.Y(SH.pB)-12);
+    }
+    reads('h-reads',[
+      {t:U('T<sub>A</sub> [K]'), v:fmt(C.TA,1)}, {t:U('T<sub>B</sub> [K]'), v:fmt(C.TB,1)},
+      {t:U('W [J]'), v:fmtP(C.W,1)}, {t:U('ΔU [J]'), v:fmtP(C.dU,1), c:'green'},
+      {t:U('Q [J]'), v:fmtP(C.Q,1), c:'warn'}, {t:'הטמפרטורה הקיצונית '+U('[K]'), v:C.Ts===null?'—':fmt(C.Ts,1)+' @ '+fmt(C.Vs,2)+' L', c:'gold'},
+      {t:U('Q')+' שנכנס '+U('[J]'), v:fmtP(C.Qin,1), c:'warn'}, {t:U('Q')+' שיצא '+U('[J]'), v:fmtP(C.Qout,1), c:'acc'},
+      {t:'החום מחליף כיוון ב- '+U('[L]'), v:C.Vq===null?'אין החלפה בדרך':fmt(C.Vq,2), c:'wide'} ]);
+    let note='הצבע על הקו אומר לאן זורם החום בכל צעד קטן. הנקודה הזהובה: הטמפרטורה הקיצונית. הטבעת: המקום שבו החום מחליף כיוון.';
+    if(C.Vq!==null && C.Vs!==null) note+=' שתי הנקודות לא באותו מקום: בין '+U(fmt(Math.min(C.Vs,C.Vq),1)+' L')+' ל-'+U(fmt(Math.max(C.Vs,C.Vq),1)+' L')+' הטמפרטורה '+(C.s<0?'יורדת':'עולה')+' והחום עדיין '+(C.s<0?'נכנס':'יוצא')+'.';
+    $('h-note').innerHTML=note;
+  } else {
+    $('h-Tv').innerHTML=U(SH.T+' K'); $('h-V1v').innerHTML=U(fmt(SH.V1,2)+' L'); $('h-V2v').innerHTML=U(fmt(SH.V2,1)+' L');
+    const C=calcVdw();
+    $('h-lab').innerHTML='ואן דר ואלס · מול אחד';
+    $('h-expr').innerHTML=C.g.nm+' · a = '+fmt(C.g.a,3)+' L²·bar·mol⁻² · b = '+String(C.g.b)+' L·mol⁻¹';
+    $('h-legend').innerHTML='<span><i style="background:var(--warn)"></i>האיזותרמה של ואן דר ואלס</span><span><i style="background:var(--accent)"></i>אותה טמפרטורה, גז אידיאלי</span>';
+    if(g){ const {ctx,w,h}=g; const xmax=Math.max(SH.V1,SH.V2)*1.25; const Vmin=Math.max(1.15*C.g.b, Math.min(SH.V1,SH.V2)*0.6);
+      let pmax=0, pmin=0; for(let i=0;i<=200;i++){ const V=Vmin+(xmax-Vmin)*i/200; const p=C.pv(V), pi=RL*SH.T/V; pmax=Math.max(pmax,p,pi); pmin=Math.min(pmin,p); }
+      pmax=Math.min(pmax, Math.max(C.p1,C.p2,C.p1id,C.p2id)*1.5);
+      const P=plot(58, w-14, h-46, 18, [0,xmax], [pmin<0?pmin*1.1:0, pmax*1.1]); frame(ctx,P);
+      clip(ctx,P);
+      const id=[], vw=[]; for(let i=0;i<=240;i++){ const V=Vmin+(xmax-Vmin)*i/240; id.push([V,RL*SH.T/V]); vw.push([V,C.pv(V)]); }
+      const seg=[]; const lo=Math.min(SH.V1,SH.V2), hi=Math.max(SH.V1,SH.V2); for(let i=0;i<=160;i++){ const V=lo+(hi-lo)*i/160; seg.push([V,C.pv(V)]); }
+      ctx.save(); ctx.globalAlpha=0.2; ctx.fillStyle=css('--warn'); ctx.beginPath(); ctx.moveTo(P.X(seg[0][0]),P.Y(0)); for(const q of seg) ctx.lineTo(P.X(q[0]),P.Y(q[1])); ctx.lineTo(P.X(hi),P.Y(0)); ctx.closePath(); ctx.fill(); ctx.restore();
+      polyline(ctx,P,id,css('--accent'),2,[6,5]); polyline(ctx,P,vw,css('--warn'),3);
+      ctx.restore();
+      dot(ctx,P.X(SH.V1),P.Y(C.p1),6.5,css('--primary')); dot(ctx,P.X(SH.V2),P.Y(C.p2),6.5,css('--primary'));
+      ctx.fillStyle=css('--primary'); ctx.font='800 13px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+      ltrT(ctx,'1',P.X(SH.V1)+12,P.Y(C.p1)-12); ltrT(ctx,'2',P.X(SH.V2)+10,P.Y(C.p2)-14);
+    }
+    reads('h-reads',[
+      {t:U('p₁ [bar]')+' · ואן דר ואלס', v:fmt(C.p1,3)}, {t:U('p₁ [bar]')+' · אידיאלי', v:fmt(C.p1id,3)},
+      {t:U('W [J]')+' · ואן דר ואלס', v:fmtP(C.W,1)}, {t:U('W [J]')+' · אידיאלי', v:fmtP(C.Wid,1), c:'acc'},
+      {t:U('ΔU [J]')+' · ואן דר ואלס', v:fmtP(C.dU,1), c:'green'}, {t:U('ΔU [J]')+' · אידיאלי', v:'0', c:'green'},
+      {t:U('Q [J]')+' · ואן דר ואלס', v:fmtP(C.Q,1), c:'warn'}, {t:U('Q [J]')+' · אידיאלי', v:fmtP(C.Qid,1), c:'warn'} ]);
+    let note='השטח הצבוע הוא '+U('|W|')+' של ואן דר ואלס. '+(SH.V2>SH.V1?'בהתפשטות':'בדחיסה')+' האנרגיה הפנימית '+(C.dU>0?'עולה':'יורדת')+' ב-'+U(fmt(Math.abs(C.dU),1)+' J')+', כי '+(SH.V2>SH.V1?'מרחיקים':'מקרבים')+' מולקולות שנמשכות זו לזו.';
+    if(SH.T<C.Tc) note+=' <b>שימו לב:</b> '+U(SH.T+' K')+' מתחת לטמפרטורה הקריטית של המודל, '+U(fmt(C.Tc,0)+' K')+'. בנפחים קטנים הגז האמיתי היה מתעבה, והאיזותרמה של המודל מתפתלת. זה נושא לסמסטר ב׳.';
+    $('h-note').innerHTML=note;
+  }
+}
+
+/* ============================================================
+   ♥ — מטלת האהבה: זריעה לפי מספר התלמיד (זהה ל-hw04_key.py)
+   ============================================================ */
+function seed(N){ const alpha = (N%2===1)?1.5:2.5;
+  return { N, gas: alpha===1.5?'Ar':'N2', alpha,
+    n: +(0.50+0.05*(N%6)).toFixed(2), Th: 380+10*(N%8), r: +(2.00+0.25*(N%5)).toFixed(2), p1: +(2.00+0.20*(N%4)).toFixed(2) }; }
+function solveG(N, one){
+  const s=seed(N); const a=s.alpha, n=s.n, Th=s.Th, r=s.r, p1=s.p1;
+  const V1=n*RL*Th/p1, V2=r*V1, p2=p1/r, Tc=Th/r;
+  const W12 = one ? -p2*(V2-V1)*100 : -n*R*Th*Math.log(r);
+  const Q12 = -W12;
+  const W23 = n*R*(Th-Tc), dU23=a*n*R*(Tc-Th), dH23=(a+1)*n*R*(Tc-Th), Q23=dH23;
+  const W31 = 0, dU31=a*n*R*(Th-Tc), dH31=(a+1)*n*R*(Th-Tc), Q31=dU31;
+  return Object.assign({},s,{V1,V2,p2,Tc,W12,Q12,W23,Q23,dU23,dH23,W31,Q31,dU31,dH31,Wtot:W12+W23+W31,Qtot:Q12+Q23+Q31}); }
+const SG={N:null, leg:'rev', t:3, anim:null, tmax:3};
+function readNum(){ const v=+$('g-num').value; if(Number.isFinite(v) && v>=1 && v<=50 && Math.round(v)===v){ SG.N=v; try{ localStorage.setItem('thermo_student_no', String(v)); }catch(e){} } else SG.N=null; }
+function cyclePt(K,u){ /* u ב-[0,3) → נקודה על המעגל */
+  if(u<1){ if(SG.leg==='one'){ return [K.V1+(K.V2-K.V1)*u, null]; } const V=K.V1*Math.pow(K.r,u); return [V,K.n*RL*K.Th/V]; }
+  if(u<2){ const f=u-1; return [K.V2+(K.V1-K.V2)*f, K.p2]; }
+  const f=Math.min(1,u-2); return [K.V1, K.p2+(K.p1-K.p2)*f];
+}
+function drawG(){
+  const g=setupCanvas($('cv-g-pv'));
+  if(SG.N===null){
+    $('g-expr').textContent='?'; $('g-states').innerHTML=''; $('g-legs').innerHTML='';
+    if(g){ const {ctx,w,h}=g; const l1='הקלידו מספר תלמיד', l2='וקבלו מעגל משלכם'; let fs=18; ctx.textBaseline='middle';
+      do { ctx.font='800 '+fs+'px Heebo, system-ui, sans-serif'; fs--; } while(fs>10 && Math.max(ctx.measureText(l1).width,ctx.measureText(l2).width)>w-24);
+      ctx.fillStyle=css('--muted'); heT(ctx,l1,w/2,h/2-14,'center'); heT(ctx,l2,w/2,h/2+14,'center'); }
+    return; }
+  const one=SG.leg==='one'; const K=solveG(SG.N, one);
+  const NW = x => '<span style="white-space:nowrap">'+x+'</span>';
+  $('g-expr').innerHTML=[NW('N = '+K.N), NW((K.gas==='Ar'?'Ar':'N₂')+', α = '+AL(K.gas)), NW('n = '+fmt(K.n,2)+' mol'), NW('T<sub>h</sub> = '+K.Th+' K'), NW('V₂ : V₁ = '+fmt(K.r,2)), NW('p₁ = '+fmt(K.p1,2)+' bar')].join(' · ');
+  if(g){ const {ctx,w,h}=g; const P=pvPlot(ctx,w,h,K.V2*1.18,K.p1*1.25);
+    isotherm(ctx,P,K.n,K.Th,css('--muted'),K.V2*1.08); isotherm(ctx,P,K.n,K.Tc,css('--muted'),K.V2*1.08);
+    clip(ctx,P);
+    const iso=[]; for(let i=0;i<=120;i++){ const V=K.V1*Math.pow(K.r,i/120); iso.push([V,K.n*RL*K.Th/V]); }
+    if(!one){ /* השטח הכלוא */ ctx.save(); ctx.globalAlpha=0.22; ctx.fillStyle=css('--gold'); ctx.beginPath();
+      iso.forEach((q,i)=>{ const X=P.X(q[0]),Y=P.Y(q[1]); i?ctx.lineTo(X,Y):ctx.moveTo(X,Y); }); ctx.lineTo(P.X(K.V1),P.Y(K.p2)); ctx.closePath(); ctx.fill(); ctx.restore();
+      polyline(ctx,P,iso,css('--accent'),4); }
+    else { polyline(ctx,P,iso,css('--accent'),1.5,[4,5]); shadeUnder(ctx,P,[[K.V1,K.p2],[K.V2,K.p2]],css('--primary'),0.16);
+      polyline(ctx,P,[[K.V1,K.p1],[K.V1,K.p2],[K.V2,K.p2]],css('--primary'),3,[8,5]); }
+    polyline(ctx,P,[[K.V2,K.p2],[K.V1,K.p2]],css('--gold'),4);
+    polyline(ctx,P,[[K.V1,K.p2],[K.V1,K.p1]],css('--sky'),4);
+    ctx.restore();
+    /* חיצים באמצע כל שלב */
+    if(!one){ const a=iso[58], b=iso[62]; arrowHead(ctx,P.X(a[0]),P.Y(a[1]),P.X(b[0]),P.Y(b[1]),css('--accent')); }
+    const mx=(K.V1+K.V2)/2; arrowHead(ctx,P.X(mx+0.02*K.V2),P.Y(K.p2),P.X(mx-0.02*K.V2),P.Y(K.p2),css('--goldtx'));
+    const my=(K.p1+K.p2)/2; arrowHead(ctx,P.X(K.V1),P.Y(my-0.03*K.p1),P.X(K.V1),P.Y(my+0.03*K.p1),css('--sky'));
+    dot(ctx,P.X(K.V1),P.Y(K.p1),6.5,css('--primary')); dot(ctx,P.X(K.V2),P.Y(K.p2),6.5,css('--primary')); dot(ctx,P.X(K.V1),P.Y(K.p2),6.5,css('--primary'));
+    ctx.fillStyle=css('--primary'); ctx.font='800 14px Heebo, system-ui, sans-serif'; ctx.textBaseline='middle';
+    ltrT(ctx,'1',P.X(K.V1)+12,P.Y(K.p1)-12); ltrT(ctx,'2',P.X(K.V2)+4,P.Y(K.p2)-15); ltrT(ctx,'3',P.X(K.V1)-12,P.Y(K.p2)+14);
+    if(SG.t<3){ const q=cyclePt(K,SG.t); if(q[1]!==null) dot(ctx,P.X(q[0]),P.Y(q[1]),7,css('--warn')); else { ctx.fillStyle=css('--warn'); ctx.font='800 12px Heebo, system-ui, sans-serif'; ctx.textBaseline='bottom'; ltrT(ctx,'?',P.X(q[0]),P.Y(K.p2)-6,'center'); } }
+    if(one){ ctx.fillStyle=css('--primary'); ctx.font='800 12px Heebo, system-ui, sans-serif'; ctx.textBaseline='bottom'; subT(ctx,'p','ex',P.X((K.V1+K.V2)/2),P.Y(K.p2)-22); }
+  }
+  $('g-states').innerHTML='<tr><th>מצב</th><th>'+U('p [bar]')+'</th><th>'+U('V [L]')+'</th><th>'+U('T [K]')+'</th></tr>'
+    +'<tr><td class="lb">1</td><td>'+mN(K.p1,4)+'</td><td>'+mN(K.V1,3)+'</td><td>'+mN(K.Th,1)+'</td></tr>'
+    +'<tr><td class="lb">2</td><td>'+mN(K.p2,4)+'</td><td>'+mN(K.V2,3)+'</td><td>'+mN(K.Th,1)+'</td></tr>'
+    +'<tr><td class="lb">3</td><td>'+mN(K.p2,4)+'</td><td>'+mN(K.V1,3)+'</td><td>'+mN(K.Tc,1)+'</td></tr>';
+  $('g-legs').innerHTML='<tr><th>השלב · מה המדים מראים</th><th>'+U('W [J]')+'</th><th>'+U('Q [J]')+'</th></tr>'
+    +'<tr><td class="lb">'+U('1→2')+' '+(one?'בצעד אחד':'איזותרמי')+'</td><td>'+mJ(K.W12)+'</td><td>'+mJ(K.Q12)+'</td></tr>'
+    +'<tr><td class="lb">'+U('2→3')+' איזוברי</td><td>'+mJ(K.W23)+'</td><td>'+mJ(K.Q23)+'</td></tr>'
+    +'<tr><td class="lb">'+U('3→1')+' איזוכורי</td><td>'+mJ(K.W31)+'</td><td>'+mJ(K.Q31)+'</td></tr>'
+    +'<tr class="tot"><td class="lb">כל המעגל</td><td>'+mJ(K.Wtot)+'</td><td>'+mJ(K.Qtot)+'</td></tr>';
+  $('g-note').innerHTML='מספר תלמיד '+U(String(K.N))+': '+GASNAME[K.gas]+', '+U('n = '+fmt(K.n,2)+' mol')+'. '
+    +(one?'<b>מצב סעיף ה:</b> השלב '+U('1→2')+' נעשה בצעד אחד מול '+U('p₂')+'. הסתכלו על השורה התחתונה, וחשבו למה זה יוצא כך.'
+         :'את '+U('ΔU')+' ואת '+U('ΔH')+' של כל שלב אתם מחשבים בעצמכם. בדיקה: על כל המעגל שניהם חייבים לצאת אפס.')
+    +' לחצו ״ייצוא הנתונים שלי״ והדביקו את הטקסט בתיבת הטקסט של המטלה.';
+}
+function runG(){ if(SG.N===null){ drawG(); return; } SG.tmax=3; animate(SG, 4200, drawG, 3); }
+function exportData(){
+  if(SG.N===null){ $('g-out').value='הקלידו מספר תלמיד קודם.'; return; }
+  const K=solveG(SG.N,false), J=solveG(SG.N,true); const L=[];
+  L.push('=== mitlat ahava / HW4 / lomda 5a / student no. '+K.N+' ===');
+  L.push('gas = '+K.gas+', alpha = '+K.alpha+', n = '+fmt(K.n,2)+' mol, T_h = '+K.Th+' K, r = V2/V1 = '+fmt(K.r,2)+', p1 = '+fmt(K.p1,2)+' bar');
+  L.push('state 1: p = '+fmt(K.p1,4)+' bar, V = '+fmt(K.V1,3)+' L, T = '+fmt(K.Th,1)+' K');
+  L.push('state 2: p = '+fmt(K.p2,4)+' bar, V = '+fmt(K.V2,3)+' L, T = '+fmt(K.Th,1)+' K');
+  L.push('state 3: p = '+fmt(K.p2,4)+' bar, V = '+fmt(K.V1,3)+' L, T = '+fmt(K.Tc,1)+' K');
+  L.push('1->2 isothermal rev: W = '+fmtP(K.W12,1)+' J, Q = '+fmtP(K.Q12,1)+' J');
+  L.push('2->3 isobaric:       W = '+fmtP(K.W23,1)+' J, Q = '+fmtP(K.Q23,1)+' J');
+  L.push('3->1 isochoric:      W = '+fmtP(K.W31,1)+' J, Q = '+fmtP(K.Q31,1)+' J');
+  L.push('cycle: W = '+fmtP(K.Wtot,1)+' J, Q = '+fmtP(K.Qtot,1)+' J');
+  L.push('(e) 1->2 in one step vs p2: W12 = '+fmtP(J.W12,1)+' J, cycle W = '+fmtP(J.Wtot,1)+' J');
+  L.push('exported: '+new Date().toLocaleString('en-GB'));
+  $('g-out').value=L.join('\n');
+  try{ if(navigator.clipboard){ navigator.clipboard.writeText($('g-out').value).catch(()=>{}); } }catch(e){}
+}
+
+/* ============================================================
+   א — המתרגם
+   ============================================================ */
+const SA={dir:'exp', heat:'in'};
+function drawA(){
+  const wa=Math.abs(+$('a-w').value||0), qa=Math.abs(+$('a-q').value||0);
+  const W = SA.dir==='exp' ? -wa : +wa; const Q = SA.heat==='in' ? +qa : -qa; const dU=Q+W; const w=-W;
+  const s=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+' J';
+  $('a-W').textContent='W = '+s(W); $('a-Q').textContent='Q = '+s(Q); $('a-dU1').textContent='ΔU = Q + W = '+s(dU);
+  $('a-w2').textContent='w = '+s(w); $('a-q2').textContent='q = '+s(Q); $('a-dU2').textContent='ΔU = q − w = '+s(dU);
+  $('a-tnote').innerHTML='שני הפנקסים מסכמים לאותו '+U('ΔU')+'. '+(SA.dir==='exp'?'הגז התפשט ודחף, ולכן אצלנו העבודה עליו שלילית.':'דחסו את הגז, ולכן אצלנו העבודה עליו חיובית.')
+    +' הסימן של '+U('Q')+' זהה בשתי השפות. רק העבודה מחליפה סימן.';
+}
+
+/* ============================================================
+   חיווט
+   ============================================================ */
+const DRAW={o:()=>{}, a:drawA, b:drawB, c:drawC, d:drawD, e:drawE, h:drawH, f:()=>{}, g:drawG};
+let CUR='o';
+function drawCur(){ try{ DRAW[CUR](); }catch(e){ console.error(CUR,e); } }
+function selectTab(key){ const b=document.querySelector('.tabs [role=tab][data-tab="'+key+'"]'); if(b) b.click(); }
+document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>{
+  CUR=b.dataset.tab; stopAnims();
+  document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected', x===b?'true':'false'));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+CUR));
+  window.scrollTo({top:0, behavior:'instant'});
+  requestAnimationFrame(drawCur);
+}));
+function segWire(id, onpick){ document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); onpick(b.dataset.v); })); }
+function slider(id, S, key, draw){ $(id).addEventListener('input',()=>{ if(S.anim){ cancelAnimationFrame(S.anim); S.anim=null; } S[key]=+$(id).value; S.t=1; draw(); }); }
+/* א */
+segWire('a-dir',v=>{SA.dir=v; drawA();}); segWire('a-heat',v=>{SA.heat=v; drawA();});
+['a-w','a-q'].forEach(id=>$(id).addEventListener('input',drawA));
+/* ב */
+segWire('b-gas',v=>{SB.gas=v; drawB();}); segWire('b-mode',v=>{SB.mode=v; SB.t=1; drawB();});
+slider('b-n',SB,'n',drawB); slider('b-V',SB,'V',drawB); slider('b-T1',SB,'T1',drawB); slider('b-T2',SB,'T2',drawB);
+$('b-go').addEventListener('click',runB);
+function setSeg(id,v){ document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed', x.dataset.v===v?'true':'false')); }
+$('b-reset').addEventListener('click',()=>{ Object.assign(SB,{gas:'N2',mode:'rev',n:1,V:20,T1:300,T2:400,t:1}); setSeg('b-gas','N2'); setSeg('b-mode','rev');
+  $('b-n').value=1; $('b-V').value=20; $('b-T1').value=300; $('b-T2').value=400; drawB(); });
+/* ג */
+segWire('c-gas',v=>{SC.gas=v; drawC();}); segWire('c-mode',v=>{SC.mode=v; SC.t=1; drawC();});
+slider('c-n',SC,'n',drawC); slider('c-p',SC,'p',drawC); slider('c-T1',SC,'T1',drawC); slider('c-T2',SC,'T2',drawC);
+$('c-go').addEventListener('click',runC);
+$('c-reset').addEventListener('click',()=>{ Object.assign(SC,{gas:'Ar',mode:'rev',n:1,p:1,T1:300,T2:400,t:1}); setSeg('c-gas','Ar'); setSeg('c-mode','rev');
+  $('c-n').value=1; $('c-p').value=1; $('c-T1').value=300; $('c-T2').value=400; drawC(); });
+/* ד */
+segWire('d-k',v=>{SD.k=+v; SD.t=1; drawD();}); segWire('d-gas',v=>{SD.gas=v; drawD();});
+slider('d-n',SD,'n',drawD); slider('d-T',SD,'T',drawD); slider('d-V1',SD,'V1',drawD); slider('d-V2',SD,'V2',drawD);
+$('d-go').addEventListener('click',runD);
+$('d-reset').addEventListener('click',()=>{ Object.assign(SD,{gas:'Ar',k:1,n:1,T:300,V1:10,V2:20,t:1}); setSeg('d-k','1'); setSeg('d-gas','Ar');
+  $('d-n').value=1; $('d-T').value=300; $('d-V1').value=10; $('d-V2').value=20; drawD(); });
+/* ה */
+segWire('e-gas',v=>{SE.gas=v; drawE();}); segWire('e-mode',v=>{SE.mode=v; drawE();});
+['n','p1','T1','T2'].forEach(k=>$('e-'+k).addEventListener('input',()=>{ SE[k]=+$('e-'+k).value; drawE(); }));
+document.querySelectorAll('#e-show button').forEach(b=>{
+  const col={V:'--sky',P:'--gold',T:'--accent'}[b.dataset.v];
+  const paint=()=>{ const on=SE.show[b.dataset.v]; b.setAttribute('aria-pressed',on?'true':'false'); b.style.background=on?css(col):''; b.style.borderColor=on?css(col):'';
+    b.textContent=(on?'✓ ':'✕ ')+b.textContent.replace(/^[✓✕] /,''); };
+  b.addEventListener('click',()=>{ SE.show[b.dataset.v]=!SE.show[b.dataset.v]; paint(); drawE(); }); b._paint=paint; paint(); });
+
+/* ו */
+segWire('h-mode',v=>{SH.mode=v; drawH();}); segWire('h-gas',v=>{SH.gas=v; drawH();}); segWire('h-vgas',v=>{SH.vgas=v; drawH();});
+['pA','VA','pB','VB','T','V1','V2'].forEach(k=>$('h-'+k).addEventListener('input',()=>{ SH[k]=+$('h-'+k).value; drawH(); }));
+$('h-reset1').addEventListener('click',()=>{ Object.assign(SH,{gas:'Ar',pA:3,VA:10,pB:1,VB:30}); setSeg('h-gas','Ar'); ['pA','VA','pB','VB'].forEach(k=>$('h-'+k).value=SH[k]); drawH(); });
+$('h-reset2').addEventListener('click',()=>{ Object.assign(SH,{vgas:'CO2',T:300,V1:1,V2:10}); setSeg('h-vgas','CO2'); ['T','V1','V2'].forEach(k=>$('h-'+k).value=SH[k]); drawH(); });
+/* ♥ */
+$('g-num').addEventListener('input',()=>{ readNum(); SG.t=3; drawG(); });
+segWire('g-leg',v=>{ SG.leg=v; SG.t=3; drawG(); });
+$('g-go').addEventListener('click',runG);
+$('g-export').addEventListener('click',exportData);
+try{ const sv=localStorage.getItem('thermo_student_no'); if(sv){ $('g-num').value=sv; readNum(); } }catch(e){}
+/* חשיפת תשובות */
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{ const el=$(b.dataset.rev); const on=!el.classList.contains('on');
+  el.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }));
+/* מעבר בין תחנות */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.go)));
+/* התקדמות — נוחות בלבד, בדפדפן של התלמיד */
+const STATIONS=[['a','א'],['b','ב'],['c','ג'],['d','ד'],['e','ה'],['h','ו'],['f','ז']];
+let DONE={}; try{ DONE=JSON.parse(localStorage.getItem('lomda5a_done')||'{}')||{}; }catch(e){ DONE={}; }
+function paintDone(){
+  document.querySelectorAll('[data-done]').forEach(b=>{ const on=!!DONE[b.dataset.done]; b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=(on?'✓ סיימתי את תחנה ':'סיימתי את תחנה ')+STATIONS.find(s=>s[0]===b.dataset.done)[1]+'׳'; });
+  document.querySelectorAll('.tabs [role=tab]').forEach(t=>t.classList.toggle('done', !!DONE[t.dataset.tab]));
+  $('o-prog').innerHTML=STATIONS.map(s=>'<span class="'+(DONE[s[0]]?'ok':'')+'">'+(DONE[s[0]]?'✓ ':'')+'תחנה '+s[1]+'׳</span>').join('');
+}
+document.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click',()=>{ DONE[b.dataset.done]=!DONE[b.dataset.done];
+  try{ localStorage.setItem('lomda5a_done',JSON.stringify(DONE)); }catch(e){} paintDone(); }));
+paintDone();
+/* קישור עמוק: #0 #A..#G או #א..#ז */
+const HASH={'0':'o',A:'a',B:'b',C:'c',D:'d',E:'e',F:'h',G:'f',H:'g','א':'a','ב':'b','ג':'c','ד':'d','ה':'e','ו':'h','ז':'f','ח':'g',love:'g',game:'g'};
+function fromHash(){ let k=decodeURIComponent((location.hash||'').replace('#','')); k=HASH[k]||HASH[k.toUpperCase()]; if(k) selectTab(k); }
+addEventListener('hashchange',fromHash);
+$('themeb').addEventListener('click', function(){
+  const dark = document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme', dark?'light':'dark');
+  this.textContent = dark?'מצב כהה':'מצב בהיר';
+  document.querySelectorAll('#e-show button').forEach(b=>b._paint&&b._paint()); drawCur();
+});
+addEventListener('resize', drawCur);
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopAnims(); });
+drawA(); fromHash(); drawCur();
+/* בדיקה עצמית: המספרים של הדוגמאות במערך = המספרים שהסימולציה מחשבת */
+(function selfcheck(){
+  const near=(a,b,tol)=>Math.abs(a-b)<=(tol||0.06);
+  const b=calcB(), c=calcC(), d=calcD();
+  const ok = near(b.dU,2078.5) && near(b.dH,2909.9) && near(b.p1,1.2471,1e-4) && near(c.W,-831.4) && near(c.Q,2078.5) && near(c.V1,24.942,1e-3)
+    && near(d.W,-1247.1) && near(d.Wrev,-1728.85) && near(solveG(17,false).Wtot,-769.0,0.6) && Math.abs(solveG(17,true).Wtot)<1e-6 && near(calcLine().W,-4000) && near(calcLine().Qin,4500) && near(calcLine().Vq,25,1e-9) && near(calcVdw().W,-5513.6) && near(calcVdw().Q,5841.2);
+  if(!ok) console.error('selfcheck failed', b, c, d);
+})();
+
+</script>
+</body>
+</html>

@@ -97,15 +97,6 @@ h1:focus,main:focus,.tsec:focus{outline:none}
 .tl li.last{background:var(--accent-100)}
 .tl .btn{min-height:44px; padding:6px 12px; font-size:13.5px}
 
-/* ---- אריחי נושאים ---- */
-.tiles{display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:10px}
-.tile{display:grid; grid-template-columns:44px 1fr; gap:10px; align-items:center; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:10px 12px; text-decoration:none!important; color:var(--ink); min-height:64px}
-.tile:hover{border-color:var(--primary); box-shadow:var(--shadow-md)}
-.tile .n{width:44px; height:44px; border-radius:12px; background:var(--primary-100); color:var(--primary); font-weight:900; font-size:19px; display:flex; align-items:center; justify-content:center}
-.tile.now{border-color:var(--gold); background:var(--gold-100)} .tile.now .n{background:var(--gold); color:#2E2405}
-.tile.done .n{background:var(--accent-100); color:var(--accent-700)}
-.tile b{display:block; font-size:15px; line-height:1.3; color:var(--primary)}
-.tile small{display:block; color:var(--muted); font-size:13px}
 
 /* ---- גלריית הנושאים: אריח גדול לכל נושא, עם סצנה חיה ---- */
 .gal{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px}
@@ -120,6 +111,32 @@ h1:focus,main:focus,.tsec:focus{outline:none}
 .gt-body small.cap{color:var(--muted)}
 .gt.now{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold), var(--shadow-md)}
 .gt.semb .gt-n{font-size:26px; line-height:1.3; color:var(--muted)} .gt.semb b{color:var(--ink-2)}
+.gt::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s ease; background:radial-gradient(circle 150px at var(--hx,50%) var(--hy,40%), rgba(216,87,42,.22), rgba(217,164,65,.14) 45%, transparent 72%)}
+.gt:hover::after{opacity:1; transition:opacity .15s ease}
+.heat{position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(216,87,42,.55), rgba(217,164,65,.38) 45%, rgba(217,164,65,0) 70%); animation:heat .8s ease-out forwards}
+@keyframes heat{from{transform:scale(.3); opacity:1} to{transform:scale(13); opacity:0}}
+/* ---- הסרט הגדול ---- */
+.film{margin-top:14px; background:#12283F; border-radius:var(--radius); padding:14px 14px 12px; color:#F6E7C1; box-shadow:var(--shadow-md)}
+.film h2{margin:0 0 10px; font-size:18.5px; font-weight:800; color:#F6E7C1}
+.film canvas{display:block; width:100%; aspect-ratio:16/6.2; border-radius:10px; touch-action:pan-y; cursor:grab} .film canvas:active{cursor:grabbing}
+.film-ctl{display:flex; align-items:center; gap:10px; margin-top:10px}
+.film-ctl .btn{direction:ltr; display:inline-flex; gap:7px; background:transparent; color:#F6E7C1; border-color:rgba(246,231,193,.5); white-space:nowrap} .film-ctl .btn:hover{background:rgba(246,231,193,.12); border-color:#F6E7C1}
+.film-ctl input{flex:1; min-width:0; height:44px; accent-color:var(--gold)}
+.film :focus-visible{outline-color:#F6E7C1}
+.film-cap{margin:8px 2px 0; font-size:14.5px; color:#F6E7C1; min-height:3.2em}
+/* ---- מדחום הסמסטר ---- */
+.thermo{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:34px 18px 12px; margin-bottom:10px}
+.th-scale{display:flex; align-items:center}
+.th-bulb{flex:none; width:30px; height:30px; border-radius:50%; background:#3B7FB6; border:2px solid #C9D2DF; box-shadow:inset -3px -3px 0 rgba(0,0,0,.08); position:relative; z-index:1}
+.th-tube{flex:1; height:16px; position:relative; background:#fff; border:2px solid #C9D2DF; border-inline-start:none; border-radius:10px 0 0 10px; margin-inline-start:-6px}
+.th-merc{position:absolute; inset:2px 0 2px 2px; border-radius:6px 0 0 6px; background:linear-gradient(to left,#3B7FB6,#2A9D8F 30%,#D9A441 62%,#D8572A); clip-path:inset(0 0 0 100%); transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1)}
+.th-merc.go{clip-path:inset(0 0 0 calc(100% - var(--lvl)))}
+.th-tick{position:absolute; top:-30px; transform:translateX(50%); width:24px; height:24px; border-radius:50%; background:#fff; border:2px solid #C9D2DF; color:var(--ink-2); font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.th-tick::after{content:""; position:absolute; top:22px; left:50%; width:2px; height:8px; margin-left:-1px; background:#C9D2DF}
+.th-tick.on{background:var(--primary); border-color:var(--primary); color:#fff}
+.th-tick.next{background:var(--gold); border-color:var(--gold); color:#2E2405}
+.th-end{position:absolute; top:-30px; left:-2px; height:24px; padding:0 8px; border-radius:8px; background:var(--warn-100); color:var(--warn); font-size:12.5px; font-weight:800; display:flex; align-items:center}
+.th-cap{margin:10px 2px 0; font-size:13.5px; color:var(--ink-2)}
 .thumb{flex:none; width:150px; aspect-ratio:16/10; border-radius:14px; border:1px solid var(--line); display:block}
 .head-row{display:flex; align-items:center; gap:16px; justify-content:space-between}
 /* ---- עמוד נושא ---- */
@@ -196,8 +213,8 @@ details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
   .gt-n{font-size:32px; min-width:20px}
   .gt-body b{font-size:15px} .gt-body small{font-size:12.5px} .gt-body small.cap{display:none}
   .thumb{width:104px}
-  .tiles{grid-template-columns:1fr 1fr}
-  .tile{grid-template-columns:36px 1fr; gap:8px; padding:8px 10px} .tile .n{width:36px; height:36px; font-size:16px; border-radius:10px}
+  .film{padding:10px 10px 10px} .film canvas{aspect-ratio:16/9} .film-ctl{gap:6px} .film-ctl .btn{padding:9px 9px; font-size:13.5px}
+  .thermo{padding:34px 10px 10px} .th-tick{width:22px; height:22px; font-size:12px}
   .tsec,details.more{padding-inline:12px}
   .tsec>.hint{margin-right:0}
   .row{grid-template-columns:1fr}
@@ -207,7 +224,7 @@ details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
   table.cal td.c2{white-space:normal; width:84px}
   table.cal td.c1{white-space:normal; width:62px}
 }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .gt:hover{transform:none} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .gt:hover{transform:none} .gt::after{display:none} .th-merc{clip-path:inset(0 0 0 calc(100% - var(--lvl)))} }
 @media print{ .nav,.skip{display:none!important} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
 </style>
 </head>
@@ -1458,6 +1475,7 @@ function render(first){
   const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,tools:pageTools,faq:pageFaq}[state.page];
   const main=document.getElementById("main"); main.innerHTML=fn(); renderNav();
   mountScenes();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".th-merc").forEach(m=>m.classList.add("go"))));
   const h1=main.querySelector("h1"); document.title=(h1?h1.textContent.trim()+" · ":"")+"תרמודינמיקה לכימאים";
   const el=state.anchor && document.getElementById(state.anchor);
   if(el){ if(el.tagName==="DETAILS") el.open=true; el.scrollIntoView(); if(!first){ el.setAttribute("tabindex","-1"); el.focus({preventScroll:true}); } }
@@ -1531,9 +1549,20 @@ function timeline(){
   }).join("");
   return `<ol class="tl">${li}</ol>`;
 }
-function topicTiles(){
-  return `<div class="tiles">${TOPICS.map(t=>{ const st=topicState(t);
-    return `<a class="tile ${st}" href="#topic/${t.id}"><span class="n">${t.id}</span><span><b>${esc(t.title)}</b><small>${st==="now"?"עכשיו · ":""}${topicWhen(t)}</small></span></a>`; }).join("")}</div>`;
+/* מדחום הסמסטר: הכספית עולה ממפגש למפגש, והבוחן בקצה */
+function thermo(){
+  const n=lessons.length, nm=nextMeeting(), td=today().getTime(), pos=i=>(i+1)/(n+1.9)*100;   /* נשאר מקום לתווית הבוחן בקצה */
+  const i1=lessons.findIndex(s=>parseD(s.date).getTime()>td);
+  let lvl;
+  if(i1===0){ const a=parseD("2026-10-19").getTime(), b=parseD(lessons[0].date).getTime(); lvl=pos(0)*Math.min(1,Math.max(0,(td-a)/(b-a))); }
+  else if(i1===-1){ const a=parseD(lessons[n-1].date).getTime(); lvl=pos(n-1)+(96-pos(n-1))*Math.min(1,(td-a)/(28*DAY)); }
+  else { const a=parseD(lessons[i1-1].date).getTime(), b=parseD(lessons[i1].date).getTime(); lvl=lerp(pos(i1-1),pos(i1),(td-a)/(b-a)); }
+  const done=lessons.filter(s=>parseD(s.date).getTime()<=td).length;
+  return `<div class="thermo" role="img" aria-label="${done} מתוך ${n} מפגשים התקיימו. בקצה: בוחן סוף הסמסטר.">
+    <div class="th-scale"><span class="th-bulb"></span><div class="th-tube"><span class="th-merc" style="--lvl:${lvl.toFixed(1)}%"></span>
+      ${lessons.map((s,i)=>`<span class="th-tick ${parseD(s.date).getTime()<=td?"on":""} ${s===nm?"next":""}" style="inset-inline-start:${pos(i).toFixed(2)}%">${s.num}</span>`).join("")}
+      <span class="th-end">בוחן</span></div></div>
+    <p class="th-cap">${done} מתוך ${n} מפגשים${nm?`. הבא: מפגש ${nm.num}, ${rel(nm.date)}`:""}.</p></div>`;
 }
 function annHtml(a, open){
   return `<details class="ann" ${open?"open":""}><summary><b>${esc(a.title)}</b><span class="d">${dayDate(a.date)}</span></summary>
@@ -1543,9 +1572,9 @@ function pageHome(){
   const anns=[...ANNOUNCEMENTS].sort((a,b)=>b.date.localeCompare(a.date));
   const fresh=anns.filter(a=>diffDays(a.date)>=-7).slice(0,2), rest=anns.filter(a=>!fresh.includes(a));
   return `${weekCard()}
-  <section class="section"><div class="section-head"><h2>לפי הסדר</h2><p>המפגשים והלמידה העצמית, בסדר שבו הם קורים</p></div>${timeline()}
+  <section class="section"><div class="section-head"><h2>לפי הסדר</h2><p>המפגשים והלמידה העצמית, בסדר שבו הם קורים</p></div>${thermo()}${timeline()}
     <p class="tiny" style="margin:8px 2px 0">המפגשים הבאים וימי ההשלמה: <a href="#calendar">בלוח השנה</a>.</p></section>
-  <section class="section"><div class="section-head"><h2>נושאי הקורס</h2><p>בכל נושא: מה למדנו בכיתה, מה לומדים לבד, תרגילי כיתה ותרגילי בית</p></div>${topicTiles()}</section>
+  <section class="section"><div class="section-head"><h2>נושאי הקורס</h2><p>בכל נושא: מה למדנו בכיתה, מה לומדים לבד, תרגילי כיתה ותרגילי בית</p></div>${gallery()}</section>
   <section class="section"><div class="section-head"><h2>הודעות</h2></div>
     ${fresh.map((a,i)=>annHtml(a,i===0)).join("")}
     <details class="ann" id="older"><summary><b>הודעות קודמות</b><span class="d">${rest.length} הודעות</span></summary><div style="padding-bottom:8px">${rest.map(a=>annHtml(a)).join("")}</div></details>
@@ -1559,12 +1588,15 @@ function galTile(t){ const st=topicState(t), sc=SCENES[t.id]||{};
   const ms=meetingsOf(t), when=!ms.length?"נלמד לבד, בלי מפגש":ms.length>1?`מפגשים <span class="num">${ms[0].num}–${ms[ms.length-1].num}</span>`:`מפגש ${ms[0].num} · ${dm(ms[0].date)}`;
   return `<a class="gt ${st}" href="#topic/${t.id}"><canvas class="sc" data-scene="${t.id}" aria-hidden="true"></canvas>
     <span class="gt-body"><span class="gt-n">${t.id}</span><span><b>${esc(t.title)}</b><small>${st==="now"?chip("עכשיו","now")+" ":""}${when}${st==="done"?' · <span class="ok">נלמד ✓</span>':""}</small>${sc.cap?`<small class="cap">${esc(sc.cap)}</small>`:""}</span></span></a>`; }
-function pageTopics(){
-  return `<div class="page-head"><h1>נושאי הקורס</h1><p>בוחרים נושא, ורואים את כל החומרים שלו בארבעה חלקים קבועים.</p></div>
-  <div class="gal">${TOPICS.map(galTile).join("")}
+function gallery(){
+  return `<div class="gal">${TOPICS.map(galTile).join("")}
     <a class="gt semb" href="#topics/semb"><canvas class="sc" data-scene="7" aria-hidden="true"></canvas>
       <span class="gt-body"><span class="gt-n num">7–13</span><span><b>סמסטר ב׳</b><small>מתחיל במרץ</small><small class="cap">מפוטנציאלים לפאזות</small></span></span></a>
-  </div>
+  </div>`;
+}
+function pageTopics(){
+  return `<div class="page-head"><h1>נושאי הקורס</h1><p>בוחרים נושא, ורואים את כל החומרים שלו בארבעה חלקים קבועים.</p></div>
+  ${gallery()}
   <details class="more" id="semb"><summary>הנושאים של סמסטר ב׳</summary>
     <ol start="7" style="margin:0 0 14px; padding-inline-start:22px; color:var(--ink-2)">${SEM_B.map(x=>`<li>${mx(x)}</li>`).join("")}</ol></details>`;
 }
@@ -1600,7 +1632,11 @@ function pageTopic(){
       +(h.sol?"":`<div class="empty" style="border-top:none; padding-top:0">${hwSolHtml(h)}</div>`); }).join("")
     || `<div class="empty">${t.hwNote||"אין תרגיל בית נפרד לנושא הזה."}</div>`;
   const more=t.more||[];
-  return `<div class="page-head"><a class="back" href="#topics">→ כל הנושאים</a><div class="head-row"><div><h1>${esc(topicName(t))}</h1><p>${topicWhen(t)}</p></div><canvas class="sc thumb" data-scene="${t.id}" aria-hidden="true"></canvas></div></div>
+  return `<div class="page-head"><a class="back" href="#topics">→ כל הנושאים</a><div class="head-row"><div><h1>${esc(topicName(t))}</h1><p>${topicWhen(t)}</p></div>${t.id===6?"":`<canvas class="sc thumb" data-scene="${t.id}" aria-hidden="true"></canvas>`}</div></div>
+  ${t.id===6?`<section class="film" aria-labelledby="filmh"><h2 id="filmh">הסרט: קדימה ואחורה</h2>
+    <canvas class="sc" data-scene="film" aria-hidden="true"></canvas>
+    <div class="film-ctl" dir="ltr"><button class="btn" id="filmBack" type="button"><span aria-hidden="true">◀</span><span>אחורה</span></button><input type="range" id="filmRange" min="0" max="1000" value="0" aria-label="המיקום בסרט"><button class="btn" id="filmFwd" type="button"><span>קדימה</span><span aria-hidden="true">▶</span></button></div>
+    <p class="film-cap" id="filmCap" aria-live="polite"></p></section>`:""}
   <nav class="jump" aria-label="חלקי הנושא"><a href="#topic/${t.id}/class">בכיתה</a><a href="#topic/${t.id}/self">לבד</a><a href="#topic/${t.id}/ex">תרגילי כיתה</a><a href="#topic/${t.id}/hw">תרגיל בית</a></nav>
   ${tx.bridge?`<div class="bridge">${mx(tx.bridge)}</div>`:""}
   ${tsec(1,"class",anyHeld||!ms.length?"מה למדנו בכיתה":"מה נלמד בכיתה","לפי סדר המפגשים. זה המסמך שלומדים ממנו.",s1)}
@@ -1711,6 +1747,29 @@ function mtext(g,s,x,y,col,size,align){ g.font=`italic 600 ${size||12}px "STIX T
 function axes(g,x0,y0,x1,y1,col){ g.strokeStyle=col; g.lineWidth=1.4; g.beginPath(); g.moveTo(x0,y1); g.lineTo(x0,y0); g.lineTo(x1,y0); g.stroke();
   g.beginPath(); g.moveTo(x0-3,y1+5); g.lineTo(x0,y1); g.lineTo(x0+3,y1+5); g.moveTo(x1-5,y0-3); g.lineTo(x1,y0); g.lineTo(x1-5,y0+3); g.stroke(); }
 
+/* הסרט: חלקיקים חופשיים בקופסה. המסלולים מחושבים פעם אחת, כך שהקרנה אחורה היא בדיוק אותה תנועה בזמן הפוך */
+function filmInit(st,n,N,seed){ const r=rng(seed); st.n=n; st.N=N; st.f=new Float32Array((N+1)*n*2);
+  const p=Array.from({length:n},()=>({x:.03+r()*.2,y:.06+r()*.88,vx:(r()-.22)*(3.3/N),vy:(r()-.5)*(3.6/N)}));
+  for(let k=0;k<=N;k++){ p.forEach((q,i)=>{ st.f[(k*n+i)*2]=q.x; st.f[(k*n+i)*2+1]=q.y; q.x+=q.vx; q.y+=q.vy;
+    if(q.x<0||q.x>1){q.vx*=-1; q.x=Math.min(1,Math.max(0,q.x));} if(q.y<0||q.y>1){q.vy*=-1; q.y=Math.min(1,Math.max(0,q.y));} }); } }
+function filmDraw(g,W,H,st,u,fwd){
+  const band=Math.min(H*.13,26), hw=Math.max(7,band*.5), gap=Math.max(15,hw*2);
+  g.fillStyle="#0B1B2D"; g.fillRect(0,0,W,band); g.fillRect(0,H-band,W,band);
+  g.fillStyle="#3A5676"; for(let x=gap*.4;x<W-hw;x+=gap){ g.fillRect(x,band*.28,hw,band*.44); g.fillRect(x,H-band*.72,hw,band*.44); }
+  const fr=u*st.N, k=Math.min(st.N-1,Math.floor(fr)), a=fr-k, n=st.n;
+  const bx=W*.05, by=band+7, bw=W*.80, bh=H-2*band-14, rad=Math.max(1.5,Math.min(3.2,H/60));
+  g.strokeStyle="rgba(246,231,193,.55)"; g.lineWidth=1.4; g.strokeRect(bx,by,bw,bh);
+  const cells=new Array(18).fill(0);
+  for(let i=0;i<n;i++){ const x=lerp(st.f[(k*n+i)*2],st.f[((k+1)*n+i)*2],a), y=lerp(st.f[(k*n+i)*2+1],st.f[((k+1)*n+i)*2+1],a);
+    cells[Math.min(5,Math.floor(x*6))+6*Math.min(2,Math.floor(y*3))]++;
+    g.beginPath(); g.arc(bx+4+x*(bw-8),by+4+y*(bh-8),rad,0,TAU); g.fillStyle=i%5?"#F6E7C1":K.gold; g.fill(); }
+  let S=0; for(const c of cells) if(c){ const p=c/n; S-=p*Math.log(p); } S/=Math.log(18);       /* אנטרופיה גסה: 18 תאים */
+  const gx=bx+bw+(W-bx-bw)/2, g0=by+bh, gh=bh-18, gw=Math.max(10,Math.min(18,W*.03));
+  g.fillStyle="rgba(246,231,193,.18)"; g.fillRect(gx-gw/2,g0-gh,gw,gh); g.fillStyle=fwd?K.gold:K.hot; g.fillRect(gx-gw/2,g0-gh*S,gw,gh*S);
+  mtext(g,"S",gx,by+2,"#F6E7C1",Math.max(13,Math.min(18,H/14)));
+  const ix=bx+13, iy=by+13; g.fillStyle=fwd?K.gold:K.hot; const tri=(x,d)=>{ g.beginPath(); g.moveTo(x-d*4,iy-5); g.lineTo(x+d*4,iy); g.lineTo(x-d*4,iy+5); g.closePath(); g.fill(); };
+  if(fwd) tri(ix,1); else { tri(ix,-1); tri(ix+9,-1); }
+}
 const SCENES={
 /* 0 — פונקציית מצב: שני מסלולים שונים בין אותן שתי נקודות על מפת גובה */
 0:{bg:"#EEF2FA", poster:2.2, cap:"שתי דרכים, אותו הפרש גובה",
@@ -1813,26 +1872,15 @@ const SCENES={
  }},
 /* 6 — החוק השני: סרט שמוקרן קדימה ואז אחורה. קדימה נראה טבעי; אחורה, אף פעם לא רואים */
 6:{bg:"#12283F", dark:true, poster:3.6, cap:"הסרט שלא רואים אחורה",
- init(st){ const r=rng(7), n=44, N=150; st.n=n; st.N=N; st.f=new Float32Array((N+1)*n*2);
-  const p=Array.from({length:n},()=>({x:.04+r()*.22,y:.08+r()*.84,vx:(r()-.25)*.022,vy:(r()-.5)*.024}));
-  for(let k=0;k<=N;k++){ p.forEach((q,i)=>{ st.f[(k*n+i)*2]=q.x; st.f[(k*n+i)*2+1]=q.y; q.x+=q.vx; q.y+=q.vy; if(q.x<0||q.x>1){q.vx*=-1; q.x=Math.min(1,Math.max(0,q.x));} if(q.y<0||q.y>1){q.vy*=-1; q.y=Math.min(1,Math.max(0,q.y));} }); } },
- draw(g,W,H,t,dt,st){
-  const band=H*.13, hw=9, gap=Math.max(15,W/14);
-  g.fillStyle="#0B1B2D"; g.fillRect(0,0,W,band); g.fillRect(0,H-band,W,band);
-  g.fillStyle="#3A5676"; for(let x=gap*.4;x<W-hw;x+=gap){ g.fillRect(x,band*.28,hw,band*.44); g.fillRect(x,H-band*.72,hw,band*.44); }
-  const tt=t%11, fwd=tt<5.2, u=fwd?ease(tt/4.4):1-ease((tt-5.6)/4.4), fr=u*st.N, k=Math.min(st.N-1,Math.floor(fr)), a=fr-k, n=st.n;
-  const bx=W*.07, by=band+7, bw=W*.74, bh=H-2*band-14;
-  g.strokeStyle="rgba(246,231,193,.55)"; g.lineWidth=1.4; g.strokeRect(bx,by,bw,bh);
-  const cells=new Array(18).fill(0);
-  for(let i=0;i<n;i++){ const x=lerp(st.f[(k*n+i)*2],st.f[((k+1)*n+i)*2],a), y=lerp(st.f[(k*n+i)*2+1],st.f[((k+1)*n+i)*2+1],a);
-    cells[Math.min(5,Math.floor(x*6))+6*Math.min(2,Math.floor(y*3))]++;
-    g.beginPath(); g.arc(bx+4+x*(bw-8),by+4+y*(bh-8),Math.max(1.5,Math.min(2.6,H/60)),0,TAU); g.fillStyle=i%5?"#F6E7C1":K.gold; g.fill(); }
-  let S=0; for(const c of cells) if(c){ const p=c/n; S-=p*Math.log(p); } S/=Math.log(18);
-  const gx=W*.89, g0=by+bh, gh=bh-16; g.fillStyle="rgba(246,231,193,.18)"; g.fillRect(gx-5,g0-gh,10,gh); g.fillStyle=fwd?K.gold:K.hot; g.fillRect(gx-5,g0-gh*S,10,gh*S);
-  mtext(g,"S",gx,by+1,"#F6E7C1",13);
-  const ix=bx+12, iy=by+12; g.fillStyle=fwd?K.gold:K.hot; const tri=(x,d)=>{ g.beginPath(); g.moveTo(x-d*4,iy-5); g.lineTo(x+d*4,iy); g.lineTo(x-d*4,iy+5); g.closePath(); g.fill(); };
-  if(fwd) tri(ix,1); else { tri(ix,-1); tri(ix+9,-1); }
- }},
+ init(st){ filmInit(st,44,150,7); },
+ draw(g,W,H,t,dt,st){ const tt=t%11, fwd=tt<5.2; filmDraw(g,W,H,st, fwd?ease(tt/4.4):1-ease((tt-5.6)/4.4), fwd); }},
+/* הסרט הגדול בעמוד של יחידה 6: התלמיד גורר אותו בעצמו */
+film:{bg:"#12283F", dark:true, full:true, poster:0,
+ init(st){ filmInit(st,120,320,21); st.F={u:0,dir:1,auto:true,play:0}; },
+ draw(g,W,H,t,dt,st){ const F=st.F;
+  if(F.auto){ const tt=t%18; F.dir=tt<8.6?1:-1; F.u=tt<8.6?ease(tt/7.6):1-ease((tt-9.2)/7.6); }
+  else if(F.play){ F.u=Math.min(1,Math.max(0,F.u+F.play*dt/5)); if(F.u===0||F.u===1) F.play=0; }
+  filmDraw(g,W,H,st,F.u,F.dir>0); if(F.sync) F.sync(); }},
 /* סמסטר ב׳ — דיאגרמת פאזות */
 7:{bg:"#F1EEE6", poster:1, cap:"",
  draw(g,W,H,t){
@@ -1854,7 +1902,7 @@ function drawScene(o,t,dt){
   const dpr=Math.min(window.devicePixelRatio||1,3), W=Math.round(r.width), H=Math.round(r.height);
   if(o.w!==W||o.h!==H||o.dpr!==dpr){ o.c.width=Math.round(W*dpr); o.c.height=Math.round(H*dpr); o.w=W; o.h=H; o.dpr=dpr; }   /* רוחב וגובה, שניהם */
   const g=o.c.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.fillStyle=o.def.bg; g.fillRect(0,0,W,H);
-  const sw=Math.min(W,H*1.8); g.save(); g.translate((W-sw)/2,0); g.direction="ltr"; g.lineCap="butt"; g.setLineDash([]); g.globalAlpha=1;
+  const sw=o.def.full?W:Math.min(W,H*1.8); g.save(); g.translate((W-sw)/2,0); g.direction="ltr"; g.lineCap="butt"; g.setLineDash([]); g.globalAlpha=1;
   o.def.draw(g,sw,H,t,dt,o.st); g.restore();
 }
 function mountScenes(){
@@ -1862,6 +1910,7 @@ function mountScenes(){
   SC=[...document.querySelectorAll("canvas.sc")].map(c=>{ const def=SCENES[c.dataset.scene]; if(!def) return null; const o={c,def,st:{},vis:true}; if(def.init) def.init(o.st); return o; }).filter(Boolean);
   if(!SC.length) return;
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches || /[?&]still=1/.test(location.search);
+  wireFilm(still);
   if(still){ const paint=()=>SC.forEach(o=>drawScene(o,o.def.poster,0)); paint(); requestAnimationFrame(paint); addEventListener("resize",paint,{once:true}); return; }
   SC.forEach(o=>drawScene(o,o.def.poster,0));                                          /* תמונה ראשונה לכל אריח, גם מתחת לקפל */
   if("IntersectionObserver" in window){ scIO=new IntersectionObserver(es=>es.forEach(e=>{ const o=SC.find(x=>x.c===e.target); if(o) o.vis=e.isIntersecting; }),{rootMargin:"120px"}); SC.forEach(o=>scIO.observe(o.c)); }
@@ -1870,6 +1919,35 @@ function mountScenes(){
     for(const o of SC) if(o.vis) drawScene(o,(now-t0)/1000+o.def.poster,dt); };
   scRAF=requestAnimationFrame(frame);
 }
+
+/* הסרט הגדול: גרירה באצבע, סרגל, ושני כפתורים */
+function wireFilm(still){
+  const o=SC.find(x=>x.def===SCENES.film); if(!o) return;
+  const F=o.st.F, rg=document.getElementById("filmRange"), cap=document.getElementById("filmCap"), bF=document.getElementById("filmFwd"), bB=document.getElementById("filmBack");
+  const TXT={start:"גוררים את הסרט באצבע, או לוחצים על הכפתורים.",
+    fwd:"קדימה: הגז מתפזר בכל הנפח, והאנטרופיה עולה.",
+    back:"אחורה: כל חלקיק חוזר בדיוק בדרכו, והאנטרופיה יורדת. שום חוק תנועה לא נשבר כאן, ובכל זאת את הסרט הזה אף פעם לא רואים."};
+  let shown="";
+  F.sync=()=>{ const v=Math.round(F.u*1000); if(+rg.value!==v) rg.value=v; const k=F.auto?"start":F.dir>0?"fwd":"back"; if(k!==shown){ cap.textContent=TXT[k]; shown=k; } };
+  const paint=()=>{ if(still) drawScene(o,0,0); };
+  const setU=u=>{ u=Math.min(1,Math.max(0,u)); if(u!==F.u) F.dir=u>F.u?1:-1; F.u=u; F.auto=false; F.play=0; paint(); };
+  if(still){ F.auto=false; cap.textContent=TXT.start; shown="start"; }
+  rg.addEventListener("input",()=>setU(rg.value/1000));
+  let drag=null;
+  o.c.addEventListener("pointerdown",e=>{ drag={x:e.clientX,u:F.u,w:o.c.getBoundingClientRect().width}; o.c.setPointerCapture(e.pointerId); F.auto=false; F.play=0; });
+  o.c.addEventListener("pointermove",e=>{ if(drag) setU(drag.u+(e.clientX-drag.x)/(drag.w*.7)); });
+  const end=()=>{ drag=null; }; o.c.addEventListener("pointerup",end); o.c.addEventListener("pointercancel",end);
+  const run=d=>{ F.auto=false; F.dir=d; if(still){ setU(F.u+d*.25); F.dir=d; paint(); F.sync(); } else F.play=d; };
+  bF.addEventListener("click",()=>run(1)); bB.addEventListener("click",()=>run(-1));
+}
+/* חום שמתפשט מהמגע: נקודה חמה שעוקבת אחרי הסמן, וגל חום בלחיצה */
+document.addEventListener("pointermove",e=>{ const t=e.target.closest&&e.target.closest(".gt"); if(!t||e.pointerType==="touch") return;
+  const r=t.getBoundingClientRect(); t.style.setProperty("--hx",(e.clientX-r.left)+"px"); t.style.setProperty("--hy",(e.clientY-r.top)+"px"); });
+document.addEventListener("click",e=>{ const t=e.target.closest&&e.target.closest("a.gt");
+  if(!t||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  e.preventDefault(); const r=t.getBoundingClientRect(), h=document.createElement("span"), key=!e.detail; h.className="heat";
+  h.style.left=(key?r.width/2:e.clientX-r.left)+"px"; h.style.top=(key?r.height/2:e.clientY-r.top)+"px"; t.appendChild(h);
+  const go=t.getAttribute("href"); setTimeout(()=>{ location.hash=go; },230); });
 
 render(true);
 addEventListener("hashchange",()=>render(false));

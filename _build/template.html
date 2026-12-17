@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרמודינמיקה לכימאים · אודיסיאה תשפ״ז</title>
+<meta name="description" content="אתר הקורס תרמודינמיקה לכימאים: מה עושים השבוע, סיכומי המפגשים, למידה עצמית, תרגילי כיתה ותרגילי בית עם פתרונות">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --bg:#FBF8F1; --surface:#FFFFFF; --primary:#1F4E79; --primary-700:#17405F; --primary-100:#E4ECF5;
+  --accent:#2A9D8F; --accent-100:#E2F3F0; --accent-700:#17695E;
+  --gold:#D9A441; --gold-100:#FBF1DA; --gold-700:#7A5810;
+  --warn:#A8452C; --warn-100:#F8E6E1; --sky:#7B9ACC; --sky-100:#EEF2FA;
+  --ink:#1A1A1A; --ink-2:#3C4A5A; --muted:#5B6472; --line:#E3E7EE;
+  --radius:16px; --shadow-sm:0 1px 2px rgba(31,78,121,.06); --shadow-md:0 8px 24px rgba(31,78,121,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0; font-family:"Heebo",system-ui,-apple-system,"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; -webkit-text-size-adjust:100%; text-align:right}
+a{color:var(--primary)} a:hover{text-decoration:underline}
+:focus-visible{outline:3px solid var(--primary); outline-offset:2px; border-radius:6px}
+h1:focus,main:focus,.tsec:focus{outline:none}
+.wrap{max-width:1040px; margin:0 auto; padding:0 18px}
+.ltr,.num,.m,.mx{direction:ltr; unicode-bidi:isolate}
+.num,.m{display:inline-block}
+.m,.mx{font-family:"STIX Two Math","Cambria Math",Georgia,serif; font-size:1.04em}
+.tiny{font-size:13px; color:var(--muted)}
+.skip{position:absolute; right:-9999px} .skip:focus{right:8px; top:8px; background:var(--surface); padding:8px 12px; z-index:99; border-radius:8px}
+
+/* ---- פס עליון וניווט ---- */
+.topbar{background:var(--surface); border-bottom:1px solid var(--line)}
+.topbar-inner{display:flex; align-items:center; gap:12px; padding:10px 18px; max-width:1040px; margin:0 auto}
+.brand{display:flex; align-items:center; gap:12px; text-decoration:none!important; min-height:44px}
+.brand .logo{width:40px; height:40px; border-radius:12px; background:linear-gradient(135deg,var(--primary),var(--accent-700)); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:900; font-size:17px; direction:ltr}
+.brand b{font-size:17px; font-weight:800; color:var(--primary); display:block; line-height:1.25} .brand small{display:block; color:var(--muted); font-size:12.5px; font-weight:500}
+.nav{background:var(--surface); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:30; box-shadow:var(--shadow-sm)}
+.nav-inner{display:flex; flex-wrap:wrap; max-width:1040px; margin:0 auto; padding:0 10px}
+.nav-btn{background:none; border:none; border-bottom:3px solid transparent; padding:10px 13px; font:inherit; font-weight:700; font-size:15px; color:var(--muted); cursor:pointer; white-space:nowrap; min-height:48px}
+.nav-btn:hover{color:var(--ink)} .nav-btn[aria-current="page"]{color:var(--primary); border-bottom-color:var(--gold)}
+.nav-toggle{display:none}
+
+/* ---- כותרות ומקטעים ---- */
+.page-head{padding:22px 0 4px}
+.page-head h1{font-size:clamp(24px,3.6vw,34px); font-weight:900; color:var(--primary); line-height:1.2; margin:0}
+.page-head p{margin:6px 0 0; color:var(--ink-2); font-size:15px}
+.back{display:inline-flex; align-items:center; gap:6px; min-height:44px; font-weight:700; text-decoration:none}
+.section{padding:20px 0 4px}
+.section-head{display:flex; align-items:baseline; gap:10px; margin-bottom:10px; flex-wrap:wrap}
+.section-head h2{font-size:20px; font-weight:800; margin:0; color:var(--primary)}
+.section-head p{margin:0; color:var(--muted); font-size:14px}
+.card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); padding:16px 18px}
+.card h2,.card h3{margin:0 0 6px; font-size:17px; font-weight:700; color:var(--primary)}
+.card p{margin:6px 0; color:var(--ink-2); font-size:15px}
+.grid{display:grid; gap:14px} .grid.c2{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))} .grid.c3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+
+/* ---- כפתורים, תגיות ---- */
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:9px 15px; min-height:44px; border-radius:12px; border:1px solid transparent; font:inherit; font-weight:700; font-size:14.5px; cursor:pointer; text-decoration:none!important; line-height:1.25; text-align:center}
+.btn-primary{background:var(--primary); color:#fff}
+.btn-primary:hover{background:var(--primary-700)}
+.btn-ghost{background:var(--surface); border-color:#C9D2DF; color:var(--primary)} .btn-ghost:hover{border-color:var(--primary); background:var(--primary-100)}
+.btn .ft{font-size:11px; font-weight:700; border-radius:6px; padding:1px 6px; background:rgba(255,255,255,.22); white-space:nowrap}
+.btn-ghost .ft{background:var(--sky-100); color:var(--ink-2)}
+.chip{display:inline-block; border-radius:8px; padding:1px 9px; font-size:12.5px; font-weight:700; background:var(--sky-100); color:var(--primary); white-space:nowrap}
+.chip.must{background:var(--primary-100); color:var(--primary-700)}
+.chip.opt{background:#EEF0F3; color:var(--ink-2)}
+.chip.open{background:var(--accent-100); color:var(--accent-700)}
+.chip.soon{background:var(--gold-100); color:var(--gold-700)}
+.chip.past{background:#EEF0F3; color:var(--muted)}
+.chip.now{background:var(--gold); color:#2E2405}
+
+/* ---- כרטיס "השבוע" ---- */
+.week{background:var(--surface); border:1px solid var(--line); border-inline-start:6px solid var(--gold); border-radius:var(--radius); box-shadow:var(--shadow-md); padding:6px 18px 12px; margin-top:16px}
+.week h1{font-size:24px; font-weight:900; color:var(--primary); margin:10px 0 2px; line-height:1.2}
+.wk{display:grid; grid-template-columns:104px 1fr; gap:4px 14px; padding:12px 0; border-top:1px solid var(--line)}
+.wk:first-of-type{border-top:none}
+.wk-lab{font-weight:800; color:var(--accent-700); font-size:14.5px; padding-top:1px}
+.wk-lab.hot{color:var(--warn)}
+.wk-what{font-weight:700; font-size:16px; color:var(--ink)}
+.wk-when{color:var(--ink-2); font-size:14.5px}
+.wk-when b{color:var(--warn)}
+.acts{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.updated{font-size:13px; color:var(--muted); margin:6px 0 0; border-top:1px dashed var(--line); padding-top:8px}
+
+/* ---- ציר המפגשים ---- */
+.tl{list-style:none; margin:0; padding:0; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden}
+.tl li{display:grid; grid-template-columns:86px 62px 1fr auto; gap:6px 12px; align-items:center; padding:10px 14px; border-top:1px solid var(--line)}
+.tl li:first-child{border-top:none}
+.tl .who{font-weight:800; color:var(--primary); font-size:14.5px}
+.tl li.self .who{color:var(--gold-700)}
+.tl li.off .who,.tl li.off .what{color:var(--muted); font-weight:500}
+.tl .dt{color:var(--muted); font-size:14px}
+.tl .what{font-size:15px}
+.tl .what a{font-weight:700; text-decoration:none; display:inline-block; padding:10px 0} .tl .what a:hover{text-decoration:underline}
+.tl li.next{background:var(--gold-100)}
+.tl li.last{background:var(--accent-100)}
+.tl .btn{min-height:44px; padding:6px 12px; font-size:13.5px}
+
+
+/* ---- גלריית הנושאים: אריח גדול לכל נושא, עם סצנה חיה ---- */
+.gal{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px}
+.gt{position:relative; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:20px; overflow:hidden; text-decoration:none!important; color:var(--ink); box-shadow:var(--shadow-sm); transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+.gt:hover,.gt:focus-visible{transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:var(--primary)}
+.gt canvas{display:block; width:100%; aspect-ratio:16/10}
+.gt .ok{color:var(--accent-700); font-weight:700; white-space:nowrap}
+.gt-body{display:grid; grid-template-columns:auto 1fr; gap:4px 12px; align-items:start; padding:12px 14px 14px; border-top:1px solid var(--line)}
+.gt-n{font-size:44px; font-weight:900; line-height:.9; color:var(--primary); min-width:28px; text-align:center}
+.gt-body b{display:block; font-size:17px; line-height:1.25; font-weight:800; color:var(--primary)}
+.gt-body small{display:block; font-size:13.5px; color:var(--ink-2); margin-top:3px; line-height:1.35}
+.gt-body small.cap{color:var(--muted)}
+.gt.now{border-color:var(--gold); box-shadow:0 0 0 2px var(--gold), var(--shadow-md)}
+.gt.semb .gt-n{font-size:26px; line-height:1.3; color:var(--muted)} .gt.semb b{color:var(--ink-2)}
+.gt::after{content:""; position:absolute; inset:0; pointer-events:none; opacity:0; transition:opacity .6s ease; background:radial-gradient(circle 150px at var(--hx,50%) var(--hy,40%), rgba(216,87,42,.22), rgba(217,164,65,.14) 45%, transparent 72%)}
+.gt:hover::after{opacity:1; transition:opacity .15s ease}
+.heat{position:absolute; width:44px; height:44px; margin:-22px 0 0 -22px; border-radius:50%; pointer-events:none; background:radial-gradient(circle, rgba(216,87,42,.55), rgba(217,164,65,.38) 45%, rgba(217,164,65,0) 70%); animation:heat .8s ease-out forwards}
+@keyframes heat{from{transform:scale(.3); opacity:1} to{transform:scale(13); opacity:0}}
+/* ---- הסרט הגדול ---- */
+.film{margin-top:14px; background:#12283F; border-radius:var(--radius); padding:14px 14px 12px; color:#F6E7C1; box-shadow:var(--shadow-md)}
+.film h2{margin:0 0 10px; font-size:18.5px; font-weight:800; color:#F6E7C1}
+.film canvas{display:block; width:100%; aspect-ratio:16/6.2; border-radius:10px; touch-action:pan-y; cursor:grab} .film canvas:active{cursor:grabbing}
+.film-ctl{display:flex; align-items:center; gap:10px; margin-top:10px}
+.film-ctl .btn{direction:ltr; display:inline-flex; gap:7px; background:transparent; color:#F6E7C1; border-color:rgba(246,231,193,.5); white-space:nowrap} .film-ctl .btn:hover{background:rgba(246,231,193,.12); border-color:#F6E7C1}
+.film-ctl input{flex:1; min-width:0; height:44px; accent-color:var(--gold)}
+.film :focus-visible{outline-color:#F6E7C1}
+.film-cap{margin:8px 2px 0; font-size:14.5px; color:#F6E7C1; min-height:3.2em}
+/* ---- מדחום הסמסטר ---- */
+.thermo{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:34px 18px 12px; margin-bottom:10px}
+.th-scale{display:flex; align-items:center}
+.th-bulb{flex:none; width:30px; height:30px; border-radius:50%; background:#3B7FB6; border:2px solid #C9D2DF; box-shadow:inset -3px -3px 0 rgba(0,0,0,.08); position:relative; z-index:1}
+.th-tube{flex:1; height:16px; position:relative; background:#fff; border:2px solid #C9D2DF; border-inline-start:none; border-radius:10px 0 0 10px; margin-inline-start:-6px}
+.th-merc{position:absolute; inset:2px 0 2px 2px; border-radius:6px 0 0 6px; background:linear-gradient(to left,#3B7FB6,#2A9D8F 30%,#D9A441 62%,#D8572A); clip-path:inset(0 0 0 100%); transition:clip-path 1.4s cubic-bezier(.2,.7,.2,1)}
+.th-merc.go{clip-path:inset(0 0 0 calc(100% - var(--lvl)))}
+.th-tick{position:absolute; top:-30px; transform:translateX(50%); width:24px; height:24px; border-radius:50%; background:#fff; border:2px solid #C9D2DF; color:var(--ink-2); font-size:12.5px; font-weight:800; display:flex; align-items:center; justify-content:center}
+.th-tick::after{content:""; position:absolute; top:22px; left:50%; width:2px; height:8px; margin-left:-1px; background:#C9D2DF}
+.th-tick.on{background:var(--primary); border-color:var(--primary); color:#fff}
+.th-tick.next{background:var(--gold); border-color:var(--gold); color:#2E2405}
+.th-end{position:absolute; top:-30px; left:-2px; height:24px; padding:0 8px; border-radius:8px; background:var(--warn-100); color:var(--warn); font-size:12.5px; font-weight:800; display:flex; align-items:center}
+.th-cap{margin:10px 2px 0; font-size:13.5px; color:var(--ink-2)}
+.thumb{flex:none; width:150px; aspect-ratio:16/10; border-radius:14px; border:1px solid var(--line); display:block}
+.head-row{display:flex; align-items:center; gap:16px; justify-content:space-between}
+/* ---- עמוד נושא ---- */
+.jump{display:flex; gap:6px; margin-top:10px; flex-wrap:wrap}
+.jump a{flex:1 1 auto; text-align:center; min-height:44px; display:flex; align-items:center; justify-content:center; padding:4px 10px; border:1px solid #C9D2DF; border-radius:999px; background:var(--surface); font-weight:700; font-size:14px; text-decoration:none}
+.jump a:hover{border-color:var(--primary); background:var(--primary-100)}
+.bridge{font-size:14.5px; color:var(--accent-700); background:var(--accent-100); border-radius:12px; padding:10px 14px; margin-top:12px}
+.tsec{margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:4px 16px 8px; scroll-margin-top:70px}
+.tsec>h2{display:flex; align-items:center; gap:10px; font-size:18.5px; font-weight:800; color:var(--primary); margin:12px 0 0}
+.tsec>h2 .sn{width:30px; height:30px; border-radius:50%; background:var(--primary); color:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:15px; flex:none}
+.tsec>.hint{margin:2px 40px 6px 0; color:var(--muted); font-size:13.5px}
+.row{display:grid; grid-template-columns:1fr auto; gap:8px 14px; align-items:center; padding:12px 0; border-top:1px solid var(--line)}
+.row-title{font-weight:700; font-size:15.5px}
+.row-meta{color:var(--ink-2); font-size:14px; margin-top:2px}
+.row-meta .chip{margin-inline-end:4px}
+.row-meta a{display:inline-block; padding:10px 0; font-weight:700}
+.row-actions{display:flex; flex-wrap:wrap; gap:8px; justify-content:flex-end}
+.row.dim .row-title{color:var(--muted); font-weight:600}
+.empty{padding:12px 0; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px}
+.decks{padding:10px 0 4px; border-top:1px solid var(--line); font-size:14.5px; color:var(--ink-2)}
+.decks a,.parts a{font-weight:700}
+.decks a,table.cal td a,.row-title a{display:inline-block; padding:11px 0}
+details.more{margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:0 16px}
+details.more>summary,details.fold>summary{cursor:pointer; font-weight:800; color:var(--primary); min-height:48px; display:flex; align-items:center; gap:8px}
+details.fold{border-top:1px solid var(--line)}
+details.fold>summary{font-size:14.5px; font-weight:700}
+.parts{list-style:none; margin:0 0 10px; padding:0}
+.parts li{padding:0; border-top:1px dashed var(--line)}
+.parts a{display:flex; flex-wrap:wrap; align-items:center; gap:2px 8px; min-height:44px; padding:8px 0; text-decoration:none}
+.parts a:hover{text-decoration:underline}
+.parts .ft{font-size:11px; font-weight:700; border-radius:6px; padding:1px 6px; background:var(--sky-100); color:var(--ink-2)}
+.parts .d{color:var(--muted); font-weight:400; font-size:13.5px; flex-basis:100%}
+.what-in{font-size:14.5px; color:var(--ink-2); padding:0 0 12px}
+
+/* ---- סימון אישי, "מה צריך לדעת", העשרה ---- */
+.done{min-height:44px; border:1.5px dashed #8E9BAD; background:transparent; border-radius:12px; padding:6px 12px; font:inherit; font-weight:700; font-size:14px; color:var(--ink-2); display:inline-flex; gap:8px; align-items:center; cursor:pointer; white-space:nowrap}
+.done .box{width:20px; height:20px; border:2px solid #8E9BAD; border-radius:6px; display:inline-flex; align-items:center; justify-content:center; font-size:14px; line-height:1; flex:none; background:#fff}
+.done:hover{border-color:var(--accent-700); color:var(--accent-700)}
+.done.on{border-style:solid; border-color:var(--accent-700); color:var(--accent-700); background:var(--accent-100)}
+.done.on .box{background:var(--accent-700); border-color:var(--accent-700); color:#fff}
+.isdone>.row-main .row-title{color:var(--accent-700)}
+.know{list-style:none; margin:0; padding:0}
+.know li{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:start; padding:10px 0; border-top:1px solid var(--line); font-size:15px; color:var(--ink-2)}
+.know li b{color:var(--ink)}
+.know .done{padding:0; border:none; min-height:44px; min-width:44px; justify-content:center; background:transparent}
+.know li.isdone{color:var(--muted)} .know li.isdone b{color:var(--accent-700)}
+.exam-box{margin:4px 0 12px; padding:12px 14px; border-radius:12px; background:var(--warn-100); color:#5E2413; font-size:14.5px}
+.exam-box b{color:var(--warn)}
+.tsec.extra{background:transparent; border-style:dashed; border-color:#B9C4D4}
+.tsec.extra>h2{color:var(--ink-2)} .tsec.extra>h2 .sn{background:#8E9BAD}
+.tsec>h2 .sn.ok{background:var(--accent-700)}
+.done-note{font-size:13.5px; color:var(--ink-2); margin:10px 2px 0}
+table.cal .note.due{color:var(--warn)} table.cal .note.due a{color:var(--warn); font-weight:700}
+table.cal tr.off .note.due{color:var(--warn)}
+/* ---- לוח השנה ---- */
+table.cal{width:100%; border-collapse:collapse; background:var(--surface); border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow-sm); font-size:14.5px}
+table.cal th,table.cal td{padding:10px 12px; border-bottom:1px solid var(--line); text-align:right; vertical-align:top}
+table.cal th{background:var(--primary-100); color:var(--primary); font-size:13.5px}
+table.cal td.c1{white-space:nowrap; font-weight:800; color:var(--primary)}
+table.cal td.c2{white-space:nowrap}
+table.cal tr.past td{color:var(--ink-2)} table.cal tr.now td{background:var(--gold-100)} table.cal tr.off td{background:#F3F3F1; color:var(--muted)} table.cal tr.off td.c1{color:var(--muted)} table.cal tr.spec td{background:var(--primary-100)}
+table.cal .note{display:block; font-size:13.5px; color:var(--ink-2); margin-top:2px}
+table.cal tr.off .note{color:var(--muted)}
+
+/* ---- הודעות, שאלות ---- */
+details.ann{background:var(--surface); border:1px solid var(--line); border-inline-start:4px solid var(--gold); border-radius:12px; padding:0 14px; margin-bottom:8px}
+details.ann>summary{cursor:pointer; min-height:48px; display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:6px 0}
+details.ann>summary b{color:var(--primary); font-size:15px}
+details.ann>summary .d{font-size:13px; color:var(--muted)}
+details.ann .body{font-size:14.5px; color:var(--ink-2); white-space:pre-line; padding:0 0 6px}
+details.ann .lnk{padding:0 0 12px; display:flex; flex-wrap:wrap; gap:8px}
+details.q{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:0 16px; margin-bottom:8px}
+details.q>summary{cursor:pointer; font-weight:700; color:var(--primary); min-height:48px; display:flex; align-items:center}
+details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
+.footer{margin-top:40px; padding:22px 0 36px; border-top:1px solid var(--line); color:var(--muted); font-size:13.5px}
+.footer b{color:var(--ink-2)}
+
+@media (max-width:700px){
+  .wrap{padding:0 12px}
+  .topbar-inner{padding:8px 12px}
+  .nav-inner{padding:0 4px}
+  .nav-btn{flex:1 1 20%; padding:8px 2px; font-size:14px; text-align:center}
+  .nav-btn.more{display:none; flex-basis:25%}
+  .nav.open .nav-btn.more{display:block}
+  .nav-toggle{display:block}
+  .wk{grid-template-columns:1fr; gap:2px}
+  .tl li{grid-template-columns:auto 1fr auto; padding:8px 12px; gap:2px 10px}
+  .tl .what{grid-column:1 / -1; grid-row:2}
+  .tl .act{grid-column:3; grid-row:1}
+  .tl .act:empty{display:none}
+  .gal{grid-template-columns:1fr 1fr; gap:10px}
+  .gt{border-radius:16px}
+  .gt-body{padding:9px 10px 11px; gap:2px 8px}
+  .gt-n{font-size:32px; min-width:20px}
+  .gt-body b{font-size:15px} .gt-body small{font-size:12.5px} .gt-body small.cap{display:none}
+  .thumb{width:104px}
+  .film{padding:10px 10px 10px} .film canvas{aspect-ratio:16/9} .film-ctl{gap:6px} .film-ctl .btn{padding:9px 9px; font-size:13.5px}
+  .thermo{padding:34px 10px 10px} .th-tick{width:22px; height:22px; font-size:12px}
+  .tsec,details.more{padding-inline:12px}
+  .tsec>.hint{margin-right:0}
+  .row{grid-template-columns:1fr}
+  .row-actions{justify-content:stretch} .row-actions .btn{flex:1 1 140px}
+  .acts .btn{flex:1 1 140px}
+  table.cal th,table.cal td{padding:8px 6px; font-size:14px}
+  table.cal td.c2{white-space:normal; width:84px}
+  table.cal td.c1{white-space:normal; width:62px}
+}
+/* ===== משוב ===== */
+.fb-bar{margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:12px 18px; flex-wrap:wrap; padding:14px 18px; border:1px dashed #B9C6D8; border-radius:var(--radius); background:var(--sky-100)}
+.fb-bar b{display:block; color:var(--primary); font-size:16px}
+.fb-bar span{color:var(--ink-2); font-size:14px}
+.fb-bar .acts2{display:flex; gap:8px; flex-wrap:wrap}
+form.fb{display:grid; gap:14px}
+form.fb fieldset{border:0; padding:0; margin:0; min-width:0}
+form.fb legend, form.fb label.lab{display:block; font-weight:800; color:var(--ink); font-size:15px; margin-bottom:6px; padding:0}
+form.fb .opt{font-weight:400; color:var(--muted); font-size:13.5px}
+.fb-chips{display:flex; flex-wrap:wrap; gap:8px}
+.fb-chips label{position:relative; display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border:1px solid #C9D2DF; border-radius:12px; background:var(--surface); font-weight:700; font-size:14.5px; color:var(--primary); cursor:pointer}
+.fb-chips input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer}
+.fb-chips label:has(input:checked){background:var(--primary); border-color:var(--primary); color:#fff}
+.fb-chips label:has(input:focus-visible){outline:3px solid var(--primary); outline-offset:2px}
+form.fb textarea, form.fb input[type=text]{width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid #AEB9C9; border-radius:12px; padding:10px 12px; direction:rtl; text-align:right}
+form.fb textarea{min-height:132px; resize:vertical; line-height:1.55}
+form.fb textarea:focus, form.fb input[type=text]:focus{outline:3px solid var(--primary); outline-offset:1px; border-color:var(--primary)}
+form.fb .hp{position:absolute; inset-inline-start:-9999px; width:1px; height:1px; overflow:hidden}
+.fb-from{font-size:13.5px; color:var(--ink-2); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 11px}
+.fb-foot{display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap}
+.fb-note{font-size:13.5px; color:var(--muted); margin:0}
+.fb-msg{margin:0; font-size:14.5px; font-weight:700}
+.fb-msg.err{color:var(--warn)} .fb-msg:empty{display:none}
+.fb-ok{border:1px solid var(--accent); background:var(--accent-100); border-radius:var(--radius); padding:16px 18px}
+.fb-ok b{display:block; color:var(--accent-700); font-size:18px; margin-bottom:4px}
+.fb-ok p{margin:0 0 12px; color:var(--ink-2)}
+dialog.fbd{width:min(560px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; border:0; border-radius:20px; padding:0; box-shadow:0 24px 60px rgba(20,40,70,.35); color:var(--ink); background:var(--surface)}
+dialog.fbd::backdrop{background:rgba(20,34,54,.55)}
+.fbd-in{padding:18px 20px 20px}
+.fbd-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px}
+.fbd-head h2{margin:0; font-size:21px; font-weight:900; color:var(--primary); line-height:1.25}
+.fbd-x{min-width:44px; min-height:44px; border:1px solid #C9D2DF; border-radius:12px; background:var(--surface); color:var(--primary); font:inherit; font-size:20px; font-weight:700; cursor:pointer; line-height:1}
+.chg{display:grid; gap:10px; list-style:none; padding:0; margin:0}
+.chg li{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); overflow:hidden}
+.chg .ask,.chg .did{padding:13px 16px}
+.chg .ask{background:var(--bg); border-inline-end:1px solid var(--line); color:var(--ink-2)}
+.chg .did{color:var(--ink)}
+.chg small{display:block; font-size:12.5px; font-weight:800; letter-spacing:.02em; margin-bottom:3px}
+.chg .ask small{color:var(--muted)} .chg .did small{color:var(--accent-700)}
+@media (max-width:640px){ .chg li{grid-template-columns:1fr} .chg .ask{border-inline-end:0; border-bottom:1px solid var(--line)} .fb-bar .acts2,.fb-bar .acts2 .btn{flex:1 1 150px} .fb-foot .btn{flex:1 1 100%} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .gt:hover{transform:none} .gt::after{display:none} .th-merc{clip-path:inset(0 0 0 calc(100% - var(--lvl)))} }
+@media print{ .nav,.skip,.fb-bar,dialog.fbd{display:none!important} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
+</style>
+</head>
+<body>
+<a class="skip" href="#main" onclick="event.preventDefault(); const m=document.getElementById('main'); m.focus(); m.scrollIntoView();">דילוג לתוכן</a>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="#home"><div class="logo" aria-hidden="true">dS</div><div><b>תרמודינמיקה לכימאים</b><small>אודיסיאה · שנה ב׳ · תשפ״ז · ד״ר עומרי מורג</small></div></a>
+</div></header>
+<nav class="nav" id="nav" aria-label="ניווט ראשי"><div class="nav-inner" id="navBar"></div></nav>
+<main class="wrap" id="main" tabindex="-1"></main>
+<dialog class="fbd" id="fbDialog" aria-labelledby="fbdTitle"><div class="fbd-in">
+  <div class="fbd-head"><h2 id="fbdTitle">הערה על העמוד הזה</h2><button type="button" class="fbd-x" id="fbClose" aria-label="סגירה">×</button></div>
+  <div id="fbdBody"></div>
+</div></dialog>
+<footer class="footer"><div class="wrap">
+  <b>תרמודינמיקה לכימאים</b> · תוכנית אודיסיאה · בית הספר לכימיה, אוניברסיטת תל אביב<br>
+  מרצה הקורס: ד״ר עומרי מורג<br>
+  <span class="tiny">גרסה <span class="num">__VERSION__</span> · בנייה <span class="num">__BUILD__</span> · כל החומרים באתר מיועדים לשימוש הסטודנטים בקורס בלבד.</span>
+</div></footer>
+
+<script>
+/* ============================================================
+   אתר הקורס — מבנה 1.0 (17.12.2026)
+   עיקרון: שום דבר ש"עכשיו" לא נכתב ביד. כרטיס "השבוע", מצב המטלות ומצב
+   הנושאים מחושבים מהתאריכים שבנתונים מול התאריך של היום.
+
+   שגרת העדכון אחרי כל מפגש (זה כל מה שצריך לגעת בו):
+   1. מעלים את קובצי המפגש לריפו.
+   2. ב-TOPICS, בנושא של המפגש: מוסיפים שורה ל-cls (m = מספר המפגש), ולפי הצורך ל-self / ex / hw.
+   3. תרגיל בית: {n, due, href, sol:null}. את sol ממלאים רק כשקובץ הפתרון עולה בפועל,
+      אחרי סגירת ההגשה. האתר ציבורי: קובץ פתרון שנדחף מוקדם נגיש לכל מי שמנחש את שמו.
+   4. מעדכנים COURSE.updated ואת מספר הגרסה בכותרת התחתונה.
+   שינוי בלוח (ביטול, הזזה): מתקנים רק ב-SESSIONS. כל השאר נגזר ממנו.
+   ============================================================ */
+const COURSE = {
+  title:"תרמודינמיקה לכימאים",
+  semA:"סמסטר א׳ · ימי רביעי 18:00–19:30",
+  moodle:"https://moodle.tau.ac.il/course/view.php?id=5407052282",
+  updated:"__BUILD__"
+};
+
+/* ---- לוח השנה. type: open | holiday | lesson | review | makeup | buffer | quiz | exam
+        num = מספר המפגש כפי שהתלמידים סופרים אותו · unit = מזהה הנושא ב-TOPICS ---- */
+const SESSIONS = __SESSIONS__;
+
+/* ---- הנושאים (יחידות). לכל נושא ארבעה חלקים קבועים:
+        cls  = מה למדנו בכיתה (שורה לכל מפגש: m, label, href, kind: summary | plan)
+        self = לומדים לבד ({id, title, from?, due, must, note?, parts:[{label, href, d?}]})
+        ex   = תרגילי כיתה ({label, q, sol?, opt?, note?})
+        hw   = תרגילי בית ({n, name?, on?, from?, due, href, sol})
+        decks / more = מצגות, סימולציות, דפי חזרה ---- */
+const TOPICS = __TOPICS__;
+
+const TOPIC_TEXT = __TOPIC_TEXT__;
+
+/* מה צריך לדעת בסוף כל יחידה, ואיך זה נבחן. הנוסח לקוח מפתיחת המערך לתלמיד של היחידה ("מה נלמד ביחידה, ומה נבחן"). */
+const KNOW = __KNOW__;
+
+const SEM_B = __SEM_B__;
+
+/* הודעות — מה שכתוב כאן הוא מה שהתלמידים רואים. הוראות עבודה ומועדים לא נכתבים כאן: הם ב-TOPICS. */
+const ANNOUNCEMENTS = __ANNOUNCEMENTS__;
+
+const STUDY_TIPS = __TIPS__;
+const CHANGES = __CHANGES__;
+const FB = __FB__;
+
+/* ============================================================
+   כלי עזר
+   ============================================================ */
+/* בתצוגה מקדימה מחוץ לאתר: כתובת בסיס לקבצים. באתר עצמו נשאר ריק. */
+const FILE_BASE = "__FILE_BASE__";
+const fh = h => esc(/^https?:/.test(h) ? h : FILE_BASE + h);
+const NOW = (()=>{ const m=location.search.match(/[?&]d=(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/); return m ? new Date(+m[1],+m[2]-1,+m[3],m[4]?+m[4]:12,m[5]?+m[5]:0) : new Date(); })();
+const DAY = 86400000;
+const HE_DAYS=["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+function parseD(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function today(){ return new Date(NOW.getFullYear(),NOW.getMonth(),NOW.getDate()); }
+function diffDays(s){ return Math.round((parseD(s)-today())/DAY); }
+function esc(s){ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function dm(s){ const d=parseD(s); return `<span class="num">${d.getDate()}.${d.getMonth()+1}</span>`; }
+function dayDate(s){ const d=parseD(s); return `יום ${HE_DAYS[d.getDay()]}, ${dm(s)}`; }
+function rel(s){ const n=diffDays(s); return n===0?`היום (${dm(s)})`:n===1?`מחר (${dm(s)})`:n===-1?`אתמול (${dm(s)})`:dayDate(s); }
+function tm(t){ return `<span class="num">${esc(t)}</span>`; }
+/* טווחי מספרים בתוך טקסט עברי */
+function bidi(t){ return esc(t).replace(/(\d[\d.:]*(?:\s?[–\-\/]\s?[\d∞][\d.:]*)+)/g,'<span class="num">$1</span>'); }
+/* נוסחאות בתוך טקסט עברי: כל רצף לא-עברי שיש בו אות לטינית או סימן מתמטי נעטף כאי שמאל-לימין, ו-_x הופך לכתב תחתי */
+const MX_HAS=/[A-Za-z∂ΔΣμαγκπξνηđ=]/;
+function mx(t){
+  return String(t??"").split(/([^\u0590-\u05FF\u2014״׳·]+)/).map((seg,i)=>{
+    if(i%2===0 || !MX_HAS.test(seg)) return bidi(seg);
+    const m=seg.match(/^([\s,.:;!?)\-]*)([\s\S]*?)([\s,.:;!?(]*)$/);
+    let lead=m[1], core=m[2], trail=m[3];
+    const nm=core.match(/^(\d+\s*[:,]\s+)/);                       /* "1: df = ..." : המספור נשאר בטקסט העברי */
+    if(nm){ lead+=nm[1]; core=core.slice(nm[1].length); }
+    while(core.endsWith(")") && (core.match(/\)/g)||[]).length>(core.match(/\(/g)||[]).length){ core=core.slice(0,-1); trail=")"+trail; }
+    if(!core) return esc(seg);
+    const html=sub(esc(core));
+    return esc(lead)+`<bdi dir="ltr" class="mx">${html}</bdi>`+esc(trail);
+  }).join("");
+}
+function sub(h){ return h.replace(/_([a-z]+|[A-Z]|[0-9]+)/g,"<sub>$1</sub>"); }
+function nb(t){ return String(t).replace(/ (\d)/g,"\u00A0$1"); }      /* "מפגש 5" לא נשבר בין שורות */
+function ftype(h){ return /\.pdf$/i.test(h) ? "PDF" : /slides|pv_solution/.test(h) ? "מצגת" : "אינטראקטיבי"; }
+function fbtn(label, href, primary){ return `<a class="btn ${primary?"btn-primary":"btn-ghost"}" href="${fh(href)}" target="_blank" rel="noopener">${mx(nb(label))}<span class="ft">${ftype(href)}</span></a>`; }
+function nbtn(label, hash, primary){ return `<a class="btn ${primary?"btn-primary":"btn-ghost"}" href="#${esc(hash)}">${esc(label)}</a>`; }
+function chip(t, cls){ return `<span class="chip ${cls||""}">${t}</span>`; }
+function row(title, meta, actions, cls){ return `<div class="row ${cls||""}"><div class="row-main"><div class="row-title">${title}</div>${meta?`<div class="row-meta">${meta}</div>`:""}</div>${actions?`<div class="row-actions">${actions}</div>`:""}</div>`; }
+
+/* ---- סימון אישי: נשמר רק בדפדפן של התלמיד. אם האחסון חסום, הסימון מחזיק עד סגירת הדף ---- */
+const DONE=(()=>{ try{ return JSON.parse(localStorage.getItem("thermo.done.v1")||"{}")||{}; }catch(e){ return {}; } })();
+function saveDone(){ try{ localStorage.setItem("thermo.done.v1",JSON.stringify(DONE)); }catch(e){} }
+function doneBtn(id,label){ const on=!!DONE[id]; return `<button type="button" class="done ${on?"on":""}" data-done="${id}" aria-pressed="${on}"${label?"":' aria-label="סימנתי: אני יודע לעשות את זה לבד"'}><span class="box" aria-hidden="true">${on?"✓":""}</span>${label||""}</button>`; }
+function doneCount(){ const el=document.getElementById("doneCount"); if(!el) return;
+  const ids=[...allHw.filter(h=>hwState(h)!=="future").map(h=>"hw"+h.n), ...allSelf.filter(x=>x.must&&selfState(x)!=="future").map(selfId)];
+  el.textContent=`סימנת ${ids.filter(i=>DONE[i]).length} מתוך ${ids.length} משימות.`; }
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-done]"); if(!b) return;
+  const id=b.dataset.done, on=!DONE[id]; if(on) DONE[id]=1; else delete DONE[id]; saveDone();
+  document.querySelectorAll(`[data-done="${id}"]`).forEach(x=>{ x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); x.querySelector(".box").textContent=on?"✓":"";
+    const r=x.closest(".row,.know li"); if(r) r.classList.toggle("isdone",on); }); doneCount(); });
+/* ---- שאילתות על הנתונים ---- */
+const OFF=["open","holiday"];
+const lessons = SESSIONS.filter(s=>s.type==="lesson" && s.sem==="א");
+function topic(id){ return TOPICS.find(t=>t.id===id); }
+function topicName(t){ return `יחידה ${t.id} · ${t.title}`; }
+function meetingsOf(t){ return lessons.filter(s=>s.unit===t.id); }
+function clsDoc(s){ const t=topic(s.unit); return t ? (t.cls||[]).find(c=>c.m===s.num) : null; }
+function lastMeeting(){ return [...lessons].reverse().find(s=>s.date && parseD(s.date)<=today() && (diffDays(s.date)<0 || NOW.getHours()>=18)) || null; }
+function nextMeeting(){ const l=lastMeeting(); return lessons.find(s=>s.date && parseD(s.date)>=today() && s!==l) || null; }
+const allHw  = TOPICS.flatMap(t=>(t.hw||[]).map(h=>Object.assign({topic:t},h))).sort((a,b)=>a.n-b.n);
+const allSelf= TOPICS.flatMap(t=>(t.self||[]).map(x=>Object.assign({topic:t},x))).sort((a,b)=>(a.due||a.from).localeCompare(b.due||b.from));
+function started(x){ return !x.from || parseD(x.from)<=today(); }
+function selfId(x){ return `s${x.topic.id}:${x.id}`; }
+/* תרגיל בית ניתן בסוף המפגש (19:30) · open = עד 23:59 ביום ההגשה · late = עד 08:00 למחרת, כשהמטלה במודל נסגרת · closed */
+function hwState(h){
+  if(h.from && NOW < new Date(parseD(h.from).getTime()+19.5*3600000)) return "future";
+  if(NOW < new Date(parseD(h.due).getTime()+DAY)) return "open";
+  return NOW < solOpens(h) ? "late" : "closed";
+}
+function hwChip(h){ const st=hwState(h); return st==="open"?chip("פתוח להגשה","open"):st==="late"?chip(`המטלה במודל נסגרת ב-${tm("08:00")}`,"soon"):chip("ההגשה נסגרה","past"); }
+function hwTitle(h){ return `תרגיל בית ${h.n}${h.name?` · ${esc(h.name)}`:""}`; }
+function hwDue(h){ return `${rel(h.due)}, עד ${tm("23:59")}`; }
+function solOpens(h){ return new Date(parseD(h.due).getTime()+DAY+8*3600000); }   /* יום אחרי ההגשה, 08:00 */
+function isoOf(d){ return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; }
+function hwSolHtml(h){
+  if(h.sol) return fbtn("הפתרון המלא", h.sol);
+  return `<span class="tiny">${NOW<solOpens(h) ? `הפתרון יעלה אחרי שההגשה נסגרת: ${dayDate(isoOf(solOpens(h)))}, ב-${tm("08:00")}.` : "הפתרון יעלה בקרוב."}</span>`;
+}
+/* future = עוד לא נפתח · open = יש מועד והוא לפנינו · nodue = בלי מועד (קריאה עצמית) · past */
+function selfState(x){ if(!started(x)) return "future"; if(!x.due) return "nodue"; return diffDays(x.due)>=0 ? "open" : "past"; }
+function selfChips(x){ const st=selfState(x); if(!x.must && st!=="open" && st!=="future") return chip("רשות","opt");
+  return (x.must?chip("חובה","must"):chip("רשות","opt"))+" "+(st==="future"?chip(`נפתח ב-${dm(x.from)}${x.due?`, עד ${dm(x.due)}`:""}`,"soon"):st==="open"?chip(`עד ${rel(x.due)}`,"open"):st==="nodue"?chip("בלי מועד הגשה","opt"):chip(`המועד עבר ב-${dm(x.due)}`,"past")); }
+function topicState(t){
+  const busy=x=>(x.hw||[]).some(h=>["open","late"].includes(hwState(h))) || (x.self||[]).some(y=>y.must&&selfState(y)==="open");
+  const nx=nextMeeting();
+  if(busy(t) || (!TOPICS.some(busy) && nx && nx.unit===t.id)) return "now";
+  const began = meetingsOf(t).some(s=>diffDays(s.date)<0) || (t.self||[]).some(x=>selfState(x)==="past");
+  return began ? "done" : "later";
+}
+function topicWhen(t){
+  const ms=meetingsOf(t);
+  if(ms.length) return (ms.length>1?"מפגשים ":"מפגש ")+ms.map(s=>s.num).join(", ")+" · "+ms.map(s=>dm(s.date)).join(", ");
+  return "נלמד לבד, בלי מפגש";
+}
+
+/* ============================================================
+   ניווט. כתובות קבועות שאפשר להדביק במודל:
+   #home · #topics · #topic/3 · #topic/5/hw · #tasks · #tasks/self · #calendar · #sims · #quiz · #tools · #faq
+   ============================================================ */
+const PAGES=[
+  {id:"home",label:"בית"},{id:"topics",label:"נושאים"},{id:"tasks",label:"מטלות"},{id:"calendar",label:"לוח השנה"},
+  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בוחן ומבחן",more:1},{id:"tools",label:"עזרים",more:1},{id:"faq",label:"שאלות",more:1},{id:"feedback",label:"משוב",hidden:1}];
+const state={page:"home", arg:null, anchor:null, navOpen:null};
+function parseHash(){
+  let [pg,a,b]=(location.hash||"").replace(/^#/,"").split("/");
+  if(pg==="units"||pg==="materials"){ if(a&&/^u\d+$/.test(a)){ pg="topic"; a=a.slice(1); } else pg="topics"; }   /* קישורים ישנים */
+  if(pg==="topic"){ const t=topic(+a); if(!t) return {page:"topics"}; return {page:"topic", arg:+a, anchor:b||null}; }
+  if(!PAGES.some(p=>p.id===pg)) return {page:"home"};
+  return {page:pg, anchor:a||null};
+}
+function renderNav(){
+  const cur=state.page==="topic"?"topics":state.page;
+  const curMore=PAGES.some(p=>p.id===cur&&p.more);
+  const open = state.navOpen===null ? curMore : state.navOpen;
+  document.getElementById("nav").classList.toggle("open", open);
+  const b=p=>`<a class="nav-btn ${p.more?"more":""}" href="#${p.id}" ${cur===p.id?'aria-current="page"':""} style="text-decoration:none">${p.label}</a>`;
+  document.getElementById("navBar").innerHTML=PAGES.filter(p=>!p.more&&!p.hidden).map(b).join("")
+    +`<button class="nav-btn nav-toggle" id="navToggle" aria-expanded="${open}">עוד ${open?"▴":"▾"}</button>`
+    +PAGES.filter(p=>p.more).map(b).join("");
+  document.getElementById("navToggle").onclick=()=>{ state.navOpen=!open; renderNav(); document.getElementById("navToggle").focus(); };
+}
+function render(first){
+  Object.assign(state,{arg:null,anchor:null},parseHash()); state.navOpen=null;
+  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,tools:pageTools,faq:pageFaq,feedback:pageFeedback}[state.page];
+  const main=document.getElementById("main"); main.innerHTML=fn()+(state.page==="feedback"?"":fbBar()); renderNav();
+  mountScenes(); doneCount();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".th-merc").forEach(m=>m.classList.add("go"))));
+  const h1=main.querySelector("h1"); document.title=(h1?h1.textContent.trim()+" · ":"")+"תרמודינמיקה לכימאים";
+  const el=state.anchor && document.getElementById(state.anchor);
+  if(el){ if(el.tagName==="DETAILS") el.open=true; el.scrollIntoView(); if(!first){ el.setAttribute("tabindex","-1"); el.focus({preventScroll:true}); } }
+  else if(!first){ window.scrollTo(0,0); if(h1){ h1.setAttribute("tabindex","-1"); h1.focus({preventScroll:true}); } }
+}
+
+/* ============================================================
+   עמוד הבית: השבוע · המפגשים לפי הסדר · הנושאים · הודעות
+   ============================================================ */
+function weekCard(){
+  const rows=[];
+  /* להגיש */
+  const open=allHw.filter(h=>hwState(h)==="open");
+  allHw.filter(h=>hwState(h)==="late").forEach(h=>rows.push(`<div class="wk"><div class="wk-lab hot">להגיש</div><div>
+      <div class="wk-what">${hwTitle(h)}</div><div class="wk-when">המועד היה אתמול ב-${tm("23:59")}. המטלה במודל נסגרת <b>היום ב-${tm("08:00")}</b>, ואז הפתרון עולה לכאן.</div>
+      <div class="acts">${fbtn(h.name?"למטלה":"לתרגיל",h.href)}<a class="btn btn-ghost" href="${COURSE.moodle}" target="_blank" rel="noopener">להגשה במודל</a></div></div></div>`));
+  const late=allHw.some(h=>hwState(h)==="late");
+  open.forEach(h=>{ const n=diffDays(h.due);
+    rows.push(`<div class="wk"><div class="wk-lab ${n<=1?"hot":""}">להגיש</div><div>
+      <div class="wk-what">${hwTitle(h)}</div>
+      <div class="wk-when">${n===0?`<b>היום</b>, עד ${tm("23:59")}`:n===1?`<b>מחר</b> (${dm(h.due)}), עד ${tm("23:59")}`:`עד ${dayDate(h.due)}, ${tm("23:59")}`}${h.on?` · ${esc(h.on)}`:""}</div>
+      <div class="acts">${fbtn(h.name?"למטלה":"לתרגיל",h.href,true)}${(h.aids||[]).map(a=>fbtn(a.label,a.href)).join("")}<a class="btn btn-ghost" href="${COURSE.moodle}" target="_blank" rel="noopener">להגשה במודל</a>${doneBtn("hw"+h.n,"הגשתי")}</div></div></div>`); });
+  if(!open.length && !late){
+    const justClosed=allHw.filter(h=>hwState(h)==="closed" && diffDays(h.due)>=-6).pop();
+    const nxt=allHw.find(h=>hwState(h)==="future" && diffDays(h.from)<=14);
+    rows.push(`<div class="wk"><div class="wk-lab">להגיש</div><div><div class="wk-what">אין הגשה פתוחה כרגע</div>
+      ${justClosed?`<div class="wk-when">${hwTitle(justClosed)} נסגר${justClosed.sol?", והפתרון באתר.":NOW<solOpens(justClosed)?`. הפתרון יעלה ב${dayDate(isoOf(solOpens(justClosed)))}, ב-${tm("08:00")}.`:". הפתרון יעלה בקרוב."}</div>${justClosed.sol?`<div class="acts">${fbtn(`הפתרון של תרגיל בית ${justClosed.n}`,justClosed.sol)}</div>`:""}`:""}
+      ${nxt?`<div class="wk-when">הבא: תרגיל בית ${nxt.n}. יינתן ב-${dm(nxt.from)}, וההגשה עד ${dm(nxt.due)}.</div>`:""}</div></div>`);
+  }
+  /* ללמוד לבד */
+  const lm=lastMeeting(), nm=nextMeeting();
+  const so=allSelf.filter(x=>x.must && (selfState(x)==="open" || (selfState(x)==="nodue" && lm && x.topic.id===lm.unit && diffDays(lm.date)>=-7)));
+  so.forEach(x=>rows.push(`<div class="wk"><div class="wk-lab">ללמוד לבד</div><div>
+      <div class="wk-what">${mx(x.title)}</div><div class="wk-when">${x.due?`עד ${rel(x.due)}`:mx(x.short||"")}</div>
+      <div class="acts">${fbtn(x.parts[0].label,x.parts[0].href,true)}${nbtn("כל חלקי המשימה",`topic/${x.topic.id}/self`)}${doneBtn(selfId(x),"עשיתי")}</div></div></div>`));
+  if(!so.length){ const nx=allSelf.find(x=>x.must && x.due && selfState(x)==="future");
+    rows.push(`<div class="wk"><div class="wk-lab">ללמוד לבד</div><div><div class="wk-what">אין משימה פתוחה כרגע</div>${nx?`<div class="wk-when">הבאה: ${mx(nx.title)}. נפתחת ב-${dm(nx.from)} ונמשכת עד ${dm(nx.due)}.</div>`:""}</div></div>`); }
+  /* היה בכיתה */
+  if(lm && diffDays(lm.date)>=-10){ const t=topic(lm.unit), d=clsDoc(lm);
+    rows.push(`<div class="wk"><div class="wk-lab">היה בכיתה</div><div>
+      <div class="wk-what">מפגש ${lm.num} · ${mx(lm.title)}</div><div class="wk-when">${rel(lm.date)}${d&&d.kind==="plan"?" · למפגש הזה אין סיכום נפרד, ולומדים מהמערך":""}</div>
+      <div class="acts">${d?fbtn(d.label,d.href,true):""}${nbtn("כל חומרי הנושא",`topic/${t.id}`)}</div></div></div>`); }
+  /* המפגש הבא */
+  if(nm){ const t=topic(nm.unit);
+    rows.push(`<div class="wk"><div class="wk-lab">המפגש הבא</div><div>
+      <div class="wk-what">מפגש ${nm.num} · ${mx(nm.title)}</div><div class="wk-when">${rel(nm.date)} · ${tm("18:00–19:30")}</div>
+      <div class="acts">${nbtn("לנושא",`topic/${t.id}`)}</div></div></div>`); }
+  else { const q=SESSIONS.find(s=>s.type==="quiz");
+    rows.push(`<div class="wk"><div class="wk-lab">מה הלאה</div><div><div class="wk-what">${q?mx(q.title):"המפגשים הרגילים של סמסטר א׳ הסתיימו"}</div><div class="wk-when">${q?bidi(q.date?dayDate(q.date):q.when):""} · ימי ההשלמה: בלוח השנה.</div><div class="acts">${nbtn("על הבוחן","quiz",true)}${nbtn("ללוח השנה","calendar")}</div></div></div>`); }
+  return `<section class="week" aria-labelledby="wkh"><h1 id="wkh">השבוע</h1>${rows.join("")}
+    <p class="updated">האתר עודכן לאחרונה ב-${dm(COURSE.updated)}. המועד הקובע להגשה הוא זה שבמודל.</p></section>`;
+}
+function timeline(){
+  const lm=lastMeeting(), nm=nextMeeting();
+  const ev=[];
+  SESSIONS.filter(s=>s.sem==="א" && s.date).forEach(s=>{
+    if(s.type==="lesson") ev.push({d:s.date,k:"m",s});
+    else if(s.type==="holiday" && s.date>lessons[0].date) ev.push({d:s.date,k:"off",s});
+  });
+  allSelf.filter(x=>x.must && x.due && started(x)).forEach(x=>ev.push({d:x.due,k:"self",x}));
+  ev.sort((a,b)=>a.d.localeCompare(b.d)||(a.k==="self"?-1:1));
+  const lim=nm?nm.date:(lm?lm.date:"9999");
+  const li=ev.filter(e=>e.d<=lim).map(e=>{
+    if(e.k==="m"){ const s=e.s, t=topic(s.unit), d=clsDoc(s), fut=diffDays(s.date)>0||(diffDays(s.date)===0&&s!==lm);
+      return `<li class="${s===nm?"next":s===lm?"last":""}"><span class="who">מפגש ${s.num}</span><span class="dt">${dm(s.date)}</span>
+        <span class="what"><a href="#topic/${t.id}">${mx(s.title)}</a>${s===nm?" "+chip("הבא","now"):""}</span>
+        <span class="act">${d?fbtn(fut?"המערך, להכנה":(d.kind==="summary"?"סיכום המפגש":"מערך המפגש"),d.href):""}</span></li>`; }
+    if(e.k==="self"){ const x=e.x;
+      return `<li class="self"><span class="who">לבד</span><span class="dt">עד ${dm(x.due)}</span><span class="what"><a href="#topic/${x.topic.id}/self">${mx(x.title)}</a></span><span class="act"></span></li>`; }
+    return `<li class="off"><span class="who">אין מפגש</span><span class="dt">${dm(e.s.date)}</span><span class="what">${bidi(e.s.short||e.s.title)}</span><span class="act"></span></li>`;
+  }).join("");
+  return `<ol class="tl">${li}</ol>`;
+}
+/* מדחום הסמסטר: הכספית עולה ממפגש למפגש, והבוחן בקצה */
+function thermo(){
+  const n=lessons.length, nm=nextMeeting(), td=today().getTime(), pos=i=>(i+1)/(n+1.9)*100;   /* נשאר מקום לתווית הבוחן בקצה */
+  const i1=lessons.findIndex(s=>parseD(s.date).getTime()>td);
+  let lvl;
+  if(i1===0){ const a=parseD("2026-10-19").getTime(), b=parseD(lessons[0].date).getTime(); lvl=pos(0)*Math.min(1,Math.max(0,(td-a)/(b-a))); }
+  else if(i1===-1){ const a=parseD(lessons[n-1].date).getTime(); lvl=pos(n-1)+(96-pos(n-1))*Math.min(1,(td-a)/(28*DAY)); }
+  else { const a=parseD(lessons[i1-1].date).getTime(), b=parseD(lessons[i1].date).getTime(); lvl=lerp(pos(i1-1),pos(i1),(td-a)/(b-a)); }
+  const done=lessons.filter(s=>parseD(s.date).getTime()<=td).length;
+  return `<div class="thermo" role="img" aria-label="${done} מתוך ${n} מפגשים התקיימו. בקצה: בוחן סוף הסמסטר.">
+    <div class="th-scale"><span class="th-bulb"></span><div class="th-tube"><span class="th-merc" style="--lvl:${lvl.toFixed(1)}%"></span>
+      ${lessons.map((s,i)=>`<span class="th-tick ${parseD(s.date).getTime()<=td?"on":""} ${s===nm?"next":""}" style="inset-inline-start:${pos(i).toFixed(2)}%">${s.num}</span>`).join("")}
+      <span class="th-end">בוחן</span></div></div>
+    <p class="th-cap">${done} מתוך ${n} מפגשים${nm?`. הבא: מפגש ${nm.num}, ${rel(nm.date)}`:""}.</p></div>`;
+}
+function annHtml(a, open){
+  return `<details class="ann" ${open?"open":""}><summary><b>${esc(a.title)}</b><span class="d">${dayDate(a.date)}</span></summary>
+    <div class="body">${esc(a.body).replace(/\u2066([^\u2069]*)\u2069/g,(m,x)=>`<bdi dir="ltr" class="mx">${sub(x)}</bdi>`)}</div>${a.link?`<div class="lnk">${fbtn(a.linkText||"לפתיחה",a.link)}${a.link2?fbtn(a.linkText2||"לפתיחה",a.link2):""}</div>`:""}</details>`;
+}
+function pageHome(){
+  const anns=[...ANNOUNCEMENTS].sort((a,b)=>b.date.localeCompare(a.date));
+  const fresh=anns.filter(a=>diffDays(a.date)>=-7).slice(0,2), rest=anns.filter(a=>!fresh.includes(a));
+  return `${weekCard()}
+  <section class="section"><div class="section-head"><h2>לפי הסדר</h2><p>המפגשים והלמידה העצמית, בסדר שבו הם קורים</p></div>${thermo()}${timeline()}
+    <p class="tiny" style="margin:8px 2px 0">המפגשים הבאים וימי ההשלמה: <a href="#calendar">בלוח השנה</a>.</p></section>
+  <section class="section"><div class="section-head"><h2>נושאי הקורס</h2><p>בכל נושא: מה למדנו בכיתה, מה לומדים לבד, תרגילי כיתה ותרגילי בית</p></div>${gallery()}</section>
+  <section class="section"><div class="section-head"><h2>הודעות</h2></div>
+    ${fresh.map((a,i)=>annHtml(a,i===0)).join("")}
+    <details class="ann" id="older"><summary><b>הודעות קודמות</b><span class="d">${rest.length} הודעות</span></summary><div style="padding-bottom:8px">${rest.map(a=>annHtml(a)).join("")}</div></details>
+  </section>`;
+}
+
+/* ============================================================
+   נושאים
+   ============================================================ */
+function galTile(t){ const st=topicState(t), sc=SCENES[t.id]||{};
+  const ms=meetingsOf(t), when=!ms.length?"נלמד לבד, בלי מפגש":ms.length>1?`מפגשים <span class="num">${ms[0].num}–${ms[ms.length-1].num}</span>`:`מפגש ${ms[0].num} · ${dm(ms[0].date)}`;
+  return `<a class="gt ${st}" href="#topic/${t.id}"><canvas class="sc" data-scene="${t.id}" aria-hidden="true"></canvas>
+    <span class="gt-body"><span class="gt-n">${t.id}</span><span><b>${esc(t.title)}</b><small>${st==="now"?chip("עכשיו","now")+" ":""}${when}${st==="done"?' · <span class="ok">נלמד ✓</span>':""}</small>${sc.cap?`<small class="cap">${esc(sc.cap)}</small>`:""}</span></span></a>`; }
+function gallery(){
+  return `<div class="gal">${TOPICS.map(galTile).join("")}
+    <a class="gt semb" href="#topics/semb"><canvas class="sc" data-scene="7" aria-hidden="true"></canvas>
+      <span class="gt-body"><span class="gt-n num">7–13</span><span><b>סמסטר ב׳</b><small>מתחיל במרץ</small><small class="cap">מפוטנציאלים לפאזות</small></span></span></a>
+  </div>`;
+}
+function pageTopics(){
+  return `<div class="page-head"><h1>נושאי הקורס</h1><p>בוחרים נושא, ורואים את כל החומרים שלו בארבעה חלקים קבועים.</p></div>
+  ${gallery()}
+  <details class="more" id="semb"><summary>הנושאים של סמסטר ב׳</summary>
+    <ol start="7" style="margin:0 0 14px; padding-inline-start:22px; color:var(--ink-2)">${SEM_B.map(x=>`<li>${mx(x)}</li>`).join("")}</ol></details>`;
+}
+function partsList(parts){ return `<ul class="parts">${parts.map(p=>`<li><a href="${fh(p.href)}" target="_blank" rel="noopener">${mx(p.label)} <span class="ft">${ftype(p.href)}</span>${p.d?`<span class="d">${mx(p.d)}</span>`:""}</a></li>`).join("")}</ul>`; }
+function tsec(n, id, title, hint, body){ return `<section class="tsec" id="${id}" aria-labelledby="${id}h"><h2 id="${id}h"><span class="sn" aria-hidden="true">${n}</span>${title}</h2>${hint?`<p class="hint">${hint}</p>`:""}${body}</section>`; }
+function pageTopic(){
+  const t=topic(state.arg), tx=TOPIC_TEXT[t.id]||{}, ms=meetingsOf(t), lm=lastMeeting();
+  const anyHeld=ms.some(s=>diffDays(s.date)<0 || s===lm);
+  /* 1. מה למדנו בכיתה */
+  let s1=ms.map(s=>{ const d=(t.cls||[]).find(c=>c.m===s.num), fut=diffDays(s.date)>0||(diffDays(s.date)===0&&s!==lm);
+    const title=`מפגש ${s.num} · ${rel(s.date)}${fut?" "+chip("עוד לא התקיים","soon"):""}`;
+    const meta=mx(s.title)+(d&&d.note?`<br>${mx(d.note)}`:"");
+    if(d) return row(title, meta, fbtn(fut&&d.kind!=="summary"?d.label+", להכנה":d.label, d.href, !fut));
+    return row(title, meta+(fut?"<br>החומרים יעלו לקראת המפגש.":"<br>הסיכום יעלה בקרוב."), "", "dim"); }).join("");
+  if(!ms.length) s1=`<div class="empty">${mx(t.clsNote||"הנושא הזה לא נלמד בכיתה.")}</div>`;
+  if((t.decks||[]).length) s1+=`<div class="decks">${t.decks.length>1?"המצגות":"המצגת"}: ${t.decks.map(d=>`<a href="${fh(d.href)}" target="_blank" rel="noopener">${mx(d.label)}</a>`).join(" · ")}</div>`;
+  /* 2. לומדים לבד — רק חובה. הרשות יורדת ל"העשרה וחיזוק" */
+  const selfRow=x0=>{ const x=Object.assign({topic:t},x0), st=selfState(x), meta=selfChips(x)+(x.note?`<br>${mx(x.note)}`:""), id=selfId(x), cls=DONE[id]?"isdone":"";
+    if(st==="future") return row(mx(x.title), meta, "", "dim");
+    if(x.parts.length<=3) return row(mx(x.title), meta, x.parts.map((p,i)=>fbtn(p.label,p.href,i===0&&st==="open")).join("")+doneBtn(id,"עשיתי"), cls);
+    return row(mx(x.title), meta, fbtn(x.parts[0].label,x.parts[0].href,st==="open")+doneBtn(id,"עשיתי"), cls)
+      +`<details class="fold"><summary>כל חלקי המשימה (${x.parts.length})</summary>${partsList(x.parts)}</details>`; };
+  const s2=(t.self||[]).filter(x=>x.must).map(selfRow).join("") || `<div class="empty">אין משימת למידה עצמית בנושא הזה.</div>`;
+  /* 3. תרגילי כיתה — רק חובה */
+  const exRow=(e,i)=>row(esc(e.label)+(e.opt?" "+chip("רשות","opt"):""), e.note?mx(e.note):"", fbtn(e.sol?"השאלות":(e.btn||"לדף"),e.q,i===0&&!e.opt)+(e.sol?fbtn("הפתרונות המלאים",e.sol):""));
+  const s3=(t.ex||[]).filter(e=>!e.opt).map(exRow).join("") || `<div class="empty">${mx(t.exNote||"אין תרגילי כיתה נפרדים בנושא הזה.")}</div>`;
+  /* 4. תרגיל בית */
+  const s4=(t.hw||[]).map(h=>{ const st=hwState(h), id="hw"+h.n;
+    if(st==="future") return row(hwTitle(h), `${chip(`יינתן ב-${dm(h.from)}`,"soon")} הגשה עד ${dayDate(h.due)}, ${tm("23:59")}${h.on?`<br>${esc(h.on)}`:""}`, "", "dim");
+    return row(hwTitle(h), `${hwChip(h)} הגשה: ${hwDue(h)}${h.on?`<br>${esc(h.on)}`:""}${h.sol?"":"<br>"+hwSolHtml(h)}`,
+      fbtn(h.name?"המטלה":"התרגיל",h.href,st==="open")+(st!=="closed"?`<a class="btn btn-ghost" href="${COURSE.moodle}" target="_blank" rel="noopener">להגשה במודל</a>`:"")+(h.sol?hwSolHtml(h):"")+doneBtn(id,"הגשתי"), DONE[id]?"isdone":""); }).join("")
+    || `<div class="empty">${t.hwNote||"אין תרגיל בית נפרד לנושא הזה."}</div>`;
+  /* מה צריך לדעת בסוף היחידה */
+  const kn=KNOW[t.id];
+  const s5=kn?`<ul class="know">${kn.items.map((it,i)=>{ const id=`k${t.id}:${i}`, j=it.indexOf(": ");
+      return `<li class="${DONE[id]?"isdone":""}">${doneBtn(id)}<span><b>${mx(j>0?it.slice(0,j):it)}</b>${j>0?": "+mx(it.slice(j+2)):""}</span></li>`; }).join("")}</ul>
+    <div class="exam-box"><b>איך זה נבחן.</b> ${mx(kn.exam)}</div>`:"";
+  /* העשרה וחיזוק — רשות */
+  const optSelf=(t.self||[]).filter(x=>!x.must), optEx=(t.ex||[]).filter(e=>e.opt);
+  const more=t.more||[], hasExtra=optSelf.length+optEx.length+more.length>0;
+  const s6=optSelf.map(selfRow).join("")+optEx.map(exRow).join("")+(more.length?`<div class="empty" style="padding-bottom:0">חומרי עזר:</div>${partsList(more)}`:"");
+  return `<div class="page-head"><a class="back" href="#topics">→ כל הנושאים</a><div class="head-row"><div><h1>${esc(topicName(t))}</h1><p>${topicWhen(t)}</p></div>${t.id===6?"":`<canvas class="sc thumb" data-scene="${t.id}" aria-hidden="true"></canvas>`}</div></div>
+  ${t.id===6?`<section class="film" aria-labelledby="filmh"><h2 id="filmh">הסרט: קדימה ואחורה</h2>
+    <canvas class="sc" data-scene="film" aria-hidden="true"></canvas>
+    <div class="film-ctl" dir="ltr"><button class="btn" id="filmBack" type="button"><span aria-hidden="true">◀</span><span>אחורה</span></button><input type="range" id="filmRange" min="0" max="1000" value="0" aria-label="המיקום בסרט"><button class="btn" id="filmFwd" type="button"><span>קדימה</span><span aria-hidden="true">▶</span></button></div>
+    <p class="film-cap" id="filmCap" aria-live="polite"></p></section>`:""}
+  <nav class="jump" aria-label="חלקי הנושא"><a href="#topic/${t.id}/class">בכיתה</a><a href="#topic/${t.id}/self">לבד</a><a href="#topic/${t.id}/ex">תרגילי כיתה</a><a href="#topic/${t.id}/hw">תרגיל בית</a>${kn?`<a href="#topic/${t.id}/know">מה לדעת</a>`:""}${hasExtra?`<a href="#topic/${t.id}/extra">העשרה</a>`:""}</nav>
+  ${tx.bridge?`<div class="bridge">${mx(tx.bridge)}</div>`:""}
+  ${tsec(1,"class",anyHeld||!ms.length?"מה למדנו בכיתה":"מה נלמד בכיתה","לפי סדר המפגשים. זה המסמך שלומדים ממנו.",s1)}
+  ${tsec(2,"self","לומדים לבד","חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבוחן ומהמבחן.",s2)}
+  ${tsec(3,"ex","תרגילי כיתה","קודם פותרים, ורק אחר כך פותחים את הפתרון.",s3)}
+  ${tsec(4,"hw","תרגיל בית",`מגישים במודל עד ${tm("23:59")} ביום ההגשה. למחרת ב-${tm("08:00")} ההגשה נסגרת, והפתרון עולה לכאן.`,s4)}
+  ${kn?`<section class="tsec" id="know" aria-labelledby="knowh"><h2 id="knowh"><span class="sn ok" aria-hidden="true">✓</span>מה צריך לדעת בסוף היחידה</h2><p class="hint">מסמנים לעצמכם מה כבר יודעים לעשות לבד. הסימון נשמר רק במכשיר הזה.</p>${s5}</section>`:""}
+  ${hasExtra?`<section class="tsec extra" id="extra" aria-labelledby="extrah"><h2 id="extrah"><span class="sn" aria-hidden="true">+</span>העשרה וחיזוק ${chip("רשות","opt")}</h2><p class="hint">לא חובה. למי שרוצה לתרגל עוד, לחזור על החומר או להעמיק.</p>${s6}</section>`:""}
+  ${tx.topics&&!kn?`<details class="more" id="about"><summary>מה לומדים ביחידה הזאת</summary><div class="what-in">${mx(tx.topics)}${tx.anchor?`<br><b>הדוגמה המרכזית:</b> ${mx(tx.anchor)}`:""}</div></details>`:""}`;
+}
+
+/* ============================================================
+   מטלות: כל תרגילי הבית וכל הלמידה העצמית ברשימה אחת
+   ============================================================ */
+function pageTasks(){
+  const hw=allHw.map(h=>{ const st=hwState(h), id="hw"+h.n, where=`<a href="#topic/${h.topic.id}/hw">יחידה ${h.topic.id}</a>${h.on?` · ${esc(h.on)}`:""}`;
+    if(st==="future") return row(hwTitle(h), `${chip(`יינתן ב-${dm(h.from)}`,"soon")} הגשה עד ${dayDate(h.due)}<br>${where}`, "", "dim");
+    return row(hwTitle(h), `${hwChip(h)} ${st==="closed"?"הוגש עד "+dm(h.due):"הגשה: "+hwDue(h)}<br>${where}${h.sol?"":"<br>"+hwSolHtml(h)}`,
+      fbtn(h.name?"המטלה":"התרגיל",h.href,st==="open")+(h.sol?fbtn("הפתרון המלא",h.sol):"")+doneBtn(id,"הגשתי"), DONE[id]?"isdone":""); }).join("");
+  const selfRow=x=>{ const st=selfState(x), id=selfId(x), where=`<a href="#topic/${x.topic.id}/${x.must?"self":"extra"}">יחידה ${x.topic.id}</a>`;
+    if(st==="future") return row(mx(x.title), `${selfChips(x)}<br>${where}`, "", "dim");
+    return row(mx(x.title), `${selfChips(x)}<br>${where}`, fbtn(x.parts[0].label,x.parts[0].href,st==="open")+(x.parts.length>1?nbtn(`כל החלקים (${x.parts.length})`,`topic/${x.topic.id}/self`):"")+doneBtn(id,"עשיתי"), DONE[id]?"isdone":""); };
+  const optEx=TOPICS.flatMap(t=>(t.ex||[]).filter(e=>e.opt).map(e=>row(`${esc(e.label)}: יחידה ${t.id}`, `${chip("רשות","opt")} ${e.note?mx(e.note):""}`, fbtn(e.btn||"לדף",e.q)))).join("");
+  return `<div class="page-head"><h1>מטלות</h1><p>מה שחובה למעלה, לפי הסדר ועם המועדים. מה שרשות בנפרד, למטה.</p></div>
+  <p class="done-note"><b id="doneCount"></b> הסימון ״הגשתי״ ו״עשיתי״ נשמר רק במכשיר הזה, ורק בשבילכם. הוא לא מחליף את ההגשה במודל.</p>
+  <section class="tsec" id="hw"><h2><span class="sn" aria-hidden="true">✎</span>תרגילי בית ${chip("חובה","must")}</h2>
+    <p class="hint">מגישים במודל, בקורס ״אודיסיאה מדעי שנה ב״: קובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט. ההגשה עד ${tm("23:59")} ביום ההגשה; מתרגיל 2 והלאה, תמיד ביום חמישי. למחרת ב-${tm("08:00")} ההגשה נסגרת והפתרון עולה לכאן.</p>
+    ${hw}<div class="empty"><a class="btn btn-ghost" href="${COURSE.moodle}" target="_blank" rel="noopener">לקורס במודל</a></div></section>
+  <section class="tsec" id="self"><h2><span class="sn" aria-hidden="true">◎</span>לומדים לבד ${chip("חובה","must")}</h2>
+    <p class="hint">חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבוחן ומהמבחן.</p>${allSelf.filter(x=>x.must).map(selfRow).join("")}</section>
+  <section class="tsec extra" id="extra"><h2><span class="sn" aria-hidden="true">+</span>העשרה וחיזוק ${chip("רשות","opt")}</h2>
+    <p class="hint">לא חובה. סימולציות, דפי סיכום ומצגות נמצאים בעמוד של כל נושא, תחת ״העשרה וחיזוק״.</p>${allSelf.filter(x=>!x.must).map(selfRow).join("")}${optEx}</section>`;
+}
+
+/* ============================================================
+   לוח השנה
+   ============================================================ */
+function calRows(sem){
+  const lm=lastMeeting(), nm=nextMeeting(), rows=SESSIONS.filter(s=>s.sem===sem), dated=rows.filter(s=>s.date);
+  const dues=[...allHw.map(h=>({d:h.due,html:`<a href="#topic/${h.topic.id}/hw">תרגיל בית ${h.n}</a> (${dm(h.due)})`})),
+              ...allSelf.filter(x=>x.must&&x.due).map(x=>({d:x.due,html:`<a href="#topic/${x.topic.id}/self">${mx(x.title)}</a> (${dm(x.due)})`}))];
+  const dueIn=s=>{ if(!s.date) return ""; const i=dated.indexOf(s), end=dated[i+1]?dated[i+1].date:"9999"; const l=dues.filter(x=>x.d>=s.date&&x.d<end);
+    return l.length?`<span class="note due">מועד בשבוע הזה: ${l.map(x=>x.html).join(" · ")}</span>`:""; };
+  return rows.map(s=>{
+    const off=OFF.includes(s.type), spec=["makeup","buffer","quiz","exam","review"].includes(s.type);
+    const past=s.date && diffDays(s.date)<0;
+    const cls=off?"off":s===nm?"now":spec?"spec":past?"past":"";
+    const c1=s.type==="lesson"?`מפגש ${s.num}`:s.type==="quiz"?"בוחן":s.type==="exam"?"מבחן":s.type==="review"?"חזרה":spec?"השלמה":"—";
+    const when=s.date?dayDate(s.date):bidi(s.when||"התאריך יעודכן");
+    const t=s.unit!==undefined?topic(s.unit):null;
+    return `<tr class="${cls}"><td class="c1">${c1}</td><td class="c2">${when}</td><td>${t?`<a href="#topic/${t.id}">${mx(s.title)}</a>`:mx(s.title)}${s===nm?" "+chip("הבא","now"):""}${s.note?`<span class="note">${mx(s.note)}</span>`:""}${dueIn(s)}</td></tr>`; }).join("");
+}
+function pageCalendar(){
+  return `<div class="page-head"><h1>לוח השנה</h1><p>${bidi("סמסטר א׳: 19.10.2026 עד 14.1.2027 · חופשת סמסטר: 15.1 עד 28.2 · סמסטר ב׳: 1.3 עד 24.6.2027")}</p></div>
+  <section class="section"><div class="section-head"><h2>סמסטר א׳</h2><p>ימי רביעי, ${tm("18:00–19:30")}</p></div>
+  <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("א")}</table>
+  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. המפגש הרגיל האחרון ב-13.1, ושתי החזרות המסכמות עוברות לימי השלמה. הבוחן בתקופת הלמידה למבחנים שאחרי 14.1.")}</p></section>
+  <section class="section"><div class="section-head"><h2>סמסטר ב׳</h2><p>4 שעות בשבוע · לוח מתוכנן</p></div>
+  <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("ב")}</table>
+  <p class="tiny" style="margin-top:10px">${bidi("היום והשעות של סמסטר ב׳ יאושרו מול מערכת השעות. חופשת פסח: 18.4 עד 30.4, יום העצמאות 12.5. שני השבועות האחרונים שמורים כימי השלמה.")}</p></section>`;
+}
+
+/* ============================================================
+   סימולציות · בוחן · עזרים · שאלות
+   ============================================================ */
+function pageSims(){
+  const sims=TOPICS.flatMap(t=>[...(t.more||[]).filter(m=>m.sim), ...(t.simx||[]).filter(started)].map(m=>({t,m})));
+  return `<div class="page-head"><h1>סימולציות</h1><p>בכל סימולציה יש לשונית ★ עם תרגול לפי מספר התלמיד. על הלשונית הזאת נשען חלק מתרגיל הבית.</p></div>
+  <section class="section"><div class="grid c2">${sims.map(({t,m})=>`<div class="card"><h2>${mx(m.name||m.label)}</h2><p class="tiny"><a href="#topic/${t.id}">${esc(topicName(t))}</a></p>${m.desc?`<p>${mx(m.desc)}</p>`:""}<div class="acts">${fbtn("לסימולציה",m.href,true)}</div></div>`).join("")}</div>
+  <div class="card" style="margin-top:14px"><h2>איך התרגול האישי עובד</h2><p>מקלידים את מספר התלמיד. הסימולציה מגרילה ממנו נתונים אישיים. משחקים, רושמים את הקריאות, לוחצים על כפתור הייצוא, ומדביקים את הטקסט בתיבת הטקסט של המטלה במודל. בתרגיל מחשבים ביד את מה שהסימולציה הראתה, ומשווים.</p></div></section>`;
+}
+function pageQuiz(){
+  return `<div class="page-head"><h1>הבוחן והמבחן</h1></div>
+  <section class="section"><div class="grid c2">
+    <div class="card" style="border-inline-start:5px solid var(--warn)"><h2>בוחן סוף סמסטר א׳</h2><p><b>מתי:</b> ${bidi("בתקופת הלמידה למבחנים שאחרי סוף הסמסטר (14.1.2027). התאריך יעודכן.")}</p><p><b>מה:</b> יחידות 0 עד 6, כולל הלמידה העצמית. בלי דף נוסחאות. שאלות פיתוח: ״הראו ש…״, ״פתחו…״, ולצדן שאלות הבנה קצרות.</p><p><b>מיחידה 0:</b> ${mx("שאלה אחת ישירה. נתון M dx + N dy: בדקו את קריטריון אוילר, שחזרו, חשבו לאורך מסלול. בכל שאר השאלות הכלים בתוך הפיזיקה.")}</p><p class="tiny">בוחן לדוגמה יעלה לקראת יום ההשלמה.</p><div class="acts">${nbtn("לכל הנושאים","topics")}${nbtn("לכל המטלות","tasks")}</div></div>
+    <div class="card"><h2>המבחן המסכם</h2><p>${bidi("בתקופת המבחנים שאחרי 24.6.2027: שלוש שאלות פיתוח ושאלת בונוס, שלוש שעות, בלי דף נוסחאות. מבחן לדוגמה עם פתרון מלא יעלה בסמסטר ב׳.")}</p></div>
+  </div>
+  <div class="card" style="margin-top:14px; border-inline-start:5px solid var(--gold)"><h2>איך נראית שאלה טובה בקורס הזה</h2><p>${mx("למערכת U = aVT⁴ ו-p = aT⁴/3: כתבו את dS, בדקו את קריטריון אוילר, שחזרו את S(T,V), וודאו את הזהות (∂U/∂V)_T = T(∂p/∂T)_V − p.")}</p><p class="tiny">שאלת מבחן קלאסית, וזה חלק ד׳ של תרגיל בית 1.</p></div></section>`;
+}
+function pageTools(){
+  const m=s=>`<span class="m">${s}</span>`;
+  return `<div class="page-head"><h1>עזרים</h1><p>קבועים, מוסכמות וסימונים. יתרחב עם היחידות.</p></div>
+  <section class="section"><div class="grid c2">
+    <div class="card"><h2>קבועים ויחידות</h2><p>${[ "R = 8.314 J mol⁻¹ K⁻¹","1 bar = 10⁵ Pa","1 L = 10⁻³ m³","1 atm = 1.01325 bar","1 L atm = 101.325 J","k<sub>B</sub> = 1.381×10⁻²³ J K⁻¹","N<sub>A</sub> = 6.022×10²³ mol⁻¹" ].map(m).join("<br>")}</p><p class="tiny">ג׳ול דורש מטרים מעוקבים ופסקל. ליטרים ובר לצד ${m("R = 8.314")}: הטעות הנפוצה ביותר.</p></div>
+    <div class="card"><h2>מוסכמות וסימונים</h2><p>עבודה שנעשית <b>על</b> המערכת חיובית:<br>${m("đW = −p dV")}</p><p>חום שנכנס למערכת חיובי:<br>${m("dU = đQ + đW")}</p><p>הסימון ${m("đ")} מציין דיפרנציאל לא שלם. כל נגזרת חלקית נכתבת עם אינדקס.</p><p>נפח מולרי: ${m("V̄")}. לחץ: ${m("p")}.<br><span class="tiny">בחוברת התרגילים של יחידה 2 הנפח המולרי עדיין כתוב ${m("v")}. זה אותו גודל.</span></p></div>
+    <div class="card"><h2>מילון · יחידה 0</h2><p><b>פונקציית מצב:</b> כמות שתלויה רק במצב; הדיפרנציאל שלה שלם.</p><p><b>קריטריון אוילר:</b><br>${m("∂M/∂y = ∂N/∂x")}</p><p><b>דיפרנציאל לא שלם:</b> הקריטריון נכשל; אין פונקציה.</p><p><b>אינטגרל קווי:</b> סכימה לאורך מסלול, קטע אחרי קטע.</p><p><b>גורם אינטגרציה:</b> פונקציה שהכפלה בה הופכת דיפרנציאל לא שלם לשלם. למשל ${m("1/T")}.</p><p><b>היחס הציקלי:</b> מכפלת שלוש הנגזרות שווה ${m("−1")}.</p></div>
+    <div class="card"><h2>הטעויות שגובות ניקוד</h2><p>נגזרת בלי אינדקס · לגזור לפי המשתנה הלא נכון בקריטריון אוילר · לכתוב ${m("ΔW")} · ספירה כפולה בשחזור · ${m("+1")} ביחס הציקלי · הופכי עם אינדקסים שונים · ליטרים ובר ליד ג׳ול.</p></div>
+  </div></section>`;
+}
+function pageFaq(){
+  const q=[
+  ["איך האתר בנוי?","בעמוד הבית יש כרטיס ״השבוע״: מה מגישים, מה לומדים לבד, מה היה במפגש האחרון ומה המפגש הבא. בלשונית ״נושאים״ כל נושא נפתח לארבעה חלקים קבועים של חובה: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה, תרגיל בית. אחריהם רשימת ״מה צריך לדעת בסוף היחידה״, ובנפרד ״העשרה וחיזוק״, שהוא רשות. בלשונית ״מטלות״ כל תרגילי הבית וכל הלמידה העצמית ברשימה אחת, עם המועדים, ואפשר לסמן לעצמכם מה כבר הגשתם."],
+  ["איך כותבים לעומרי שמשהו חסר או לא ברור?","בתחתית כל עמוד יש כפתור ״לכתוב הערה״. ההערה נשלחת יחד עם שם העמוד, ומגיעה רק לעומרי. אפשר לכתוב בלי שם. מה שמשתנה בעקבות ההערות מופיע ברשימה ״ביקשתם, שינינו״, שאליה מגיעים מהכפתור ״מה כבר שינינו״ בתחתית כל עמוד."],
+  ["מה ההבדל בין ״סיכום מפגש״, ״מערך לתלמיד״ ו״דף הסיכום של היחידה״?","סיכום מפגש הוא מה שלמדנו בכיתה בפועל, עם הפתרונות של תרגולי הכיתה. ממנו לומדים. מערך לתלמיד הוא התכנון המלא של היחידה, כולל פריטים שמסומנים ״לקריאה עצמית״. במפגשים שאין להם סיכום נפרד, המערך הוא המסמך שלומדים ממנו. דף הסיכום של היחידה הוא עמוד אחד של הגדרות ונוסחאות, לחזרה מהירה לפני בוחן."],
+  ["מה זה ״לומדים לבד״?","חלק מהחומר לומדים בין המפגשים. יש ארבעה סוגים: חבילת למידה עצמית (מפת דרכים, מערך, תרגול עם פתרונות ובוחן עצמי עם קוד סיום), לומדה אינטראקטיבית, המשך של מפגש שלא הספקנו בכיתה, ופריטים שמסומנים ״לקריאה עצמית״ במערך ובתרגילי הכיתה. משימה שמסומנת ״חובה״ נכנסת לבוחן ולמבחן. כל המשימות, עם המועדים, נמצאות בלשונית ״מטלות״ ובעמוד של כל נושא."],
+  ["איך מגישים תרגילי בית?","במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״: לכל תרגיל מטלה משלו. מעלים את הפתרון המלא כקובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט של המטלה. ההגשה ביום חמישי עד 23:59. ביום שישי בשמונה בבוקר המטלה נסגרת והפתרון עולה לאתר."],
+  ["מה צריך לדעת לפני הקורס?","כימיה כללית 1 (חום, עבודה, אנתלפיה, אנטרופיה, אנרגיה חופשית) וחשבון דיפרנציאלי ואינטגרלי של משתנה אחד. את כל השאר, פונקציות של כמה משתנים, דיפרנציאלים וזהויות, בונים ביחידה 0."],
+  ["איך בנוי כל מפגש?","שעה וחצי, שתי שעות אקדמיות: הרצאה ותרגול משולבים. ״תרגול בכיתה״ מופיע בתוך המערך במקומות שבהם הוא נדרש, ופותרים אותו יחד. הפתרונות המלאים בחוברת הפתרונות של תרגילי הכיתה."],
+  ["מה קורה אם מפגש מתבטל?","בסמסטר א׳ מתוכננים שני ימי השלמה, על 28.10 ועל חנוכה. התאריכים יעודכנו בלוח השנה. בסמסטר ב׳ שני השבועות האחרונים שמורים להשלמות."]];
+  return `<div class="page-head"><h1>שאלות ומידע</h1></div>
+  <section class="section">${q.map(([a,b])=>`<details class="q"><summary>${esc(a)}</summary><p>${bidi(b)}</p></details>`).join("")}</section>
+  <section class="section"><div class="section-head"><h2>איך לומדים את הקורס הזה</h2></div>
+    <div class="grid c3">${STUDY_TIPS.map(t=>`<div class="card"><h2>${esc(t.t)}</h2><p>${mx(t.d)}</p></div>`).join("")}</div></section>
+  <section class="section"><div class="card"><h2>על הקורס</h2><p>קורס שנתי בתרמודינמיקה. בסמסטר א׳ בונים את המתמטיקה ואת שני החוקים הראשונים, לאט ובלי לדלג. בסמסטר ב׳: פוטנציאלים, קשרי מקסוול, תערובות, תגובות ומעברי פאזה. בסוף סמסטר א׳ בוחן, ובסוף השנה מבחן מסכם.</p></div></section>`;
+}
+/* ============================================================
+   משוב. ההערות נשלחות לטופס גוגל של המרצה ונכנסות לגיליון פרטי.
+   שם העמוד שממנו נכתבה ההערה מצורף לבד. האתר לא שומר ולא מציג הערות.
+   ============================================================ */
+const FB_TOPICS=["האתר","חומרי הלימוד","תרגילי הבית","אחר"];
+function fbLabel(){
+  if(state.page==="feedback") return "עמוד המשוב";
+  const h=document.querySelector("#main h1");
+  return (state.page==="home"?"עמוד הבית":(h?h.textContent.trim():state.page))+" ["+(location.hash||"#home")+"]";
+}
+function fbBar(){
+  return `<aside class="fb-bar" aria-label="משוב על העמוד"><div><b>משהו חסר או לא ברור בעמוד הזה?</b><span>ההערה מגיעה רק לעומרי. אפשר בלי שם.</span></div>
+    <div class="acts2"><button type="button" class="btn btn-primary" data-fb-open>לכתוב הערה</button><a class="btn btn-ghost" href="#feedback/changes">מה כבר שינינו</a></div></aside>`;
+}
+function fbForm(page, uid){
+  return `<form class="fb" data-fb novalidate>
+    <input type="hidden" name="page" value="${esc(page)}">
+    <div class="fb-from">ההערה תישלח יחד עם שם העמוד: <b>${esc(page.replace(/\s*\[[^\]]*\]$/,""))}</b></div>
+    <fieldset><legend>על מה ההערה? <span class="opt">(לא חובה)</span></legend>
+      <div class="fb-chips">${FB_TOPICS.map(t=>`<label><input type="radio" name="topic" value="${t}">${t}</label>`).join("")}</div></fieldset>
+    <div><label class="lab" for="fbText${uid}">ההערה</label>
+      <textarea id="fbText${uid}" name="text" maxlength="2000" required aria-describedby="fbHelp${uid}"></textarea>
+      <p class="fb-note" id="fbHelp${uid}">מה חסר, מה לא ברור, מה הייתם משנים. כמה שיותר מדויק: איזה קובץ, איזה תרגיל.</p></div>
+    <div><label class="lab" for="fbName${uid}">שם <span class="opt">(לא חובה. מי שרוצה תשובה אישית כותב שם.)</span></label>
+      <input type="text" id="fbName${uid}" name="name" maxlength="60" autocomplete="name"></div>
+    <div class="hp" aria-hidden="true"><label>לא למלא <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="fb-foot"><button type="submit" class="btn btn-primary">שליחה</button><p class="fb-msg" role="status" aria-live="polite"></p></div>
+    <p class="fb-note">הטופס לא שומר כתובת מייל ולא מזהה אתכם. בעניין אישי או דחוף פנו לעומרי ישירות.</p>
+  </form>`;
+}
+function fbOk(inDialog){
+  return `<div class="fb-ok" tabindex="-1"><b>ההערה נשלחה. תודה.</b><p>עומרי קורא את ההערות אחת לכמה ימים. מה שמשתנה בעקבותיהן מופיע ברשימה ״ביקשתם, שינינו״.</p>
+    <div class="fb-foot"><button type="button" class="btn btn-ghost" data-fb-again>הערה נוספת</button>${inDialog?`<button type="button" class="btn btn-primary" data-fb-close>סגירה</button>`:`<a class="btn btn-ghost" href="#home">חזרה לעמוד הבית</a>`}</div></div>`;
+}
+let fbOpener=null, fbPage="";
+function fbOpen(btn){
+  const d=document.getElementById("fbDialog"); if(!d || !d.showModal){ location.hash="#feedback"; return; }
+  fbOpener=btn||null; fbPage=fbLabel();
+  document.getElementById("fbdBody").innerHTML=fbForm(fbPage,"D");
+  d.showModal(); const t=d.querySelector("textarea"); if(t) t.focus();
+}
+function fbCloseDialog(){ const d=document.getElementById("fbDialog"); if(d && d.open) d.close(); }
+document.getElementById("fbDialog").addEventListener("close",()=>{ if(fbOpener && document.contains(fbOpener)) fbOpener.focus(); fbOpener=null; });
+document.getElementById("fbDialog").addEventListener("click",e=>{ if(e.target.id==="fbDialog") fbCloseDialog(); });
+document.getElementById("fbClose").addEventListener("click",fbCloseDialog);
+document.addEventListener("click",e=>{
+  const t=e.target.closest&&e.target.closest("[data-fb-open],[data-fb-again],[data-fb-close]"); if(!t) return;
+  if(t.hasAttribute("data-fb-open")) return fbOpen(t);
+  if(t.hasAttribute("data-fb-close")) return fbCloseDialog();
+  const box=t.closest("#fbdBody,#fbPageForm"); if(!box) return;
+  box.innerHTML=fbForm(box.id==="fbdBody"?fbPage:"עמוד המשוב", box.id==="fbdBody"?"D":"P"); const ta=box.querySelector("textarea"); if(ta) ta.focus();
+});
+document.addEventListener("submit",e=>{
+  const f=e.target; if(!f.matches||!f.matches("form[data-fb]")) return; e.preventDefault();
+  const msg=f.querySelector(".fb-msg"), btn=f.querySelector("button[type=submit]"), ta=f.elements.text;
+  const text=ta.value.trim();
+  if(text.length<3){ msg.className="fb-msg err"; msg.textContent="כתבו את ההערה לפני השליחה."; ta.focus(); return; }
+  const box=f.closest("#fbdBody,#fbPageForm"), inDialog=!!(box&&box.id==="fbdBody");
+  const done=()=>{ if(box){ box.innerHTML=fbOk(inDialog); const ok=box.querySelector(".fb-ok"); if(ok) ok.focus(); } };
+  if(f.elements.website.value){ done(); return; }                      /* שדה מלכודת: רובוט */
+  const topic=(f.querySelector("input[name=topic]:checked")||{}).value||"לא סומן";
+  const body=new URLSearchParams(); body.set(FB.e.page,f.elements.page.value); body.set(FB.e.topic,topic); body.set(FB.e.text,text.slice(0,2000)); body.set(FB.e.name,f.elements.name.value.trim().slice(0,60));
+  btn.disabled=true; msg.className="fb-msg"; msg.textContent="שולח…";
+  fetch(FB.url,{method:"POST",mode:"no-cors",body}).then(done).catch(()=>{
+    btn.disabled=false; msg.className="fb-msg err";
+    msg.innerHTML=`השליחה לא הצליחה. ההערה נשארה כאן בתיבה. נסו שוב, או <a href="${FB.view}" target="_blank" rel="noopener">פתחו את הטופס בלשונית חדשה</a>.`;
+  });
+});
+function pageFeedback(){
+  return `<div class="page-head"><h1>משוב</h1><p>האתר והחומרים משתנים לפי מה שאתם כותבים. כל הערה נקראת.</p></div>
+  <section class="section"><div class="card"><div class="section-head"><h2>לכתוב הערה</h2><p>על האתר, על חומרי הלימוד או על תרגילי הבית.</p></div><div id="fbPageForm">${fbForm("עמוד המשוב","P")}</div></div></section>
+  <section class="section" id="changes"><div class="section-head"><h2>ביקשתם, שינינו</h2><p>מה השתנה בעקבות ההערות שלכם.</p></div>
+    <ul class="chg">${CHANGES.map(c=>`<li><div class="ask"><small>ביקשתם · ${dm(c.date)}</small>${esc(c.ask)}</div><div class="did"><small>שינינו</small>${bidi(c.did)}</div></li>`).join("")}</ul></section>`;
+}
+/*__SCENES__*/
+render(true);
+addEventListener("hashchange",()=>render(false));
+</script>
+</body>
+</html>

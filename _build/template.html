@@ -135,7 +135,7 @@ h1:focus,main:focus,.tsec:focus{outline:none}
 .th-tick::after{content:""; position:absolute; top:22px; left:50%; width:2px; height:8px; margin-left:-1px; background:#C9D2DF}
 .th-tick.on{background:var(--primary); border-color:var(--primary); color:#fff}
 .th-tick.next{background:var(--gold); border-color:var(--gold); color:#2E2405}
-.th-end{position:absolute; top:-30px; left:-2px; height:24px; padding:0 8px; border-radius:8px; background:var(--warn-100); color:var(--warn); font-size:12.5px; font-weight:800; display:flex; align-items:center}
+.th-end{position:absolute; top:-30px; left:-2px; height:24px; padding:0 8px; border-radius:8px; background:var(--sky-100); color:var(--primary); white-space:nowrap; font-size:12.5px; font-weight:800; display:flex; align-items:center}
 .th-cap{margin:10px 2px 0; font-size:13.5px; color:var(--ink-2)}
 .thumb{flex:none; width:150px; aspect-ratio:16/10; border-radius:14px; border:1px solid var(--line); display:block}
 .head-row{display:flex; align-items:center; gap:16px; justify-content:space-between}
@@ -244,6 +244,26 @@ details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
   table.cal td.c2{white-space:normal; width:84px}
   table.cal td.c1{white-space:normal; width:62px}
 }
+/* ===== נוסחאות ופיתוחים ===== */
+.flegend{display:grid; gap:8px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
+.flegend>div{display:grid; grid-template-columns:104px 1fr; gap:10px; align-items:baseline; font-size:14.5px; color:var(--ink-2)}
+.fk{display:inline-block; text-align:center; border-radius:8px; padding:2px 9px; font-size:12.5px; font-weight:800; white-space:nowrap}
+.fk.mem{background:var(--primary); color:#fff} .fk.der{background:var(--gold-100); color:var(--gold-700); box-shadow:inset 0 0 0 1.5px var(--gold)} .fk.giv{background:#EEF0F3; color:var(--ink-2)}
+.ffs{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.ff{min-height:44px; padding:6px 16px; border:1px solid #C9D2DF; border-radius:999px; background:var(--surface); color:var(--primary); font:inherit; font-weight:700; font-size:14.5px; cursor:pointer}
+.ff.on{background:var(--primary); border-color:var(--primary); color:#fff}
+.fu{margin-bottom:12px} .fu h2, .fu>summary{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px}
+.fu-t{font-weight:800; color:var(--primary)} .fu-c{font-size:13px; font-weight:400; color:var(--muted)}
+.fl{list-style:none; margin:6px 0 10px; padding:0}
+.fi{padding:11px 0; border-top:1px solid var(--line)}
+.fi-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px} .fi-head b{font-size:15.5px; color:var(--ink)}
+.fx{direction:ltr; unicode-bidi:isolate; text-align:right; font-family:"STIX Two Math","Cambria Math",Georgia,serif; font-size:17.5px; line-height:1.5; color:var(--ink); margin:7px 0 0; padding:2px 0; white-space:pre; overflow-x:auto; overflow-y:hidden}
+.fx sub,.fx sup{font-size:.72em; line-height:0}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.88em; line-height:1.25; margin:0 2px}
+.fr>span:first-child{padding:0 3px 1px; border-bottom:1.3px solid currentColor} .fr>span:last-child{padding:1px 3px 0}
+.fi-note{margin:5px 0 0; font-size:14px; color:var(--ink-2)}
+.fwrap[data-f=mem] .fi:not(.k-mem), .fwrap[data-f=der] .fi:not(.k-der), .fwrap[data-f=giv] .fi:not(.k-giv){display:none}
+@media (max-width:640px){ .flegend>div{grid-template-columns:1fr; gap:3px} .flegend .fk{justify-self:start} .fx{font-size:16.5px} }
 /* ===== משוב ===== */
 .fb-bar{margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:12px 18px; flex-wrap:wrap; padding:14px 18px; border:1px dashed #B9C6D8; border-radius:var(--radius); background:var(--sky-100)}
 .fb-bar b{display:block; color:var(--primary); font-size:16px}
@@ -285,7 +305,7 @@ dialog.fbd::backdrop{background:rgba(20,34,54,.55)}
 .chg .ask small{color:var(--muted)} .chg .did small{color:var(--accent-700)}
 @media (max-width:640px){ .chg li{grid-template-columns:1fr} .chg .ask{border-inline-end:0; border-bottom:1px solid var(--line)} .fb-bar .acts2,.fb-bar .acts2 .btn{flex:1 1 150px} .fb-foot .btn{flex:1 1 100%} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .gt:hover{transform:none} .gt::after{display:none} .th-merc{clip-path:inset(0 0 0 calc(100% - var(--lvl)))} }
-@media print{ .nav,.skip,.fb-bar,dialog.fbd{display:none!important} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
+@media print{ .nav,.skip,.fb-bar,dialog.fbd,.ffs{display:none!important} .fx{overflow:visible} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
 </style>
 </head>
 <body>
@@ -350,6 +370,7 @@ const ANNOUNCEMENTS = __ANNOUNCEMENTS__;
 
 const STUDY_TIPS = __TIPS__;
 const CHANGES = __CHANGES__;
+const FORMULAS = __FORMULAS__;
 const FB = __FB__;
 
 /* ============================================================
@@ -452,15 +473,16 @@ function topicWhen(t){
 
 /* ============================================================
    ניווט. כתובות קבועות שאפשר להדביק במודל:
-   #home · #topics · #topic/3 · #topic/5/hw · #tasks · #tasks/self · #calendar · #sims · #quiz · #tools · #faq
+   #home · #topics · #topic/3 · #topic/5/hw · #tasks · #tasks/self · #calendar · #sims · #quiz · #formulas · #formulas/u3 · #faq
    ============================================================ */
 const PAGES=[
   {id:"home",label:"בית"},{id:"topics",label:"נושאים"},{id:"tasks",label:"מטלות"},{id:"calendar",label:"לוח השנה"},
-  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בוחן ומבחן",more:1},{id:"tools",label:"עזרים",more:1},{id:"faq",label:"שאלות",more:1},{id:"feedback",label:"משוב",hidden:1}];
+  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בחנים ומבחן",more:1},{id:"formulas",label:"נוסחאות",more:1},{id:"faq",label:"שאלות",more:1},{id:"feedback",label:"משוב",hidden:1}];
 const state={page:"home", arg:null, anchor:null, navOpen:null};
 function parseHash(){
   let [pg,a,b]=(location.hash||"").replace(/^#/,"").split("/");
   if(pg==="units"||pg==="materials"){ if(a&&/^u\d+$/.test(a)){ pg="topic"; a=a.slice(1); } else pg="topics"; }   /* קישורים ישנים */
+  if(pg==="tools") pg="formulas";                                                                             /* העמוד ״עזרים״ התמזג לתוך ״נוסחאות״ */
   if(pg==="topic"){ const t=topic(+a); if(!t) return {page:"topics"}; return {page:"topic", arg:+a, anchor:b||null}; }
   if(!PAGES.some(p=>p.id===pg)) return {page:"home"};
   return {page:pg, anchor:a||null};
@@ -478,7 +500,7 @@ function renderNav(){
 }
 function render(first){
   Object.assign(state,{arg:null,anchor:null},parseHash()); state.navOpen=null;
-  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,tools:pageTools,faq:pageFaq,feedback:pageFeedback}[state.page];
+  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,formulas:pageFormulas,faq:pageFaq,feedback:pageFeedback}[state.page];
   const main=document.getElementById("main"); main.innerHTML=fn()+(state.page==="feedback"?"":fbBar()); renderNav();
   mountScenes(); doneCount();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".th-merc").forEach(m=>m.classList.add("go"))));
@@ -529,8 +551,7 @@ function weekCard(){
     rows.push(`<div class="wk"><div class="wk-lab">המפגש הבא</div><div>
       <div class="wk-what">מפגש ${nm.num} · ${mx(nm.title)}</div><div class="wk-when">${rel(nm.date)} · ${tm("18:00–19:30")}</div>
       <div class="acts">${nbtn("לנושא",`topic/${t.id}`)}</div></div></div>`); }
-  else { const q=SESSIONS.find(s=>s.type==="quiz");
-    rows.push(`<div class="wk"><div class="wk-lab">מה הלאה</div><div><div class="wk-what">${q?mx(q.title):"המפגשים הרגילים של סמסטר א׳ הסתיימו"}</div><div class="wk-when">${q?bidi(q.date?dayDate(q.date):q.when):""} · ימי ההשלמה: בלוח השנה.</div><div class="acts">${nbtn("על הבוחן","quiz",true)}${nbtn("ללוח השנה","calendar")}</div></div></div>`); }
+  else rows.push(`<div class="wk"><div class="wk-lab">מה הלאה</div><div><div class="wk-what">המפגשים הרגילים של סמסטר א׳ הסתיימו</div><div class="wk-when">${bidi("ימי ההשלמה מופיעים בלוח השנה. סמסטר ב׳ נפתח ב-1.3.2027.")}</div><div class="acts">${nbtn("ללוח השנה","calendar",true)}${nbtn("בחנים ומבחן","quiz")}</div></div></div>`);
   return `<section class="week" aria-labelledby="wkh"><h1 id="wkh">השבוע</h1>${rows.join("")}
     <p class="updated">האתר עודכן לאחרונה ב-${dm(COURSE.updated)}. המועד הקובע להגשה הוא זה שבמודל.</p></section>`;
 }
@@ -555,19 +576,18 @@ function timeline(){
   }).join("");
   return `<ol class="tl">${li}</ol>`;
 }
-/* מדחום הסמסטר: הכספית עולה ממפגש למפגש, והבוחן בקצה */
+/* מדחום הסמסטר: הכספית עולה ממפגש למפגש, עד סוף הסמסטר */
 function thermo(){
-  const n=lessons.length, nm=nextMeeting(), td=today().getTime(), pos=i=>(i+1)/(n+1.9)*100;   /* נשאר מקום לתווית הבוחן בקצה */
+  const n=lessons.length, nm=nextMeeting(), td=today().getTime(), pos=i=>(i+1)/(n+0.7)*100;
   const i1=lessons.findIndex(s=>parseD(s.date).getTime()>td);
   let lvl;
   if(i1===0){ const a=parseD("2026-10-19").getTime(), b=parseD(lessons[0].date).getTime(); lvl=pos(0)*Math.min(1,Math.max(0,(td-a)/(b-a))); }
   else if(i1===-1){ const a=parseD(lessons[n-1].date).getTime(); lvl=pos(n-1)+(96-pos(n-1))*Math.min(1,(td-a)/(28*DAY)); }
   else { const a=parseD(lessons[i1-1].date).getTime(), b=parseD(lessons[i1].date).getTime(); lvl=lerp(pos(i1-1),pos(i1),(td-a)/(b-a)); }
   const done=lessons.filter(s=>parseD(s.date).getTime()<=td).length;
-  return `<div class="thermo" role="img" aria-label="${done} מתוך ${n} מפגשים התקיימו. בקצה: בוחן סוף הסמסטר.">
+  return `<div class="thermo" role="img" aria-label="${done} מתוך ${n} מפגשים של סמסטר א׳ התקיימו.">
     <div class="th-scale"><span class="th-bulb"></span><div class="th-tube"><span class="th-merc" style="--lvl:${lvl.toFixed(1)}%"></span>
-      ${lessons.map((s,i)=>`<span class="th-tick ${parseD(s.date).getTime()<=td?"on":""} ${s===nm?"next":""}" style="inset-inline-start:${pos(i).toFixed(2)}%">${s.num}</span>`).join("")}
-      <span class="th-end">בוחן</span></div></div>
+      ${lessons.map((s,i)=>`<span class="th-tick ${parseD(s.date).getTime()<=td?"on":""} ${s===nm?"next":""}" style="inset-inline-start:${pos(i).toFixed(2)}%">${s.num}</span>`).join("")}</div></div>
     <p class="th-cap">${done} מתוך ${n} מפגשים${nm?`. הבא: מפגש ${nm.num}, ${rel(nm.date)}`:""}.</p></div>`;
 }
 function annHtml(a, open){
@@ -652,10 +672,10 @@ function pageTopic(){
   <nav class="jump" aria-label="חלקי הנושא"><a href="#topic/${t.id}/class">בכיתה</a><a href="#topic/${t.id}/self">לבד</a><a href="#topic/${t.id}/ex">תרגילי כיתה</a><a href="#topic/${t.id}/hw">תרגיל בית</a>${kn?`<a href="#topic/${t.id}/know">מה לדעת</a>`:""}${hasExtra?`<a href="#topic/${t.id}/extra">העשרה</a>`:""}</nav>
   ${tx.bridge?`<div class="bridge">${mx(tx.bridge)}</div>`:""}
   ${tsec(1,"class",anyHeld||!ms.length?"מה למדנו בכיתה":"מה נלמד בכיתה","לפי סדר המפגשים. זה המסמך שלומדים ממנו.",s1)}
-  ${tsec(2,"self","לומדים לבד","חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבוחן ומהמבחן.",s2)}
+  ${tsec(2,"self","לומדים לבד","חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבחנים ומהמבחן.",s2)}
   ${tsec(3,"ex","תרגילי כיתה","קודם פותרים, ורק אחר כך פותחים את הפתרון.",s3)}
   ${tsec(4,"hw","תרגיל בית",`מגישים במודל עד ${tm("23:59")} ביום ההגשה. למחרת ב-${tm("08:00")} ההגשה נסגרת, והפתרון עולה לכאן.`,s4)}
-  ${kn?`<section class="tsec" id="know" aria-labelledby="knowh"><h2 id="knowh"><span class="sn ok" aria-hidden="true">✓</span>מה צריך לדעת בסוף היחידה</h2><p class="hint">מסמנים לעצמכם מה כבר יודעים לעשות לבד. הסימון נשמר רק במכשיר הזה.</p>${s5}</section>`:""}
+  ${kn?`<section class="tsec" id="know" aria-labelledby="knowh"><h2 id="knowh"><span class="sn ok" aria-hidden="true">✓</span>מה צריך לדעת בסוף היחידה</h2><p class="hint">מסמנים לעצמכם מה כבר יודעים לעשות לבד. הסימון נשמר רק במכשיר הזה.</p>${s5}${FORMULAS.some(u=>u.topic===t.id)?`<div class="acts">${nbtn("הנוסחאות והפיתוחים של היחידה","formulas/"+FORMULAS.find(u=>u.topic===t.id).id)}</div>`:""}</section>`:""}
   ${hasExtra?`<section class="tsec extra" id="extra" aria-labelledby="extrah"><h2 id="extrah"><span class="sn" aria-hidden="true">+</span>העשרה וחיזוק ${chip("רשות","opt")}</h2><p class="hint">לא חובה. למי שרוצה לתרגל עוד, לחזור על החומר או להעמיק.</p>${s6}</section>`:""}
   ${tx.topics&&!kn?`<details class="more" id="about"><summary>מה לומדים ביחידה הזאת</summary><div class="what-in">${mx(tx.topics)}${tx.anchor?`<br><b>הדוגמה המרכזית:</b> ${mx(tx.anchor)}`:""}</div></details>`:""}`;
 }
@@ -678,7 +698,7 @@ function pageTasks(){
     <p class="hint">מגישים במודל, בקורס ״אודיסיאה מדעי שנה ב״: קובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט. ההגשה עד ${tm("23:59")} ביום ההגשה; מתרגיל 2 והלאה, תמיד ביום חמישי. למחרת ב-${tm("08:00")} ההגשה נסגרת והפתרון עולה לכאן.</p>
     ${hw}<div class="empty"><a class="btn btn-ghost" href="${COURSE.moodle}" target="_blank" rel="noopener">לקורס במודל</a></div></section>
   <section class="tsec" id="self"><h2><span class="sn" aria-hidden="true">◎</span>לומדים לבד ${chip("חובה","must")}</h2>
-    <p class="hint">חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבוחן ומהמבחן.</p>${allSelf.filter(x=>x.must).map(selfRow).join("")}</section>
+    <p class="hint">חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבחנים ומהמבחן.</p>${allSelf.filter(x=>x.must).map(selfRow).join("")}</section>
   <section class="tsec extra" id="extra"><h2><span class="sn" aria-hidden="true">+</span>העשרה וחיזוק ${chip("רשות","opt")}</h2>
     <p class="hint">לא חובה. סימולציות, דפי סיכום ומצגות נמצאים בעמוד של כל נושא, תחת ״העשרה וחיזוק״.</p>${allSelf.filter(x=>!x.must).map(selfRow).join("")}${optEx}</section>`;
 }
@@ -705,10 +725,10 @@ function pageCalendar(){
   return `<div class="page-head"><h1>לוח השנה</h1><p>${bidi("סמסטר א׳: 19.10.2026 עד 14.1.2027 · חופשת סמסטר: 15.1 עד 28.2 · סמסטר ב׳: 1.3 עד 24.6.2027")}</p></div>
   <section class="section"><div class="section-head"><h2>סמסטר א׳</h2><p>ימי רביעי, ${tm("18:00–19:30")}</p></div>
   <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("א")}</table>
-  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. המפגש הרגיל האחרון ב-13.1, ושתי החזרות המסכמות עוברות לימי השלמה. הבוחן בתקופת הלמידה למבחנים שאחרי 14.1.")}</p></section>
+  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. המפגש הרגיל האחרון ב-13.1, ויש עוד שני ימי השלמה, שהתאריך והתוכן שלהם יעודכנו. בסוף סמסטר א׳ אין בוחן.")}</p></section>
   <section class="section"><div class="section-head"><h2>סמסטר ב׳</h2><p>4 שעות בשבוע · לוח מתוכנן</p></div>
   <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("ב")}</table>
-  <p class="tiny" style="margin-top:10px">${bidi("היום והשעות של סמסטר ב׳ יאושרו מול מערכת השעות. חופשת פסח: 18.4 עד 30.4, יום העצמאות 12.5. שני השבועות האחרונים שמורים כימי השלמה.")}</p></section>`;
+  <p class="tiny" style="margin-top:10px">${bidi("היום והשעות של סמסטר ב׳ יאושרו מול מערכת השעות. חופשת פסח: 18.4 עד 30.4, יום העצמאות 12.5. שני השבועות האחרונים שמורים כימי השלמה. שלושה בחנים קצרים: במרץ, בתחילת מאי ובתחילת יוני; התאריכים יעודכנו.")}</p></section>`;
 }
 
 /* ============================================================
@@ -721,20 +741,54 @@ function pageSims(){
   <div class="card" style="margin-top:14px"><h2>איך התרגול האישי עובד</h2><p>מקלידים את מספר התלמיד. הסימולציה מגרילה ממנו נתונים אישיים. משחקים, רושמים את הקריאות, לוחצים על כפתור הייצוא, ומדביקים את הטקסט בתיבת הטקסט של המטלה במודל. בתרגיל מחשבים ביד את מה שהסימולציה הראתה, ומשווים.</p></div></section>`;
 }
 function pageQuiz(){
-  return `<div class="page-head"><h1>הבוחן והמבחן</h1></div>
+  return `<div class="page-head"><h1>בחנים ומבחן</h1></div>
   <section class="section"><div class="grid c2">
-    <div class="card" style="border-inline-start:5px solid var(--warn)"><h2>בוחן סוף סמסטר א׳</h2><p><b>מתי:</b> ${bidi("בתקופת הלמידה למבחנים שאחרי סוף הסמסטר (14.1.2027). התאריך יעודכן.")}</p><p><b>מה:</b> יחידות 0 עד 6, כולל הלמידה העצמית. בלי דף נוסחאות. שאלות פיתוח: ״הראו ש…״, ״פתחו…״, ולצדן שאלות הבנה קצרות.</p><p><b>מיחידה 0:</b> ${mx("שאלה אחת ישירה. נתון M dx + N dy: בדקו את קריטריון אוילר, שחזרו, חשבו לאורך מסלול. בכל שאר השאלות הכלים בתוך הפיזיקה.")}</p><p class="tiny">בוחן לדוגמה יעלה לקראת יום ההשלמה.</p><div class="acts">${nbtn("לכל הנושאים","topics")}${nbtn("לכל המטלות","tasks")}</div></div>
-    <div class="card"><h2>המבחן המסכם</h2><p>${bidi("בתקופת המבחנים שאחרי 24.6.2027: שלוש שאלות פיתוח ושאלת בונוס, שלוש שעות, בלי דף נוסחאות. מבחן לדוגמה עם פתרון מלא יעלה בסמסטר ב׳.")}</p></div>
+    <div class="card" style="border-inline-start:5px solid var(--warn)"><h2>שלושה בחנים קצרים בסמסטר ב׳</h2><p><b>מתי:</b> במרץ, בתחילת מאי ובתחילת יוני. התאריכים יעודכנו כאן ובלוח השנה.</p><p><b>מה:</b> החומר של כל בוחן יפורסם כאן לפני הבוחן.</p><p><b>בסוף סמסטר א׳ אין בוחן.</b></p><div class="acts">${nbtn("לכל הנושאים","topics")}${nbtn("ללוח השנה","calendar")}</div></div>
+    <div class="card"><h2>המבחן המסכם</h2><p>${bidi("בתקופת המבחנים שאחרי 24.6.2027: שלוש שאלות פיתוח ושאלת בונוס, שלוש שעות, בלי דף נוסחאות. מבחן לדוגמה עם פתרון מלא יעלה בסמסטר ב׳.")}</p><div class="acts">${nbtn("מה זוכרים ומה מפתחים","formulas",true)}</div></div>
   </div>
-  <div class="card" style="margin-top:14px; border-inline-start:5px solid var(--gold)"><h2>איך נראית שאלה טובה בקורס הזה</h2><p>${mx("למערכת U = aVT⁴ ו-p = aT⁴/3: כתבו את dS, בדקו את קריטריון אוילר, שחזרו את S(T,V), וודאו את הזהות (∂U/∂V)_T = T(∂p/∂T)_V − p.")}</p><p class="tiny">שאלת מבחן קלאסית, וזה חלק ד׳ של תרגיל בית 1.</p></div></section>`;
+  <div class="card" style="margin-top:14px; border-inline-start:5px solid var(--gold)"><h2>איך נראית שאלה טובה בקורס הזה</h2><p>${mx("למערכת U = aVT⁴ ו-p = aT⁴/3: כתבו את dS, בדקו את קריטריון אוילר, שחזרו את S(T,V), וודאו את הזהות (∂U/∂V)_T = T(∂p/∂T)_V − p.")}</p><p class="tiny">שאלת מבחן קלאסית, וזה חלק ד׳ של תרגיל בית 1. בכל נושא, ברשימה ״מה צריך לדעת בסוף היחידה״, יש תיבה ״איך זה נבחן״ עם שאלה טיפוסית.</p></div></section>`;
 }
-function pageTools(){
+/* ============================================================
+   נוסחאות ופיתוחים. לכל פריט סימון אחד: בעל פה · לדעת לפתח · ניתן בשאלה.
+   סימון הנוסחה: {מונה|מכנה} = שבר · _x או _{..} = אינדקס תחתי · ^x או ^{..} = מעריך.
+   ============================================================ */
+const FK={mem:"בעל פה", der:"לדעת לפתח", giv:"ניתן בשאלה"};
+function fx(t){
+  let h=esc(t).replace(/_\{([^{}]*)\}/g,"<sub>$1</sub>").replace(/\^\{([^{}]*)\}/g,"<sup>$1</sup>")
+              .replace(/_([A-Za-z0-9\u0590-\u05FF])/g,"<sub>$1</sub>").replace(/\^([A-Za-z0-9+\u2212\-])/g,"<sup>$1</sup>");
+  for(let i=0;i<4 && /\{[^{}|]*\|[^{}|]*\}/.test(h);i++) h=h.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+  return h;
+}
+function formItem(it){
+  return `<li class="fi k-${it.k}"><div class="fi-head"><span class="fk ${it.k}">${FK[it.k]}</span><b>${mx(it.t)}</b></div>
+    ${(it.f||[]).map(f=>`<div class="fx">${fx(f)}</div>`).join("")}${it.n?`<p class="fi-note">${mx(it.n)}</p>`:""}</li>`;
+}
+let formFilter="all";
+function pageFormulas(){
+  const sec=u=>{ const open=!u.from||parseD(u.from)<=today(), n=k=>u.items.filter(i=>i.k===k).length;
+    const head=`<span class="fu-t">${esc(u.title)}</span><span class="fu-c">${n("mem")} בעל פה · ${n("der")} לפתח · ${n("giv")} ניתן</span>`;
+    const body=`<ul class="fl">${u.items.map(formItem).join("")}</ul><div class="acts">${nbtn("לנושא","topic/"+u.topic)}</div>`;
+    return open?`<section class="card fu" id="${u.id}"><h2>${head}</h2>${body}</section>`
+               :`<details class="q fu" id="${u.id}"><summary>${head} ${chip("עוד לא נלמד · מ-"+dm(u.from),"opt")}</summary>${body}</details>`; };
+  const fb=(k,l)=>`<button type="button" class="ff ${formFilter===k?"on":""}" data-ff="${k}" aria-pressed="${formFilter===k}">${l}</button>`;
+  return `<div class="page-head"><h1>נוסחאות ופיתוחים</h1><p>במבחן המסכם אין דף נוסחאות. לכן לכל פריט כאן יש סימון: מה זוכרים, מה מפתחים, ומה מקבלים.</p></div>
+  <section class="section"><div class="flegend">
+    <div><span class="fk mem">בעל פה</span><span>הגדרות וחוקים. מהם מתחיל כל פיתוח, ואותם צריך לזכור.</span></div>
+    <div><span class="fk der">לדעת לפתח</span><span>תוצאות ושיטות שצריך לדעת להגיע אליהן לבד, שורה אחרי שורה. לא לשנן.</span></div>
+    <div><span class="fk giv">ניתן בשאלה</span><span>קבועים, נתוני חומר ומשוואות של מודל מסוים. מופיעים בגוף השאלה.</span></div></div>
+    <div class="ffs" role="group" aria-label="סינון לפי סימון">${fb("all","הכול")}${fb("mem","בעל פה")}${fb("der","לדעת לפתח")}${fb("giv","ניתן בשאלה")}</div></section>
+  <section class="section fwrap" data-f="${formFilter}">${FORMULAS.map(sec).join("")}</section>
+  ${toolsCards()}`;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-ff]"); if(!b) return;
+  formFilter=b.dataset.ff; const w=document.querySelector(".fwrap"); if(w) w.dataset.f=formFilter;
+  document.querySelectorAll("[data-ff]").forEach(x=>{ const on=x.dataset.ff===formFilter; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); });
+  if(formFilter!=="all") document.querySelectorAll(".fwrap details").forEach(d=>d.open=true); });
+function toolsCards(){
   const m=s=>`<span class="m">${s}</span>`;
-  return `<div class="page-head"><h1>עזרים</h1><p>קבועים, מוסכמות וסימונים. יתרחב עם היחידות.</p></div>
-  <section class="section"><div class="grid c2">
+  return `<section class="section" id="consts"><div class="section-head"><h2>קבועים, מוסכמות וטעויות נפוצות</h2><p>קבועים ונתוני חומר ניתנים בגוף השאלה.</p></div><div class="grid c3">
     <div class="card"><h2>קבועים ויחידות</h2><p>${[ "R = 8.314 J mol⁻¹ K⁻¹","1 bar = 10⁵ Pa","1 L = 10⁻³ m³","1 atm = 1.01325 bar","1 L atm = 101.325 J","k<sub>B</sub> = 1.381×10⁻²³ J K⁻¹","N<sub>A</sub> = 6.022×10²³ mol⁻¹" ].map(m).join("<br>")}</p><p class="tiny">ג׳ול דורש מטרים מעוקבים ופסקל. ליטרים ובר לצד ${m("R = 8.314")}: הטעות הנפוצה ביותר.</p></div>
     <div class="card"><h2>מוסכמות וסימונים</h2><p>עבודה שנעשית <b>על</b> המערכת חיובית:<br>${m("đW = −p dV")}</p><p>חום שנכנס למערכת חיובי:<br>${m("dU = đQ + đW")}</p><p>הסימון ${m("đ")} מציין דיפרנציאל לא שלם. כל נגזרת חלקית נכתבת עם אינדקס.</p><p>נפח מולרי: ${m("V̄")}. לחץ: ${m("p")}.<br><span class="tiny">בחוברת התרגילים של יחידה 2 הנפח המולרי עדיין כתוב ${m("v")}. זה אותו גודל.</span></p></div>
-    <div class="card"><h2>מילון · יחידה 0</h2><p><b>פונקציית מצב:</b> כמות שתלויה רק במצב; הדיפרנציאל שלה שלם.</p><p><b>קריטריון אוילר:</b><br>${m("∂M/∂y = ∂N/∂x")}</p><p><b>דיפרנציאל לא שלם:</b> הקריטריון נכשל; אין פונקציה.</p><p><b>אינטגרל קווי:</b> סכימה לאורך מסלול, קטע אחרי קטע.</p><p><b>גורם אינטגרציה:</b> פונקציה שהכפלה בה הופכת דיפרנציאל לא שלם לשלם. למשל ${m("1/T")}.</p><p><b>היחס הציקלי:</b> מכפלת שלוש הנגזרות שווה ${m("−1")}.</p></div>
     <div class="card"><h2>הטעויות שגובות ניקוד</h2><p>נגזרת בלי אינדקס · לגזור לפי המשתנה הלא נכון בקריטריון אוילר · לכתוב ${m("ΔW")} · ספירה כפולה בשחזור · ${m("+1")} ביחס הציקלי · הופכי עם אינדקסים שונים · ליטרים ובר ליד ג׳ול.</p></div>
   </div></section>`;
 }
@@ -742,8 +796,9 @@ function pageFaq(){
   const q=[
   ["איך האתר בנוי?","בעמוד הבית יש כרטיס ״השבוע״: מה מגישים, מה לומדים לבד, מה היה במפגש האחרון ומה המפגש הבא. בלשונית ״נושאים״ כל נושא נפתח לארבעה חלקים קבועים של חובה: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה, תרגיל בית. אחריהם רשימת ״מה צריך לדעת בסוף היחידה״, ובנפרד ״העשרה וחיזוק״, שהוא רשות. בלשונית ״מטלות״ כל תרגילי הבית וכל הלמידה העצמית ברשימה אחת, עם המועדים, ואפשר לסמן לעצמכם מה כבר הגשתם."],
   ["איך כותבים לעומרי שמשהו חסר או לא ברור?","בתחתית כל עמוד יש כפתור ״לכתוב הערה״. ההערה נשלחת יחד עם שם העמוד, ומגיעה רק לעומרי. אפשר לכתוב בלי שם. מה שמשתנה בעקבות ההערות מופיע ברשימה ״ביקשתם, שינינו״, שאליה מגיעים מהכפתור ״מה כבר שינינו״ בתחתית כל עמוד."],
-  ["מה ההבדל בין ״סיכום מפגש״, ״מערך לתלמיד״ ו״דף הסיכום של היחידה״?","סיכום מפגש הוא מה שלמדנו בכיתה בפועל, עם הפתרונות של תרגולי הכיתה. ממנו לומדים. מערך לתלמיד הוא התכנון המלא של היחידה, כולל פריטים שמסומנים ״לקריאה עצמית״. במפגשים שאין להם סיכום נפרד, המערך הוא המסמך שלומדים ממנו. דף הסיכום של היחידה הוא עמוד אחד של הגדרות ונוסחאות, לחזרה מהירה לפני בוחן."],
-  ["מה זה ״לומדים לבד״?","חלק מהחומר לומדים בין המפגשים. יש ארבעה סוגים: חבילת למידה עצמית (מפת דרכים, מערך, תרגול עם פתרונות ובוחן עצמי עם קוד סיום), לומדה אינטראקטיבית, המשך של מפגש שלא הספקנו בכיתה, ופריטים שמסומנים ״לקריאה עצמית״ במערך ובתרגילי הכיתה. משימה שמסומנת ״חובה״ נכנסת לבוחן ולמבחן. כל המשימות, עם המועדים, נמצאות בלשונית ״מטלות״ ובעמוד של כל נושא."],
+  ["מה ההבדל בין ״סיכום מפגש״, ״מערך לתלמיד״ ו״דף הסיכום של היחידה״?","סיכום מפגש הוא מה שלמדנו בכיתה בפועל, עם הפתרונות של תרגולי הכיתה. ממנו לומדים. מערך לתלמיד הוא התכנון המלא של היחידה, כולל פריטים שמסומנים ״לקריאה עצמית״. במפגשים שאין להם סיכום נפרד, המערך הוא המסמך שלומדים ממנו. דף הסיכום של היחידה הוא עמוד אחד של הגדרות ונוסחאות, לחזרה מהירה."],
+  ["יש דף נוסחאות במבחן?","לא. במבחן המסכם אין דף נוסחאות, וקבועים ונתוני חומר ניתנים בגוף השאלה. בלשונית ״נוסחאות״ כל פריט מסומן: מה זוכרים בעל פה, מה צריך לדעת לפתח לבד, ומה ניתן בשאלה."],
+  ["מה זה ״לומדים לבד״?","חלק מהחומר לומדים בין המפגשים. יש ארבעה סוגים: חבילת למידה עצמית (מפת דרכים, מערך, תרגול עם פתרונות ובוחן עצמי עם קוד סיום), לומדה אינטראקטיבית, המשך של מפגש שלא הספקנו בכיתה, ופריטים שמסומנים ״לקריאה עצמית״ במערך ובתרגילי הכיתה. משימה שמסומנת ״חובה״ נכנסת לבחנים ולמבחן. כל המשימות, עם המועדים, נמצאות בלשונית ״מטלות״ ובעמוד של כל נושא."],
   ["איך מגישים תרגילי בית?","במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״: לכל תרגיל מטלה משלו. מעלים את הפתרון המלא כקובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט של המטלה. ההגשה ביום חמישי עד 23:59. ביום שישי בשמונה בבוקר המטלה נסגרת והפתרון עולה לאתר."],
   ["מה צריך לדעת לפני הקורס?","כימיה כללית 1 (חום, עבודה, אנתלפיה, אנטרופיה, אנרגיה חופשית) וחשבון דיפרנציאלי ואינטגרלי של משתנה אחד. את כל השאר, פונקציות של כמה משתנים, דיפרנציאלים וזהויות, בונים ביחידה 0."],
   ["איך בנוי כל מפגש?","שעה וחצי, שתי שעות אקדמיות: הרצאה ותרגול משולבים. ״תרגול בכיתה״ מופיע בתוך המערך במקומות שבהם הוא נדרש, ופותרים אותו יחד. הפתרונות המלאים בחוברת הפתרונות של תרגילי הכיתה."],
@@ -752,7 +807,7 @@ function pageFaq(){
   <section class="section">${q.map(([a,b])=>`<details class="q"><summary>${esc(a)}</summary><p>${bidi(b)}</p></details>`).join("")}</section>
   <section class="section"><div class="section-head"><h2>איך לומדים את הקורס הזה</h2></div>
     <div class="grid c3">${STUDY_TIPS.map(t=>`<div class="card"><h2>${esc(t.t)}</h2><p>${mx(t.d)}</p></div>`).join("")}</div></section>
-  <section class="section"><div class="card"><h2>על הקורס</h2><p>קורס שנתי בתרמודינמיקה. בסמסטר א׳ בונים את המתמטיקה ואת שני החוקים הראשונים, לאט ובלי לדלג. בסמסטר ב׳: פוטנציאלים, קשרי מקסוול, תערובות, תגובות ומעברי פאזה. בסוף סמסטר א׳ בוחן, ובסוף השנה מבחן מסכם.</p></div></section>`;
+  <section class="section"><div class="card"><h2>על הקורס</h2><p>קורס שנתי בתרמודינמיקה. בסמסטר א׳ בונים את המתמטיקה ואת שני החוקים הראשונים, לאט ובלי לדלג. בסמסטר ב׳: פוטנציאלים, קשרי מקסוול, תערובות, תגובות ומעברי פאזה. בסמסטר ב׳ שלושה בחנים קצרים, ובסוף השנה מבחן מסכם.</p></div></section>`;
 }
 /* ============================================================
    משוב. ההערות נשלחות לטופס גוגל של המרצה ונכנסות לגיליון פרטי.

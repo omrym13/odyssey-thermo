@@ -135,7 +135,7 @@ h1:focus,main:focus,.tsec:focus{outline:none}
 .th-tick::after{content:""; position:absolute; top:22px; left:50%; width:2px; height:8px; margin-left:-1px; background:#C9D2DF}
 .th-tick.on{background:var(--primary); border-color:var(--primary); color:#fff}
 .th-tick.next{background:var(--gold); border-color:var(--gold); color:#2E2405}
-.th-end{position:absolute; top:-30px; left:-2px; height:24px; padding:0 8px; border-radius:8px; background:var(--warn-100); color:var(--warn); font-size:12.5px; font-weight:800; display:flex; align-items:center}
+.th-end{position:absolute; top:-30px; left:-2px; height:24px; padding:0 8px; border-radius:8px; background:var(--sky-100); color:var(--primary); white-space:nowrap; font-size:12.5px; font-weight:800; display:flex; align-items:center}
 .th-cap{margin:10px 2px 0; font-size:13.5px; color:var(--ink-2)}
 .thumb{flex:none; width:150px; aspect-ratio:16/10; border-radius:14px; border:1px solid var(--line); display:block}
 .head-row{display:flex; align-items:center; gap:16px; justify-content:space-between}
@@ -244,6 +244,26 @@ details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
   table.cal td.c2{white-space:normal; width:84px}
   table.cal td.c1{white-space:normal; width:62px}
 }
+/* ===== נוסחאות ופיתוחים ===== */
+.flegend{display:grid; gap:8px; padding:14px 16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius)}
+.flegend>div{display:grid; grid-template-columns:104px 1fr; gap:10px; align-items:baseline; font-size:14.5px; color:var(--ink-2)}
+.fk{display:inline-block; text-align:center; border-radius:8px; padding:2px 9px; font-size:12.5px; font-weight:800; white-space:nowrap}
+.fk.mem{background:var(--primary); color:#fff} .fk.der{background:var(--gold-100); color:var(--gold-700); box-shadow:inset 0 0 0 1.5px var(--gold)} .fk.giv{background:#EEF0F3; color:var(--ink-2)}
+.ffs{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.ff{min-height:44px; padding:6px 16px; border:1px solid #C9D2DF; border-radius:999px; background:var(--surface); color:var(--primary); font:inherit; font-weight:700; font-size:14.5px; cursor:pointer}
+.ff.on{background:var(--primary); border-color:var(--primary); color:#fff}
+.fu{margin-bottom:12px} .fu h2, .fu>summary{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 12px}
+.fu-t{font-weight:800; color:var(--primary)} .fu-c{font-size:13px; font-weight:400; color:var(--muted)}
+.fl{list-style:none; margin:6px 0 10px; padding:0}
+.fi{padding:11px 0; border-top:1px solid var(--line)}
+.fi-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 10px} .fi-head b{font-size:15.5px; color:var(--ink)}
+.fx{direction:ltr; unicode-bidi:isolate; text-align:right; font-family:"STIX Two Math","Cambria Math",Georgia,serif; font-size:17.5px; line-height:1.5; color:var(--ink); margin:7px 0 0; padding:2px 0; white-space:pre; overflow-x:auto; overflow-y:hidden}
+.fx sub,.fx sup{font-size:.72em; line-height:0}
+.fr{display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle; font-size:.88em; line-height:1.25; margin:0 2px}
+.fr>span:first-child{padding:0 3px 1px; border-bottom:1.3px solid currentColor} .fr>span:last-child{padding:1px 3px 0}
+.fi-note{margin:5px 0 0; font-size:14px; color:var(--ink-2)}
+.fwrap[data-f=mem] .fi:not(.k-mem), .fwrap[data-f=der] .fi:not(.k-der), .fwrap[data-f=giv] .fi:not(.k-giv){display:none}
+@media (max-width:640px){ .flegend>div{grid-template-columns:1fr; gap:3px} .flegend .fk{justify-self:start} .fx{font-size:16.5px} }
 /* ===== משוב ===== */
 .fb-bar{margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:12px 18px; flex-wrap:wrap; padding:14px 18px; border:1px dashed #B9C6D8; border-radius:var(--radius); background:var(--sky-100)}
 .fb-bar b{display:block; color:var(--primary); font-size:16px}
@@ -285,7 +305,7 @@ dialog.fbd::backdrop{background:rgba(20,34,54,.55)}
 .chg .ask small{color:var(--muted)} .chg .did small{color:var(--accent-700)}
 @media (max-width:640px){ .chg li{grid-template-columns:1fr} .chg .ask{border-inline-end:0; border-bottom:1px solid var(--line)} .fb-bar .acts2,.fb-bar .acts2 .btn{flex:1 1 150px} .fb-foot .btn{flex:1 1 100%} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .gt:hover{transform:none} .gt::after{display:none} .th-merc{clip-path:inset(0 0 0 calc(100% - var(--lvl)))} }
-@media print{ .nav,.skip,.fb-bar,dialog.fbd{display:none!important} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
+@media print{ .nav,.skip,.fb-bar,dialog.fbd,.ffs{display:none!important} .fx{overflow:visible} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
 </style>
 </head>
 <body>
@@ -302,7 +322,7 @@ dialog.fbd::backdrop{background:rgba(20,34,54,.55)}
 <footer class="footer"><div class="wrap">
   <b>תרמודינמיקה לכימאים</b> · תוכנית אודיסיאה · בית הספר לכימיה, אוניברסיטת תל אביב<br>
   מרצה הקורס: ד״ר עומרי מורג<br>
-  <span class="tiny">גרסה <span class="num">1.1.0</span> · בנייה <span class="num">2026-12-17</span> · כל החומרים באתר מיועדים לשימוש הסטודנטים בקורס בלבד.</span>
+  <span class="tiny">גרסה <span class="num">1.2.0</span> · בנייה <span class="num">2026-12-17</span> · כל החומרים באתר מיועדים לשימוש הסטודנטים בקורס בלבד.</span>
 </div></footer>
 
 <script>
@@ -449,7 +469,7 @@ const SESSIONS = [
   "sem": "א",
   "date": null,
   "type": "makeup",
-  "title": "יום השלמה על 28.10: חזרה מסכמת + בוחן לדוגמה",
+  "title": "יום השלמה על 28.10 · התוכן יעודכן",
   "when": "יום השלמה · התאריך יעודכן"
  },
  {
@@ -457,16 +477,8 @@ const SESSIONS = [
   "sem": "א",
   "date": null,
   "type": "makeup",
-  "title": "יום השלמה על חנוכה: חזרה ב׳ + פתרון הבוחן לדוגמה",
+  "title": "יום השלמה על חנוכה · התוכן יעודכן",
   "when": "יום השלמה · התאריך יעודכן"
- },
- {
-  "n": 13,
-  "sem": "א",
-  "date": null,
-  "type": "quiz",
-  "title": "בוחן סוף סמסטר א׳ · יחידות 0 עד 6",
-  "when": "תקופת הלמידה למבחנים (אחרי 14.1) · יעודכן"
  },
  {
   "n": 101,
@@ -1305,7 +1317,7 @@ const KNOW = {
    "הדיפרנציאל הלא שלם והאינטגרל הקווי: למה עבודה וחום תלויים במסלול",
    "זהויות של נגזרות חלקיות: היחס הציקלי, וכלל השרשרת עם משתנה שלישי"
   ],
-  "exam": "הבוחן כולל שאלה אחת שבודקת ישירות את הכלים של היחידה הזאת: בדיקת קריטריון אוילר, חישוב אינטגרל קווי לאורך מסלול נתון, ושחזור פונקציה מהדיפרנציאל שלה. בכל שאר השאלות הכלים האלה מופיעים בתוך הפיזיקה, ולכן אין דרך לעקוף אותם."
+  "exam": "שאלה ישירה על היחידה הזאת בודקת את הכלים עצמם: בדיקת קריטריון אוילר, חישוב אינטגרל קווי לאורך מסלול נתון, ושחזור פונקציה מהדיפרנציאל שלה. בכל שאר השאלות בקורס הכלים האלה מופיעים בתוך הפיזיקה, ולכן אין דרך לעקוף אותם."
  },
  "1": {
   "items": [
@@ -1368,6 +1380,11 @@ const SEM_B = [
 
 /* הודעות — מה שכתוב כאן הוא מה שהתלמידים רואים. הוראות עבודה ומועדים לא נכתבים כאן: הם ב-TOPICS. */
 const ANNOUNCEMENTS = [
+ {
+  "date": "2026-12-17",
+  "title": "אין בוחן בסוף סמסטר א׳",
+  "body": "בתקופת המבחנים של סמסטר א׳ יש לכם שני מבחנים אחרים, ולכן לא יהיה בוחן בתרמודינמיקה בסוף הסמסטר.\nבמקומו יהיו שלושה בחנים קצרים בסמסטר ב׳: במרץ, בתחילת מאי ובתחילת יוני. את התאריכים ואת החומר של כל בוחן אפרסם כאן, בעמוד ״בחנים ומבחן״.\nעוד שני דברים שביקשתם:\n• בלשונית ״נוסחאות״ יש עכשיו עמוד מצטבר של נוסחאות ופיתוחים. כל פריט מסומן: בעל פה, לדעת לפתח, או ניתן בשאלה.\n• מתרגיל בית 5, שאלת הסימולציה קצרה יותר: התצפית והבדיקה נשארות חובה, וחמש שאלות המשחק הן רשות.\nעומרי"
+ },
  {
   "date": "2026-12-17",
   "title": "חדש: אפשר לכתוב לי הערה מכל עמוד",
@@ -1472,7 +1489,7 @@ const STUDY_TIPS = [
  },
  {
   "t": "לפתח, לא לזכור",
-  "d": "בבוחן ובמבחן השאלה היא ״מאיפה זה בא״. מי שזוכר נוסחה בלי הפיתוח שלה — לא יודע אותה."
+  "d": "בבחנים ובמבחן השאלה היא ״מאיפה זה בא״. מי שזוכר נוסחה בלי הפיתוח שלה — לא יודע אותה."
  },
  {
   "t": "המערכת הביתית",
@@ -1488,6 +1505,21 @@ const STUDY_TIPS = [
  }
 ];
 const CHANGES = [
+ {
+  "date": "2026-12-17",
+  "ask": "מידע על הבוחן: מתי, על מה, ואיך מתכוננים.",
+  "did": "אין בוחן בסוף סמסטר א׳. במקומו שלושה בחנים קצרים בסמסטר ב׳: במרץ, בתחילת מאי ובתחילת יוני. התאריכים והחומר יפורסמו בעמוד ״בחנים ומבחן״."
+ },
+ {
+  "date": "2026-12-17",
+  "ask": "דף נוסחאות ומושגים מצטבר, כולל מה צריך לזכור בעל פה, ורשימה של הפיתוחים שצריך לדעת לבצע לבד.",
+  "did": "לשונית ״נוסחאות״: עמוד מצטבר לפי יחידות. כל פריט מסומן: בעל פה, לדעת לפתח, או ניתן בשאלה. אפשר לסנן ולראות רק את הפיתוחים."
+ },
+ {
+  "date": "2026-12-17",
+  "ask": "שאלת הסימולציה בתרגילי הבית לוקחת הרבה זמן.",
+  "did": "מתרגיל בית 5: התצפית והבדיקה בסימולציה נשארות חובה, וחמש שאלות המשחק הן רשות, למי שרוצה תרגול נוסף."
+ },
  {
   "date": "2026-12-17",
   "ask": "לא ברור מה חובה ומה תרגול נוסף. שיהיה מקום נפרד להעשרה.",
@@ -1512,6 +1544,531 @@ const CHANGES = [
   "date": "2026-12-17",
   "ask": "יש יותר מדי קבצים בכל יחידה, וקשה למצוא קובץ מסוים.",
   "did": "כל נושא נפתח לאותם חלקים, באותו סדר: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה, תרגיל בית."
+ }
+];
+const FORMULAS = [
+ {
+  "id": "u0",
+  "topic": 0,
+  "title": "יחידה 0 · הקדמה מתמטית",
+  "items": [
+   {
+    "k": "mem",
+    "t": "הדיפרנציאל השלם",
+    "f": [
+     "df = ({∂f|∂x})_y dx + ({∂f|∂y})_x dy"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "קריטריון אוילר",
+    "f": [
+     "({∂M|∂y})_x = ({∂N|∂x})_y"
+    ],
+    "n": "M dx + N dy הוא דיפרנציאל שלם אם ורק אם השוויון מתקיים. כל מקדם נגזר לפי המשתנה השני. נכשל: כותבים đ, והאינטגרל תלוי במסלול."
+   },
+   {
+    "k": "mem",
+    "t": "הופכי ויחס ציקלי",
+    "f": [
+     "({∂x|∂z})_y = {1|(∂z/∂x)_y}",
+     "({∂x|∂y})_z ({∂y|∂z})_x ({∂z|∂x})_y = −1"
+    ],
+    "n": "בהופכי שני הצדדים עם אותו אינדקס. ביחס הציקלי המינוס אמיתי."
+   },
+   {
+    "k": "mem",
+    "t": "כלל השרשרת עם משתנה שלישי",
+    "f": [
+     "({∂f|∂x})_y = ({∂f|∂x})_{y,z} + ({∂f|∂z})_{x,y} ({∂z|∂x})_y"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "המשוואה היסודית",
+    "f": [
+     "dU = T dS − p dV"
+    ]
+   },
+   {
+    "k": "der",
+    "t": "שחזור פונקציה מהדיפרנציאל שלה, בארבעה צעדים",
+    "f": [
+     "dS = {C_V|T} dT + {R|V} dV",
+     "S = C_V ln T + R ln V + C"
+    ],
+    "n": "מאנטגרלים לפי x ומוסיפים g(y); גוזרים לפי y; משווים ל-N; מאנטגרלים את g′ ובודקים בגזירה."
+   },
+   {
+    "k": "der",
+    "t": "אינטגרל קווי לאורך מסלול, קטע אחרי קטע",
+    "f": [
+     "∮ đW = W_A − W_B = −nR ΔT ln({p_2|p_1}) ≠ 0"
+    ],
+    "n": "שני מסלולים בין אותם קצוות בגז אידיאלי: איזותרמי ואז איזוברי, ולהפך."
+   },
+   {
+    "k": "der",
+    "t": "קשר בין מקדמים, מתוך היחס הציקלי",
+    "f": [
+     "({∂p|∂T})_V = {α_p|κ_T}"
+    ]
+   },
+   {
+    "k": "giv",
+    "t": "המערכת הביתית",
+    "f": [
+     "U = aVT^4,    p = {aT^4|3}"
+    ],
+    "n": "משוואות המצב של מערכת שאינה גז אידיאלי ניתנות בשאלה. את האנטרופיה שלה צריך לדעת לפתח."
+   }
+  ]
+ },
+ {
+  "id": "u1",
+  "topic": 1,
+  "title": "יחידה 1 · מושגים בסיסיים ועבודה",
+  "items": [
+   {
+    "k": "mem",
+    "t": "המשוואה היסודית, עם חומר",
+    "f": [
+     "dU = T dS − p dV + μ dn",
+     "T = ({∂U|∂S})_{V,n},    −p = ({∂U|∂V})_{S,n},    μ = ({∂U|∂n})_{S,V}"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "אקסטנסיבי, אינטנסיבי וזוגות צמודים",
+    "f": [
+     "(V, p)    (S, T)    (n, μ)"
+    ],
+    "n": "אקסטנסיבי מוכפל כשמכפילים את המערכת: V, S, n, U. אינטנסיבי לא: T, p, μ."
+   },
+   {
+    "k": "mem",
+    "t": "מגע ושיווי משקל",
+    "n": "מגע תרמי משווה T, מגע לחץ משווה p, מגע דיפוזיבי משווה μ. שיווי משקל: שום דבר לא משתנה ואין זרמים. מצב עמיד: שום דבר לא משתנה, אבל יש זרם."
+   },
+   {
+    "k": "mem",
+    "t": "עבודה על גז",
+    "f": [
+     "đW = −p_{ex} dV"
+    ],
+    "n": "חיובית כשעושים עבודה על המערכת. רק בתהליך הפיך הלחץ החיצוני שווה ללחץ של הגז."
+   },
+   {
+    "k": "mem",
+    "t": "עבודה כללית",
+    "f": [
+     "đW = X dY"
+    ],
+    "n": "אינטנסיבי כפול דיפרנציאל של אקסטנסיבי. גומייה: f dL. טיפה: γ dA. מגנט: H dM."
+   },
+   {
+    "k": "der",
+    "t": "עבודה איזותרמית: הפיכה, ובבת אחת",
+    "f": [
+     "W_{הפיך} = −nRT ln({V_2|V_1})",
+     "W_{בבת אחת} = −p_{ex} ΔV"
+    ]
+   },
+   {
+    "k": "der",
+    "t": "עבודה איזותרמית במערכת כללית",
+    "n": "כותבים את dY כדיפרנציאל שלם במשתנים X ו-T, מציבים dT = 0, ומאנטגרלים על המשתנה שנשאר."
+   },
+   {
+    "k": "der",
+    "t": "עבודה במעגל, ולמה חייב להיות חום",
+    "f": [
+     "∮ đW = (p_0 − p_{atm})(V_f − V_0) > 0"
+    ],
+    "n": "הסרה בבת אחת והחזרה בבת אחת. האנרגיה הפנימית חוזרת לערכה, ולכן אנרגיה יצאה כחום."
+   },
+   {
+    "k": "giv",
+    "t": "משוואת המצב של המערכת",
+    "f": [
+     "M = {H|α − k_B T}"
+    ],
+    "n": "למשל המגנט. ניתנת בשאלה."
+   }
+  ]
+ },
+ {
+  "id": "u2",
+  "topic": 2,
+  "title": "יחידה 2 · משוואות מצב של גזים, כולל למידה עצמית 1",
+  "items": [
+   {
+    "k": "mem",
+    "t": "גורם הדחיסות",
+    "f": [
+     "Z = {pV̄|RT} = {p|ρRT}"
+    ],
+    "n": "Z < 1: המשיכה שולטת. Z > 1: הדחייה שולטת."
+   },
+   {
+    "k": "mem",
+    "t": "הפיתוח הויריאלי",
+    "f": [
+     "Z = 1 + B_2(T) ρ + B_3(T) ρ^2 + ⋯"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "טמפרטורת בויל",
+    "f": [
+     "B_2(T_B) = 0"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "לחץ חלקי: הגדרה מול חוק",
+    "f": [
+     "p_i ≡ x_i p",
+     "p_i = {n_i RT|V}"
+    ],
+    "n": "ההגדרה נכונה תמיד. חוק דלטון נכון רק לתערובת אידיאלית."
+   },
+   {
+    "k": "mem",
+    "t": "משוואת ואן דר ואלס",
+    "f": [
+     "p = {RT|V̄ − b} − {a|V̄^2}"
+    ]
+   },
+   {
+    "k": "der",
+    "t": "מקדמי הויריאל של ואן דר ואלס",
+    "f": [
+     "B_2 = b − {a|RT},    B_3 = b^2,    T_B = {a|Rb}"
+    ],
+    "n": "מפתחים את 1/(1 − bρ) לטור, ומקבצים לפי חזקות של ρ."
+   },
+   {
+    "k": "der",
+    "t": "מטור בצפיפות לטור בלחץ",
+    "f": [
+     "B_2′ = {B_2|RT},    B_3′ = {B_3 − B_2^2|(RT)^2}"
+    ]
+   },
+   {
+    "k": "der",
+    "t": "מקדמים מתוך נתונים",
+    "f": [
+     "{Z − 1|ρ} = B_2 + B_3 ρ"
+    ],
+    "n": "משרטטים כנגד ρ: החיתוך הוא B_2, והשיפוע הוא B_3."
+   },
+   {
+    "k": "giv",
+    "t": "קבועים ונתוני חומר",
+    "f": [
+     "R = 8.314 J mol^{−1} K^{−1}",
+     "R = 0.083145 L bar mol^{−1} K^{−1}"
+    ],
+    "n": "a ו-b של הגז, ערכי B_2 ו-B_3, וטמפרטורת בויל של גז מסוים."
+   }
+  ]
+ },
+ {
+  "id": "u3",
+  "topic": 3,
+  "title": "יחידה 3 · חוק האפס והחוק הראשון",
+  "items": [
+   {
+    "k": "mem",
+    "t": "חוק האפס",
+    "n": "אם A בשיווי משקל תרמי עם C, ו-B עם C, אז A בשיווי משקל תרמי עם B. לכן יש לכולן גודל משותף אחד: הטמפרטורה."
+   },
+   {
+    "k": "mem",
+    "t": "החוק הראשון",
+    "f": [
+     "dU = đW + đQ,    ΔU = W + Q"
+    ],
+    "n": "W היא העבודה על המערכת, ו-Q הוא החום אל המערכת. U היא פונקציית מצב; W ו-Q אינן."
+   },
+   {
+    "k": "mem",
+    "t": "אנתלפיה",
+    "f": [
+     "H ≡ U + pV"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "קיבולי חום",
+    "f": [
+     "C_V = ({∂U|∂T})_V,    C_p = ({∂H|∂T})_p"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "שלושה מקרים, לכל חומר, גם בתהליך בלתי הפיך",
+    "f": [
+     "Q = 0:    W = ΔU",
+     "W = 0:    Q = ΔU",
+     "p_{ex} = const:    Q = ΔH"
+    ],
+    "n": "מבודד; קשיח, עם עבודת נפח בלבד; לחץ חיצוני קבוע, כשבקצוות הלחץ של המערכת שווה לו."
+   },
+   {
+    "k": "mem",
+    "t": "האנרגיה הפנימית במשתנים T ו-V",
+    "f": [
+     "dU = C_V dT + π_T dV,    π_T ≡ ({∂U|∂V})_T"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "גז אידיאלי",
+    "f": [
+     "U = αnRT,    H = (α + 1)nRT,    π_T = 0"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "הפיך מול בלתי הפיך",
+    "f": [
+     "đW = −p dV,    đQ = T dS"
+    ],
+    "n": "שתי המשוואות נכונות רק בתהליך הפיך. תמיד נכון: đW = −p_ex dV, ו-đQ ≤ T dS."
+   },
+   {
+    "k": "der",
+    "t": "ההפרש בין קיבולי החום",
+    "f": [
+     "C_p − C_V = [p + π_T] ({∂V|∂T})_p"
+    ],
+    "n": "לגז אידיאלי התוצאה היא nR."
+   },
+   {
+    "k": "der",
+    "t": "חנק דרך ברז, במערכת מבודדת",
+    "f": [
+     "W = p_1 V_1 − p_2 V_2 = ΔU   ⇒   ΔH = 0"
+    ]
+   },
+   {
+    "k": "giv",
+    "t": "האנרגיה הפנימית של חומר מסוים",
+    "f": [
+     "U = aVT^4",
+     "U = C_V T − {an^2|V}"
+    ],
+    "n": "גז פוטונים, וגז ואן דר ואלס. ניתנת בשאלה; את π_T מפתחים ממנה."
+   }
+  ]
+ },
+ {
+  "id": "u5",
+  "topic": 5,
+  "title": "יחידה 5א · שלושה תהליכים בגז אידיאלי (הלומדה)",
+  "items": [
+   {
+    "k": "der",
+    "t": "שלושה תהליכים הפיכים בגז אידיאלי: הטבלה",
+    "f": [
+     "V = const:  W = 0, Q = ΔU = αnR ΔT",
+     "p = const:  W = −nR ΔT, Q = ΔH = (α+1)nR ΔT",
+     "T = const:  ΔU = 0, Q = −W = nRT ln({V_2|V_1})"
+    ],
+    "n": "את הטבלה לא משננים. כל שורה יוצאת מהחוק הראשון ומ-U = αnRT."
+   },
+   {
+    "k": "der",
+    "t": "תהליך לאורך מסלול כלשהו במישור p–V",
+    "f": [
+     "W = −∫ p dV"
+    ],
+    "n": "מחשבים את W לאורך המסלול, את ΔU מהקצוות, ואת Q מההפרש."
+   }
+  ]
+ },
+ {
+  "id": "u5b",
+  "topic": 5,
+  "from": "2026-12-23",
+  "title": "יחידה 5ב · אדיאבטי הפיך והתפשטות חופשית",
+  "items": [
+   {
+    "k": "mem",
+    "t": "המקדם האדיאבטי",
+    "f": [
+     "γ ≡ {C_p|C_V} = 1 + {1|α}"
+    ],
+    "n": "חד אטומי: 5/3. דו אטומי: 7/5."
+   },
+   {
+    "k": "mem",
+    "t": "התפשטות חופשית אל ריק",
+    "f": [
+     "Q = 0,    W = 0   ⇒   ΔU = 0"
+    ],
+    "n": "נכון לכל חומר. בגז אידיאלי הטמפרטורה בסוף שווה לזו שבהתחלה, אבל התהליך אינו איזותרמי."
+   },
+   {
+    "k": "der",
+    "t": "משוואות פואסון: אדיאבטי הפיך בגז אידיאלי",
+    "f": [
+     "{dT|T} = −{1|α} {dV|V}",
+     "TV^{γ−1} = const,    pV^{γ} = const,    Tp^{−(γ−1)/γ} = const"
+    ],
+    "n": "יוצאות מ-đQ = 0 ומ-đW = −p dV. נכונות רק בתהליך הפיך ורק לגז אידיאלי."
+   },
+   {
+    "k": "der",
+    "t": "האדיאבט תלול מהאיזותרמה",
+    "f": [
+     "({∂p|∂V})_T = −{p|V},    ({∂p|∂V})_S = −γ {p|V}"
+    ]
+   },
+   {
+    "k": "der",
+    "t": "אדיאבטי הפיך לכל חומר",
+    "f": [
+     "C_V dT + (π_T + p) dV = 0",
+     "T (V − nb)^{nR/C_V} = const"
+    ],
+    "n": "השורה השנייה: גז ואן דר ואלס."
+   },
+   {
+    "k": "der",
+    "t": "התפשטות חופשית של גז ואן דר ואלס",
+    "f": [
+     "T_2 − T_1 = −{an^2|C_V} ({1|V_1} − {1|V_2}) < 0"
+    ]
+   },
+   {
+    "k": "giv",
+    "t": "מקדם ג׳ול-תומסון",
+    "f": [
+     "μ_{JT} ≈ {1|C̄_p} ({2a|RT} − b)"
+    ],
+    "n": "לגז ואן דר ואלס בצפיפות נמוכה. ניתן בשאלה."
+   }
+  ]
+ },
+ {
+  "id": "u4",
+  "topic": 4,
+  "from": "2026-12-23",
+  "title": "למידה עצמית 2 · תרמוכימיה",
+  "items": [
+   {
+    "k": "mem",
+    "t": "חום תגובה בלחץ קבוע",
+    "f": [
+     "Q_p = Δ_rH = H_{תוצרים} − H_{מגיבים}"
+    ]
+   },
+   {
+    "k": "mem",
+    "t": "חוק הס",
+    "n": "H היא פונקציית מצב. הופכים תגובה: הסימן מתהפך. מכפילים תגובה: חום התגובה מוכפל. מחברים תגובות: מחברים את חומי התגובה."
+   },
+   {
+    "k": "mem",
+    "t": "חום תגובה מחומי יצירה",
+    "f": [
+     "Δ_rH° = Σ ν Δ_fH°(תוצרים) − Σ ν Δ_fH°(מגיבים)"
+    ],
+    "n": "ליסוד בצורתו היציבה חום היצירה הוא אפס."
+   },
+   {
+    "k": "der",
+    "t": "אנרגיה פנימית מול אנתלפיה של תגובה",
+    "f": [
+     "Δ_rU = Δ_rH − RT Δn_{גז}"
+    ],
+    "n": "מההגדרה H = U + pV, לגזים אידיאליים בטמפרטורה קבועה. סופרים רק מולים של גז."
+   },
+   {
+    "k": "der",
+    "t": "חוק קירכהוף",
+    "f": [
+     "Δ_rH(T_2) = Δ_rH(T_1) + ΔC_p (T_2 − T_1)"
+    ],
+    "n": "מסלול דמיוני: מקררים את המגיבים, מגיבים, ומחממים את התוצרים."
+   },
+   {
+    "k": "der",
+    "t": "טמפרטורת להבה",
+    "n": "מסלול של שני שלבים: תגובה ב-298 K, ואז חימום התוצרים. מבודד ולחץ קבוע: ΔH = 0. מבודד וקשיח: ΔU = 0."
+   },
+   {
+    "k": "giv",
+    "t": "נתונים תרמוכימיים",
+    "n": "חומי יצירה, חומי בעירה, קיבולי חום וחומי מעבר פאזה."
+   }
+  ]
+ },
+ {
+  "id": "u6",
+  "topic": 6,
+  "from": "2026-12-30",
+  "title": "יחידה 6א · האנטרופיה של קלאוזיוס והחוק השני",
+  "items": [
+   {
+    "k": "mem",
+    "t": "ההגדרה של קלאוזיוס",
+    "f": [
+     "dS = {đQ_{הפיך}|T},    ΔS = ∫ {đQ_{הפיך}|T}"
+    ],
+    "n": "החום של מסלול הפיך בין אותם קצוות, לא של התהליך האמיתי. לתהליך בלתי הפיך בונים מסלול הפיך שנוח לחשב."
+   },
+   {
+    "k": "mem",
+    "t": "החוק השני",
+    "f": [
+     "ΔS_{כולל} = ΔS_{מערכת} + ΔS_{סביבה} ≥ 0"
+    ],
+    "n": "שוויון רק בתהליך הפיך. האנטרופיה של המערכת לבדה יכולה לרדת."
+   },
+   {
+    "k": "der",
+    "t": "שינוי האנטרופיה בהתפשטות של גז אידיאלי",
+    "f": [
+     "ΔS = nR ln({V_2|V_1})"
+    ],
+    "n": "גם בהתפשטות חופשית, דרך מסלול איזותרמי הפיך בין אותם קצוות."
+   },
+   {
+    "k": "der",
+    "t": "אנטרופיה מקיבול חום",
+    "f": [
+     "ΔS = ∫ {C_p|T} dT"
+    ]
+   },
+   {
+    "k": "der",
+    "t": "האנטרופיה כפונקציית מצב",
+    "f": [
+     "dS = {1|T} dU + {p|T} dV = {C_V|T} dT + {π_T + p|T} dV",
+     "π_T = T ({∂p|∂T})_V − p"
+    ],
+    "n": "השורה השנייה יוצאת מקריטריון אוילר על dS."
+   },
+   {
+    "k": "der",
+    "t": "שיווי משקל כמקסימום של האנטרופיה הכוללת",
+    "f": [
+     "0 = ({1|T_1} − {1|T_2}) dU_1 + ({p_1|T_1} − {p_2|T_2}) dV_1"
+    ],
+    "n": "מכאן שבשיווי משקל הטמפרטורות שוות והלחצים שווים."
+   },
+   {
+    "k": "der",
+    "t": "שני גושים זהים שמשווים טמפרטורה",
+    "f": [
+     "ΔS = C ln({(T_1 + T_2)^2|4 T_1 T_2}) ≥ 0"
+    ]
+   }
+  ]
  }
 ];
 const FB = {
@@ -1625,15 +2182,16 @@ function topicWhen(t){
 
 /* ============================================================
    ניווט. כתובות קבועות שאפשר להדביק במודל:
-   #home · #topics · #topic/3 · #topic/5/hw · #tasks · #tasks/self · #calendar · #sims · #quiz · #tools · #faq
+   #home · #topics · #topic/3 · #topic/5/hw · #tasks · #tasks/self · #calendar · #sims · #quiz · #formulas · #formulas/u3 · #faq
    ============================================================ */
 const PAGES=[
   {id:"home",label:"בית"},{id:"topics",label:"נושאים"},{id:"tasks",label:"מטלות"},{id:"calendar",label:"לוח השנה"},
-  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בוחן ומבחן",more:1},{id:"tools",label:"עזרים",more:1},{id:"faq",label:"שאלות",more:1},{id:"feedback",label:"משוב",hidden:1}];
+  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בחנים ומבחן",more:1},{id:"formulas",label:"נוסחאות",more:1},{id:"faq",label:"שאלות",more:1},{id:"feedback",label:"משוב",hidden:1}];
 const state={page:"home", arg:null, anchor:null, navOpen:null};
 function parseHash(){
   let [pg,a,b]=(location.hash||"").replace(/^#/,"").split("/");
   if(pg==="units"||pg==="materials"){ if(a&&/^u\d+$/.test(a)){ pg="topic"; a=a.slice(1); } else pg="topics"; }   /* קישורים ישנים */
+  if(pg==="tools") pg="formulas";                                                                             /* העמוד ״עזרים״ התמזג לתוך ״נוסחאות״ */
   if(pg==="topic"){ const t=topic(+a); if(!t) return {page:"topics"}; return {page:"topic", arg:+a, anchor:b||null}; }
   if(!PAGES.some(p=>p.id===pg)) return {page:"home"};
   return {page:pg, anchor:a||null};
@@ -1651,7 +2209,7 @@ function renderNav(){
 }
 function render(first){
   Object.assign(state,{arg:null,anchor:null},parseHash()); state.navOpen=null;
-  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,tools:pageTools,faq:pageFaq,feedback:pageFeedback}[state.page];
+  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,formulas:pageFormulas,faq:pageFaq,feedback:pageFeedback}[state.page];
   const main=document.getElementById("main"); main.innerHTML=fn()+(state.page==="feedback"?"":fbBar()); renderNav();
   mountScenes(); doneCount();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".th-merc").forEach(m=>m.classList.add("go"))));
@@ -1702,8 +2260,7 @@ function weekCard(){
     rows.push(`<div class="wk"><div class="wk-lab">המפגש הבא</div><div>
       <div class="wk-what">מפגש ${nm.num} · ${mx(nm.title)}</div><div class="wk-when">${rel(nm.date)} · ${tm("18:00–19:30")}</div>
       <div class="acts">${nbtn("לנושא",`topic/${t.id}`)}</div></div></div>`); }
-  else { const q=SESSIONS.find(s=>s.type==="quiz");
-    rows.push(`<div class="wk"><div class="wk-lab">מה הלאה</div><div><div class="wk-what">${q?mx(q.title):"המפגשים הרגילים של סמסטר א׳ הסתיימו"}</div><div class="wk-when">${q?bidi(q.date?dayDate(q.date):q.when):""} · ימי ההשלמה: בלוח השנה.</div><div class="acts">${nbtn("על הבוחן","quiz",true)}${nbtn("ללוח השנה","calendar")}</div></div></div>`); }
+  else rows.push(`<div class="wk"><div class="wk-lab">מה הלאה</div><div><div class="wk-what">המפגשים הרגילים של סמסטר א׳ הסתיימו</div><div class="wk-when">${bidi("ימי ההשלמה מופיעים בלוח השנה. סמסטר ב׳ נפתח ב-1.3.2027.")}</div><div class="acts">${nbtn("ללוח השנה","calendar",true)}${nbtn("בחנים ומבחן","quiz")}</div></div></div>`);
   return `<section class="week" aria-labelledby="wkh"><h1 id="wkh">השבוע</h1>${rows.join("")}
     <p class="updated">האתר עודכן לאחרונה ב-${dm(COURSE.updated)}. המועד הקובע להגשה הוא זה שבמודל.</p></section>`;
 }
@@ -1728,19 +2285,18 @@ function timeline(){
   }).join("");
   return `<ol class="tl">${li}</ol>`;
 }
-/* מדחום הסמסטר: הכספית עולה ממפגש למפגש, והבוחן בקצה */
+/* מדחום הסמסטר: הכספית עולה ממפגש למפגש, עד סוף הסמסטר */
 function thermo(){
-  const n=lessons.length, nm=nextMeeting(), td=today().getTime(), pos=i=>(i+1)/(n+1.9)*100;   /* נשאר מקום לתווית הבוחן בקצה */
+  const n=lessons.length, nm=nextMeeting(), td=today().getTime(), pos=i=>(i+1)/(n+0.7)*100;
   const i1=lessons.findIndex(s=>parseD(s.date).getTime()>td);
   let lvl;
   if(i1===0){ const a=parseD("2026-10-19").getTime(), b=parseD(lessons[0].date).getTime(); lvl=pos(0)*Math.min(1,Math.max(0,(td-a)/(b-a))); }
   else if(i1===-1){ const a=parseD(lessons[n-1].date).getTime(); lvl=pos(n-1)+(96-pos(n-1))*Math.min(1,(td-a)/(28*DAY)); }
   else { const a=parseD(lessons[i1-1].date).getTime(), b=parseD(lessons[i1].date).getTime(); lvl=lerp(pos(i1-1),pos(i1),(td-a)/(b-a)); }
   const done=lessons.filter(s=>parseD(s.date).getTime()<=td).length;
-  return `<div class="thermo" role="img" aria-label="${done} מתוך ${n} מפגשים התקיימו. בקצה: בוחן סוף הסמסטר.">
+  return `<div class="thermo" role="img" aria-label="${done} מתוך ${n} מפגשים של סמסטר א׳ התקיימו.">
     <div class="th-scale"><span class="th-bulb"></span><div class="th-tube"><span class="th-merc" style="--lvl:${lvl.toFixed(1)}%"></span>
-      ${lessons.map((s,i)=>`<span class="th-tick ${parseD(s.date).getTime()<=td?"on":""} ${s===nm?"next":""}" style="inset-inline-start:${pos(i).toFixed(2)}%">${s.num}</span>`).join("")}
-      <span class="th-end">בוחן</span></div></div>
+      ${lessons.map((s,i)=>`<span class="th-tick ${parseD(s.date).getTime()<=td?"on":""} ${s===nm?"next":""}" style="inset-inline-start:${pos(i).toFixed(2)}%">${s.num}</span>`).join("")}</div></div>
     <p class="th-cap">${done} מתוך ${n} מפגשים${nm?`. הבא: מפגש ${nm.num}, ${rel(nm.date)}`:""}.</p></div>`;
 }
 function annHtml(a, open){
@@ -1825,10 +2381,10 @@ function pageTopic(){
   <nav class="jump" aria-label="חלקי הנושא"><a href="#topic/${t.id}/class">בכיתה</a><a href="#topic/${t.id}/self">לבד</a><a href="#topic/${t.id}/ex">תרגילי כיתה</a><a href="#topic/${t.id}/hw">תרגיל בית</a>${kn?`<a href="#topic/${t.id}/know">מה לדעת</a>`:""}${hasExtra?`<a href="#topic/${t.id}/extra">העשרה</a>`:""}</nav>
   ${tx.bridge?`<div class="bridge">${mx(tx.bridge)}</div>`:""}
   ${tsec(1,"class",anyHeld||!ms.length?"מה למדנו בכיתה":"מה נלמד בכיתה","לפי סדר המפגשים. זה המסמך שלומדים ממנו.",s1)}
-  ${tsec(2,"self","לומדים לבד","חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבוחן ומהמבחן.",s2)}
+  ${tsec(2,"self","לומדים לבד","חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבחנים ומהמבחן.",s2)}
   ${tsec(3,"ex","תרגילי כיתה","קודם פותרים, ורק אחר כך פותחים את הפתרון.",s3)}
   ${tsec(4,"hw","תרגיל בית",`מגישים במודל עד ${tm("23:59")} ביום ההגשה. למחרת ב-${tm("08:00")} ההגשה נסגרת, והפתרון עולה לכאן.`,s4)}
-  ${kn?`<section class="tsec" id="know" aria-labelledby="knowh"><h2 id="knowh"><span class="sn ok" aria-hidden="true">✓</span>מה צריך לדעת בסוף היחידה</h2><p class="hint">מסמנים לעצמכם מה כבר יודעים לעשות לבד. הסימון נשמר רק במכשיר הזה.</p>${s5}</section>`:""}
+  ${kn?`<section class="tsec" id="know" aria-labelledby="knowh"><h2 id="knowh"><span class="sn ok" aria-hidden="true">✓</span>מה צריך לדעת בסוף היחידה</h2><p class="hint">מסמנים לעצמכם מה כבר יודעים לעשות לבד. הסימון נשמר רק במכשיר הזה.</p>${s5}${FORMULAS.some(u=>u.topic===t.id)?`<div class="acts">${nbtn("הנוסחאות והפיתוחים של היחידה","formulas/"+FORMULAS.find(u=>u.topic===t.id).id)}</div>`:""}</section>`:""}
   ${hasExtra?`<section class="tsec extra" id="extra" aria-labelledby="extrah"><h2 id="extrah"><span class="sn" aria-hidden="true">+</span>העשרה וחיזוק ${chip("רשות","opt")}</h2><p class="hint">לא חובה. למי שרוצה לתרגל עוד, לחזור על החומר או להעמיק.</p>${s6}</section>`:""}
   ${tx.topics&&!kn?`<details class="more" id="about"><summary>מה לומדים ביחידה הזאת</summary><div class="what-in">${mx(tx.topics)}${tx.anchor?`<br><b>הדוגמה המרכזית:</b> ${mx(tx.anchor)}`:""}</div></details>`:""}`;
 }
@@ -1851,7 +2407,7 @@ function pageTasks(){
     <p class="hint">מגישים במודל, בקורס ״אודיסיאה מדעי שנה ב״: קובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט. ההגשה עד ${tm("23:59")} ביום ההגשה; מתרגיל 2 והלאה, תמיד ביום חמישי. למחרת ב-${tm("08:00")} ההגשה נסגרת והפתרון עולה לכאן.</p>
     ${hw}<div class="empty"><a class="btn btn-ghost" href="${COURSE.moodle}" target="_blank" rel="noopener">לקורס במודל</a></div></section>
   <section class="tsec" id="self"><h2><span class="sn" aria-hidden="true">◎</span>לומדים לבד ${chip("חובה","must")}</h2>
-    <p class="hint">חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבוחן ומהמבחן.</p>${allSelf.filter(x=>x.must).map(selfRow).join("")}</section>
+    <p class="hint">חומר שלא נלמד בכיתה, והוא חלק מהקורס, מהבחנים ומהמבחן.</p>${allSelf.filter(x=>x.must).map(selfRow).join("")}</section>
   <section class="tsec extra" id="extra"><h2><span class="sn" aria-hidden="true">+</span>העשרה וחיזוק ${chip("רשות","opt")}</h2>
     <p class="hint">לא חובה. סימולציות, דפי סיכום ומצגות נמצאים בעמוד של כל נושא, תחת ״העשרה וחיזוק״.</p>${allSelf.filter(x=>!x.must).map(selfRow).join("")}${optEx}</section>`;
 }
@@ -1878,10 +2434,10 @@ function pageCalendar(){
   return `<div class="page-head"><h1>לוח השנה</h1><p>${bidi("סמסטר א׳: 19.10.2026 עד 14.1.2027 · חופשת סמסטר: 15.1 עד 28.2 · סמסטר ב׳: 1.3 עד 24.6.2027")}</p></div>
   <section class="section"><div class="section-head"><h2>סמסטר א׳</h2><p>ימי רביעי, ${tm("18:00–19:30")}</p></div>
   <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("א")}</table>
-  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. המפגש הרגיל האחרון ב-13.1, ושתי החזרות המסכמות עוברות לימי השלמה. הבוחן בתקופת הלמידה למבחנים שאחרי 14.1.")}</p></section>
+  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. המפגש הרגיל האחרון ב-13.1, ויש עוד שני ימי השלמה, שהתאריך והתוכן שלהם יעודכנו. בסוף סמסטר א׳ אין בוחן.")}</p></section>
   <section class="section"><div class="section-head"><h2>סמסטר ב׳</h2><p>4 שעות בשבוע · לוח מתוכנן</p></div>
   <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("ב")}</table>
-  <p class="tiny" style="margin-top:10px">${bidi("היום והשעות של סמסטר ב׳ יאושרו מול מערכת השעות. חופשת פסח: 18.4 עד 30.4, יום העצמאות 12.5. שני השבועות האחרונים שמורים כימי השלמה.")}</p></section>`;
+  <p class="tiny" style="margin-top:10px">${bidi("היום והשעות של סמסטר ב׳ יאושרו מול מערכת השעות. חופשת פסח: 18.4 עד 30.4, יום העצמאות 12.5. שני השבועות האחרונים שמורים כימי השלמה. שלושה בחנים קצרים: במרץ, בתחילת מאי ובתחילת יוני; התאריכים יעודכנו.")}</p></section>`;
 }
 
 /* ============================================================
@@ -1894,20 +2450,54 @@ function pageSims(){
   <div class="card" style="margin-top:14px"><h2>איך התרגול האישי עובד</h2><p>מקלידים את מספר התלמיד. הסימולציה מגרילה ממנו נתונים אישיים. משחקים, רושמים את הקריאות, לוחצים על כפתור הייצוא, ומדביקים את הטקסט בתיבת הטקסט של המטלה במודל. בתרגיל מחשבים ביד את מה שהסימולציה הראתה, ומשווים.</p></div></section>`;
 }
 function pageQuiz(){
-  return `<div class="page-head"><h1>הבוחן והמבחן</h1></div>
+  return `<div class="page-head"><h1>בחנים ומבחן</h1></div>
   <section class="section"><div class="grid c2">
-    <div class="card" style="border-inline-start:5px solid var(--warn)"><h2>בוחן סוף סמסטר א׳</h2><p><b>מתי:</b> ${bidi("בתקופת הלמידה למבחנים שאחרי סוף הסמסטר (14.1.2027). התאריך יעודכן.")}</p><p><b>מה:</b> יחידות 0 עד 6, כולל הלמידה העצמית. בלי דף נוסחאות. שאלות פיתוח: ״הראו ש…״, ״פתחו…״, ולצדן שאלות הבנה קצרות.</p><p><b>מיחידה 0:</b> ${mx("שאלה אחת ישירה. נתון M dx + N dy: בדקו את קריטריון אוילר, שחזרו, חשבו לאורך מסלול. בכל שאר השאלות הכלים בתוך הפיזיקה.")}</p><p class="tiny">בוחן לדוגמה יעלה לקראת יום ההשלמה.</p><div class="acts">${nbtn("לכל הנושאים","topics")}${nbtn("לכל המטלות","tasks")}</div></div>
-    <div class="card"><h2>המבחן המסכם</h2><p>${bidi("בתקופת המבחנים שאחרי 24.6.2027: שלוש שאלות פיתוח ושאלת בונוס, שלוש שעות, בלי דף נוסחאות. מבחן לדוגמה עם פתרון מלא יעלה בסמסטר ב׳.")}</p></div>
+    <div class="card" style="border-inline-start:5px solid var(--warn)"><h2>שלושה בחנים קצרים בסמסטר ב׳</h2><p><b>מתי:</b> במרץ, בתחילת מאי ובתחילת יוני. התאריכים יעודכנו כאן ובלוח השנה.</p><p><b>מה:</b> החומר של כל בוחן יפורסם כאן לפני הבוחן.</p><p><b>בסוף סמסטר א׳ אין בוחן.</b></p><div class="acts">${nbtn("לכל הנושאים","topics")}${nbtn("ללוח השנה","calendar")}</div></div>
+    <div class="card"><h2>המבחן המסכם</h2><p>${bidi("בתקופת המבחנים שאחרי 24.6.2027: שלוש שאלות פיתוח ושאלת בונוס, שלוש שעות, בלי דף נוסחאות. מבחן לדוגמה עם פתרון מלא יעלה בסמסטר ב׳.")}</p><div class="acts">${nbtn("מה זוכרים ומה מפתחים","formulas",true)}</div></div>
   </div>
-  <div class="card" style="margin-top:14px; border-inline-start:5px solid var(--gold)"><h2>איך נראית שאלה טובה בקורס הזה</h2><p>${mx("למערכת U = aVT⁴ ו-p = aT⁴/3: כתבו את dS, בדקו את קריטריון אוילר, שחזרו את S(T,V), וודאו את הזהות (∂U/∂V)_T = T(∂p/∂T)_V − p.")}</p><p class="tiny">שאלת מבחן קלאסית, וזה חלק ד׳ של תרגיל בית 1.</p></div></section>`;
+  <div class="card" style="margin-top:14px; border-inline-start:5px solid var(--gold)"><h2>איך נראית שאלה טובה בקורס הזה</h2><p>${mx("למערכת U = aVT⁴ ו-p = aT⁴/3: כתבו את dS, בדקו את קריטריון אוילר, שחזרו את S(T,V), וודאו את הזהות (∂U/∂V)_T = T(∂p/∂T)_V − p.")}</p><p class="tiny">שאלת מבחן קלאסית, וזה חלק ד׳ של תרגיל בית 1. בכל נושא, ברשימה ״מה צריך לדעת בסוף היחידה״, יש תיבה ״איך זה נבחן״ עם שאלה טיפוסית.</p></div></section>`;
 }
-function pageTools(){
+/* ============================================================
+   נוסחאות ופיתוחים. לכל פריט סימון אחד: בעל פה · לדעת לפתח · ניתן בשאלה.
+   סימון הנוסחה: {מונה|מכנה} = שבר · _x או _{..} = אינדקס תחתי · ^x או ^{..} = מעריך.
+   ============================================================ */
+const FK={mem:"בעל פה", der:"לדעת לפתח", giv:"ניתן בשאלה"};
+function fx(t){
+  let h=esc(t).replace(/_\{([^{}]*)\}/g,"<sub>$1</sub>").replace(/\^\{([^{}]*)\}/g,"<sup>$1</sup>")
+              .replace(/_([A-Za-z0-9\u0590-\u05FF])/g,"<sub>$1</sub>").replace(/\^([A-Za-z0-9+\u2212\-])/g,"<sup>$1</sup>");
+  for(let i=0;i<4 && /\{[^{}|]*\|[^{}|]*\}/.test(h);i++) h=h.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,'<span class="fr"><span>$1</span><span>$2</span></span>');
+  return h;
+}
+function formItem(it){
+  return `<li class="fi k-${it.k}"><div class="fi-head"><span class="fk ${it.k}">${FK[it.k]}</span><b>${mx(it.t)}</b></div>
+    ${(it.f||[]).map(f=>`<div class="fx">${fx(f)}</div>`).join("")}${it.n?`<p class="fi-note">${mx(it.n)}</p>`:""}</li>`;
+}
+let formFilter="all";
+function pageFormulas(){
+  const sec=u=>{ const open=!u.from||parseD(u.from)<=today(), n=k=>u.items.filter(i=>i.k===k).length;
+    const head=`<span class="fu-t">${esc(u.title)}</span><span class="fu-c">${n("mem")} בעל פה · ${n("der")} לפתח · ${n("giv")} ניתן</span>`;
+    const body=`<ul class="fl">${u.items.map(formItem).join("")}</ul><div class="acts">${nbtn("לנושא","topic/"+u.topic)}</div>`;
+    return open?`<section class="card fu" id="${u.id}"><h2>${head}</h2>${body}</section>`
+               :`<details class="q fu" id="${u.id}"><summary>${head} ${chip("עוד לא נלמד · מ-"+dm(u.from),"opt")}</summary>${body}</details>`; };
+  const fb=(k,l)=>`<button type="button" class="ff ${formFilter===k?"on":""}" data-ff="${k}" aria-pressed="${formFilter===k}">${l}</button>`;
+  return `<div class="page-head"><h1>נוסחאות ופיתוחים</h1><p>במבחן המסכם אין דף נוסחאות. לכן לכל פריט כאן יש סימון: מה זוכרים, מה מפתחים, ומה מקבלים.</p></div>
+  <section class="section"><div class="flegend">
+    <div><span class="fk mem">בעל פה</span><span>הגדרות וחוקים. מהם מתחיל כל פיתוח, ואותם צריך לזכור.</span></div>
+    <div><span class="fk der">לדעת לפתח</span><span>תוצאות ושיטות שצריך לדעת להגיע אליהן לבד, שורה אחרי שורה. לא לשנן.</span></div>
+    <div><span class="fk giv">ניתן בשאלה</span><span>קבועים, נתוני חומר ומשוואות של מודל מסוים. מופיעים בגוף השאלה.</span></div></div>
+    <div class="ffs" role="group" aria-label="סינון לפי סימון">${fb("all","הכול")}${fb("mem","בעל פה")}${fb("der","לדעת לפתח")}${fb("giv","ניתן בשאלה")}</div></section>
+  <section class="section fwrap" data-f="${formFilter}">${FORMULAS.map(sec).join("")}</section>
+  ${toolsCards()}`;
+}
+document.addEventListener("click",e=>{ const b=e.target.closest&&e.target.closest("[data-ff]"); if(!b) return;
+  formFilter=b.dataset.ff; const w=document.querySelector(".fwrap"); if(w) w.dataset.f=formFilter;
+  document.querySelectorAll("[data-ff]").forEach(x=>{ const on=x.dataset.ff===formFilter; x.classList.toggle("on",on); x.setAttribute("aria-pressed",on); });
+  if(formFilter!=="all") document.querySelectorAll(".fwrap details").forEach(d=>d.open=true); });
+function toolsCards(){
   const m=s=>`<span class="m">${s}</span>`;
-  return `<div class="page-head"><h1>עזרים</h1><p>קבועים, מוסכמות וסימונים. יתרחב עם היחידות.</p></div>
-  <section class="section"><div class="grid c2">
+  return `<section class="section" id="consts"><div class="section-head"><h2>קבועים, מוסכמות וטעויות נפוצות</h2><p>קבועים ונתוני חומר ניתנים בגוף השאלה.</p></div><div class="grid c3">
     <div class="card"><h2>קבועים ויחידות</h2><p>${[ "R = 8.314 J mol⁻¹ K⁻¹","1 bar = 10⁵ Pa","1 L = 10⁻³ m³","1 atm = 1.01325 bar","1 L atm = 101.325 J","k<sub>B</sub> = 1.381×10⁻²³ J K⁻¹","N<sub>A</sub> = 6.022×10²³ mol⁻¹" ].map(m).join("<br>")}</p><p class="tiny">ג׳ול דורש מטרים מעוקבים ופסקל. ליטרים ובר לצד ${m("R = 8.314")}: הטעות הנפוצה ביותר.</p></div>
     <div class="card"><h2>מוסכמות וסימונים</h2><p>עבודה שנעשית <b>על</b> המערכת חיובית:<br>${m("đW = −p dV")}</p><p>חום שנכנס למערכת חיובי:<br>${m("dU = đQ + đW")}</p><p>הסימון ${m("đ")} מציין דיפרנציאל לא שלם. כל נגזרת חלקית נכתבת עם אינדקס.</p><p>נפח מולרי: ${m("V̄")}. לחץ: ${m("p")}.<br><span class="tiny">בחוברת התרגילים של יחידה 2 הנפח המולרי עדיין כתוב ${m("v")}. זה אותו גודל.</span></p></div>
-    <div class="card"><h2>מילון · יחידה 0</h2><p><b>פונקציית מצב:</b> כמות שתלויה רק במצב; הדיפרנציאל שלה שלם.</p><p><b>קריטריון אוילר:</b><br>${m("∂M/∂y = ∂N/∂x")}</p><p><b>דיפרנציאל לא שלם:</b> הקריטריון נכשל; אין פונקציה.</p><p><b>אינטגרל קווי:</b> סכימה לאורך מסלול, קטע אחרי קטע.</p><p><b>גורם אינטגרציה:</b> פונקציה שהכפלה בה הופכת דיפרנציאל לא שלם לשלם. למשל ${m("1/T")}.</p><p><b>היחס הציקלי:</b> מכפלת שלוש הנגזרות שווה ${m("−1")}.</p></div>
     <div class="card"><h2>הטעויות שגובות ניקוד</h2><p>נגזרת בלי אינדקס · לגזור לפי המשתנה הלא נכון בקריטריון אוילר · לכתוב ${m("ΔW")} · ספירה כפולה בשחזור · ${m("+1")} ביחס הציקלי · הופכי עם אינדקסים שונים · ליטרים ובר ליד ג׳ול.</p></div>
   </div></section>`;
 }
@@ -1915,8 +2505,9 @@ function pageFaq(){
   const q=[
   ["איך האתר בנוי?","בעמוד הבית יש כרטיס ״השבוע״: מה מגישים, מה לומדים לבד, מה היה במפגש האחרון ומה המפגש הבא. בלשונית ״נושאים״ כל נושא נפתח לארבעה חלקים קבועים של חובה: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה, תרגיל בית. אחריהם רשימת ״מה צריך לדעת בסוף היחידה״, ובנפרד ״העשרה וחיזוק״, שהוא רשות. בלשונית ״מטלות״ כל תרגילי הבית וכל הלמידה העצמית ברשימה אחת, עם המועדים, ואפשר לסמן לעצמכם מה כבר הגשתם."],
   ["איך כותבים לעומרי שמשהו חסר או לא ברור?","בתחתית כל עמוד יש כפתור ״לכתוב הערה״. ההערה נשלחת יחד עם שם העמוד, ומגיעה רק לעומרי. אפשר לכתוב בלי שם. מה שמשתנה בעקבות ההערות מופיע ברשימה ״ביקשתם, שינינו״, שאליה מגיעים מהכפתור ״מה כבר שינינו״ בתחתית כל עמוד."],
-  ["מה ההבדל בין ״סיכום מפגש״, ״מערך לתלמיד״ ו״דף הסיכום של היחידה״?","סיכום מפגש הוא מה שלמדנו בכיתה בפועל, עם הפתרונות של תרגולי הכיתה. ממנו לומדים. מערך לתלמיד הוא התכנון המלא של היחידה, כולל פריטים שמסומנים ״לקריאה עצמית״. במפגשים שאין להם סיכום נפרד, המערך הוא המסמך שלומדים ממנו. דף הסיכום של היחידה הוא עמוד אחד של הגדרות ונוסחאות, לחזרה מהירה לפני בוחן."],
-  ["מה זה ״לומדים לבד״?","חלק מהחומר לומדים בין המפגשים. יש ארבעה סוגים: חבילת למידה עצמית (מפת דרכים, מערך, תרגול עם פתרונות ובוחן עצמי עם קוד סיום), לומדה אינטראקטיבית, המשך של מפגש שלא הספקנו בכיתה, ופריטים שמסומנים ״לקריאה עצמית״ במערך ובתרגילי הכיתה. משימה שמסומנת ״חובה״ נכנסת לבוחן ולמבחן. כל המשימות, עם המועדים, נמצאות בלשונית ״מטלות״ ובעמוד של כל נושא."],
+  ["מה ההבדל בין ״סיכום מפגש״, ״מערך לתלמיד״ ו״דף הסיכום של היחידה״?","סיכום מפגש הוא מה שלמדנו בכיתה בפועל, עם הפתרונות של תרגולי הכיתה. ממנו לומדים. מערך לתלמיד הוא התכנון המלא של היחידה, כולל פריטים שמסומנים ״לקריאה עצמית״. במפגשים שאין להם סיכום נפרד, המערך הוא המסמך שלומדים ממנו. דף הסיכום של היחידה הוא עמוד אחד של הגדרות ונוסחאות, לחזרה מהירה."],
+  ["יש דף נוסחאות במבחן?","לא. במבחן המסכם אין דף נוסחאות, וקבועים ונתוני חומר ניתנים בגוף השאלה. בלשונית ״נוסחאות״ כל פריט מסומן: מה זוכרים בעל פה, מה צריך לדעת לפתח לבד, ומה ניתן בשאלה."],
+  ["מה זה ״לומדים לבד״?","חלק מהחומר לומדים בין המפגשים. יש ארבעה סוגים: חבילת למידה עצמית (מפת דרכים, מערך, תרגול עם פתרונות ובוחן עצמי עם קוד סיום), לומדה אינטראקטיבית, המשך של מפגש שלא הספקנו בכיתה, ופריטים שמסומנים ״לקריאה עצמית״ במערך ובתרגילי הכיתה. משימה שמסומנת ״חובה״ נכנסת לבחנים ולמבחן. כל המשימות, עם המועדים, נמצאות בלשונית ״מטלות״ ובעמוד של כל נושא."],
   ["איך מגישים תרגילי בית?","במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״: לכל תרגיל מטלה משלו. מעלים את הפתרון המלא כקובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט של המטלה. ההגשה ביום חמישי עד 23:59. ביום שישי בשמונה בבוקר המטלה נסגרת והפתרון עולה לאתר."],
   ["מה צריך לדעת לפני הקורס?","כימיה כללית 1 (חום, עבודה, אנתלפיה, אנטרופיה, אנרגיה חופשית) וחשבון דיפרנציאלי ואינטגרלי של משתנה אחד. את כל השאר, פונקציות של כמה משתנים, דיפרנציאלים וזהויות, בונים ביחידה 0."],
   ["איך בנוי כל מפגש?","שעה וחצי, שתי שעות אקדמיות: הרצאה ותרגול משולבים. ״תרגול בכיתה״ מופיע בתוך המערך במקומות שבהם הוא נדרש, ופותרים אותו יחד. הפתרונות המלאים בחוברת הפתרונות של תרגילי הכיתה."],
@@ -1925,7 +2516,7 @@ function pageFaq(){
   <section class="section">${q.map(([a,b])=>`<details class="q"><summary>${esc(a)}</summary><p>${bidi(b)}</p></details>`).join("")}</section>
   <section class="section"><div class="section-head"><h2>איך לומדים את הקורס הזה</h2></div>
     <div class="grid c3">${STUDY_TIPS.map(t=>`<div class="card"><h2>${esc(t.t)}</h2><p>${mx(t.d)}</p></div>`).join("")}</div></section>
-  <section class="section"><div class="card"><h2>על הקורס</h2><p>קורס שנתי בתרמודינמיקה. בסמסטר א׳ בונים את המתמטיקה ואת שני החוקים הראשונים, לאט ובלי לדלג. בסמסטר ב׳: פוטנציאלים, קשרי מקסוול, תערובות, תגובות ומעברי פאזה. בסוף סמסטר א׳ בוחן, ובסוף השנה מבחן מסכם.</p></div></section>`;
+  <section class="section"><div class="card"><h2>על הקורס</h2><p>קורס שנתי בתרמודינמיקה. בסמסטר א׳ בונים את המתמטיקה ואת שני החוקים הראשונים, לאט ובלי לדלג. בסמסטר ב׳: פוטנציאלים, קשרי מקסוול, תערובות, תגובות ומעברי פאזה. בסמסטר ב׳ שלושה בחנים קצרים, ובסוף השנה מבחן מסכם.</p></div></section>`;
 }
 /* ============================================================
    משוב. ההערות נשלחות לטופס גוגל של המרצה ונכנסות לגיליון פרטי.

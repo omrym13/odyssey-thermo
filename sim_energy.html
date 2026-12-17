@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>מאזן האנרגיה · יחידה 3</title>
+<style>
+:root{
+  --bg:#FBF8F1; --panel:#FFFFFF; --primary:#1F4E79; --accent:#2A9D8F; --accentdk:#1E7A6E;
+  --gold:#D9A441; --goldtx:#8A6414; --warn:#C0553A; --sky:#7B9ACC; --green:#2E6F40;
+  --ink:#1A1A1A; --muted:#6B7280; --line:#DDE3EC; --soft:#EEF2FA;
+}
+[data-theme="dark"]{
+  --bg:#12181f; --panel:#182029; --primary:#8FC1E8; --accent:#5FD0C0; --accentdk:#7FE0D0;
+  --gold:#E7C455; --goldtx:#E7C455; --warn:#E8886B; --sky:#9DB6E0; --green:#6FBF83;
+  --ink:#E9EEF4; --muted:#9AA7B4; --line:#2B3644; --soft:#1e2833;
+}
+*{box-sizing:border-box}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--ink); font:15px/1.6 "Heebo",system-ui,-apple-system,sans-serif;
+  padding:12px clamp(10px,2.5vw,28px) 40px; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+header.top h1{font-size:clamp(18px,2.4vw,25px); margin:0; color:var(--primary); font-weight:900}
+header.top .sub{color:var(--muted); font-size:13.5px}
+header.top .sp{flex:1}
+button{font:inherit; cursor:pointer}
+.ghost{background:var(--panel); color:var(--ink); border:1.5px solid var(--line);
+  border-radius:9px; padding:7px 13px; font-weight:700; min-height:38px}
+.ghost:hover{border-color:var(--primary)}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; border-bottom:2px solid var(--line); padding-bottom:8px}
+.tabs button{background:transparent; color:var(--muted); border:none; border-bottom:3px solid transparent;
+  padding:8px 12px; min-height:44px; font-weight:800; font-size:14px; border-radius:6px 6px 0 0}
+.tabs button .k{display:inline-block; background:var(--line); color:var(--ink); border-radius:999px;
+  padding:1px 9px; margin-inline-end:6px; font-size:12.5px}
+.tabs button[aria-selected="true"]{color:var(--primary); border-bottom-color:var(--gold)}
+.tabs button[aria-selected="true"] .k{background:var(--gold); color:#2f2607}
+.tabs button.game{color:var(--accentdk)}
+.pane{display:none}
+.pane.on{display:block}
+.fnbar{background:var(--panel); border:1.5px solid var(--line); border-right:6px solid var(--primary);
+  border-radius:14px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.fnbar .lab{font-size:13px; font-weight:800; color:var(--muted); white-space:nowrap}
+.fnbar .expr{flex:1; text-align:center; direction:ltr; unicode-bidi:isolate;
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(18px,2.6vw,27px); font-weight:700; color:var(--primary); line-height:1.35}
+.wrap{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr);
+  gap:clamp(10px,1.8vw,20px); align-items:start}
+@media (max-width:900px){ .wrap{grid-template-columns:1fr} }
+.card{background:var(--panel); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px}
+.card h3{margin:0 0 8px; font-size:15px; color:var(--primary); font-weight:800}
+.card h3 .hint{font-weight:600; color:var(--muted); font-size:12.5px}
+/* גובה קבוע ב-CSS — חובה. בלעדיו הקנבס מכפיל את עצמו בכל ציור מחדש. */
+canvas{width:100%; height:clamp(320px,52vh,460px); display:block; border-radius:10px; touch-action:none}
+@media (max-width:900px){ canvas{height:clamp(300px,48vh,400px)} }
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.chips button{font-weight:700; font-size:13.5px; min-height:40px; background:var(--panel);
+  color:var(--ink); border:1.5px solid var(--line); border-radius:9px; padding:6px 11px;
+  direction:ltr; font-family:"STIX Two Math",Georgia,serif}
+.chips button[aria-pressed="true"]{background:var(--primary); color:#fff; border-color:var(--primary)}
+[data-theme="dark"] .chips button[aria-pressed="true"]{color:#12181f}
+.seg{display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap}
+.seg button{flex:1; min-height:42px; border-radius:9px; border:1.6px solid var(--line); background:var(--panel);
+  color:var(--muted); font-weight:800; font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.ctl{margin:10px 0}
+.ctl label{display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:14px; color:var(--primary)}
+.ctl label .v{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-weight:700; color:var(--warn); font-size:15px}
+.ctl input[type=range]{width:100%; margin-top:4px; accent-color:var(--primary); height:30px}
+.reads{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.rd{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.rd .t{font-size:12px; color:var(--muted); font-weight:700}
+.rd .n{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-size:clamp(16px,1.9vw,21px); font-weight:800; color:var(--primary); line-height:1.3}
+.rd.gold{background:color-mix(in srgb, var(--gold) 16%, var(--panel)); border-color:var(--gold)}
+.rd.gold .n{color:var(--goldtx)}
+.rd.warn .n{color:var(--warn)} .rd.green .n{color:var(--green)} .rd.acc .n{color:var(--accentdk)}
+.rd.wide{grid-column:1 / -1}
+.bigbtn{width:100%; margin-top:9px; min-height:46px; border-radius:11px; font-weight:800;
+  font-size:15px; border:2px solid var(--gold); background:var(--gold); color:#3a2f08}
+.resetb{width:100%; margin-top:7px; min-height:40px; border-radius:10px; font-weight:700;
+  border:1.5px dashed var(--line); background:transparent; color:var(--muted)}
+.note{margin-top:11px; background:color-mix(in srgb, var(--primary) 6%, var(--panel));
+  border-right:4px solid var(--primary); border-radius:9px; padding:9px 12px; font-size:13.5px;
+  line-height:1.65; min-height:70px}
+.note b{color:var(--primary)}
+.note .m, .m{direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:"STIX Two Math",Georgia,serif; font-size:1.06em}
+.verdict{margin-top:8px; border-radius:10px; padding:9px 12px; font-weight:800; text-align:center; font-size:15px}
+.verdict.ok{background:color-mix(in srgb, var(--green) 14%, var(--panel)); color:var(--green); border:1.5px solid var(--green)}
+.verdict.bad{background:color-mix(in srgb, var(--warn) 12%, var(--panel)); color:var(--warn); border:1.5px solid var(--warn)}
+.legend{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:12.5px; color:var(--muted)}
+.legend i{display:inline-block; width:15px; height:9px; border-radius:2px; vertical-align:middle; margin-inline-end:5px}
+.foot{margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center}
+.num{display:flex; align-items:center; gap:10px; margin:6px 0 10px}
+.num input{width:90px; font:inherit; font-size:18px; font-weight:800; padding:6px 10px; border:2px solid var(--primary);
+  border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.num label{font-weight:800; color:var(--primary)}
+textarea{width:100%; min-height:150px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; direction:ltr;
+  border:1.5px solid var(--line); border-radius:10px; padding:8px; background:var(--bg); color:var(--ink); margin-top:8px}
+.station{display:none} .station.on{display:block}
+.pill{display:inline-block; background:var(--soft); color:var(--primary); border-radius:999px; padding:2px 10px; font-weight:800; font-size:12.5px}
+.bigbtn.alt{background:var(--accent); border-color:var(--accent); color:#fff}
+.hint2{font-size:12.5px; color:var(--muted); font-weight:700; margin-top:10px}
+.rd .t sub{font-size:0.75em}
+.glog{max-height:150px; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:6px 9px; margin-top:6px; font-size:13.5px; text-align:left}
+.glog .m{display:block}
+.tset{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:-2px 0 6px}
+.tset button{min-height:36px; border-radius:8px; border:1.5px solid var(--line); background:var(--panel); color:var(--primary); font-weight:800; padding:4px 10px; direction:ltr}
+.tset input{width:84px; font:inherit; font-weight:800; padding:5px 8px; border:1.5px solid var(--primary); border-radius:8px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.chk{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px}
+.chk label{display:flex; align-items:center; gap:5px; font-weight:800; color:var(--primary); direction:ltr}
+.chk input{width:110px; font:inherit; padding:6px 8px; border:1.5px solid var(--line); border-radius:8px; direction:ltr; background:var(--panel); color:var(--ink)}
+.chk button{min-height:38px; border-radius:9px; border:0; background:var(--primary); color:#fff; font-weight:800; padding:6px 14px}
+
+
+button.mode{width:100%; min-height:46px; margin-top:8px; border-radius:11px; font-weight:800; font-size:14.5px;
+  border:2px solid var(--primary); background:transparent; color:var(--primary)}
+button.mode[aria-pressed="true"]{background:var(--primary); color:#fff}
+[data-theme="dark"] button.mode[aria-pressed="true"]{color:#12181f}
+.tblwrap{overflow-x:auto; margin:10px 0 4px}
+table.cmp{width:100%; border-collapse:collapse; font-size:14px}
+table.cmp th{background:var(--soft); color:var(--primary); padding:6px 8px; font-weight:800}
+table.cmp td{padding:5px 8px; border-top:1px solid var(--line); text-align:center; direction:ltr; font-family:"STIX Two Math",Georgia,serif; font-weight:700}
+table.cmp td.he{direction:rtl; text-align:right; font-family:inherit; font-size:13px; color:var(--muted)}
+table.cmp tr.same td:not(.he){color:var(--green); background:color-mix(in srgb, var(--green) 9%, transparent)}
+table.cmp tr.diff td:not(.he){color:var(--warn); background:color-mix(in srgb, var(--warn) 9%, transparent)}
+.checks{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.ck{border-radius:999px; padding:3px 11px; font-weight:800; font-size:13px; border:1.5px solid var(--line)}
+.ck.ok{color:var(--green); border-color:var(--green)} .ck.no{color:var(--muted)} .ck.half{color:var(--warn); border-color:var(--warn)}
+.wrap.one{grid-template-columns:1fr; max-width:860px}
+.gq{border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; margin:10px 0; background:var(--panel)}
+.gq.star{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 8%, var(--panel))}
+.gq .gt{line-height:1.75}
+.ga{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+.ga input{width:130px; font:inherit; font-size:17px; font-weight:800; padding:6px 10px; border:2px solid var(--primary); border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.chkbtn{min-height:42px; border-radius:9px; border:0; background:var(--primary); color:#fff; font-weight:800; padding:6px 16px}
+[data-theme="dark"] .chkbtn{color:#12181f}
+.gv{font-weight:800} .gv.ok{color:var(--green)} .gv.bad{color:var(--warn)}
+#cv-c{height:clamp(300px,40vh,330px)}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>מאזן האנרגיה</h1>
+  <span class="sub">יחידה 3 · עבודה וחום, מה ידוע מהקצוות, שני החשבונות, ומד אנטרופיה</span>
+  <span class="sp"></span>
+  <button class="ghost" id="themeb">מצב כהה</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-tab="a" aria-selected="true"><span class="k">א</span>הניסוי של ג׳ול</button>
+  <button role="tab" data-tab="b" aria-selected="false"><span class="k">ב</span>מה ידוע מהקצוות?</button>
+  <button role="tab" data-tab="c" aria-selected="false"><span class="k">ג</span>שני החשבונות</button>
+  <button role="tab" data-tab="d" aria-selected="false"><span class="k">ד</span>מד אנטרופיה</button>
+  <button role="tab" data-tab="game" class="game" aria-selected="false"><span class="k">★</span>תרגול אישי</button>
+</div>
+
+<!-- ============ א ============ -->
+<div class="pane on" id="pane-a">
+  <div class="fnbar"><span class="lab">אותו מצב סופי, שלוש דרכים</span><span class="expr">ΔU = W + Q</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>קילוגרם מים בכלי קשיח <span class="hint">· הקו המקווקו: גבול המערכת</span></h3>
+      <canvas id="cv-a" aria-label="כלי מים, אמצעי החימום, ועמודות העבודה והחום"></canvas>
+      <div class="legend"><span><i style="background:#1F4E79"></i>עבודה W</span><span><i style="background:#C0553A"></i>חום Q</span><span><i style="background:#D9A441"></i>ΔU</span></div>
+    </div>
+    <div class="card">
+      <h3>איך מחממים</h3>
+      <div class="seg" id="a-meth"><button data-v="w" aria-pressed="true">משקולת ובוחש</button><button data-v="r" aria-pressed="false">נגד חשמלי</button><button data-v="p" aria-pressed="false">פלטה חמה</button></div>
+      <div class="ctl"><label><span id="a-slab">מספר הירידות</span><span class="v" id="a-sv"></span></label><input type="range" id="a-s" min="0" max="20" step="1" value="20"></div>
+      <button class="mode" id="a-bound" aria-pressed="true">איפה הגבול? הנגד בתוך המערכת ✓</button>
+      <div class="reads">
+        <div class="rd"><div class="t">W [J]</div><div class="n" id="a-W"></div></div>
+        <div class="rd warn"><div class="t">Q [J]</div><div class="n" id="a-Q"></div></div>
+        <div class="rd gold"><div class="t">ΔU [J]</div><div class="n" id="a-U"></div></div>
+        <div class="rd green"><div class="t">טמפרטורת המים [°C]</div><div class="n" id="a-T"></div></div>
+      </div>
+      <div class="note" id="a-note"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ב ============ -->
+<div class="pane" id="pane-b">
+  <div class="fnbar"><span class="lab">אותם קצוות, מהר ולאט</span><span class="expr" id="b-expr">W = ΔU</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3 id="b-title">מישור p–V</h3>
+      <canvas id="cv-b" aria-label="שני המסלולים במישור לחץ-נפח"></canvas>
+      <div class="legend"><span><i style="background:#1F4E79"></i>לאט — המסלול ההפיך</span><span><i style="background:#C0553A"></i>מהר — הלחץ החיצוני</span><span><i style="background:#D9A441"></i>מצב התחלתי וסופי</span></div>
+    </div>
+    <div class="card">
+      <h3>החומר</h3>
+      <div class="seg" id="b-sub"><button data-v="ig" aria-pressed="true">גז אידיאלי</button><button data-v="vdw" aria-pressed="false">ואן דר ואלס</button><button data-v="w" aria-pressed="false">מים</button></div>
+      <h3>האילוץ</h3>
+      <div class="seg" id="b-con"><button data-v="ad" aria-pressed="true">מבודד</button><button data-v="rig" aria-pressed="false">קשיח</button><button data-v="pex" aria-pressed="false">לחץ חיצוני קבוע</button><button data-v="bath" aria-pressed="false">אמבט</button></div>
+      <div class="tblwrap"><table class="cmp" id="b-tab"></table></div>
+      <div class="checks" id="b-chk"></div>
+      <div class="note" id="b-note"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ג ============ -->
+<div class="pane" id="pane-c">
+  <div class="fnbar"><span class="lab">מחממים מעלה אחת בלחץ קבוע</span><span class="expr">C<sub>p</sub> − C<sub>V</sub> = [p + π<sub>T</sub>](∂V/∂T)<sub>p</sub></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>שני חשבונות לכל מעלה <span class="hint">· למעלה בסקאלה לוגריתמית, למטה קיבול החום מפורק</span></h3>
+      <canvas id="cv-c" aria-label="הלחץ החיצוני מול הלחץ הפנימי, וקיבול החום בלחץ קבוע מפורק לשלושה חלקים"></canvas>
+      <div class="legend"><span><i style="background:#1F4E79"></i>p — החשבון לסביבה</span><span><i style="background:#C0553A"></i>π<sub>T</sub> — החשבון הפנימי</span><span><i style="background:#9AA7B4"></i>C<sub>V</sub></span></div>
+    </div>
+    <div class="card">
+      <h3>החומר</h3>
+      <div class="seg" id="c-sub"><button data-v="ig" aria-pressed="true">גז אידיאלי</button><button data-v="vdw" aria-pressed="false">CO₂ ואן דר ואלס</button><button data-v="w" aria-pressed="false">מים</button><button data-v="ph" aria-pressed="false">גז פוטונים</button></div>
+      <div class="ctl"><label><span>T [K]</span><span class="v" id="c-Tv"></span></label><input type="range" id="c-T" min="0" max="1000" step="1" value="500"></div>
+      <div class="ctl" id="c-pwrap"><label><span>p [bar]</span><span class="v" id="c-pv"></span></label><input type="range" id="c-p" min="1" max="60" step="1" value="1"></div>
+      <div class="reads">
+        <div class="rd"><div class="t">p [bar]</div><div class="n" id="c-r1"></div></div>
+        <div class="rd warn"><div class="t">π<sub>T</sub> [bar]</div><div class="n" id="c-r2"></div></div>
+        <div class="rd wide"><div class="t">(∂V̄/∂T)<sub>p</sub> [cm³ mol⁻¹ K⁻¹]</div><div class="n" id="c-r3"></div></div>
+        <div class="rd"><div class="t">p(∂V̄/∂T)<sub>p</sub> [J mol⁻¹ K⁻¹]</div><div class="n" id="c-r4"></div></div>
+        <div class="rd warn"><div class="t">π<sub>T</sub>(∂V̄/∂T)<sub>p</sub> [J mol⁻¹ K⁻¹]</div><div class="n" id="c-r5"></div></div>
+        <div class="rd gold wide"><div class="t">C̄<sub>p</sub> − C̄<sub>V</sub> [J mol⁻¹ K⁻¹]</div><div class="n" id="c-r6"></div></div>
+      </div>
+      <div class="note" id="c-note"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ד ============ -->
+<div class="pane" id="pane-d">
+  <div class="fnbar"><span class="lab">הקלורימטר מודד אנטרופיה</span><span class="expr">ΔS = ∫ (C<sub>p</sub>/T) dT</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>C̄<sub>p</sub>/T כנגד T <span class="hint">· השטח הצבוע הוא ΔS</span></h3>
+      <canvas id="cv-d" aria-label="קיבול החום חלקי הטמפרטורה כפונקציה של הטמפרטורה, והשטח מתחתיו"></canvas>
+    </div>
+    <div class="card">
+      <h3>מה מחממים</h3>
+      <div class="seg" id="d-sub"><button data-v="w" aria-pressed="true">מים נוזליים</button><button data-v="ig" aria-pressed="false">ארגון, גז</button><button data-v="al" aria-pressed="false">אלומיניום מקור</button></div>
+      <div class="ctl"><label><span>הטמפרטורה עכשיו [K]</span><span class="v" id="d-Tv"></span></label><input type="range" id="d-T" min="0" max="1000" step="1" value="1000"></div>
+      <button class="bigbtn" id="d-go">חממו מההתחלה</button>
+      <div class="reads">
+        <div class="rd warn"><div class="t">החום שנכנס, Q = ΔH [J mol⁻¹]</div><div class="n" id="d-Q"></div></div>
+        <div class="rd gold"><div class="t">ΔS [J mol⁻¹ K⁻¹]</div><div class="n" id="d-S"></div></div>
+        <div class="rd wide"><div class="t">Q/T<sub>avg</sub> — אם הייתם מחלקים בטמפרטורה ממוצעת אחת [J mol⁻¹ K⁻¹]</div><div class="n" id="d-S2"></div></div>
+      </div>
+      <div class="note" id="d-note"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ★ ============ -->
+<div class="pane" id="pane-game">
+  <div class="fnbar"><span class="lab">שש שאלות אישיות — האחרונה אתגר</span><span class="expr">ΔU = W + Q</span></div>
+  <div class="wrap one">
+    <div class="card">
+      <div class="num"><label for="g-num">מספר התלמיד (1 עד 50):</label><input type="number" id="g-num" min="1" max="50" step="1" placeholder="—"><button class="chkbtn" id="g-start">קבלו שאלות</button></div>
+      <div id="g-qs"></div>
+      <button class="bigbtn alt" id="g-export">ייצוא התשובות שלי</button>
+      <textarea id="g-out" readonly placeholder="כאן יופיע סיכום התשובות — להעתקה"></textarea>
+      <div class="hint2">התשובות לא נשמרות בדפדפן. לפני שסוגרים — ייצוא והעתקה.</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">תרמודינמיקה לכימאים · יחידה 3 · ד״ר עומרי מורג · הסימולציה עובדת גם בלי אינטרנט</div>
+
+<script>
+/* ===== פיזיקה — יחידות SI למול אחד: V [m³], p [Pa], U [J], S [J/K] ===== */
+const R = 8.314;   // כמו בחוברת
+const SUB = {
+  ig: { name:'גז אידיאלי חד אטומי', Cv:1.5*R,
+        p:(T,V)=>R*T/V, U:(T,V)=>1.5*R*T, S:(T,V)=>1.5*R*Math.log(T)+R*Math.log(V),
+        T1:300, V1:2.0e-3 },
+  vdw:{ name:'ארגון, ואן דר ואלס', Cv:1.5*R, a:0.1355, b:3.20e-5,
+        p(T,V){ return R*T/(V-this.b)-this.a/(V*V); },
+        U(T,V){ return 1.5*R*T-this.a/V; },
+        S(T,V){ return 1.5*R*Math.log(T)+R*Math.log(V-this.b); },
+        T1:300, V1:2.0e-3 },
+  /* מים נוזליים: V = V0[1 + α(T − T0) − κ(p − p0)], C_V קבוע. U ו-S נבנו כך ש-(∂U/∂V)_T = T(∂p/∂T)_V − p */
+  w:  { name:'מים נוזליים', Cv:74.447, T0:298.15, p0:1e5, V0:18.07e-6, al:2.57e-4, ka:4.52e-10,
+        p(T,V){ return this.p0+(this.al*(T-this.T0)-(V/this.V0-1))/this.ka; },
+        U(T,V){ const d=V-this.V0; return this.Cv*(T-this.T0)+(T*this.al/this.ka-this.p0-this.al*(T-this.T0)/this.ka)*d+d*d/(2*this.ka*this.V0); },
+        S(T,V){ return this.Cv*Math.log(T/this.T0)+this.al/this.ka*(V-this.V0); },
+        T1:298.15, V1:18.07e-6 }
+};
+const H = (s,T,V)=>s.U(T,V)+s.p(T,V)*V;
+function bisect(f,a,b,n){ let fa=f(a); for(let i=0;i<(n||200);i++){ const m=(a+b)/2, fm=f(m); if((fm>0)===(fa>0)){a=m;fa=fm;} else b=m; } return (a+b)/2; }
+function Vfrom(s,T,p,Vlo,Vhi){ return bisect(V=>s.p(T,V)-p, Vlo, Vhi); }
+function simpson(f,a,b,n){ n=n||400; const h=(b-a)/n; let sum=f(a)+f(b); for(let i=1;i<n;i++) sum+=f(a+i*h)*(i%2?4:2); return sum*h/3; }
+
+/* כל תרחיש: מצב 1, מצב 2, ושני מסלולים ביניהם. מחזיר מספרים + נקודות לציור */
+function scenario(key, con){
+  const s=SUB[key], T1=s.T1, V1=s.V1, p1=s.p(T1,V1);
+  const isW = key==='w';
+  const vr = isW ? [s.V0*0.9, s.V0*1.1] : [(s.b||0)*1.05+1e-7, 1];
+  let T2,V2, fast={}, slow={}, path=[], fastPex=null, extra=[];
+  const S1=s.S(T1,V1), U1=s.U(T1,V1), H1=H(s,T1,V1);
+  if(con==='rig'){
+    V2=V1; T2=isW? T1+50 : T1+100;
+    fast={W:0, Wv:0}; slow={W:0, Wv:0};
+    const dU=s.U(T2,V2)-U1, dS=s.S(T2,V2)-S1;
+    fast.Q=dU; fast.Sg=dS-dU/T2;            // פלטה אחת בטמפרטורה הסופית
+    slow.Q=dU; slow.Sg=0;
+    for(let i=0;i<=40;i++){ const T=T1+(T2-T1)*i/40; path.push([V1,s.p(T,V1)]); }
+  } else if(con==='ad'){
+    const pex = isW ? 1000e5 : 2.2*p1;          // דוחפים בבת אחת בלחץ קבוע
+    // מהר: ΔU = −p_ex(V2 − V1) ו-p(T2,V2) = p_ex
+    const g = V=>{ const W=-pex*(V-V1); const T=bisect(T=>s.U(T,V)-U1-W, 1, 5000); return s.p(T,V)-pex; };
+    V2 = bisect(g, isW? s.V0*0.9 : V1*0.2, V1*0.99999);
+    T2 = bisect(T=>s.U(T,V2)-U1+pex*(V2-V1), 1, 5000);
+    fastPex=pex;
+    fast={W:-pex*(V2-V1), Wv:-pex*(V2-V1), Q:0};
+    // לאט: דחיסה הפיכה עד V2, ואז ערבוב בנפח קבוע עד T2
+    const Tr = bisect(T=>s.S(T,V2)-S1, 1, 5000);
+    const Wrev = s.U(Tr,V2)-U1;               // באדיאבטי הפיך W = ΔU
+    const Wstir = s.U(T2,V2)-s.U(Tr,V2);
+    slow={W:Wrev+Wstir, Wv:Wrev, Q:0};
+    const dS=s.S(T2,V2)-S1; fast.Sg=dS; slow.Sg=dS;
+    for(let i=0;i<=60;i++){ const V=V1+(V2-V1)*i/60; const T=bisect(T=>s.S(T,V)-S1,1,5000); path.push([V,s.p(T,V)]); }
+    for(let i=1;i<=20;i++){ const T=Tr+(T2-Tr)*i/20; path.push([V2,s.p(T,V2)]); }
+    extra=[{Tr}];
+  } else if(con==='pex'){
+    T2 = isW? T1+50 : T1+100; V2 = Vfrom(s,T2,p1,vr[0],vr[1]);
+    fastPex=p1;
+    const W=-p1*(V2-V1), dU=s.U(T2,V2)-U1, dS=s.S(T2,V2)-S1;
+    fast={W, Wv:W, Q:dU-W, Sg:dS-(dU-W)/T2};
+    slow={W, Wv:W, Q:dU-W, Sg:0};
+    for(let i=0;i<=40;i++){ const T=T1+(T2-T1)*i/40; path.push([Vfrom(s,T,p1,vr[0],vr[1]),p1]); }
+  } else { // bath — אמבט בטמפרטורה T1
+    T2=T1; V2 = isW ? Vfrom(s,T1,1000e5,vr[0],vr[1]) : 2*V1;
+    const p2=s.p(T2,V2); fastPex=p2;
+    const dU=s.U(T2,V2)-U1, dS=s.S(T2,V2)-S1;
+    const Wf=-p2*(V2-V1); fast={W:Wf, Wv:Wf, Q:dU-Wf, Sg:dS-(dU-Wf)/T1};
+    const Ws=-simpson(V=>s.p(T1,V), V1, V2); slow={W:Ws, Wv:Ws, Q:dU-Ws, Sg:dS-(dU-Ws)/T1};
+    for(let i=0;i<=60;i++){ const V=V1+(V2-V1)*i/60; path.push([V,s.p(T1,V)]); }
+  }
+  const dU=s.U(T2,V2)-U1, dH=H(s,T2,V2)-H1, dS=s.S(T2,V2)-S1;
+  for(const r of [fast,slow]){ r.dU=dU; r.dH=dH; r.dS=dS; }
+  return {s, key, con, T1,V1,p1, T2,V2,p2:s.p(T2,V2), fast, slow, path, fastPex, extra};
+}
+
+/* ===== לשונית ג — מעלה אחת בלחץ קבוע ===== */
+const CO2 = { a:0.3640, b:4.267e-5, Cv:28.8 };   // a [Pa m⁶ mol⁻²], b [m³ mol⁻¹]
+const PHOT_a = 7.5657e-16;                       // J m⁻³ K⁻⁴
+function twoAccounts(key,T,pbar){
+  const p=pbar*1e5;
+  if(key==='ig'){ const V=R*T/p; return {p, pi:0, dVdT:R/p, Cv:1.5*R, V}; }
+  if(key==='vdw'){ const {a,b}=CO2;
+    // הנפח הגדול מבין שורשי ואן דר ואלס — הגז
+    const f=V=>R*T/(V-b)-a/(V*V)-p;
+    let V=R*T/p+b; for(let i=0;i<200;i++){ const d=-R*T/((V-b)*(V-b))+2*a/(V*V*V); const nV=V-f(V)/d; if(!(nV>b)) break; if(Math.abs(nV-V)<1e-14){V=nV;break;} V=nV; }
+    const dpdT=R/(V-b), dpdV=-R*T/((V-b)*(V-b))+2*a/(V*V*V);
+    const stable = dpdV<0;
+    return {p, pi:a/(V*V), dVdT:-dpdT/dpdV, Cv:CO2.Cv, V, stable};
+  }
+  if(key==='w'){ const s=SUB.w; const V=s.V0*(1+s.al*(T-s.T0)-s.ka*(p-s.p0));
+    return {p, pi:T*s.al/s.ka-p, dVdT:s.al*s.V0, Cv:s.Cv, V}; }
+  // גז פוטונים: p = aT⁴/3 לא תלוי בנפח — בלחץ קבוע אי אפשר לשנות את T
+  const pp=PHOT_a*T**4/3; return {p:pp, pi:3*pp, dVdT:Infinity, Cv:null, V:null};
+}
+
+/* ===== לשונית ד — C_p(T) ===== */
+function debyeCv(T,th){ if(T<=0) return 0; const x0=th/T;
+  const f=x=> x<1e-6? x*x : x**4*Math.exp(x)/((Math.exp(x)-1)**2);
+  return 9*R*(1/x0)**3*simpson(f,1e-9,x0,600); }
+const DSUB = {
+  w:  {Tlo:298.15, Thi:348.15, Cp:T=>75.3, name:'מים נוזליים'},
+  ig: {Tlo:300, Thi:600, Cp:T=>2.5*R, name:'ארגון'},
+  al: {Tlo:10, Thi:298.15, Cp:T=>debyeCv(T,428), name:'אלומיניום'}
+};
+
+
+'use strict';
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setupCanvas(canvas){
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 2 || rect.height < 2) return null;          /* לשונית מוסתרת */
+  const cssW = Math.floor(rect.width), cssH = Math.floor(rect.height);
+  if(canvas.width !== Math.round(cssW*dpr) || canvas.height !== Math.round(cssH*dpr)){
+    canvas.width = Math.round(cssW*dpr); canvas.height = Math.round(cssH*dpr); }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cssW,cssH);
+  return { ctx, w:cssW, h:cssH };
+}
+/* עברית ומספרים לעולם לא באותה מחרוזת; הכיוון נקבע במפורש בכל fillText */
+function heT(ctx,t,x,y,a){ ctx.save(); ctx.direction='rtl'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+function ltrT(ctx,t,x,y,a){ ctx.save(); ctx.direction='ltr'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+const FONT = w => (w||700)+' 12px Heebo, system-ui, sans-serif';
+function fmtS(v,d){ if(!Number.isFinite(v)) return '—'; const s=Math.abs(v).toFixed(d===undefined?1:d); return (v<0 && +s!==0?'-':'')+s; }
+function fmtE(v){ if(v===0) return '0'; if(!Number.isFinite(v)) return '∞'; const e=Math.floor(Math.log10(Math.abs(v)));
+  if(e>=-2 && e<5) return fmtS(v, Math.max(0, 2-e)); const m=v/10**e; return m.toFixed(2)+'×10'+sup(e); }
+function sup(n){ const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return String(n).split('').map(c=>m[c]).join(''); }
+function niceTicks(a,b,px,per){
+  const n=Math.max(2, Math.floor(px/per)); const raw=(b-a)/n;
+  const p=Math.pow(10,Math.floor(Math.log10(raw))); const m=raw/p;
+  const step=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;
+  const out=[]; for(let t=Math.ceil(a/step-1e-9)*step; t<=b+1e-9; t+=step) out.push(+t.toFixed(10));
+  return out;
+}
+function tickStr(t){ const s=String(+t.toPrecision(6)); return s.replace('-','-'); }
+/* מערכת צירים: כותרת עברית בשורה אחת, יחידה בשורה מתחת */
+function axes(ctx,w,h,xr,yr,xt,xu,yt,yu,opt){
+  opt=opt||{};
+  const P={x0:68, x1:w-16, y1:38, y0:h-54};
+  const X=v=>P.x0+(v-xr[0])/(xr[1]-xr[0])*(P.x1-P.x0), Y=v=>P.y0-(v-yr[0])/(yr[1]-yr[0])*(P.y0-P.y1);
+  ctx.strokeStyle=css('--line'); ctx.lineWidth=1;
+  const xs=niceTicks(xr[0],xr[1],P.x1-P.x0,85), ys=niceTicks(yr[0],yr[1],P.y0-P.y1,52);
+  ctx.font=FONT(600); ctx.fillStyle=css('--muted');
+  for(const t of xs){ const x=X(t); ctx.beginPath(); ctx.moveTo(x,P.y1); ctx.lineTo(x,P.y0); ctx.stroke(); ltrT(ctx,tickStr(t),x,P.y0+16); }
+  for(const t of ys){ const y=Y(t); ctx.beginPath(); ctx.moveTo(P.x0,y); ctx.lineTo(P.x1,y); ctx.stroke(); ltrT(ctx,tickStr(t),P.x0-7,y+4,'right'); }
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(P.x0,P.y1); ctx.lineTo(P.x0,P.y0); ctx.lineTo(P.x1,P.y0); ctx.stroke();
+  ctx.fillStyle=css('--primary'); ctx.font=FONT(800);
+  heT(ctx,xt,(P.x0+P.x1)/2,h-24); ltrT(ctx,'['+xu+']',(P.x0+P.x1)/2,h-6);
+  heT(ctx,yt,8,13,'left'); ltrT(ctx,'['+yu+']',8,31,'left');
+  return {P,X,Y};
+}
+
+/* =========================== א — הניסוי של ג׳ול =========================== */
+const SA={meth:'w', n:20, inside:true};
+const DROP = 10.0*9.81*2.00;   // 196.2 J לכל ירידה
+function aNumbers(){
+  const E = SA.n*DROP;                    // אותה אנרגיה בכל הדרכים
+  let W=0,Q=0;
+  if(SA.meth==='w') W=E; else if(SA.meth==='p') Q=E; else { if(SA.inside) W=E; else Q=E; }
+  return {E,W,Q,dU:W+Q,T:20+(W+Q)/(1000*4.184)};
+}
+function drawA(){
+  const c=setupCanvas($('cv-a')); if(!c) return; const {ctx,w,h}=c;
+  const r=aNumbers();
+  const narrow = w<560;
+  // ---- הכלי ----
+  const vw = narrow? w*0.5 : w*0.42, vx = w-vw-46, vy=70, vh=h-150;
+  const t=(r.T-20)/1.0; // 0..~0.94
+  const cold=[70,130,200], hot=[200,85,60]; const mix=i=>Math.round(cold[i]+(hot[i]-cold[i])*Math.min(1,t));
+  ctx.fillStyle=`rgba(${mix(0)},${mix(1)},${mix(2)},0.55)`; ctx.fillRect(vx,vy+18,vw,vh-18);
+  ctx.strokeStyle=css('--ink'); ctx.lineWidth=3; ctx.strokeRect(vx,vy,vw,vh);
+  ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(vx-6,vy); ctx.lineTo(vx+vw+6,vy); ctx.stroke();   // מכסה — כלי קשיח
+  const cx=vx+vw/2;
+  if(SA.meth==='w'){
+    ctx.strokeStyle=css('--primary'); ctx.lineWidth=3;
+    ctx.beginPath(); ctx.moveTo(cx,vy-40); ctx.lineTo(cx,vy+vh-30); ctx.stroke();
+    for(const dy of [vh*0.45, vh*0.72]){ ctx.fillStyle=css('--primary'); ctx.fillRect(cx-vw*0.28,vy+dy,vw*0.56,7); }
+    ctx.beginPath(); ctx.arc(cx,vy-40,14,0,Math.PI*2); ctx.stroke();
+    const wx=Math.min(vx+vw+26,w-16);
+    ctx.beginPath(); ctx.moveTo(cx+14,vy-40); ctx.lineTo(wx,vy-40); ctx.stroke(); const frac=(SA.n%2===0)?0.15:0.85;
+    ctx.beginPath(); ctx.moveTo(wx,vy-40); ctx.lineTo(wx,vy-40+20+frac*(vh-40)); ctx.stroke();
+    ctx.fillStyle=css('--gold'); ctx.fillRect(wx-11,vy-20+frac*(vh-40),22,26);
+  } else if(SA.meth==='r'){
+    ctx.strokeStyle=css('--warn'); ctx.lineWidth=3; ctx.beginPath();
+    const ry=vy+vh*0.62; for(let i=0;i<=10;i++){ const x=cx-vw*0.3+i*vw*0.06; ctx.lineTo(x, ry+(i%2?-12:12)); } ctx.stroke();
+    ctx.strokeStyle=css('--ink'); ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(cx-vw*0.3,ry); ctx.lineTo(cx-vw*0.3,vy-34); ctx.lineTo(cx-18,vy-34); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx+vw*0.3,ry); ctx.lineTo(cx+vw*0.3,vy-34); ctx.lineTo(cx+18,vy-34); ctx.stroke();
+    ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(cx-6,vy-48); ctx.lineTo(cx-6,vy-20); ctx.moveTo(cx+6,vy-42); ctx.lineTo(cx+6,vy-26); ctx.stroke();
+  } else {
+    ctx.fillStyle=css('--warn'); ctx.fillRect(vx-10,vy+vh+6,vw+20,14);
+    ctx.strokeStyle=css('--warn'); ctx.lineWidth=2;
+    for(let i=0;i<5;i++){ const x=vx+vw*(0.15+0.175*i); ctx.beginPath(); ctx.moveTo(x,vy+vh+4); ctx.quadraticCurveTo(x+6,vy+vh-8,x,vy+vh-18); ctx.stroke(); }
+  }
+  // ---- גבול המערכת ----
+  ctx.setLineDash([7,6]); ctx.strokeStyle=css('--gold'); ctx.lineWidth=2.2;
+  if(SA.meth==='r' && SA.inside){ ctx.strokeRect(vx-14,vy-58,vw+28,vh+72); }
+  else ctx.strokeRect(vx+5,vy+22,vw-10,vh-28);
+  ctx.setLineDash([]);
+  ctx.font=FONT(800); ctx.fillStyle=css('--goldtx');
+  heT(ctx,'גבול המערכת', vx+vw/2, vy+vh+(SA.meth==='p'?40:24));
+  // ---- עמודות ----
+  const bx0=14, bx1=vx-30; const bw=Math.max(16,Math.min(70,(bx1-bx0)/4.6));
+  const base=h-40, top=60, maxE=20*DROP;
+  const Ybar=v=>base-(v/maxE)*(base-top);
+  const bars=[['W',r.W,css('--primary')],['Q',r.Q,css('--warn')],['ΔU',r.dU,css('--gold')]];
+  ctx.strokeStyle=css('--line'); ctx.beginPath(); ctx.moveTo(bx0,base); ctx.lineTo(bx1,base); ctx.stroke();
+  bars.forEach(([lab,v,col],i)=>{
+    const x=bx1-(i+1)*(bw*1.45);
+    ctx.fillStyle=col; ctx.fillRect(x,Ybar(v),bw,base-Ybar(v));
+    ctx.fillStyle=css('--ink'); ctx.font=FONT(800);
+    ltrT(ctx,lab,x+bw/2,base+16); ltrT(ctx,fmtS(v,0),x+bw/2,Ybar(v)-6);
+  });
+  ctx.fillStyle=css('--primary'); ctx.font=FONT(800);
+  heT(ctx, narrow? 'אנרגיה' : 'אנרגיה שנכנסה למים', (bx0+bx1)/2, 22); ltrT(ctx,'[J]',(bx0+bx1)/2,38);
+}
+function updA(){
+  const r=aNumbers();
+  const lab={w:'מספר הירידות',r:'זמן הזרם',p:'זמן על הפלטה'}[SA.meth];
+  $('a-slab').textContent=lab;
+  $('a-sv').textContent= SA.meth==='w'? String(SA.n) : (SA.n*10)+' s';
+  $('a-W').textContent=fmtS(r.W,0); $('a-Q').textContent=fmtS(r.Q,0); $('a-U').textContent=fmtS(r.dU,0);
+  $('a-T').textContent=r.T.toFixed(2);
+  const b=$('a-bound'); b.style.display= SA.meth==='r'?'':'none';
+  b.setAttribute('aria-pressed', String(SA.inside));
+  b.textContent = SA.inside? 'איפה הגבול? הנגד בתוך המערכת ✓' : 'איפה הגבול? הנגד בסביבה ✕';
+  const notes={
+    w:'משקולת של <span class="m">10.0 kg</span> יורדת <span class="m">2.00 m</span> בכל פעם: <span class="m">mgh = 196.2 J</span>. הכלי מבודד, ולכן <span class="m">Q = 0</span> — <b>הטמפרטורה עולה בלי שנכנס חום.</b> כמו בדוגמה של המפגש: 20 ירידות, <span class="m">ΔT = 0.938 K</span>.',
+    r: SA.inside? 'הנגד בתוך המערכת: מה שחוצה את הגבול הוא זרם חשמלי — <b>עבודה</b>. <span class="m">Q = 0</span>. (את קיבול החום של הנגד עצמו הזנחנו.) לחצו על המתג.' : 'אותו נגד, אותו זרם — אבל עכשיו הגבול סביב המים בלבד. הנגד חם יותר מהמים ומעביר להם אנרגיה בהתנגשויות של מולקולות: <b>חום</b>. אותה אנרגיה עברה מעמודה לעמודה.',
+    p:'על פלטה חמה אין שום דבר גדול שזז: <span class="m">W = 0</span>, וכל האנרגיה נכנסת כ<b>חום</b>. אותו מצב סופי כמו עם המשקולת — ולכן אותו <span class="m">ΔU</span>.'
+  };
+  $('a-note').innerHTML=notes[SA.meth]+' <br><b>מה לא משתנה בין הדרכים:</b> הטמפרטורה הסופית והסכום <span class="m">W + Q</span>.';
+  drawA();
+}
+
+/* =========================== ב — מה ידוע מהקצוות =========================== */
+const SB={sub:'ig', con:'ad'};
+const CON_TXT={
+  ad:{expr:'Q = 0  ⇒  W = ΔU', fast:'דחיפה בבת אחת בלחץ חיצוני קבוע', slow:'דחיסה הפיכה, ואז ערבוב בנפח קבוע עד אותה טמפרטורה'},
+  rig:{expr:'W = 0  ⇒  Q = ΔU', fast:'פלטה אחת, חמה כמו הטמפרטורה הסופית', slow:'סדרה של אמבטים, כל אחד חם בקצת'},
+  pex:{expr:'p₁ = p₂ = pₑₓ  ⇒  Q = ΔH', fast:'פלטה אחת חמה, הבוכנה חופשית מול לחץ קבוע', slow:'חימום הדרגתי, הבוכנה חופשית מול אותו לחץ'},
+  bath:{expr:'W ≠ ΔU,  Q ≠ ΔU,  Q ≠ ΔH', fast:'התפשטות בבת אחת מול הלחץ הסופי', slow:'התפשטות הפיכה'}
+};
+function bScale(key){ return key==='w'? {v:1e6, vu:'cm³'} : {v:1e3, vu:'L'}; }
+function drawB(){
+  const c=setupCanvas($('cv-b')); if(!c) return; const {ctx,w,h}=c;
+  const r=scenario(SB.sub,SB.con); const sc=bScale(SB.sub);
+  const pts=r.path.map(([V,p])=>[V*sc.v,p/1e5]);
+  const Vs=pts.map(q=>q[0]).concat([r.V1*sc.v,r.V2*sc.v]), Ps=pts.map(q=>q[1]).concat([r.p1/1e5,r.p2/1e5]); if(r.fastPex) Ps.push(r.fastPex/1e5);
+  let vmin=Math.min(...Vs), vmax=Math.max(...Vs), pmin=0, pmax=Math.max(...Ps);
+  if(vmax-vmin<1e-9){ vmin-=0.2*Math.abs(vmin)||1; vmax+=0.2*Math.abs(vmax)||1; }
+  const dv=(vmax-vmin)*0.12; vmin-=dv; vmax+=dv; pmax*=1.15;
+  if(SB.sub!=='w') vmin=Math.max(0,vmin);
+  const A=axes(ctx,w,h,[vmin,vmax],[pmin,pmax],'נפח',sc.vu,'לחץ','bar');
+  const {X,Y,P}=A;
+  // מהר: הלחץ החיצוני לאורך שינוי הנפח
+  if(r.fastPex){ ctx.strokeStyle=css('--warn'); ctx.lineWidth=2.6; ctx.setLineDash([8,6]);
+    ctx.beginPath(); ctx.moveTo(X(r.V1*sc.v),Y(r.fastPex/1e5)); ctx.lineTo(X(r.V2*sc.v),Y(r.fastPex/1e5)); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha=0.12; ctx.fillStyle=css('--warn');
+    const xa=X(r.V1*sc.v), xb=X(r.V2*sc.v); ctx.fillRect(Math.min(xa,xb),Y(r.fastPex/1e5),Math.abs(xb-xa),Y(0)-Y(r.fastPex/1e5)); ctx.globalAlpha=1; }
+  // לאט: המסלול ההפיך
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=3; ctx.beginPath();
+  pts.forEach(([v,p],i)=> i? ctx.lineTo(X(v),Y(p)) : ctx.moveTo(X(v),Y(p))); ctx.stroke();
+  // הקצוות
+  for(const [V,p,lab] of [[r.V1,r.p1,'1'],[r.V2,r.p2,'2']]){
+    const x=X(V*sc.v), y=Y(p/1e5); ctx.fillStyle=css('--gold'); ctx.beginPath(); ctx.arc(x,y,7,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle=css('--ink'); ctx.font=FONT(800); ltrT(ctx,lab, x+(lab==='1'?-14:14), y-10); }
+  if(SB.con==='rig'){ ctx.fillStyle=css('--muted'); ctx.font=FONT(700);
+    heT(ctx,'אין שינוי נפח — אין עבודת נפח', (P.x0+P.x1)/2, P.y1+14); }
+  if(SB.con==='ad'){ ctx.fillStyle=css('--muted'); ctx.font=FONT(700);
+    heT(ctx,'הקטע האנכי: ערבוב', X(r.V2*sc.v)+(X(r.V2*sc.v)>P.x0+120? -10:10), (Y(r.p2/1e5)+Y(pts[60][1]))/2, X(r.V2*sc.v)>P.x0+120?'right':'left'); }
+}
+function updB(){
+  const r=scenario(SB.sub,SB.con), T=CON_TXT[SB.con];
+  $('b-expr').textContent=T.expr;
+  $('b-title').textContent='מישור p–V · '+SUB[SB.sub].name;
+  const rows=[['ΔU [J]','dU'],['ΔH [J]','dH'],['ΔS [J/K]','dS'],['W [J]','W'],['מתוכה עבודת נפח [J]','Wv'],['Q [J]','Q'],['אנטרופיה שנוצרה [J/K]','Sg']];
+  let html='<tr><th></th><th>מהר</th><th>לאט</th></tr>';
+  for(const [lab,k] of rows){
+    const a=r.fast[k], b=r.slow[k]; const same=Math.abs(a-b) <= 1e-6*Math.max(1,Math.abs(a),Math.abs(b)) + (k==='Sg'||k==='dS'?1e-6:1e-3);
+    const d = k==='Sg'||k==='dS'? 3 : (Math.max(Math.abs(a),Math.abs(b))<10?3:1);
+    html+=`<tr class="${same?'same':'diff'}"><td class="he">${lab}</td><td>${fmtS(a,d)}</td><td>${fmtS(b,d)}</td></tr>`;
+  }
+  $('b-tab').innerHTML=html;
+  const eq=(x,y)=>Math.abs(x-y)<=1e-3+1e-6*Math.abs(y);
+  const chk=[['W = ΔU',f=>eq(f.W,f.dU)],['Q = ΔU',f=>eq(f.Q,f.dU)],['Q = ΔH',f=>eq(f.Q,f.dH)]];
+  $('b-chk').innerHTML=chk.map(([lab,fn])=>{ const a=fn(r.fast), b=fn(r.slow);
+    return `<span class="ck ${a&&b?'ok':(a||b?'half':'no')}"><span class="m">${lab}</span> ${a&&b?'✓ בשתי הריצות':(a||b?'רק באחת':'✕')}</span>`; }).join('');
+  const subNote = SB.sub==='w'? ' במים <span class="m">ΔV</span> זעיר — שימו לב ליחידות הנפח.' : (SB.sub==='vdw'? ' בוואן דר ואלס <span class="m">U</span> תלויה גם בנפח, ולכן גם באמבט <span class="m">ΔU ≠ 0</span>.' : '');
+  const lesson={
+    ad:'באדיאבטי <b>כל השורות ירוקות חוץ מאחת</b>: העבודה הכוללת נקבעת מהקצוות. רק החלוקה הפנימית שלה — כמה מהעבודה היא עבודת נפח וכמה ערבוב — תלויה בדרך.',
+    rig:'בכלי קשיח <span class="m">Q = ΔU</span> בשתי הריצות, גם על להבה חזקה. מה שכן שונה — האנטרופיה שנוצרה: היא אפס רק בדרך ההפיכה.',
+    pex:'מול לחץ חיצוני קבוע, כשהמערכת רגועה באותו לחץ בהתחלה ובסוף — <span class="m">Q = ΔH</span> גם בחימום מהיר. אין צורך בהפיכות.',
+    bath:'בלי אילוץ מהשלושה, <span class="m">W</span> ו-<span class="m">Q</span> <b>אדומים</b>: צריך לדעת מה קרה בדרך. אבל <span class="m">ΔU</span>, <span class="m">ΔH</span> ו-<span class="m">ΔS</span> — תמיד ירוקים. כמו בתרגיל 11 בחוברת.'
+  }[SB.con];
+  const fastT = (SB.sub==='w'&&SB.con==='bath')? 'דחיסה בבת אחת בלחץ הסופי' : T.fast, slowT = (SB.sub==='w'&&SB.con==='bath')? 'דחיסה הפיכה' : T.slow;
+  $('b-note').innerHTML=`<b>מהר:</b> ${fastT}. <b>לאט:</b> ${slowT}.<br>${lesson}${subNote}`;
+  drawB();
+}
+
+/* =========================== ג — שני החשבונות =========================== */
+const SC={sub:'ig', T:300, p:1};
+const C_RANGE={ ig:{T:[100,1000],p:[1,60]}, vdw:{T:[310,600],p:[1,60]}, w:{T:[275,370],p:[1,1]}, ph:{T:[300,3e7],p:null} };
+function cT(){ const r=C_RANGE[SC.sub].T, s=+$('c-T').value/1000;
+  return SC.sub==='ph'? r[0]*Math.pow(r[1]/r[0],s) : r[0]+(r[1]-r[0])*s; }
+function drawC(){
+  const c=setupCanvas($('cv-c')); if(!c) return; const {ctx,w,h}=c;
+  const T=cT(), a=twoAccounts(SC.sub,T,SC.p);
+  // למעלה: p מול π_T בסקאלה לוגריתמית
+  const x0=118, x1=w-20, lo=-12, hi=5;
+  const L=v=> v<=0? x0 : x0+(Math.log10(v)-lo)/(hi-lo)*(x1-x0);
+  ctx.font=FONT(800); ctx.fillStyle=css('--primary');
+  heT(ctx,'לחץ', (x0+x1)/2, 14); ltrT(ctx,'[bar]',(x0+x1)/2,32);
+  const top=44;
+  ctx.strokeStyle=css('--line'); ctx.lineWidth=1; ctx.font=FONT(600); ctx.fillStyle=css('--muted');
+  const step = (x1-x0) > 520 ? 2 : 4;
+  for(let e=lo;e<=hi;e+=1){ const x=L(10**e); ctx.beginPath(); ctx.moveTo(x,top); ctx.lineTo(x,top+92); ctx.stroke(); if((e-lo)%step===0) ltrT(ctx,'10'+sup(e),x,top+108); }
+  const bars=[['p',a.p/1e5,css('--primary')],['π',a.pi/1e5,css('--warn')]];
+  bars.forEach(([lab,v,col],i)=>{ const y=top+8+i*42; ctx.fillStyle=col; ctx.fillRect(x0,y,Math.max(0,L(v)-x0),30);
+    ctx.fillStyle=css('--ink'); ctx.font=FONT(800); ltrT(ctx, lab==='π'?'πT':'p', x0-60, y+20,'left');
+    ltrT(ctx, v>0? fmtE(v):'0', x0-10, y+20,'right'); });
+  // למטה: C_p מפורק
+  const by0=top+130, by1=h-46;
+  ctx.font=FONT(800); ctx.fillStyle=css('--primary');
+  heT(ctx,'קיבול החום בלחץ קבוע, מפורק', (x0+x1)/2, by0); ltrT(ctx,'[J mol⁻¹ K⁻¹]',(x0+x1)/2,by0+18);
+  const yb=by0+34, bh=Math.min(46,by1-yb-30);
+  if(a.Cv===null){ ctx.fillStyle=css('--warn'); ctx.font='800 16px Heebo, system-ui, sans-serif';
+    heT(ctx,'בלחץ קבוע הטמפרטורה לא יכולה לזוז', (x0+x1)/2, yb+bh/2+4); ltrT(ctx,'Cp = ∞',(x0+x1)/2,yb+bh/2+26); return; }
+  const parts=[[a.Cv,'#9AA7B4','CV'],[a.p*a.dVdT,css('--primary'),'p·dV/dT'],[a.pi*a.dVdT,css('--warn'),'πT·dV/dT']];
+  const tot=parts.reduce((s,q)=>s+q[0],0), scale=(x1-x0)/Math.max(tot,1e-9);
+  let x=x0; for(const [v,col] of parts){ const ww=v*scale; ctx.fillStyle=col; ctx.fillRect(x,yb,ww,bh); x+=ww; }
+  ctx.strokeStyle=css('--ink'); ctx.lineWidth=1; ctx.strokeRect(x0,yb,x1-x0,bh);
+  ctx.fillStyle=css('--ink'); ctx.font=FONT(800); ltrT(ctx,'0',x0,yb+bh+16); ltrT(ctx,fmtS(tot,2),x1,yb+bh+16,'right');
+  ltrT(ctx,'Cp',x0-60,yb+bh/2+4,'left');
+}
+function updC(){
+  const R0=C_RANGE[SC.sub]; $('c-pwrap').style.display = R0.p && R0.p[1]>R0.p[0] ? '' : 'none';
+  if(!R0.p || R0.p[1]===R0.p[0]) SC.p = R0.p? R0.p[0] : 1; else SC.p=+$('c-p').value;
+  const T=cT(); $('c-Tv').textContent = T>=1e4? fmtE(T) : T.toFixed(0); $('c-pv').textContent=String(SC.p);
+  const a=twoAccounts(SC.sub,T,SC.p);
+  $('c-r1').textContent=fmtE(a.p/1e5); $('c-r2').textContent=fmtE(a.pi/1e5);
+  $('c-r3').textContent=fmtE(a.dVdT*1e6); $('c-r4').textContent=fmtE(a.p*a.dVdT); $('c-r5').textContent=fmtE(a.pi*a.dVdT);
+  $('c-r6').textContent=fmtE(a.p*a.dVdT+a.pi*a.dVdT);
+  const n={
+    ig:'אין כוחות בין המולקולות: <span class="m">π<sub>T</sub> = 0</span>, העמודה האדומה ריקה, וכל ההפרש הוא <span class="m">p(∂V̄/∂T)<sub>p</sub> = R</span>. לא משנה מה הלחץ והטמפרטורה.',
+    vdw:'מעל הטמפרטורה הקריטית, <span class="m">304 K</span>, כך שאין נוזל. המשיכה בין מולקולות CO₂ נותנת <span class="m">π<sub>T</sub> = a/V̄²</span>. העלו את הלחץ: הגז צפוף יותר, החשבון הפנימי גדל, והגז גם מתרחב יותר בחימום — ההפרש עולה הרבה מעל <span class="m">R</span>.',
+    w:'במים <span class="m">π<sub>T</sub></span> בערך <span class="m">1700 bar</span> — קשרי המימן. אבל המים כמעט לא מתרחבים, ולכן שני החשבונות יחד רק <span class="m">0.79 J mol⁻¹ K⁻¹</span>, פחות מעשירית מ-<span class="m">R</span>. חוברת, תרגיל 10. מתחת ל-<span class="m">4 °C</span> המודל כאן לא מדויק — מים מתכווצים שם בחימום.',
+    ph:'בגז פוטונים <span class="m">p = aT⁴/3</span> — הלחץ תלוי רק בטמפרטורה. בלחץ קבוע אי אפשר לחמם: כל החום הולך לייצר עוד קרינה בנפח גדל. <span class="m">C<sub>p</sub> = ∞</span>, ו-<span class="m">π<sub>T</sub> = 3p</span>. גררו את <span class="m">T</span> עד פנים של כוכב.'
+  }[SC.sub];
+  $('c-note').innerHTML=n; drawC();
+}
+
+/* =========================== ד — מד אנטרופיה =========================== */
+const SD={sub:'w', s:1000, anim:null};
+const DCACHE={};
+function dCurve(key){ if(DCACHE[key]) return DCACHE[key]; const d=DSUB[key]; const N=220, out=[];
+  for(let i=0;i<=N;i++){ const T=d.Tlo+(d.Thi-d.Tlo)*i/N; out.push([T,d.Cp(T)/T,d.Cp(T)]); }
+  return DCACHE[key]=out; }
+function dIntegrals(key,Tn){ const cur=dCurve(key); let S=0,Q=0;
+  for(let i=1;i<cur.length;i++){ const [Ta,ya,ca]=cur[i-1], [Tb,yb,cb]=cur[i]; if(Ta>=Tn) break; const Te=Math.min(Tb,Tn), f=(Te-Ta)/(Tb-Ta);
+    S+=(Te-Ta)*(ya+(ya+(yb-ya)*f))/2; Q+=(Te-Ta)*(ca+(ca+(cb-ca)*f))/2; } return {S,Q}; }
+function dTnow(){ const d=DSUB[SD.sub]; return d.Tlo+(d.Thi-d.Tlo)*SD.s/1000; }
+function drawD(){
+  const c=setupCanvas($('cv-d')); if(!c) return; const {ctx,w,h}=c;
+  const d=DSUB[SD.sub], cur=dCurve(SD.sub), Tn=dTnow();
+  const ymax=Math.max(...cur.map(q=>q[1]))*1.18;
+  const {X,Y,P}=axes(ctx,w,h,[d.Tlo,d.Thi],[0,ymax],'טמפרטורה','K','קיבול חום חלקי הטמפרטורה','J mol⁻¹ K⁻²');
+  ctx.fillStyle=css('--gold'); ctx.globalAlpha=0.45; ctx.beginPath(); ctx.moveTo(X(d.Tlo),Y(0));
+  for(const [T,y] of cur){ if(T>Tn) break; ctx.lineTo(X(T),Y(y)); }
+  const yn=d.Cp(Tn)/Tn; ctx.lineTo(X(Tn),Y(yn)); ctx.lineTo(X(Tn),Y(0)); ctx.closePath(); ctx.fill(); ctx.globalAlpha=1;
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=3; ctx.beginPath(); cur.forEach(([T,y],i)=> i? ctx.lineTo(X(T),Y(y)) : ctx.moveTo(X(T),Y(y))); ctx.stroke();
+  ctx.strokeStyle=css('--warn'); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(X(Tn),Y(0)); ctx.lineTo(X(Tn),P.y1); ctx.stroke();
+  const {S}=dIntegrals(SD.sub,Tn);
+  ctx.font=FONT(800); ctx.fillStyle=css('--goldtx');
+  const lx = X(Tn) > (P.x0+P.x1)/2 ? X(Tn)-10 : X(Tn)+10, al = X(Tn) > (P.x0+P.x1)/2 ? 'right':'left';
+  heT(ctx,'השטח הצבוע', lx, P.y1+18, al==='right'?'right':'left'); ltrT(ctx,'ΔS = '+S.toFixed(2)+' J/K', lx, P.y1+34, al);
+}
+function updD(){
+  const d=DSUB[SD.sub], Tn=dTnow(), {S,Q}=dIntegrals(SD.sub,Tn);
+  $('d-Tv').textContent=Tn.toFixed(1);
+  $('d-Q').textContent=fmtS(Q,0); $('d-S').textContent=S.toFixed(2);
+  const Tav=(d.Tlo+Tn)/2; $('d-S2').textContent= Tn>d.Tlo+1e-6? (Q/Tav).toFixed(2) : '—';
+  $('d-note').innerHTML={
+    w:'מול מים מ-<span class="m">25 °C</span> ל-<span class="m">75 °C</span>, <span class="m">C̄<sub>p</sub> = 75.3 J mol⁻¹ K⁻¹</span>: בסוף <span class="m">Q = 3765 J</span> ו-<span class="m">ΔS = 11.67 J K⁻¹</span> — המספרים של תרגילים 9 ו-10. כאן <span class="m">C̄<sub>p</sub>/T</span> כמעט ישר, ולכן חלוקה בטמפרטורה ממוצעת כמעט לא טועה.',
+    ig:'ארגון, <span class="m">C̄<sub>p</sub> = 5R/2</span> קבוע, מ-<span class="m">300 K</span> ל-<span class="m">600 K</span>: <span class="m">ΔS = (5R/2) ln 2 = 14.41 J mol⁻¹ K⁻¹</span>. כשהטמפרטורה מוכפלת, חלוקה בממוצע כבר טועה בכמה אחוזים — רק האינטגרל מדויק.',
+    al:'אלומיניום מ-<span class="m">10 K</span> לטמפרטורת החדר, במודל דבאי (<span class="m">θ<sub>D</sub> = 428 K</span>). בקור <span class="m">C<sub>p</sub></span> כמעט אפס, אחר כך עולה ומתייצב ליד <span class="m">3R</span>. כך בונים את טבלאות האנטרופיה: מחממים ממש מקרוב לאפס, ומודדים את השטח. חלוקה בטמפרטורה ממוצעת כאן טועה בהרבה.'
+  }[SD.sub];
+  drawD();
+}
+function dGo(){
+  if(SD.anim){ cancelAnimationFrame(SD.anim); SD.anim=null; $('d-go').textContent='חממו מההתחלה'; return; }
+  SD.s=0; $('d-go').textContent='עצרו';
+  const t0=performance.now();
+  const step=t=>{ SD.s=Math.min(1000,(t-t0)/4); $('d-T').value=SD.s; updD();
+    if(SD.s<1000) SD.anim=requestAnimationFrame(step); else { SD.anim=null; $('d-go').textContent='חממו מההתחלה'; } };
+  SD.anim=requestAnimationFrame(step);
+}
+
+/* =========================== ★ — תרגול אישי =========================== */
+function rng(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+const G={n:null, qs:[], log:[]};
+function makeQs(n){
+  const r=rng(n*7919+13), pick=(a,b,d)=>+(a+(b-a)*r()).toFixed(d), choose=arr=>arr[Math.floor(r()*arr.length)];
+  const qs=[];
+  { const m=pick(8,15,1), hh=pick(1.5,2.5,2), N=choose([10,15,20,25,30]), mw=pick(0.5,2,2);
+    const ans=N*m*9.81*hh/(mw*1000*4.184);
+    qs.push({t:`הבוחש של ג׳ול: משקולת של <span class="m">${m} kg</span> יורדת <span class="m">${hh} m</span>, <span class="m">${N}</span> פעמים, ומסובבת בוחש בתוך <span class="m">${mw} kg</span> מים בכלי מבודד וקשיח. <span class="m">g = 9.81 m s⁻²</span>, <span class="m">c = 4.184 J g⁻¹ K⁻¹</span>. בכמה מעלות התחממו המים?`, u:'K', ans}); }
+  { const Q1=choose([60,70,80,90,100]), W1=choose([20,25,30,35]), W2=choose([5,10,15]);
+    const ans=(Q1-W1)+W2;
+    qs.push({t:`לאורך המסלול <span class="m">a → c → b</span> נכנסים למערכת <span class="m">${Q1} J</span> חום, והיא מבצעת <span class="m">${W1} J</span> עבודה על הסביבה. כמה חום נכנס לאורך המסלול <span class="m">a → d → b</span>, שבו המערכת מבצעת <span class="m">${W2} J</span> עבודה?`, u:'J', ans}); }
+  { const T1=choose([300,320,350,400]), V1=choose([8,10,12]), V2=V1+choose([3,4,5,6]);
+    const W=-1.0*(V2-V1)*101.325, ans=T1+W/(1.5*8.314);
+    qs.push({t:`מול גז אידיאלי חד אטומי ב-<span class="m">${T1} K</span>, בכלי מבודד, מתפשט מ-<span class="m">${V1}.0 L</span> ל-<span class="m">${V2}.0 L</span> נגד לחץ חיצוני קבוע של <span class="m">1.00 atm</span>, ותפס עוצר את הבוכנה. <span class="m">1 L atm = 101.325 J</span>, <span class="m">R = 8.314</span>. מה הטמפרטורה הסופית?`, u:'K', ans}); }
+  { const nn=pick(0.5,2.5,2), dT=choose([20,30,40,50,60]);
+    const ans=3.5*nn*8.314*dT;
+    qs.push({t:`<span class="m">${nn} mol</span> גז אידיאלי דו אטומי, <span class="m">α = 5/2</span>, מחוממים בבת אחת על להבה מ-<span class="m">300 K</span> ל-<span class="m">${300+dT} K</span>, בבוכנה חופשית מול לחץ האוויר הקבוע. כמה חום נכנס? <span class="m">R = 8.314</span>.`, u:'J', ans}); }
+  { const V=choose([0.5,1.0,2.0,5.0]), ans=3.640/(V*V);
+    qs.push({t:`פחמן דו חמצני כגז ואן דר ואלס, <span class="m">a = 3.640 L² bar mol⁻²</span>, בנפח מולרי של <span class="m">${V.toFixed(1)} L mol⁻¹</span>. מהו הלחץ הפנימי <span class="m">π<sub>T</sub></span>?`, u:'bar', ans}); }
+  { const k=choose([1.1,1.2,1.25,1.3]), ans=1.5-1/(k-1);
+    qs.push({t:`<b>אתגר.</b> ארגון, גז אידיאלי, עובר תהליך לאורך <span class="m">pV<sup>k</sup> = const</span> עם <span class="m">k = ${k}</span>. מהו קיבול החום לאורך המסלול, ביחידות של <span class="m">nR</span>?`, u:'nR', ans, star:true}); }
+  return qs;
+}
+function gRender(){
+  $('g-qs').innerHTML=G.qs.map((q,i)=>`<div class="gq${q.star?' star':''}"><div class="gt"><b>${i+1}.</b> ${q.t}</div>
+    <div class="ga"><input type="text" inputmode="decimal" id="ga-${i}" aria-label="תשובה לשאלה ${i+1}"><span class="m">${q.u}</span><button class="chkbtn" data-i="${i}">בדיקה</button><span class="gv" id="gv-${i}"></span></div></div>`).join('');
+  document.querySelectorAll('#g-qs .chkbtn').forEach(b=>b.addEventListener('click',()=>gCheck(+b.dataset.i)));
+}
+function num(s){ return parseFloat(String(s).replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').trim()); }
+function gCheck(i){
+  const q=G.qs[i], v=num($('ga-'+i).value), el=$('gv-'+i);
+  if(!Number.isFinite(v)){ el.textContent='הקלידו מספר'; el.className='gv bad'; return; }
+  const ok=Math.abs(v-q.ans)<=0.01*Math.abs(q.ans)+1e-9;
+  q.tries=(q.tries||0)+1; q.last=String($('ga-'+i).value).trim(); q.ok=q.ok||ok;
+  el.textContent= ok? '✓ נכון' : '✕ עוד לא — בדקו סימנים ויחידות'; el.className='gv '+(ok?'ok':'bad');
+}
+function gExport(){
+  if(!G.n){ $('g-out').value='קודם מספר תלמיד.'; return; }
+  const L=['תרמודינמיקה · יחידה 3 · מאזן האנרגיה','תלמיד מספר '+G.n,''];
+  G.qs.forEach((q,i)=>L.push(`${i+1}: ${q.last===undefined?'—':q.last} ${q.u}  ${q.ok?'נכון':'לא נכון'}  ניסיונות: ${q.tries||0}`));
+  L.push('', 'exported: '+new Date().toLocaleString('en-GB'));
+  $('g-out').value=L.join('\n'); $('g-out').select();
+  try{ navigator.clipboard && navigator.clipboard.writeText($('g-out').value); }catch(e){}
+}
+
+/* =========================== חיווט =========================== */
+const DRAW={a:drawA,b:drawB,c:drawC,d:drawD,game:()=>{}};
+let TAB='a';
+function redraw(){ try{ DRAW[TAB](); }catch(e){ console.error('tab '+TAB, e); } }
+function showTab(t){ TAB=t;
+  document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===t)));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+t));
+  requestAnimationFrame(redraw); }
+document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function segWire(id, onpick){ document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); onpick(b.dataset.v); })); }
+segWire('a-meth', v=>{ SA.meth=v; updA(); });
+$('a-s').addEventListener('input', e=>{ SA.n=+e.target.value; updA(); });
+$('a-bound').addEventListener('click', ()=>{ SA.inside=!SA.inside; updA(); });
+segWire('b-sub', v=>{ SB.sub=v; updB(); });
+segWire('b-con', v=>{ SB.con=v; updB(); });
+segWire('c-sub', v=>{ SC.sub=v; const r=C_RANGE[v]; $('c-T').value = v==='w'? Math.round((298.15-r.T[0])/(r.T[1]-r.T[0])*1000) : (v==='ph'?0:Math.max(0,Math.round((300-r.T[0])/(r.T[1]-r.T[0])*1000)));
+  if(r.p){ $('c-p').min=r.p[0]; $('c-p').max=r.p[1]; $('c-p').value = v==='vdw'?10:1; } updC(); });
+$('c-T').addEventListener('input', updC); $('c-p').addEventListener('input', updC);
+segWire('d-sub', v=>{ if(SD.anim){ cancelAnimationFrame(SD.anim); SD.anim=null; $('d-go').textContent='חממו מההתחלה'; } SD.sub=v; SD.s=1000; $('d-T').value=1000; updD(); });
+$('d-T').addEventListener('input', e=>{ SD.s=+e.target.value; updD(); });
+$('d-go').addEventListener('click', dGo);
+$('g-start').addEventListener('click', ()=>{ const n=Math.round(num($('g-num').value)); if(!(n>=1&&n<=50)){ $('g-num').focus(); return; } G.n=n; G.qs=makeQs(n); gRender(); });
+$('g-export').addEventListener('click', gExport);
+$('themeb').addEventListener('click', function(){ const d=document.documentElement; const dark=d.dataset.theme==='dark';
+  d.dataset.theme = dark? 'light':'dark'; this.textContent = dark? 'מצב כהה':'מצב בהיר'; redraw(); });
+let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(redraw,120); });
+const h0=(location.hash||'').replace('#','');
+$('c-T').value=Math.round((300-100)/900*1000);
+updA(); updB(); updC(); updD();
+if(DRAW[h0]) showTab(h0);
+
+</script>
+</body>
+</html>

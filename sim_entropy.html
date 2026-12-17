@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אנטרופיה · יחידה 6א</title>
+<style>
+:root{
+  --bg:#FBF8F1; --panel:#FFFFFF; --primary:#1F4E79; --accent:#2A9D8F; --accentdk:#1E7A6E;
+  --gold:#D9A441; --goldtx:#8A6414; --warn:#C0553A; --sky:#7B9ACC; --green:#2E6F40;
+  --ink:#1A1A1A; --muted:#6B7280; --line:#DDE3EC; --soft:#EEF2FA;
+}
+[data-theme="dark"]{
+  --bg:#12181f; --panel:#182029; --primary:#8FC1E8; --accent:#5FD0C0; --accentdk:#7FE0D0;
+  --gold:#E7C455; --goldtx:#E7C455; --warn:#E8886B; --sky:#9DB6E0; --green:#6FBF83;
+  --ink:#E9EEF4; --muted:#9AA7B4; --line:#2B3644; --soft:#1e2833;
+}
+*{box-sizing:border-box}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--ink); font:15px/1.6 "Heebo",system-ui,-apple-system,sans-serif;
+  padding:12px clamp(10px,2.5vw,28px) 40px; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+header.top h1{font-size:clamp(18px,2.4vw,25px); margin:0; color:var(--primary); font-weight:900}
+header.top .sub{color:var(--muted); font-size:13.5px}
+header.top .sp{flex:1}
+button{font:inherit; cursor:pointer}
+.ghost{background:var(--panel); color:var(--ink); border:1.5px solid var(--line);
+  border-radius:9px; padding:7px 13px; font-weight:700; min-height:38px}
+.ghost:hover{border-color:var(--primary)}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; border-bottom:2px solid var(--line); padding-bottom:8px}
+.tabs button{background:transparent; color:var(--muted); border:none; border-bottom:3px solid transparent;
+  padding:8px 12px; min-height:44px; font-weight:800; font-size:14px; border-radius:6px 6px 0 0}
+.tabs button .k{display:inline-block; background:var(--line); color:var(--ink); border-radius:999px;
+  padding:1px 9px; margin-inline-end:6px; font-size:12.5px}
+.tabs button[aria-selected="true"]{color:var(--primary); border-bottom-color:var(--gold)}
+.tabs button[aria-selected="true"] .k{background:var(--gold); color:#2f2607}
+.tabs button.game{color:var(--accentdk)}
+.pane{display:none}
+.pane.on{display:block}
+.fnbar{background:var(--panel); border:1.5px solid var(--line); border-right:6px solid var(--primary);
+  border-radius:14px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.fnbar .lab{font-size:13px; font-weight:800; color:var(--muted); white-space:nowrap}
+.fnbar .expr{flex:1; text-align:center; direction:ltr; unicode-bidi:isolate;
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(18px,2.6vw,27px); font-weight:700; color:var(--primary); line-height:1.35}
+.wrap{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr);
+  gap:clamp(10px,1.8vw,20px); align-items:start}
+@media (max-width:900px){ .wrap{grid-template-columns:1fr} }
+.card{background:var(--panel); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px}
+.card h3{margin:0 0 8px; font-size:15px; color:var(--primary); font-weight:800}
+.card h3 .hint{font-weight:600; color:var(--muted); font-size:12.5px}
+/* גובה קבוע ב-CSS — חובה. בלעדיו הקנבס מכפיל את עצמו בכל ציור מחדש. */
+canvas{width:100%; height:clamp(320px,52vh,460px); display:block; border-radius:10px; touch-action:none}
+@media (max-width:900px){ canvas{height:clamp(300px,48vh,400px)} }
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.chips button{font-weight:700; font-size:13.5px; min-height:40px; background:var(--panel);
+  color:var(--ink); border:1.5px solid var(--line); border-radius:9px; padding:6px 11px;
+  direction:ltr; font-family:"STIX Two Math",Georgia,serif}
+.chips button[aria-pressed="true"]{background:var(--primary); color:#fff; border-color:var(--primary)}
+[data-theme="dark"] .chips button[aria-pressed="true"]{color:#12181f}
+.seg{display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap}
+.seg button{flex:1; min-height:42px; border-radius:9px; border:1.6px solid var(--line); background:var(--panel);
+  color:var(--muted); font-weight:800; font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.ctl{margin:10px 0}
+.ctl label{display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:14px; color:var(--primary)}
+.ctl label .v{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-weight:700; color:var(--warn); font-size:15px}
+.ctl input[type=range]{width:100%; margin-top:4px; accent-color:var(--primary); height:30px}
+.reads{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.rd{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.rd .t{font-size:12px; color:var(--muted); font-weight:700}
+.rd .n{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-size:clamp(16px,1.9vw,21px); font-weight:800; color:var(--primary); line-height:1.3}
+.rd.gold{background:color-mix(in srgb, var(--gold) 16%, var(--panel)); border-color:var(--gold)}
+.rd.gold .n{color:var(--goldtx)}
+.rd.warn .n{color:var(--warn)} .rd.green .n{color:var(--green)} .rd.acc .n{color:var(--accentdk)}
+.rd.wide{grid-column:1 / -1}
+.bigbtn{width:100%; margin-top:9px; min-height:46px; border-radius:11px; font-weight:800;
+  font-size:15px; border:2px solid var(--gold); background:var(--gold); color:#3a2f08}
+.resetb{width:100%; margin-top:7px; min-height:40px; border-radius:10px; font-weight:700;
+  border:1.5px dashed var(--line); background:transparent; color:var(--muted)}
+.note{margin-top:11px; background:color-mix(in srgb, var(--primary) 6%, var(--panel));
+  border-right:4px solid var(--primary); border-radius:9px; padding:9px 12px; font-size:13.5px;
+  line-height:1.65; min-height:70px}
+.note b{color:var(--primary)}
+.note .m, .m{direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:"STIX Two Math",Georgia,serif; font-size:1.06em}
+.verdict{margin-top:8px; border-radius:10px; padding:9px 12px; font-weight:800; text-align:center; font-size:15px}
+.verdict.ok{background:color-mix(in srgb, var(--green) 14%, var(--panel)); color:var(--green); border:1.5px solid var(--green)}
+.verdict.bad{background:color-mix(in srgb, var(--warn) 12%, var(--panel)); color:var(--warn); border:1.5px solid var(--warn)}
+.legend{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:12.5px; color:var(--muted)}
+.legend i{display:inline-block; width:15px; height:9px; border-radius:2px; vertical-align:middle; margin-inline-end:5px}
+.foot{margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center}
+.num{display:flex; align-items:center; gap:10px; margin:6px 0 10px}
+.num input{width:90px; font:inherit; font-size:18px; font-weight:800; padding:6px 10px; border:2px solid var(--primary);
+  border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.num label{font-weight:800; color:var(--primary)}
+textarea{width:100%; min-height:150px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; direction:ltr;
+  border:1.5px solid var(--line); border-radius:10px; padding:8px; background:var(--bg); color:var(--ink); margin-top:8px}
+.station{display:none} .station.on{display:block}
+.pill{display:inline-block; background:var(--soft); color:var(--primary); border-radius:999px; padding:2px 10px; font-weight:800; font-size:12.5px}
+.bigbtn.alt{background:var(--accent); border-color:var(--accent); color:#fff}
+.hint2{font-size:12.5px; color:var(--muted); font-weight:700; margin-top:10px}
+.rd .t sub{font-size:0.75em}
+.glog{max-height:150px; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:6px 9px; margin-top:6px; font-size:13.5px; text-align:left}
+.glog .m{display:block}
+.tset{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:-2px 0 6px}
+.tset button{min-height:36px; border-radius:8px; border:1.5px solid var(--line); background:var(--panel); color:var(--primary); font-weight:800; padding:4px 10px; direction:ltr}
+.tset input{width:84px; font:inherit; font-weight:800; padding:5px 8px; border:1.5px solid var(--primary); border-radius:8px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.chk{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px}
+.chk label{display:flex; align-items:center; gap:5px; font-weight:800; color:var(--primary); direction:ltr}
+.chk input{width:110px; font:inherit; padding:6px 8px; border:1.5px solid var(--line); border-radius:8px; direction:ltr; background:var(--panel); color:var(--ink)}
+.chk button{min-height:38px; border-radius:9px; border:0; background:var(--primary); color:#fff; font-weight:800; padding:6px 14px}
+
+
+button.mode{width:100%; min-height:46px; margin-top:8px; border-radius:11px; font-weight:800; font-size:14.5px;
+  border:2px solid var(--primary); background:transparent; color:var(--primary)}
+button.mode[aria-pressed="true"]{background:var(--primary); color:#fff}
+[data-theme="dark"] button.mode[aria-pressed="true"]{color:#12181f}
+.tblwrap{overflow-x:auto; margin:10px 0 4px}
+table.cmp{width:100%; border-collapse:collapse; font-size:14px}
+table.cmp th{background:var(--soft); color:var(--primary); padding:6px 8px; font-weight:800}
+table.cmp td{padding:5px 8px; border-top:1px solid var(--line); text-align:center; direction:ltr; font-family:"STIX Two Math",Georgia,serif; font-weight:700}
+table.cmp td.he{direction:rtl; text-align:right; font-family:inherit; font-size:13px; color:var(--muted)}
+table.cmp tr.same td:not(.he){color:var(--green); background:color-mix(in srgb, var(--green) 9%, transparent)}
+table.cmp tr.diff td:not(.he){color:var(--warn); background:color-mix(in srgb, var(--warn) 9%, transparent)}
+.checks{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.ck{border-radius:999px; padding:3px 11px; font-weight:800; font-size:13px; border:1.5px solid var(--line)}
+.ck.ok{color:var(--green); border-color:var(--green)} .ck.no{color:var(--muted)} .ck.half{color:var(--warn); border-color:var(--warn)}
+.wrap.one{grid-template-columns:1fr; max-width:860px}
+.gq{border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; margin:10px 0; background:var(--panel)}
+.gq.star{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 8%, var(--panel))}
+.gq .gt{line-height:1.75}
+.ga{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+.ga input{width:130px; font:inherit; font-size:17px; font-weight:800; padding:6px 10px; border:2px solid var(--primary); border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.chkbtn{min-height:42px; border-radius:9px; border:0; background:var(--primary); color:#fff; font-weight:800; padding:6px 16px}
+[data-theme="dark"] .chkbtn{color:#12181f}
+.gv{font-weight:800} .gv.ok{color:var(--green)} .gv.bad{color:var(--warn)}
+#cv-c{height:clamp(300px,40vh,330px)}
+
+.seg.col{flex-direction:column; align-items:stretch} .seg.col button{width:100%; text-align:right}
+.eqbox{margin:10px 0; padding:8px 12px; border-radius:10px; background:var(--soft); line-height:1.9}
+.eqbox .lt{direction:ltr; unicode-bidi:isolate; text-align:center; font-family:"STIX Two Math",Georgia,serif; font-weight:700; font-size:15px; color:var(--ink)}
+.eqbox .he{font-size:13px; color:var(--muted); font-weight:800}
+.codebox{margin:14px 0; padding:12px; border:2px solid var(--gold); border-radius:12px; text-align:center; background:color-mix(in srgb, var(--gold) 12%, var(--panel)); font-weight:800}
+.codebox .code{direction:ltr; font-size:clamp(26px,6vw,38px); letter-spacing:3px; color:var(--primary); margin:6px 0}
+#cv-a,#cv-b,#cv-c{height:clamp(360px,54vh,480px)}
+
+#cv-d{height:clamp(360px,56vh,500px)}
+button.mode:disabled{cursor:not-allowed}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>אנטרופיה</h1>
+  <span class="sub">יחידה 6א · הבנייה של קלאוזיוס, מבחן העקביות, שני גושים, חץ הזמן</span>
+  <span class="sp"></span>
+  <button class="ghost" id="themeb">מצב כהה</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-tab="a" aria-selected="true"><span class="k">א</span>הבנייה</button>
+  <button role="tab" data-tab="b" aria-selected="false"><span class="k">ב</span>האם המודל עקבי?</button>
+  <button role="tab" data-tab="c" aria-selected="false"><span class="k">ג</span>שני גושים</button>
+  <button role="tab" data-tab="d" aria-selected="false"><span class="k">ד</span>חץ הזמן</button>
+  <button role="tab" data-tab="game" class="game" aria-selected="false"><span class="k">★</span>תרגול אישי</button>
+</div>
+
+<div class="pane on" id="pane-a">
+  <div class="fnbar"><span class="lab">התפשטות חופשית, ושני מסלולים בנויים</span><span class="expr">ΔS = ∫ đQ<sub><bdi>הפיך</bdi></sub> / T</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מישור T–V <span class="hint">· מול אחד, מתחילים ב-<span class="m">300 K</span> ו-<span class="m">10 L</span></span></h3>
+      <canvas id="cv-a" aria-label="שני מסלולים הפיכים בין אותם מצבי קצה של התפשטות חופשית"></canvas>
+      <div class="legend"><span><i style="background:#9AA7B4"></i>התהליך האמיתי — אין מסלול</span><span><i style="background:#1F4E79"></i>מסלול 1: איזותרמי הפיך</span><span><i style="background:#2A9D8F"></i>מסלול 2: אדיאבט, ואז חימום בנפח קבוע</span></div>
+    </div>
+    <div class="card">
+      <h3>הגז והכלי</h3>
+      <div class="seg" id="a-al"><button data-v="1.5" aria-pressed="true">חד אטומי</button><button data-v="2.5" aria-pressed="false">דו אטומי</button></div>
+      <div class="ctl"><label><span>V<sub>2</sub>/V<sub>1</sub></span><span class="v" id="a-rv"></span></label><input type="range" id="a-r" min="0" max="1000" step="1" value="333"></div>
+      <div class="tblwrap"><table class="cmp" id="a-tbl"></table></div>
+      <div class="note" id="a-note"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pane" id="pane-b">
+  <div class="fnbar"><span class="lab">שני חשבונות של אותו גודל</span><span class="expr">π<sub>T</sub> = (∂U/∂V)<sub>T</sub> = T(∂p/∂T)<sub>V</sub> − p</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>הלחץ הפנימי כפונקציה של הנפח <span class="hint">· מול אחד, <span class="m">300 K</span></span></h3>
+      <canvas id="cv-b" aria-label="הלחץ הפנימי מתוך האנרגיה ומתוך משוואת המצב"></canvas>
+      <div class="legend"><span><i style="background:#1F4E79"></i>מתוך U</span><span><i style="background:#C0553A"></i>מתוך p, בקשר של אוילר</span></div>
+    </div>
+    <div class="card">
+      <h3>המודל</h3>
+      <div class="seg col" id="b-m">
+        <button data-v="ig" aria-pressed="true">גז אידיאלי</button>
+        <button data-v="vdw" aria-pressed="false">ואן דר ואלס, CO₂</button>
+        <button data-v="ex" aria-pressed="false">המודל ממבחן 2018</button>
+      </div>
+      <div class="eqbox" id="b-eq"></div>
+      <div id="b-ex" hidden>
+        <div class="ctl"><label><span>ε <span class="m">[L mol⁻¹]</span></span><span class="v" id="b-ev"></span></label><input type="range" id="b-e" min="-100" max="100" step="1" value="40"></div>
+        <div class="ctl"><label><span>b <span class="m">[L mol⁻¹]</span></span><span class="v" id="b-bv"></span></label><input type="range" id="b-b" min="0" max="100" step="1" value="40"></div>
+      </div>
+      <div class="reads"><div class="rd wide" id="b-verd"><div class="t">פסק הדין</div><div class="n" id="b-v"></div></div></div>
+      <div class="note" id="b-note"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pane" id="pane-c">
+  <div class="fnbar"><span class="lab">מערכת מבודדת: שני גושים</span><span class="expr">dS = (1/T<sub><bdi>קר</bdi></sub> − 1/T<sub><bdi>חם</bdi></sub>) đq</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>האנטרופיה הכוללת מול החום שעבר <span class="hint">· חיובי = מהחם לקר</span></h3>
+      <canvas id="cv-c" aria-label="אנטרופיה כוללת כפונקציה של החום שעבר בין שני גושים"></canvas>
+    </div>
+    <div class="card">
+      <h3>הגושים</h3>
+      <div class="ctl"><label><span>T<sub><bdi>חם</bdi></sub> <span class="m">[K]</span></span><span class="v" id="c-T1v"></span></label><input type="range" id="c-T1" min="300" max="600" step="5" value="400"></div>
+      <div class="ctl"><label><span>T<sub><bdi>קר</bdi></sub> <span class="m">[K]</span></span><span class="v" id="c-T2v"></span></label><input type="range" id="c-T2" min="200" max="400" step="5" value="300"></div>
+      <div class="ctl"><label><span>C<sub><bdi>קר</bdi></sub> / C<sub><bdi>חם</bdi></sub></span><span class="v" id="c-rv"></span></label><input type="range" id="c-r" min="25" max="400" step="5" value="100"></div>
+      <div class="ctl"><label><span>החום שעבר <span class="m">[J]</span></span><span class="v" id="c-qv"></span></label><input type="range" id="c-q" min="0" max="1000" step="1" value="300"></div>
+      <div class="reads">
+        <div class="rd warn"><div class="t">T<sub><bdi>חם</bdi></sub> עכשיו <span class="m">[K]</span></div><div class="n" id="c-a"></div></div>
+        <div class="rd"><div class="t">T<sub><bdi>קר</bdi></sub> עכשיו <span class="m">[K]</span></div><div class="n" id="c-b"></div></div>
+        <div class="rd gold wide"><div class="t">ΔS<sub><bdi>כולל</bdi></sub> <span class="m">[J K⁻¹]</span></div><div class="n" id="c-s"></div></div>
+      </div>
+      <div class="note" id="c-note"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pane" id="pane-d">
+  <div class="fnbar"><span class="lab">חלקיקים שעוברים בין שני חצאים, אחד בכל צעד</span><span class="expr">S = k<sub>B</sub> ln Ω</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>האנטרופיה לאורך הזמן <span class="hint">· כולם מתחילים בחצי השמאלי</span></h3>
+      <canvas id="cv-d" aria-label="אנטרופיה של מודל שני החצאים כפונקציה של הזמן"></canvas>
+    </div>
+    <div class="card">
+      <h3>הניסוי</h3>
+      <div class="seg" id="d-N"><button data-v="4" aria-pressed="false">4</button><button data-v="20" aria-pressed="false">20</button><button data-v="100" aria-pressed="true">100</button><button data-v="1000" aria-pressed="false">1000</button></div>
+      <button class="mode" id="d-run" aria-pressed="false">הרצה</button>
+      <button class="bigbtn alt" id="d-reset">התחלה מחדש</button>
+      <div class="reads">
+        <div class="rd"><div class="t">בחצי השמאלי</div><div class="n" id="d-n"></div></div>
+        <div class="rd gold"><div class="t">S / S<sub><bdi>מרבי</bdi></sub></div><div class="n" id="d-s"></div></div>
+        <div class="rd wide"><div class="t">פעמים ש-S ירדה, מתוך הצעדים</div><div class="n" id="d-dn"></div></div>
+      </div>
+      <div class="note" id="d-note"></div>
+    </div>
+  </div>
+</div>
+
+<div class="pane" id="pane-game">
+  <div class="fnbar"><span class="lab">חמש שאלות אישיות — האחרונה אתגר</span><span class="expr">ΔS<sub><bdi>כולל</bdi></sub> ≥ 0</span></div>
+  <div class="wrap one">
+    <div class="card">
+      <div class="num"><label for="g-num">מספר התלמיד (1 עד 50):</label><input type="number" id="g-num" min="1" max="50" step="1" placeholder="—"><button class="chkbtn" id="g-start">קבלו שאלות</button></div>
+      <div id="g-qs"></div>
+      <button class="bigbtn alt" id="g-export">ייצוא התשובות שלי</button>
+      <textarea id="g-out" readonly placeholder="כאן יופיע סיכום התשובות — להעתקה לתרגיל הבית"></textarea>
+      <div class="hint2">התשובות לא נשמרות בדפדפן. לפני שסוגרים — ייצוא והעתקה.</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">תרמודינמיקה לכימאים · יחידה 6א · ד״ר עומרי מורג · הסימולציה עובדת גם בלי אינטרנט</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setupCanvas(canvas){
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 2 || rect.height < 2) return null;          /* לשונית מוסתרת */
+  const cssW = canvas.clientWidth || Math.floor(rect.width), cssH = canvas.clientHeight || Math.floor(rect.height);
+  if(canvas.width !== Math.round(cssW*dpr) || canvas.height !== Math.round(cssH*dpr)){
+    canvas.width = Math.round(cssW*dpr); canvas.height = Math.round(cssH*dpr); }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cssW,cssH);
+  return { ctx, w:cssW, h:cssH };
+}
+/* עברית ומספרים לעולם לא באותה מחרוזת; הכיוון נקבע במפורש בכל fillText */
+function heT(ctx,t,x,y,a){ ctx.save(); ctx.direction='rtl'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+function ltrT(ctx,t,x,y,a){ ctx.save(); ctx.direction='ltr'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+const FONT = w => (w||700)+' 12px Heebo, system-ui, sans-serif';
+function fmtS(v,d){ if(!Number.isFinite(v)) return '—'; const s=Math.abs(v).toFixed(d===undefined?1:d); return (v<0 && +s!==0?'-':'')+s; }
+function fmtE(v){ if(v===0) return '0'; if(!Number.isFinite(v)) return '∞'; const e=Math.floor(Math.log10(Math.abs(v)));
+  if(e>=-2 && e<5) return fmtS(v, Math.max(0, 2-e)); const m=v/10**e; return m.toFixed(2)+'×10'+sup(e); }
+function sup(n){ const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return String(n).split('').map(c=>m[c]).join(''); }
+function niceTicks(a,b,px,per){
+  const n=Math.max(2, Math.floor(px/per)); const raw=(b-a)/n;
+  const p=Math.pow(10,Math.floor(Math.log10(raw))); const m=raw/p;
+  const step=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;
+  const out=[]; for(let t=Math.ceil(a/step-1e-9)*step; t<=b+1e-9; t+=step) out.push(+t.toFixed(10));
+  return out;
+}
+function tickStr(t){ const s=String(+t.toPrecision(6)); return s.replace('-','-'); }
+/* מערכת צירים: כותרת עברית בשורה אחת, יחידה בשורה מתחת */
+function axes(ctx,w,h,xr,yr,xt,xu,yt,yu,opt){
+  opt=opt||{};
+  const P={x0:68, x1:w-16, y1:38, y0:h-54};
+  const X=v=>P.x0+(v-xr[0])/(xr[1]-xr[0])*(P.x1-P.x0), Y=v=>P.y0-(v-yr[0])/(yr[1]-yr[0])*(P.y0-P.y1);
+  ctx.strokeStyle=css('--line'); ctx.lineWidth=1;
+  const xs=niceTicks(xr[0],xr[1],P.x1-P.x0,85), ys=niceTicks(yr[0],yr[1],P.y0-P.y1,52);
+  ctx.font=FONT(600); ctx.fillStyle=css('--muted');
+  for(const t of xs){ const x=X(t); ctx.beginPath(); ctx.moveTo(x,P.y1); ctx.lineTo(x,P.y0); ctx.stroke(); ltrT(ctx,tickStr(t),x,P.y0+16); }
+  for(const t of ys){ const y=Y(t); ctx.beginPath(); ctx.moveTo(P.x0,y); ctx.lineTo(P.x1,y); ctx.stroke(); ltrT(ctx,tickStr(t),P.x0-7,y+4,'right'); }
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(P.x0,P.y1); ctx.lineTo(P.x0,P.y0); ctx.lineTo(P.x1,P.y0); ctx.stroke();
+  ctx.fillStyle=css('--primary'); ctx.font=FONT(800);
+  heT(ctx,xt,(P.x0+P.x1)/2,h-24); ltrT(ctx,'['+xu+']',(P.x0+P.x1)/2,h-6);
+  heT(ctx,yt,8,13,'left'); ltrT(ctx,'['+yu+']',8,31,'left');
+  return {P,X,Y};
+}
+
+function rng(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+const G={n:null, qs:[], log:[]};
+function gRender(){
+  $('g-qs').innerHTML=G.qs.map((q,i)=>`<div class="gq${q.star?' star':''}"><div class="gt"><b>${i+1}.</b> ${q.t}</div>
+    <div class="ga"><input type="text" inputmode="decimal" id="ga-${i}" aria-label="תשובה לשאלה ${i+1}"><span class="m">${q.u}</span><button class="chkbtn" data-i="${i}">בדיקה</button><span class="gv" id="gv-${i}"></span></div></div>`).join('');
+  document.querySelectorAll('#g-qs .chkbtn').forEach(b=>b.addEventListener('click',()=>gCheck(+b.dataset.i)));
+}
+function num(s){ return parseFloat(String(s).replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').trim()); }
+function gCheck(i){
+  const q=G.qs[i], v=num($('ga-'+i).value), el=$('gv-'+i);
+  if(!Number.isFinite(v)){ el.textContent='הקלידו מספר'; el.className='gv bad'; return; }
+  const ok=Math.abs(v-q.ans)<=0.01*Math.abs(q.ans)+1e-9;
+  q.tries=(q.tries||0)+1; q.last=String($('ga-'+i).value).trim(); q.ok=q.ok||ok;
+  el.textContent= ok? '✓ נכון' : '✕ עוד לא — בדקו סימנים ויחידות'; el.className='gv '+(ok?'ok':'bad');
+}
+function gExport(){
+  if(!G.n){ $('g-out').value='קודם מספר תלמיד.'; return; }
+  const L=[GAME_TITLE,'תלמיד מספר '+G.n,''];
+  G.qs.forEach((q,i)=>L.push(`${i+1}: ${q.last===undefined?'—':q.last} ${q.u}  ${q.ok?'נכון':'לא נכון'}  ניסיונות: ${q.tries||0}`));
+  L.push('', 'exported: '+new Date().toLocaleString('en-GB'));
+  $('g-out').value=L.join('\n'); $('g-out').select();
+  try{ navigator.clipboard && navigator.clipboard.writeText($('g-out').value); }catch(e){}
+}
+
+
+const GAME_TITLE='תרמודינמיקה · יחידה 6א · אנטרופיה';
+const RJ=8.314, RL=0.083145;
+function clampR(r){ return Math.max(2,r); }
+const M=s=>'<span class="m">'+s+'</span>';
+
+/* =========================== א — הבנייה =========================== */
+const SA={al:1.5, s:333};
+const aR=()=>Math.exp(Math.log(1.1)+(Math.log(5)-Math.log(1.1))*SA.s/1000);
+function aCalc(){ const al=SA.al, r=aR(), T=300, V1=10, V2=V1*r, Tp=T*Math.pow(1/r,1/al);
+  const Qiso=RJ*T*Math.log(r), Qv=al*RJ*(T-Tp), dS=RJ*Math.log(r), dS2=al*RJ*Math.log(T/Tp);
+  return {al,r,T,V1,V2,Tp,Qiso,Qv,dS,dS2}; }
+function drawA(){
+  const c=setupCanvas($('cv-a')); if(!c) return; const {ctx,w,h}=c; const k=aCalc();
+  const {X,Y,P}=axes(ctx,w,h,[8,Math.max(22,k.V2*1.15)],[100,340],'נפח','L','טמפרטורה','K');
+  const XV=X;
+  ctx.save(); ctx.beginPath(); ctx.rect(P.x0,P.y1,P.x1-P.x0,P.y0-P.y1); ctx.clip();
+  ctx.strokeStyle=css('--muted'); ctx.lineWidth=2; ctx.setLineDash([3,6]);
+  ctx.beginPath(); ctx.moveTo(XV(k.V1),Y(k.T)); ctx.quadraticCurveTo((XV(k.V1)+XV(k.V2))/2,Y(k.T)-60,XV(k.V2),Y(k.T)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=3.5; ctx.beginPath(); ctx.moveTo(XV(k.V1),Y(k.T)); ctx.lineTo(XV(k.V2),Y(k.T)); ctx.stroke();
+  ctx.strokeStyle=css('--accent'); ctx.lineWidth=3.5; ctx.beginPath();
+  for(let i=0;i<=60;i++){ const v=k.V1*Math.pow(k.r,i/60), T=k.T*Math.pow(k.V1/v,1/k.al); i?ctx.lineTo(XV(v),Y(T)):ctx.moveTo(XV(v),Y(T)); }
+  ctx.lineTo(XV(k.V2),Y(k.T)); ctx.stroke();
+  ctx.restore();
+  const dot=(v,T,col)=>{ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(XV(v),Y(T),clampR(7),0,Math.PI*2); ctx.fill(); };
+  dot(k.V1,k.T,css('--gold')); dot(k.V2,k.T,css('--gold')); dot(k.V2,k.Tp,css('--accent'));
+  ctx.font=FONT(800); ctx.fillStyle=css('--ink');
+  ltrT(ctx,'1',XV(k.V1)-10,Y(k.T)-12,'right'); ltrT(ctx,'2',XV(k.V2)+10,Y(k.T)-12,'left');
+  ctx.fillStyle=css('--accentdk'); ltrT(ctx,fmtS(k.Tp,1)+' K',XV(k.V2)+10,Y(k.Tp)+5,'left');
+  ctx.fillStyle=css('--muted'); heT(ctx,'אין מסלול',(XV(k.V1)+XV(k.V2))/2,Y(k.T)-38);
+}
+function updA(){ const k=aCalc(); $('a-rv').textContent=k.r.toFixed(2);
+  $('a-tbl').innerHTML=`<tr><th></th><th>Q [J]</th><th>ΔS [J K⁻¹]</th></tr>
+   <tr><td class="he">אמיתי, אל תוך ריק</td><td>0</td><td>?</td></tr>
+   <tr class="same"><td class="he">מסלול 1, איזותרמי</td><td>${k.Qiso.toFixed(1)}</td><td>${k.dS.toFixed(3)}</td></tr>
+   <tr class="same"><td class="he">מסלול 2, אדיאבט וחימום</td><td>${k.Qv.toFixed(1)}</td><td>${k.dS2.toFixed(3)}</td></tr>`;
+  $('a-note').innerHTML='שני מסלולים בנויים, שני חומים שונים — ואותו '+M('ΔS = R ln(V₂/V₁) = '+k.dS.toFixed(3)+' J K⁻¹')+'. זה '+M('ΔS')+' גם של התהליך האמיתי, כי '+M('S')+' פונקציית מצב. לא הנחנו — בנינו.';
+  drawA(); }
+
+/* =========================== ב — האם המודל עקבי? =========================== */
+const SBm={m:'ig', e:40, b:40};
+function bFns(){ const T=300, RT=RL*T, e=SBm.e/1000, b=SBm.b/1000;
+  if(SBm.m==='ig') return {U:V=>0, P:V=>0, eq:['U = (3/2)RT','p = RT/V']};
+  if(SBm.m==='vdw') return {U:V=>3.640/(V*V), P:V=>3.640/(V*V), eq:['U = C̄<sub>V</sub>T − a/V','p = RT/(V − b) − a/V²']};
+  return {U:V=>-1.5*RT*e/(V*V), P:V=>0, eq:['U = (3/2)RT(1 + ε/V)','p = (RT/V)(1 + b/V)']}; }
+function drawB(){
+  const c=setupCanvas($('cv-b')); if(!c) return; const {ctx,w,h}=c; const f=bFns();
+  const {X,Y,P}=axes(ctx,w,h,[0.3,5],[-45,45],'נפח מולרי','L mol⁻¹','לחץ פנימי','bar');
+  ctx.strokeStyle=css('--muted'); ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(P.x0,Y(0)); ctx.lineTo(P.x1,Y(0)); ctx.stroke();
+  ctx.save(); ctx.beginPath(); ctx.rect(P.x0,P.y1,P.x1-P.x0,P.y0-P.y1); ctx.clip();
+  const curve=(fn,col,wd,dash)=>{ ctx.strokeStyle=col; ctx.lineWidth=wd; ctx.setLineDash(dash||[]); ctx.beginPath();
+    for(let i=0;i<=200;i++){ const V=0.3+4.7*i/200; const y=Y(Math.max(-60,Math.min(60,fn(V)))); i?ctx.lineTo(X(V),y):ctx.moveTo(X(V),y);} ctx.stroke(); ctx.setLineDash([]); };
+  curve(f.U,css('--primary'),4); curve(f.P,css('--warn'),3,[9,6]);
+  ctx.restore();
+}
+function updB(){ const f=bFns(); $('b-ex').hidden=SBm.m!=='ex';
+  $('b-ev').textContent=(SBm.e/1000).toFixed(3); $('b-bv').textContent=(SBm.b/1000).toFixed(3);
+  $('b-eq').innerHTML=f.eq.map(s=>'<div class="lt">'+s+'</div>').join('');
+  let ok=true; for(const V of [0.4,1,3]) if(Math.abs(f.U(V)-f.P(V))>1e-9) ok=false;
+  $('b-v').textContent= ok? '✓ עקבי — יש S' : '✕ לא עקבי — אין פונקציית אנטרופיה';
+  $('b-verd').className='rd wide '+(ok?'acc':'warn');
+  $('b-note').innerHTML= SBm.m==='ig'? 'משוואת מצב ליניארית ב-'+M('T')+' נותנת '+M('T(∂p/∂T) − p = 0')+', והאנרגיה לא תלויה בנפח. שני העקומים על הציר.'
+    : SBm.m==='vdw'? 'האיבר '+M('a/V²')+' מופיע בשני החשבונות. האיבר עם '+M('b')+' ליניארי ב-'+M('T')+', ולכן לא תורם — כדורים קשיחים לא משנים את האנרגיה.'
+    : 'הזיזו את '+M('b')+': העקום האדום לא זז, כי '+M('p')+' ליניארי ב-'+M('T')+'. רק '+M('ε = 0')+' מתאים. תיקון לאנרגיה דורש משיכה שתלויה בטמפרטורה בתוך '+M('p')+'.';
+  drawB(); }
+
+/* =========================== ג — שני גושים =========================== */
+const SCb={T1:400, T2:300, r:100, s:300};
+function cCalc(){ const C1=100, C2=100*SCb.r/100, T1=SCb.T1, T2=Math.min(SCb.T2,SCb.T1-5);
+  const Teq=(C1*T1+C2*T2)/(C1+C2), qs=C1*(T1-Teq);
+  const qmin=-0.5*qs, qmax=Math.min(2*qs, 0.95*C1*T1);
+  const q=qmin+(qmax-qmin)*SCb.s/1000;
+  const S=x=>C1*Math.log((T1-x/C1)/T1)+C2*Math.log((T2+x/C2)/T2);
+  return {C1,C2,T1,T2,Teq,qs,qmin,qmax,q,S,Ta:T1-q/C1,Tb:T2+q/C2}; }
+function drawC(){
+  const c=setupCanvas($('cv-c')); if(!c) return; const {ctx,w,h}=c; const k=cCalc();
+  const Smax=k.S(k.qs), Smin=Math.min(k.S(k.qmin),k.S(k.qmax));
+  const ax=axes(ctx,w,h,[k.qmin/1000,k.qmax/1000],[Smin-0.05*(Smax-Smin),Smax+0.12*(Smax-Smin)],'החום שעבר מהחם לקר','kJ','אנטרופיה כוללת','J K⁻¹'); const P=ax.P, Y=ax.Y, X=q=>ax.X(q/1000);
+  ctx.strokeStyle=css('--muted'); ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(X(0),P.y1); ctx.lineTo(X(0),P.y0); ctx.stroke();
+  ctx.strokeStyle=css('--gold'); ctx.setLineDash([6,5]); ctx.beginPath(); ctx.moveTo(X(k.qs),P.y1); ctx.lineTo(X(k.qs),P.y0); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=3.5; ctx.beginPath();
+  for(let i=0;i<=200;i++){ const q=k.qmin+(k.qmax-k.qmin)*i/200; i?ctx.lineTo(X(q),Y(k.S(q))):ctx.moveTo(X(q),Y(k.S(q))); } ctx.stroke();
+  ctx.fillStyle=css('--warn'); ctx.beginPath(); ctx.arc(X(k.q),Y(k.S(k.q)),clampR(7),0,Math.PI*2); ctx.fill();
+  ctx.font=FONT(800); ctx.fillStyle=css('--goldtx'); heT(ctx,'טמפרטורות שוות',X(k.qs)+6,P.y1+14,'left');
+  ctx.fillStyle=css('--muted'); heT(ctx,'ההתחלה',X(0)-6,P.y0-10,'right');
+}
+function updC(){ const k=cCalc(); $('c-T1v').textContent=k.T1; $('c-T2v').textContent=k.T2; $('c-rv').textContent=(SCb.r/100).toFixed(2);
+  $('c-qv').textContent=k.q.toFixed(0); $('c-a').textContent=k.Ta.toFixed(1); $('c-b').textContent=k.Tb.toFixed(1); $('c-s').textContent=fmtS(k.S(k.q),3);
+  $('c-note').innerHTML= k.q<0? 'חום זורם מהקר לחם — '+M('ΔS<sub><bdi>כולל</bdi></sub> < 0')+'. אסור.'
+    : Math.abs(k.q-k.qs)<0.02*k.qs? 'כאן '+M('S<sub><bdi>כולל</bdi></sub>')+' מקסימלית, והטמפרטורות שוות: שיווי משקל.'
+    : k.q>k.qs? 'החם כבר קר מהקר, וממשיכים להעביר — '+M('S<sub><bdi>כולל</bdi></sub>')+' יורדת. גם זה אסור.'
+    : 'בכל צעד '+M('dS = (1/T<sub><bdi>קר</bdi></sub> − 1/T<sub><bdi>חם</bdi></sub>) đq > 0')+'. ממשיכים לעלות עד שהטמפרטורות משתוות.';
+  drawC(); }
+
+/* =========================== ד — חץ הזמן =========================== */
+function lgam(x){ const g=7, c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(x<0.5) return Math.log(Math.PI/Math.sin(Math.PI*x))-lgam(1-x); x-=1; let a=c[0]; const t=x+g+0.5; for(let i=1;i<9;i++) a+=c[i]/(x+i);
+  return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a); }
+const lnC=(N,n)=>lgam(N+1)-lgam(n+1)-lgam(N-n+1);
+const SD={N:100, n:100, t:0, hist:[], run:false, down:0, anim:null, r:rng(12345)};
+function dReset(){ SD.n=SD.N; SD.t=0; SD.hist=[0]; SD.down=0; }
+function dStep(){ const s0=lnC(SD.N,SD.n); if(SD.r()<SD.n/SD.N) SD.n--; else SD.n++; SD.t++; const s1=lnC(SD.N,SD.n); if(s1<s0-1e-12) SD.down++; SD.hist.push(s1/lnC(SD.N,Math.floor(SD.N/2))); if(SD.hist.length>8*SD.N+40) SD.hist.shift(); }
+function dLoop(){ if(!SD.run){ SD.anim=null; return; } const per=Math.max(1,Math.round(SD.N/60)); for(let i=0;i<per;i++) dStep(); updDreads(); if(TAB==='d') drawD(); SD.anim=requestAnimationFrame(dLoop); }
+function drawD(){
+  const c=setupCanvas($('cv-d')); if(!c) return; const {ctx,w,h}=c;
+  const L=8*SD.N+40, t0=Math.max(0,SD.t-SD.hist.length+1);
+  const {X,Y,P}=axes(ctx,w,h,[t0,t0+L],[0,1.08],'צעדים','#','אנטרופיה יחסית','S / S_max');
+  ctx.strokeStyle=css('--gold'); ctx.setLineDash([6,5]); ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(P.x0,Y(1)); ctx.lineTo(P.x1,Y(1)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=2.2; ctx.beginPath();
+  SD.hist.forEach((s,i)=>{ const x=X(t0+i), y=Y(s); i?ctx.lineTo(x,y):ctx.moveTo(x,y); }); ctx.stroke();
+}
+function updDreads(){ $('d-n').textContent=SD.n+' / '+SD.N; $('d-s').textContent=(lnC(SD.N,SD.n)/lnC(SD.N,Math.floor(SD.N/2))).toFixed(3);
+  $('d-dn').textContent=SD.down+' / '+SD.t;
+  $('d-note').innerHTML= SD.N<=20? 'עם מעט חלקיקים '+M('S')+' יורדת לעתים קרובות — לפעמים כל החלקיקים חוזרים שמאלה. החוק השני הוא חוק של מספרים גדולים.'
+    : 'עם '+M(String(SD.N))+' חלקיקים הירידות קטנות מאוד ביחס לגובה. למול, '+M('10²³')+' חלקיקים, אף אחד לא יראה ירידה אחת.'; }
+
+/* =========================== ★ תרגול אישי =========================== */
+function makeQs(n){
+  const r=rng(n*104729+7), choose=a=>a[Math.floor(r()*a.length)], qs=[];
+  { const m=choose([0.5,1,2,3]), x=choose([1.5,2,3,4,5]);
+    qs.push({t:`${M(m+' mol')} של גז אידיאלי מתפשטים חופשית אל תוך ריק, עד פי ${M(x)} מהנפח. מהו ${M('ΔS')} של הגז?`,u:'J K⁻¹',ans:m*RJ*Math.log(x)}); }
+  { const C=choose([50,100,200,385]), T1=choose([280,300,320]), T2=T1+choose([40,80,120,200]);
+    qs.push({t:`גוש עם קיבול חום קבוע ${M('C = '+C+' J K⁻¹')} מחומם באופן הפיך מ-${M(T1+' K')} ל-${M(T2+' K')}. מהו ${M('ΔS')} של הגוש?`,u:'J K⁻¹',ans:C*Math.log(T2/T1)}); }
+  { const C=choose([100,200,500]), T1=choose([280,300,320]), T2=T1+choose([50,100,150]);
+    qs.push({t:`שני גושים זהים, ${M('C = '+C+' J K⁻¹')} כל אחד, ב-${M(T1+' K')} וב-${M(T2+' K')}, מובאים למגע בתוך מעטפת מבודדת. מהו ${M('ΔS<sub><bdi>כולל</bdi></sub>')}?`,u:'J K⁻¹',ans:C*Math.log((T1+T2)**2/(4*T1*T2))}); }
+  { const g=choose([['חנקן',1.370],['ארגון',1.355],['CO₂',3.640]]), V=choose([0.2,0.5,1.0,2.0]);
+    qs.push({t:`${g[0]} כגז ואן דר ואלס, ${M('a = '+g[1]+' L² bar mol⁻²')}. מהו הלחץ הפנימי ${M('π<sub>T</sub>')} בנפח מולרי ${M(V+' L mol⁻¹')}?`,u:'bar',ans:g[1]/(V*V)}); }
+  { const V1=choose([0.5,1,2]); const b=0.04267, Cv=28.8, T2=300-364.0*(1/V1-1/(2*V1))/Cv;
+    qs.push({t:`<b>אתגר.</b> מול CO₂ כגז ואן דר ואלס, ${M('a = 3.640 L² bar mol⁻²')}, ${M('b = 0.04267 L mol⁻¹')}, ${M('C̄<sub>V</sub> = 28.8 J mol⁻¹ K⁻¹')}, מתפשט חופשית מ-${M(V1+' L')} לנפח כפול, מ-${M('300 K')}. מהו ${M('ΔS')}?`,u:'J K⁻¹',ans:Cv*Math.log(T2/300)+RJ*Math.log((2*V1-b)/(V1-b)),star:true}); }
+  return qs;
+}
+
+/* =========================== חיווט =========================== */
+const DRAW={a:drawA,b:drawB,c:drawC,d:drawD,game:()=>{}};
+let TAB='a';
+function redraw(){ try{ DRAW[TAB](); }catch(e){ console.error('tab '+TAB, e); } }
+function showTab(t){ TAB=t;
+  document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===t)));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+t));
+  requestAnimationFrame(redraw); }
+document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function segWire(id, onpick){ document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); onpick(b.dataset.v); })); }
+segWire('a-al', v=>{ SA.al=+v; updA(); });
+$('a-r').addEventListener('input', e=>{ SA.s=+e.target.value; updA(); });
+segWire('b-m', v=>{ SBm.m=v; updB(); });
+$('b-e').addEventListener('input', e=>{ SBm.e=+e.target.value; updB(); });
+$('b-b').addEventListener('input', e=>{ SBm.b=+e.target.value; updB(); });
+[['c-T1','T1'],['c-T2','T2'],['c-r','r'],['c-q','s']].forEach(([id,k])=>$(id).addEventListener('input', e=>{ SCb[k]=+e.target.value; updC(); }));
+segWire('d-N', v=>{ SD.N=+v; dReset(); updDreads(); drawD(); });
+$('d-run').addEventListener('click', function(){ SD.run=!SD.run; this.setAttribute('aria-pressed',String(SD.run)); this.textContent=SD.run?'עצירה':'הרצה'; if(SD.run && !SD.anim) SD.anim=requestAnimationFrame(dLoop); });
+$('d-reset').addEventListener('click', ()=>{ dReset(); updDreads(); drawD(); });
+$('g-start').addEventListener('click', ()=>{ const n=Math.round(num($('g-num').value)); if(!(n>=1&&n<=50)){ $('g-num').focus(); return; } G.n=n; G.qs=makeQs(n); gRender(); });
+$('g-export').addEventListener('click', gExport);
+$('themeb').addEventListener('click', function(){ const d=document.documentElement; const dark=d.dataset.theme==='dark';
+  d.dataset.theme = dark? 'light':'dark'; this.textContent = dark? 'מצב כהה':'מצב בהיר'; redraw(); });
+let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(redraw,120); });
+dReset(); updA(); updB(); updC(); updDreads();
+const h0=(location.hash||'').replace('#',''); if(DRAW[h0]) showTab(h0);
+
+</script>
+</body>
+</html>

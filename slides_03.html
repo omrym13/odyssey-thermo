@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יחידה 3 · חוק האפס והחוק הראשון</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ============ פלטת הבית — תואמת את המערכים המודפסים ============ */
+:root{
+  --navy:#1F4E79; --terra:#C0553A; --parch:#FBF8F1; --gold:#D9A441;
+  --green:#2E6F40; --ink:#1c2733; --panel:#ffffff; --muted:#5a6a7a;
+  --line:#DDE3EC; --grid:#c9d4de;
+  --accent:var(--navy);
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html,body{height:100%}
+body{
+  font-family:"Heebo","Assistant","Arial Hebrew",system-ui,sans-serif;
+  background:var(--parch); color:var(--ink); overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+/* ============ מעטפת ============ */
+#deck{position:fixed; inset:0; display:flex; flex-direction:column}
+header#bar{
+  display:flex; align-items:center; gap:14px; padding:10px 22px;
+  background:var(--navy); color:#fff; flex:0 0 auto; z-index:5;
+}
+header#bar .t{font-weight:800; font-size:17px; letter-spacing:.2px}
+header#bar .part-chip{
+  background:rgba(255,255,255,.14); border-radius:999px; padding:3px 14px;
+  font-size:13.5px; font-weight:700;
+}
+header#bar .sp{flex:1}
+header#bar a.simlink, header#bar button{
+  background:var(--gold); color:var(--navy); border:none; border-radius:9px;
+  padding:7px 14px; font-family:inherit; font-weight:800; font-size:13.5px;
+  cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:6px;
+}
+header#bar button.ghost{background:rgba(255,255,255,.14); color:#fff}
+#stage{flex:1; position:relative; overflow:hidden}
+/* ============ שקף ============ */
+.slide{
+  position:absolute; inset:0; padding:34px clamp(28px,5vw,84px) 64px;
+  display:none; flex-direction:column; overflow:auto;
+}
+.slide.on{display:flex; animation:fadein .28s ease}
+@keyframes fadein{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+.slide .eyebrow{
+  color:var(--accent); font-weight:800; font-size:clamp(14px,1.5vw,17px);
+  letter-spacing:.4px; margin-bottom:4px;
+}
+.slide h2{
+  font-size:clamp(26px,3.6vw,44px); font-weight:900; color:var(--navy);
+  line-height:1.15; margin-bottom:18px;
+}
+.slide h2 .thin{font-weight:400; color:var(--muted)}
+.lead{font-size:clamp(17px,1.9vw,23px); line-height:1.55; max-width:1050px}
+.cols{display:flex; gap:clamp(18px,3vw,44px); align-items:flex-start; flex:1; min-height:0}
+.cols>.txt{flex:1.15; min-width:0}
+.cols>.fig{flex:1; min-width:0; display:flex; flex-direction:column; align-items:center; justify-content:center}
+.cols>.fig svg{width:100%; height:auto; max-height:56vh}
+/* ============ שלבים ============ */
+.step{visibility:hidden}
+.step.on{visibility:visible; animation:stepin .3s ease}
+@keyframes stepin{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+svg .step{opacity:0; transition:opacity .3s ease}
+svg .step.on{opacity:1; animation:none; visibility:visible}
+/* ============ קופסאות התוכן — כמו במערך המודפס ============ */
+.box{border-radius:14px; padding:16px 20px; margin:12px 0; font-size:clamp(15.5px,1.7vw,20px); line-height:1.55}
+.box b.tag{display:block; font-size:.86em; margin-bottom:6px; font-weight:900}
+.box.idea{background:#e9f0e9; border-inline-start:5px solid var(--green)}
+.box.idea b.tag{color:var(--green)}
+.box.mistake{background:#f6e7e2; border-inline-start:5px solid var(--terra)}
+.box.mistake b.tag{color:var(--terra)}
+.box.think{background:#efe9d8; border-inline-start:5px solid var(--gold)}
+.box.think b.tag{color:#8a6f1a}
+.box.chem{background:#e7edf3; border-inline-start:5px solid var(--navy)}
+.box.chem b.tag{color:var(--navy)}
+/* ============ מתמטיקה — איי LTR, בלי ספריות ============ */
+.m{direction:ltr; unicode-bidi:isolate; display:inline-block;
+   font-family:"STIX Two Math","Cambria Math",Georgia,"Times New Roman",serif;
+   font-size:1.12em; white-space:nowrap}
+/* the integral sign — the fallback serif glyph is short and slanted; scale it to a real
+   math integral and keep the baseline steady. */
+/* ---- integration-by-parts formula banner + colour map for u and dv ---- */
+.pbf{display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+   gap:10px 18px; border:2px solid var(--navy); border-radius:14px;
+   background:#fff; padding:7px 18px; margin:6px auto 8px;
+   max-width:min(97%,980px)}
+.pbf-lab{font-weight:800; color:var(--navy); background:var(--parch);
+   border-radius:999px; padding:3px 13px; white-space:nowrap;
+   font-size:clamp(12px,1.15vw,15px)}
+.pbf-math{direction:ltr; font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+   font-size:clamp(19px,2.15vw,27px); line-height:1.45; white-space:nowrap}
+.pbf-key{font-size:clamp(11px,1.05vw,13.5px); color:var(--muted,#6B7280);
+   line-height:1.35}
+.pu{color:#B8482C; font-weight:600}
+.pv{color:#2E6F40; font-weight:600}
+/* ---- display integral / sigma: drawn as SVG, so the shape and the position of
+   the limits are identical on every device and depend on no installed font ---- */
+.intg{display:inline-flex; align-items:stretch; direction:ltr;
+   height:1.85em; vertical-align:-.645em; margin-inline-end:.10em}
+.intg > svg{height:100%; width:auto; display:block; fill:currentColor; overflow:visible}
+.intg.bare{margin-inline-end:.16em}
+.intg > .lims{display:flex; flex-direction:column; justify-content:space-between;
+   height:calc(100% + .88em); align-self:center; margin-inline-start:.05em;
+   margin-inline-end:.06em; line-height:1}
+.intg > .lims i{font-size:.55em; display:block; font-style:normal; white-space:nowrap}
+/* הגבול התחתון נצמד לוו התחתון של סימן האינטגרל, שנוטה שמאלה — כמו b שנצמד לוו העליון */
+.intg > .lims i.d{transform:translateX(-1.30em)}
+/* sigma: limits centred directly above and below the symbol */
+.sumg{display:inline-block; position:relative; direction:ltr;
+   height:1.30em; width:1.00em; vertical-align:-.37em; margin-inline:.62em}
+.sumg > svg{position:absolute; left:0; top:0; height:100%; width:auto;
+   display:block; fill:currentColor}
+.sumg > i{position:absolute; left:50%; transform:translateX(-50%);
+   font-size:.50em; font-style:normal; white-space:nowrap; line-height:1}
+.sumg > i:first-child{bottom:calc(100% + .10em)}
+.sumg > i:last-child{top:calc(100% + .10em)}
+/* evaluation bracket: brackets drawn with borders so they scale, limits spread over them */
+.evb{display:inline-flex; align-items:center; direction:ltr; height:1.45em;
+   vertical-align:-.42em; margin-inline-end:.06em}
+.evb.tall{height:2.30em; vertical-align:-.86em}
+.evb > .eb{width:.20em; height:100%; border:.055em solid currentColor;
+   box-sizing:border-box; flex:0 0 auto}
+.evb > .eb.l{border-right:0}
+.evb > .eb.r{border-left:0}
+.evb > .ebc{display:flex; align-items:center; height:100%; padding:0 .18em}
+.evb > .lims{display:flex; flex-direction:column; justify-content:space-between;
+   height:calc(100% + .72em); align-self:center; margin-inline-start:.07em;
+   margin-inline-end:.05em; line-height:1}
+.evb > .lims i{font-size:.55em; font-style:normal; display:block; white-space:nowrap}
+.mline{direction:ltr; display:block; text-align:center; margin:10px auto;
+   font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+   font-size:clamp(19px,2.3vw,27px); line-height:1.7}
+.mrow{direction:ltr; display:flex; align-items:center; justify-content:center; gap:.35em; flex-wrap:wrap}
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; direction:ltr; line-height:1.15}
+.frac>.nu{border-bottom:1.6px solid currentColor; padding:0 .3em}
+.frac>.de{padding:0 .3em}
+.sqrt{display:inline-block; direction:ltr; white-space:nowrap; line-height:1.25}
+.sqrt::before{content:"√"; font-size:1.02em}
+.sqrt>.rad{display:inline-block; border-top:1.5px solid currentColor;
+  padding:.1em .28em 0 .16em; margin-left:-0.29em; line-height:1.1}
+.cases{display:inline-flex; align-items:center; direction:ltr}
+.cases::before{content:"{"; font-size:2.4em; font-weight:300; line-height:1; margin-inline-end:.15em}
+.cases table{border-collapse:collapse}
+.cases td{padding:.06em .5em; text-align:left}
+.hl{background:#f3e7c3; border-radius:6px; padding:0 .28em; box-decoration-break:clone}
+ol.chain{margin:8px 8px 10px 0; padding-inline-start:22px; line-height:1.65; font-size:clamp(14px,1.28vw,18px)}
+ol.chain li{margin-bottom:3px}
+.res{color:var(--green); font-weight:700}
+.why{display:block; direction:rtl; text-align:right; unicode-bidi:isolate;
+     margin:4px 0 10px; padding-inline-start:10px;
+     border-inline-start:3px solid var(--gold);
+     font-size:clamp(13px,1.12vw,16px); font-weight:400; line-height:1.5;
+     color:var(--muted); font-family:"Heebo","Assistant",system-ui,sans-serif}
+.why b{color:var(--navy); font-weight:700}
+.warnc{color:var(--terra); font-weight:700}
+/* ============ רשימות ותקצירים ============ */
+ul.big{list-style:none; margin-top:6px}
+ul.big li{
+  position:relative; padding:9px 34px 9px 6px; font-size:clamp(16px,1.85vw,22px); line-height:1.5;
+}
+ul.big li::before{content:"◆"; position:absolute; right:6px; top:11px; color:var(--gold); font-size:.8em}
+ul.check li::before{content:"✓"; color:var(--green); font-weight:900; font-size:1em; top:9px}
+/* ============ באנר סימולציה ============ */
+.simbanner{
+  display:flex; align-items:center; gap:18px; background:var(--navy); color:#fff;
+  border-radius:16px; padding:18px 24px; margin-top:18px; text-decoration:none;
+  box-shadow:0 6px 20px rgba(15,46,76,.25);
+}
+.simbanner .ic{font-size:34px}
+.simbanner .tx b{display:block; font-size:clamp(16px,1.9vw,21px)}
+.simbanner .tx span{font-size:clamp(13px,1.4vw,16px); opacity:.85}
+.simbanner .go{margin-inline-start:auto; background:var(--gold); color:var(--navy);
+  border-radius:10px; padding:9px 18px; font-weight:900; white-space:nowrap}
+/* ============ שקף שער-חלק ============ */
+.slide.divider{justify-content:center; align-items:center; text-align:center}
+.slide.divider .big-num{
+  width:92px; height:92px; border-radius:26px; display:flex; align-items:center; justify-content:center;
+  font-size:44px; font-weight:900; color:#fff; background:var(--accent); margin-bottom:20px;
+}
+.slide.divider h2{font-size:clamp(34px,5vw,58px)}
+.slide.divider .sub{font-size:clamp(17px,2vw,24px); color:var(--muted); max-width:820px}
+/* ============ שער ראשי ============ */
+.slide.title{justify-content:center; text-align:center; background:
+  linear-gradient(160deg,#1F4E79 0%, #24608f 60%, #2A9D8F 100%); color:#fff}
+.slide.title .eyebrow{color:var(--gold)}
+.slide.title h1{font-size:clamp(38px,6vw,72px); font-weight:900; line-height:1.12; margin:8px 0 16px}
+.slide.title .topics, .slide.divider .topics{display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin:18px 0}
+.slide.title .topics span, .slide.divider .topics span{background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.25);
+  border-radius:999px; padding:7px 18px; font-size:clamp(13px,1.5vw,17px)}
+.slide.title .who{margin-top:26px; font-size:clamp(15px,1.7vw,19px); opacity:.9}
+/* ============ סרגל תחתון ============ */
+#foot{
+  position:fixed; bottom:0; right:0; left:0; height:44px; display:flex; align-items:center;
+  gap:14px; padding:0 20px; background:rgba(15,46,76,.94); color:#fff; font-size:13px; z-index:6;
+}
+#foot #prog{flex:1; height:5px; border-radius:3px; background:rgba(255,255,255,.18); overflow:hidden}
+#foot #prog>div{height:100%; width:0; background:var(--gold); transition:width .25s ease}
+#foot .cnt{font-variant-numeric:tabular-nums; direction:ltr}
+#foot .hint{opacity:.75}
+#foot button{background:none; border:1px solid rgba(255,255,255,.35); color:#fff; border-radius:7px;
+  padding:3px 12px; font-family:inherit; font-size:12.5px; cursor:pointer}
+/* ============ מפת שקפים ============ */
+#toc{position:fixed; inset:0; background:rgba(15,25,35,.6); display:none; z-index:20;
+  align-items:center; justify-content:center}
+#toc.on{display:flex}
+#toc .card{background:var(--panel); border-radius:18px; padding:26px 30px; width:min(860px,92vw);
+  max-height:84vh; overflow:auto}
+#toc h3{color:var(--navy); margin-bottom:14px; font-size:22px}
+#toc .grp{margin-bottom:10px}
+#toc .grp b{display:block; color:var(--muted); font-size:13px; margin:8px 0 4px}
+#toc button.jump{display:inline-block; margin:3px; background:#eef2f6; border:1px solid var(--grid);
+  border-radius:8px; padding:6px 12px; font-family:inherit; font-size:13.5px; cursor:pointer; color:var(--ink)}
+#toc button.jump:hover{background:var(--gold); color:var(--navy)}
+/* גרפים */
+svg text{font-family:"Heebo",system-ui,sans-serif; direction:ltr; unicode-bidi:plaintext;
+  paint-order:stroke fill; stroke:#FBF8F1; stroke-width:4.5px;
+  stroke-linejoin:round; stroke-linecap:round}
+svg .ax{stroke:var(--navy); stroke-width:2.4}
+svg .zero{font-size:12px; fill:var(--muted)}
+svg .gridl{stroke:var(--grid); stroke-width:.7}
+svg .c1{stroke:var(--navy); stroke-width:3; fill:none}
+svg .c2{stroke:var(--terra); stroke-width:3; fill:none}
+svg .c3{stroke:var(--green); stroke-width:3; fill:none}
+svg .cg{stroke:#9aa7b4; stroke-width:2.2; fill:none; stroke-dasharray:6 5}
+svg .cgold{stroke:var(--gold); stroke-width:2.4; fill:none; stroke-dasharray:7 5}
+svg .lbl{font-size:15px; font-weight:700; fill:var(--navy)}
+svg .num{font-size:13.5px; fill:var(--ink)}
+@media (max-width:760px){
+  .cols{flex-direction:column}
+  .slide{padding:20px 18px 60px}
+}
+.cols{flex:0 0 auto}
+
+/* ---- תוספות מפגש 6 ---- */
+/* בידוד ביד״י לביטוי מתמטי קצר בתוך פסקה עברית.
+   בלי זה — ערך מוחלט, מינוס וסוגריים מתהפכים. */
+.ltr{direction:ltr; unicode-bidi:isolate; display:inline-block}
+ul.idlist{margin:6px 0 10px; padding-inline-start:20px; line-height:1.75}
+ul.idlist li{margin-bottom:7px}
+.tblwrap{overflow-x:auto; margin:8px 0}
+table.rules{border-collapse:collapse; width:100%; font-size:14.5px;
+  direction:ltr; unicode-bidi:isolate}
+table.rules th,table.rules td{border:1px solid var(--grid); padding:6px 9px; text-align:center}
+table.rules th{background:#eef2f6; color:var(--muted); font-weight:800; font-size:13px}
+table.rules td.he{direction:rtl; unicode-bidi:isolate; font-size:13.5px; color:var(--muted)}
+table.rules td.pos{color:var(--green); font-weight:800}
+table.rules td.neg{color:var(--terra); font-weight:800}
+.cap{width:100%; text-align:right; font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.6}
+.txt.wide{max-width:none}
+
+/* ---- קו השבר לא נוגע בביטוי שמעליו ---- */
+/* בלי הרווח הזה הקו האנכי של |x| מתלכד עם קו השבר, והערך המוחלט נקרא כמו מסגרת */
+.frac>.nu{padding:0 .34em 2.5px}
+.frac>.de{padding:2.5px .34em 0}
+
+/* ---- כרטיסי שלושה ---- */
+.cards3{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(10px,1.6vw,20px);
+  margin:10px 0 4px}
+.cards3 .card{background:var(--panel); border:1.5px solid var(--line); border-radius:14px;
+  padding:12px 14px 14px; border-top:5px solid var(--accent)}
+.cards3 .card h4{color:var(--navy); font-size:clamp(15px,1.7vw,19px); margin-bottom:6px;
+  font-weight:900; direction:ltr; text-align:center}
+.cards3 .card .ln{text-align:center; font-size:clamp(13px,1.4vw,16px); line-height:1.8; margin:2px 0}
+.cards3 .card .fin{background:#f3e7c3; border-radius:8px; padding:5px 8px; margin-top:7px;
+  font-weight:800; text-align:center}
+@media (max-width:900px){ .cards3{grid-template-columns:1fr} }
+/* ---- רצועת התחנה: מה בודקים · הבדיקה · המסקנה ---- */
+.chainstrip{background:var(--panel); border:1.5px solid var(--line);
+  border-right:5px solid var(--navy); border-radius:12px;
+  padding:6px 12px 8px; margin:10px 0 12px}
+.chainstrip .crow{display:flex; align-items:center; gap:12px; padding:6px 0; flex-wrap:wrap}
+.chainstrip .crow + .crow{border-top:1px dashed var(--line)}
+.chainstrip .clab{flex:0 0 auto; font-size:clamp(11px,1.1vw,12.5px); font-weight:800;
+  color:#fff; border-radius:999px; padding:3px 11px; white-space:nowrap; background:var(--muted)}
+.chainstrip .clab.chk{background:var(--navy)}
+.chainstrip .clab.side{background:var(--terra)}
+.chainstrip .clab.fin{background:var(--green)}
+.chainstrip .cmath{flex:0 1 auto; direction:ltr; text-align:left;
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(14px,1.5vw,17.5px); line-height:1.7; color:var(--ink)}
+.chainstrip .cmath.wide{flex:1 1 auto; text-align:center}
+.chainstrip .cd{flex:1 1 auto; direction:ltr; text-align:left; color:var(--muted);
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(12.5px,1.35vw,16px)}
+/* טקסט עברי ברצועה — חייב RTL. בלי זה סדר המילים נשבר, ו-lint_rtl נכשל. */
+.chainstrip .cd.he{direction:rtl; text-align:right; unicode-bidi:isolate;
+  font-family:"Heebo",system-ui,sans-serif; font-size:clamp(12px,1.28vw,14.5px)}
+.chainstrip .cmath.he{direction:rtl; text-align:right; unicode-bidi:isolate;
+  font-family:"Heebo",system-ui,sans-serif; font-size:clamp(13px,1.4vw,16px);
+  color:var(--ink)}
+.chainstrip .cmath.wide.he{text-align:center}
+.chainstrip .crow.res{background:#f7f3e6; border-radius:8px; margin-top:4px; padding:8px 10px}
+.chainstrip .crow.res .cmath{color:var(--green); font-weight:800}
+.chainstrip .cmath sub,.chainstrip .cd sub{font-size:.62em; vertical-align:-.25em}
+.chainstrip .cmath sup,.chainstrip .cd sup{font-size:.68em}
+@media (max-width:900px){ .chainstrip .crow{flex-direction:column; align-items:stretch; gap:4px}
+  .chainstrip .cmath,.chainstrip .cd{text-align:center}
+  .chainstrip .cd.he{text-align:right} }
+/* ---- טבלת הסימנים ---- */
+.sgt{background:var(--panel); border:1.5px solid var(--line);
+  border-right:5px solid var(--gold); border-radius:12px;
+  padding:8px 12px 6px; margin:10px 0 12px; direction:ltr}
+.sgt .sgrow{display:flex; align-items:stretch; gap:10px}
+.sgt .sgrow + .sgrow{border-top:1px solid var(--line)}
+.sgt .slab{flex:0 0 clamp(50px,6vw,74px); display:flex; align-items:center;
+  justify-content:center; font-weight:800; color:var(--navy);
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(13px,1.45vw,17px); direction:ltr}
+.sgt .slab.he{direction:rtl; unicode-bidi:isolate; font-family:"Heebo",system-ui,sans-serif;
+  font-size:clamp(11.5px,1.2vw,14px); color:var(--muted)}
+.sgt .sg{flex:1 1 auto; display:grid; align-items:center}
+.sgt .sg>span{display:flex; align-items:center; justify-content:center; text-align:center;
+  padding:6px 2px; min-height:34px; line-height:1.35;
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(13.5px,1.5vw,18px); color:var(--ink)}
+.sgt .sg>span.he{direction:rtl; unicode-bidi:isolate; font-family:"Heebo",system-ui,sans-serif;
+  font-size:clamp(11.5px,1.22vw,14.5px); font-weight:700}
+.sgt .sg>span.mk{background:#f3ece0; font-weight:800; color:var(--terra);
+  border-left:1px dashed var(--line); border-right:1px dashed var(--line)}
+.sgt .sgrow.axis .sg>span.mk{color:var(--navy); font-size:clamp(13px,1.4vw,16.5px)}
+.sgt .sgrow.axis{border-bottom:2px solid var(--line)}
+.sgt .sgcap{direction:rtl; text-align:right; color:var(--muted); font-family:"Heebo",system-ui,sans-serif;
+  font-size:clamp(11.5px,1.2vw,14px); padding:6px 2px 2px; border-top:1px dashed var(--line);
+  margin-top:2px; line-height:1.6}
+@media (max-width:760px){ .sgt .sg>span{font-size:clamp(12px,3.2vw,15px); min-height:30px}
+  .sgt .sg>span.he{font-size:clamp(10.5px,2.6vw,13px)} }
+/* ---- טקסט עברי בתוך מכל LTR ---- */
+.he{direction:rtl; unicode-bidi:isolate}
+.mline.he{text-align:center}
+/* ---- כללי ---- */
+.frac{vertical-align:middle; margin:0 .14em}
+.m .frac, .lead .frac, .box .frac, .chainstrip .frac{font-size:.94em}
+.frac>.nu{border-bottom-width:1.6px}
+svg .c1{stroke:var(--navy)} svg .c2{stroke:var(--terra)} svg .c3{stroke:var(--green)}
+.cols>.fig svg{max-height:50vh}
+.box.chem ul.idlist{margin-bottom:0}
+.mline sub{font-size:.62em; vertical-align:-.25em}
+.mline sup{font-size:.68em}
+.mline.big{font-size:clamp(19px,2.2vw,29px)}
+.m sup{font-size:.7em} .m sub{font-size:.64em; vertical-align:-.25em}
+table.rules th{white-space:nowrap}
+.slide .fig .box{font-size:clamp(13px,1.35vw,16px)}
+.slide.divider .by{margin-top:18px; font-size:clamp(14px,1.5vw,18px); color:var(--muted)}
+
+/* התוצאה של שלב בשרשרת — צמודה לחישוב ומודגשת, לא הערת שוליים בקצה */
+.chainstrip .cres{flex:0 0 auto; background:#f6ecd0;
+  border:1.5px solid var(--gold); border-radius:9px; padding:2px 12px 3px;
+  color:var(--navy); font-weight:800; text-align:center;
+  font-size:clamp(13.5px,1.45vw,17px)}
+@media (max-width:760px){ .chainstrip .cres{align-self:flex-start} }
+
+/* שרשרת מוגדלת — לחקירה המלאה, שבה כל שלב צריך להיקרא מהשורה האחרונה בכיתה */
+.chainstrip.zoom{padding:10px 16px 14px}
+.chainstrip.zoom .crow{gap:16px; padding:10px 0}
+.chainstrip.zoom .cmath{font-size:clamp(17px,2.05vw,25px); line-height:1.9}
+.chainstrip.zoom .clab{font-size:clamp(11.5px,1.2vw,13.5px); padding:4px 13px}
+.chainstrip.zoom .cd.he{font-size:clamp(12.5px,1.35vw,15px)}
+.chainstrip.zoom .cres{font-size:clamp(15px,1.7vw,20px)}
+
+/* קופסאות שהיו בשימוש בלי הגדרה (מצגות 7–10): key · warn · quote */
+.box.key{background:#e9f0e9; border-inline-start:5px solid var(--green)}
+.box.key b.tag{color:var(--green)}
+.box.warn{background:#f6e7e2; border-inline-start:5px solid var(--terra)}
+.box.warn b.tag{color:var(--terra)}
+.box.quote{background:#eaeff5; border-inline-start:5px solid var(--navy)}
+.box.quote b.tag{color:var(--navy)}
+/* שער חלק — כותרת ראשית בגודל של כותרת שער (במצגות 9–10 נשענה על ברירת המחדל של הדפדפן) */
+.slide.divider h1{font-size:clamp(34px,5vw,58px); font-weight:900; color:var(--navy); line-height:1.15; margin-bottom:12px}
+.slide.divider .sub{margin-bottom:4px}
+/* מפגש 11 — סימן האינטגרל וגבולותיו */
+.m sub, .mline sub, .chainstrip sub{font-size:.62em; vertical-align:-.25em}
+.slide{padding-bottom:30px}
+ul.big li{padding-top:7px; padding-bottom:7px}
+/* שרשרת ארוכה — אותו גודל קריא, ריווח צפוף יותר, כדי שכל השלבים ייכנסו לשקף */
+.chainstrip.zoom.tight{padding:6px 14px 10px}
+.chainstrip.zoom.tight .crow{padding:6px 0; gap:12px}
+.chainstrip.zoom.tight .cmath{font-size:clamp(16px,1.85vw,22px); line-height:1.75}
+.chainstrip.zoom.tight .crow.res{margin-top:2px; padding:6px 10px}
+/* טבלה מוגדלת — כשהטבלה היא כל תוכן השקף */
+table.rules.big td, table.rules.big td.he, table.rules.big th, table.rules.big th.he{font-size:clamp(16px,1.7vw,21px); padding:10px 14px; line-height:1.5}
+table.rules th.he{direction:rtl; unicode-bidi:isolate}
+
+/* ---- יחידה 2 ---- */
+.box.chem{background:#EAF4F2; border-inline-start:5px solid #1E7A6E}
+.box.chem b.tag{color:#1E7A6E}
+.slide.divider .big-num{font-family:"Heebo",system-ui,sans-serif}
+.mline sub{font-size:.62em; vertical-align:-.25em}
+.cmath sub{font-size:.62em; vertical-align:-.25em}
+.cards3 .card h4 sub{font-size:.6em}
+.slide.title .topics span sub{font-size:.6em}
+
+/* ---- 90 דקות: פריטים לקריאה עצמית (25.11.2026) ---- */
+.sr{display:inline-block; background:#FBF1D6; border:1.5px solid var(--gold); color:#6E5410;
+    border-radius:8px; padding:0 .45em .05em; font-size:.78em; font-weight:800; line-height:1.5;
+    vertical-align:.08em; white-space:nowrap}
+.box.selfread{background:#FBF4E0; border-inline-start:5px solid var(--gold);
+    font-size:clamp(14px,1.45vw,17px); padding:10px 18px; margin:10px 0}
+.box.selfread b.tag{color:#6E5410}
+.slide.divider.srdiv .big-num{font-size:clamp(46px,7vw,84px)}
+li.srli{color:#6b6b6b}
+
+/* ---- V̄: a bar centred over the letter itself (24.11.2026) ---- */
+.vb{display:inline-block; position:relative; font-style:normal; line-height:1}
+.vb::after{content:""; position:absolute; left:.1em; right:.1em; top:-.07em; border-top:.065em solid currentColor}
+.slide.title .topics .vb, .slide.divider .topics .vb{background:none; border:0; padding:0; border-radius:0; margin:0; box-shadow:none}
+.bp{font-size:1.75em; font-weight:300; vertical-align:-.13em; line-height:.9}
+.mline .frac{font-size:.9em}
+.slide{padding-bottom:46px}
+/* a flex child with overflow-x:auto (.tblwrap) may shrink to zero height when a slide is tight — the table silently vanished at 1280x720 */
+.slide>*{flex-shrink:0}
+
+.box.lomda{background:#F1EEF8; border-inline-start:5px solid #4B3A78}
+.box.lomda b.tag{color:#4B3A78}
+.box.peek{background:#fdf6e3; border-inline-start:5px dashed var(--gold)}
+.box.peek b.tag{color:#8a6f1a}
+.box.stop{background:#efe9d8; border-inline-start:5px solid var(--gold)}
+.box.stop b.tag{color:#8a6f1a}
+.claims{list-style:none; padding:0; margin:10px 0}
+.claims li{background:var(--panel); border:1.5px solid var(--line); border-radius:12px; padding:10px 16px; margin:8px 0;
+  font-size:clamp(16px,1.8vw,21px); line-height:1.5; display:flex; gap:12px; align-items:baseline}
+.claims li .lab{font-weight:900; color:var(--navy); flex:0 0 auto}
+.claims li .ans{margin-inline-start:auto; font-weight:900; flex:0 0 auto; padding:2px 10px; border-radius:8px}
+.claims li .ans.t{background:#e9f0e9; color:var(--green)}
+.claims li .ans.f{background:#f6e7e2; color:var(--terra)}
+</style>
+</head>
+<body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gi" viewBox="0 0 979 2269"><path d="M224 2010C191 2143 165 2231 100 2231C91 2231 85 2227 85 2219C87 2207 108 2193 108 2169C108 2147 89 2139 70 2139C31 2139 0 2172 0 2215C0 2244 21 2269 72 2269C211 2269 288 2144 333 1963L752 259C784 129 813 38 878 38C887 38 893 42 893 49C891 63 870 73 870 100C870 122 889 130 908 130C947 130 979 97 979 55C979 25 958 0 906 0C764 0 686 135 638 330Z"/></symbol><symbol id="gsum" viewBox="0 0 1112 1450"><path d="M1112 1034H1073C1037 1198 968 1267 829 1267H261L731 654L320 90H697C732 90 775 91 803 95C870 103 937 155 965 286C969 306 976 332 976 351H1012V0H36L557 715L0 1450H1038Z"/></symbol></defs></svg>
+<div id="deck">
+<header id="bar">
+  <span class="t">יחידה 3 · חוק האפס והחוק הראשון</span>
+  <span class="part-chip" id="partchip">שער</span>
+  <span class="sp"></span>
+  <a class="simlink" href="https://omrym13.github.io/odyssey-thermo/sim_energy.html" target="_blank" rel="noopener">🧪 הסימולציה</a>
+  <button class="ghost" id="tocbtn">מפת השקפים</button>
+</header>
+<div id="stage">
+<section class="slide title" data-part="שער" data-title="שער היחידה">
+  <div class="eyebrow">תרמודינמיקה לכימאים · יחידה 3 · מפגש 5</div>
+  <h1>חוק האפס והחוק הראשון</h1>
+  <div class="topics"><span>מדחום וטרנזיטיביות</span><span class="ltr">ΔU = W + Q</span><span>שלושה מקרים שבהם הקצוות מספיקים</span><span class="ltr">C<sub>p</sub> − C<sub>V</sub></span><span>שתי תמונות של dU</span></div>
+  <div class="who">ד״ר עומרי מורג · בית הספר לכימיה · 16.12.2026</div>
+</section>
+
+<section class="slide" data-part="פתיחה" data-title="ארבע טענות">
+  <div class="eyebrow">פתיחה · ארבע טענות מהלומדה · 6 דקות</div>
+  <h2>נכון או לא נכון?</h2>
+  <p class="lead">כל ארבע הטענות נשמעות כמו משהו שכתבתם בלומדה 5א. הצביעו על כל אחת — ואז נבדוק.</p>
+  <ul class="claims">
+    <li><span class="lab">(א)</span><span>בתהליך איזוכורי <span class="m">Q = ΔU</span>. זה נכון גם למים בסיר סגור, וגם כשמחממים אותם בבת אחת על להבה גבוהה.</span><span class="ans t step" data-ord="1">נכון</span></li>
+    <li><span class="lab">(ב)</span><span>בכל תהליך איזותרמי <span class="m">ΔU = 0</span>.</span><span class="ans f step" data-ord="2">לא נכון</span></li>
+    <li><span class="lab">(ג)</span><span>לכל חומר, <span class="m">C<sub>p</sub> − C<sub>V</sub> = nR</span>.</span><span class="ans f step" data-ord="3">לא נכון</span></li>
+    <li><span class="lab">(ד)</span><span>בתהליך אדיאבטי בלתי הפיך אי אפשר לחשב את <span class="m">W</span> בלי לדעת מה קרה בדרך.</span><span class="ans f step" data-ord="4">לא נכון</span></li>
+  </ul>
+  <div class="box think step" data-ord="5"><b class="tag">מה משותף לשלוש הטעויות</b>כל אחת לוקחת תוצאה של <b>גז אידיאלי</b> או של <b>תהליך הפיך</b> והופכת אותה לחוק. היום נפריד: מה בא מהחוק הראשון לבדו, לכל חומר ולכל מהירות — ומה בא מהחומר.</div>
+</section>
+
+<section class="slide" data-part="פתיחה" data-title="למה">
+  <div class="eyebrow">פתיחה · ההסברים</div>
+  <h2>בשורה אחת לכל טענה</h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab fin">(א)</span><span class="cmath">W = 0 ⇒ Q = ΔU</span><span class="cd he">כלי קשיח — אין עבודת נפח, מהר או לאט. התנאי היחיד: אין בוחש ואין זרם חשמלי</span></div>
+    <div class="crow step" data-ord="1"><span class="clab side">(ב)</span><span class="cmath">dU = π<sub>T</sub> dV</span><span class="cd he">בטמפרטורה קבועה נשאר רק האיבר הזה. אפס רק כש-<span class="m">U</span> לא תלויה בנפח — גז אידיאלי</span></div>
+    <div class="crow step" data-ord="2"><span class="clab side">(ג)</span><span class="cmath">C<sub>p</sub> − C<sub>V</sub> = [p + π<sub>T</sub>](∂V/∂T)<sub>p</sub></span><span class="cd he">לגז אידיאלי <span class="m">nR</span>; למים פחות מעשירית מ-<span class="m">R</span>; לגז פוטונים — אינסוף</span></div>
+    <div class="crow step" data-ord="3"><span class="clab side">(ד)</span><span class="cmath">Q = 0 ⇒ W = ΔU</span><span class="cd he">הפרש של פונקציית מצב — נקבע מהקצוות בלבד</span></div>
+    </div>
+  <p class="lead step" data-ord="4">את (ב) ו-(ג) נוכיח בחלק ד. את (א) ו-(ד) — בחלק ג. ההסברים המלאים בחוברת, תרגיל 1.</p>
+</section>
+
+<section class="slide" data-part="פתיחה" data-title="מפת המפגש">
+  <div class="eyebrow">פתיחה · חמישה חלקים</div>
+  <h2>מה נבנה היום</h2>
+  <div class="cards3">
+    <div class="card" style="--accent:var(--navy)"><h4>א · ב</h4><div class="ln he"><b>א</b> חוק האפס — למה מדחום עובד</div><div class="ln he"><b>ב</b> החוק הראשון בשני סעיפים, ומהו חום בלי מולקולות</div></div>
+    <div class="card step" data-ord="1" style="--accent:var(--terra)"><h4>ג · ד</h4><div class="ln he"><b>ג</b> שלושה מקרים שבהם הקצוות מספיקים — לכל חומר</div><div class="ln he"><b>ד</b> קיבולי חום כלליים, והקלורימטר כמד אנטרופיה</div></div>
+    <div class="card step" data-ord="2" style="--accent:var(--green)"><h4>ה · ובסוף</h4><div class="ln he"><b>ה</b> שתי תמונות של <span class="m">dU</span>: המשוואה היסודית מול החוק הראשון</div><div class="fin he">שש דקות לשאלות על מטלת האהבה — הגשה מחר</div></div>
+  </div>
+  <div class="box lomda step" data-ord="3"><b class="tag">כבר ראיתם בלומדה 5א</b>שלוש התבניות של עבודה, <span class="m">Q = ΔU</span> באיזוכורי ו-<span class="m">Q = ΔH</span> באיזוברי, <span class="m">U = αnRT</span>, אדיאבטה הפיכה, ומחזורים. <b>לא נחזור על אף אחד מהם.</b> היום שואלים מה מהם נכון רק לגז אידיאלי — ומה נכון לכל דבר.</div>
+</section>
+
+<section class="slide divider" style="--accent:var(--navy)" data-part="חלק א" data-title="שער חלק א">
+  <div class="big-num">א</div>
+  <h1>חוק האפס</h1>
+  <div class="sub">למה מדחום עובד · 8 דקות</div>
+</section>
+
+<section class="slide" data-part="חלק א" data-title="חוק האפס">
+  <div class="eyebrow">חלק א · החוק שקיבל את המספר אפס</div>
+  <h2>שיווי משקל תרמי הוא טרנזיטיבי</h2>
+  <div class="box key"><b class="tag">חוק האפס</b>אם <span class="m">A</span> בשיווי משקל תרמי עם <span class="m">C</span>, ו-<span class="m">B</span> בשיווי משקל תרמי עם <span class="m">C</span>, אז גם <span class="m">A</span> ו-<span class="m">B</span> בשיווי משקל תרמי זו עם זו.</div>
+  <div class="box idea step" data-ord="1"><b class="tag">מה הוא נותן: המדחום</b>המדחום הוא <span class="m">C</span>. אני מכניס אותו לכוס קפה, מחכה, קורא <span class="m">60 °C</span>. מכניס לכוס אחרת — <span class="m">60 °C</span>. חוק האפס מבטיח: אם אחבר את הכוסות, לא יזרום ביניהן חום, אף שהן מעולם לא נגעו זו בזו.</div>
+  <div class="box think step" data-ord="2"><b class="tag">בלי חוק האפס</b>הקריאה של המדחום הייתה מספרת משהו על המדחום בלבד. הטרנזיטיביות היא מה שהופך אותה לתכונה של <b>הכוס</b> — וזו הטמפרטורה.</div>
+</section>
+
+<section class="slide" data-part="חלק א" data-title="המדחום בתה">
+  <div class="eyebrow">חלק א · עצרו וחשבו</div>
+  <h2>מדחום קר בכוס תה חם</h2>
+  <div class="box stop"><b class="tag">עצרו וחשבו</b>מדחום כספית בטמפרטורת החדר נכנס לכוס תה חם. הקריאה ה״סופית״ שלו — היא הטמפרטורה שהייתה לתה לפני שהכנסתם את המדחום?</div>
+  <div class="box idea step" data-ord="1"><b class="tag">לא בדיוק</b>גם המדחום הוא מערכת, וגם הוא מקבל חום — מהתה. הקריאה היא הטמפרטורה של התה <b>אחרי</b> שהמדחום הצטרף אליו. לכן מדחומים עשויים דקים: קיבול חום קטן בהרבה משל מה שמודדים.</div>
+  <div class="chainstrip zoom tight step" data-ord="2">
+    <div class="crow"><span class="clab fin">מספר</span><span class="cmath">209.2 (T<sub>f</sub> − 80) + 2.0 (T<sub>f</sub> − 25) = 0 ⇒ T<sub>f</sub> = 79.48 °C</span><span class="cd he">מדחום של <span class="m">2.0 J K⁻¹</span> ב-<span class="m">25 °C</span> בתוך <span class="m">50 g</span> מים ב-<span class="m">80 °C</span> · חוברת, תרגיל 8</span></div>
+    </div>
+</section>
+
+<section class="slide divider" style="--accent:var(--terra)" data-part="חלק ב" data-title="שער חלק ב">
+  <div class="big-num">ב</div>
+  <h1>החוק הראשון</h1>
+  <div class="sub">שני סעיפים, ומהו חום · 15 דקות</div>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="שני סעיפים">
+  <div class="eyebrow">חלק ב · החוק הראשון</div>
+  <h2>שני סעיפים, לא אחד</h2>
+  <div class="box key"><b class="tag">סעיף (א)</b>האנרגיה הפנימית <span class="m">U</span> היא <b>פונקציית מצב</b>.</div>
+  <div class="box key step" data-ord="1"><b class="tag">סעיף (ב)</b>אפשר לשנות את <span class="m">U</span> בשתי דרכים, ורק בשתיים: <b>עבודה</b> ו<b>חום</b>.<span class="mline big">dU = đW + đQ&#8195;&#8195;ΔU = W + Q</span></div>
+  <div class="box think step" data-ord="2"><b class="tag">הסימנים והסימון</b><span class="m">W</span> — העבודה שנעשית <b>על</b> המערכת. <span class="m">Q</span> — החום שזורם <b>אל</b> המערכת. שניהם עוברים דרך הגבול; למערכת אין ״עבודה שלה״ ואין ״חום שלה״. לכן <span class="m">đ</span>: דיפרנציאל לא שלם.</div>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="עבודה מול חום">
+  <div class="eyebrow">חלק ב · מה ההבדל</div>
+  <h2>עבודה מול חום</h2>
+  <div class="cols"><div class="txt"><div class="box chem"><b class="tag">עבודה</b>שינוי של <span class="m">U</span> דרך כוחות שפועלים על משתני <b>הגוש כולו</b>: נפח, גובה, מטען, מגנטיזציה. משהו גדול זז, ואפשר לראות אותו זז.</div></div><div class="txt"><div class="box mistake step" data-ord="1"><b class="tag">חום</b>שינוי של <span class="m">U</span> ישירות דרך המשתנים <b>המיקרוסקופיים</b>: מהירויות, תנודות, סיבובים של מולקולות. שום דבר גדול לא זז.</div></div></div>
+  <div class="box think step" data-ord="2"><b class="tag">שאלה טובה</b>אבל אם צריך להסתכל על מולקולות כדי לדעת מה חום — איך מודדים אותו במעבדה? ג׳ול ענה על זה בלי מולקולות.</div>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="ההגדרה של ג׳ול">
+  <div class="eyebrow">חלק ב · שנות ה-40 של המאה ה-19</div>
+  <h2>איך מגדירים חום בלי מולקולות</h2>
+  <div class="box idea"><b class="tag">הניסוי</b>ג׳ול חימם מים בכלי מבודד בכמה דרכים: משקולת יורדת שמסובבת בוחש, זרם בנגד, חיכוך. כדי להביא אותם מים מאותו מצב לאותו מצב — תמיד <b>אותה עבודה</b>, בלי קשר לדרך. זה התוכן הניסויי של סעיף (א).</div>
+  <div class="chainstrip zoom step" data-ord="1">
+    <div class="crow"><span class="clab chk">1</span><span class="cmath">ΔU ≡ W<sub><bdi>אדיאבטי</bdi></sub></span><span class="cd he">השינוי באנרגיה הפנימית הוא העבודה שצריך בין שני המצבים בכלי מבודד</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">2</span><span class="cmath">Q ≡ ΔU − W</span><span class="cd he">בכל תהליך אחר בין אותם מצבים — חום הוא מה שחסר לעבודה כדי להגיע לאותו <span class="m">ΔU</span></span></div>
+    </div>
+  <div class="box key step" data-ord="3"><b class="tag">מה יצא</b>חום מוגדר רק דרך עבודות שאפשר למדוד. שום מולקולה לא הוזכרה.</div>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="הבוחש של ג׳ול">
+  <div class="eyebrow">חלק ב · דוגמה פתורה</div>
+  <h2>הבוחש של ג׳ול, והפלטה החמה</h2>
+  <p class="lead">כלי מבודד וקשיח, <span class="m">1.000 kg</span> מים ב-<span class="m">20.00 °C</span>. משקולת של <span class="m">10.0 kg</span> יורדת <span class="m">2.00 m</span> ומסובבת בוחש — 20 פעמים. <span class="m">g = 9.81 m s⁻²</span>, <span class="m">c = 4.184 J g⁻¹ K⁻¹</span>.</p>
+  <div class="chainstrip zoom tight">
+    <div class="crow step" data-ord="1"><span class="clab chk">W</span><span class="cmath">W = 20 mgh = 20 × 10.0 × 9.81 × 2.00 = 3924 J</span><span class="cd he">כל ירידה מעבירה <span class="m">mgh</span> למים. <span class="m">W &gt; 0</span> — על המים</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">ΔU</span><span class="cmath">Q = 0 ⇒ ΔU = W = 3924 J</span><span class="cd he">הכלי מבודד</span></div>
+    <div class="crow step" data-ord="3"><span class="clab chk">ΔT</span><span class="cmath">ΔT = ΔU/(mc) = 3924/(1000 × 4.184) = 0.938 K</span><span class="cd he">המים מגיעים ל-<span class="m">20.94 °C</span> — ולכן ג׳ול היה צריך מדחום מדויק מאוד</span></div>
+    <div class="crow step" data-ord="4"><span class="clab fin">פלטה</span><span class="cmath">W = 0 ⇒ Q = ΔU = 3924 J</span><span class="cd he">אותו מצב סופי על פלטה חמה: אותו <span class="m">ΔU</span>, חלוקה אחרת לגמרי</span></div>
+    </div>
+  <div class="box mistake step" data-ord="5"><b class="tag">הטענה: הטמפרטורה עלתה, ולכן נכנס חום</b>לא. בבוחש <span class="m">Q = 0</span>. עליית <span class="m">T</span> מעידה על <span class="m">ΔU &gt; 0</span>, לא על <span class="m">Q &gt; 0</span>.</div>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="הנגד במים">
+  <div class="eyebrow">חלק ב · עצרו וחשבו</div>
+  <h2>נגד חשמלי טבול במים</h2>
+  <div class="box stop"><b class="tag">עצרו וחשבו</b>הבוחש מוחלף בנגד חשמלי שטבול במים, ומעבירים בו זרם. מה שנכנס למים — עבודה או חום?</div>
+  <div class="cols step" data-ord="1"><div class="txt"><div class="box chem"><b class="tag">הגבול סביב המים והנגד</b>הזרם חוצה את הגבול — מטען זז בשדה חשמלי. זו <b>עבודה</b> חשמלית, ו-<span class="m">Q = 0</span>.</div></div><div class="txt"><div class="box mistake"><b class="tag">הגבול סביב המים בלבד</b>הנגד בסביבה, חם יותר מהמים, ומעביר להם אנרגיה דרך התנגשויות של מולקולות. זה <b>חום</b>, ו-<span class="m">W = 0</span>.</div></div></div>
+  <div class="box key step" data-ord="2"><b class="tag">אותה אנרגיה, שתי עמודות</b>עבודה או חום — זה לא תכונה של האנרגיה. זה תלוי איפה ציירתם את הגבול. לכן הצעד הראשון בכל שאלה: מהי המערכת.</div>
+  <a class="simbanner step" data-ord="3" href="https://omrym13.github.io/odyssey-thermo/sim_energy.html#a" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשונית א, ״הניסוי של ג׳ול״</b><span>משקולת, נגד, פלטה — ומתג ״איפה הגבול?״ שמעביר את הנגד מהמערכת לסביבה</span></span><span class="go">פתחו</span></a>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="תרגול בכיתה 2">
+  <div class="eyebrow">חלק ב · תרגול בכיתה · 6 דקות</div>
+  <h2>מסלולים וחשבונאות</h2>
+  <p class="lead">מערכת עוברת מ-<span class="m">a</span> ל-<span class="m">b</span> לאורך <span class="m">a → c → b</span>: נכנסים <span class="m">80 J</span> חום, והמערכת מבצעת <span class="m">30 J</span> עבודה על הסביבה.</p>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">(א)</span><span class="cmath">a → d → b</span><span class="cd he">כמה חום נכנס לאורך מסלול אחר, אם המערכת מבצעת בו <span class="m">10 J</span> עבודה?</span></div>
+    <div class="crow"><span class="clab chk">(ב)</span><span class="cmath">b → a</span><span class="cd he">בדרך חזרה, במסלול שלישי, נעשית <b>על</b> המערכת עבודה של <span class="m">20 J</span>. קולטת או פולטת חום, וכמה?</span></div>
+    <div class="crow"><span class="clab chk">(ג)</span><span class="cmath">U<sub>a</sub> = 0,  U<sub>d</sub> = 40 J,  ΔU<sub>b→a</sub> = −50 J</span><span class="cd he">החום ב-<span class="m">a → d</span> וב-<span class="m">d → b</span>, אם באף אחד מהם לא נעשית עבודה</span></div>
+    </div>
+  <div class="box think"><b class="tag">הצעד הראשון</b>תרגמו ״המערכת מבצעת עבודה על הסביבה״ לסימן של <span class="m">W</span> שלנו — העבודה <b>על</b> המערכת.</div>
+</section>
+
+<section class="slide" data-part="חלק ב" data-title="תרגול 2 — התוצאות">
+  <div class="eyebrow">חלק ב · תרגול בכיתה · התוצאות</div>
+  <h2>פונקציית מצב אחת, שלושה מסלולים</h2>
+  <div class="chainstrip zoom">
+    <div class="crow step" data-ord="1"><span class="clab chk">ΔU</span><span class="cmath">ΔU<sub>ab</sub> = Q + W = 80 + (−30) = 50 J</span><span class="cd he">מהמסלול הנתון. מעכשיו זה מספר של הקצוות</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">(א)</span><span class="cmath">Q = ΔU − W = 50 − (−10) = 60 J</span><span class="cd he">המערכת מבצעת <span class="m">10 J</span>, ולכן <span class="m">W = −10 J</span></span></div>
+    <div class="crow step" data-ord="3"><span class="clab side">(ב)</span><span class="cmath">Q = ΔU<sub>ba</sub> − W = −50 − 20 = −70 J</span><span class="cd he">פולטת <span class="m">70 J</span></span></div>
+    <div class="crow step" data-ord="4"><span class="clab fin">(ג)</span><span class="cmath">Q<sub>ad</sub> = U<sub>d</sub> − U<sub>a</sub> = 40 J,  Q<sub>db</sub> = U<sub>b</sub> − U<sub>d</sub> = 50 − 40 = 10 J</span><span class="cd he">בלי עבודה <span class="m">Q = ΔU</span>. <span class="m">U<sub>b</sub> = 50 J</span> מ-<span class="m">ΔU<sub>b→a</sub></span></span></div>
+    </div>
+  <div class="box key step" data-ord="5"><b class="tag">בדיקה</b><span class="m">Q<sub>ad</sub> + Q<sub>db</sub> = 50 J</span> ועבודה אפס: שוב <span class="m">ΔU = 50 J</span>. המסלול שינה את החלוקה, לא את הסכום. הפתרון המלא — חוברת, תרגיל 2.</div>
+</section>
+
+<section class="slide divider" style="--accent:var(--green)" data-part="חלק ג" data-title="שער חלק ג">
+  <div class="big-num">ג</div>
+  <h1>שלושה מקרים שבהם הקצוות מספיקים</h1>
+  <div class="sub">לכל חומר, גם בלתי הפיך · 15 דקות</div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="שלושה מקרים">
+  <div class="eyebrow">חלק ג · כל אחד נובע מהחוק הראשון בלבד</div>
+  <h2>מתי לא צריך לדעת מה קרה בדרך</h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">1 · מבודד</span><span class="cmath">Q = 0 ⇒ W = ΔU</span><span class="cd he">אדיאבטי — העבודה נקבעת מהקצוות</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">2 · קשיח</span><span class="cmath">W = 0 ⇒ Q = ΔU</span><span class="cd he">איזוכורי, ואין עבודה מסוג אחר</span></div>
+    <div class="crow step" data-ord="2"><span class="clab fin">3 · לחץ חיצוני קבוע</span><span class="cmath">Q = ΔH,  H ≡ U + pV</span><span class="cd he">רק עבודת נפח, והמערכת בשיווי משקל מכני עם <span class="m">p<sub>ex</sub></span> בהתחלה ובסוף</span></div>
+    </div>
+  <div class="box key step" data-ord="3"><b class="tag">מה לא כתוב בתנאים</b>אין ״הפיך״, ואין ״גז אידיאלי״. מהר, לאט, נוזל, מוצק — לא משנה. זה כל הכוח של שלושת המקרים.</div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="מאיפה בא H">
+  <div class="eyebrow">חלק ג · דוגמה פתורה</div>
+  <h2>מאיפה בא <span class="m">H</span> — בנייה שמספקת את הסחורה</h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">W</span><span class="cmath">W = −∫ p<sub>ex</sub> dV = −p<sub>ex</sub>(V<sub>2</sub> − V<sub>1</sub>)</span><span class="cd he"><span class="m">p<sub>ex</sub></span> קבוע, יוצא מהאינטגרל</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">Q</span><span class="cmath">Q = ΔU − W = (U<sub>2</sub> − U<sub>1</sub>) + p<sub>ex</sub>(V<sub>2</sub> − V<sub>1</sub>)</span><span class="cd he">החוק הראשון</span></div>
+    <div class="crow step" data-ord="2"><span class="clab side">קצוות</span><span class="cmath">p<sub>1</sub> = p<sub>2</sub> = p<sub>ex</sub></span><span class="cd he">בהתחלה ובסוף המערכת בשיווי משקל מכני עם הסביבה</span></div>
+    <div class="crow step" data-ord="3"><span class="clab fin">⇓</span><span class="cmath">(U<sub>2</sub> + p<sub>2</sub>V<sub>2</sub>) − (U<sub>1</sub> + p<sub>1</sub>V<sub>1</sub>) = H<sub>2</sub> − H<sub>1</sub> = ΔH</span><span class="cd he">מציבים <span class="m">p<sub>2</sub></span> ליד <span class="m">V<sub>2</sub></span>, ו-<span class="m">p<sub>1</sub></span> ליד <span class="m">V<sub>1</sub></span></span></div>
+    </div>
+  <div class="box think step" data-ord="4"><b class="tag">למה זה מותר באמצע תהליך סוער</b>באמצע הלחץ של המערכת אולי בכלל לא מוגדר. לא צריך אותו: העבודה תלויה רק ב-<span class="m">p<sub>ex</sub></span>, והלחץ של המערכת נכנס רק בקצוות — ושם הוא מוגדר.</div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="תרגול בכיתה 3">
+  <div class="eyebrow">חלק ג · תרגול בכיתה · 7 דקות</div>
+  <h2>התפשטות אדיאבטית בבת אחת</h2>
+  <div class="box lomda"><b class="tag">מה היה בלומדה</b><span class="m">Q = ΔU</span> ו-<span class="m">Q = ΔH</span> לגז אידיאלי. עכשיו: זה לא קשור לגז אידיאלי — זה החוק הראשון. מה שהיה ספציפי הוא החישוב של <span class="m">ΔU</span> עצמו, מ-<span class="m">U = αnRT</span>.</div>
+  <p class="lead">מול אחד של גז אידיאלי חד אטומי, <span class="m">α = 3/2</span>, ב-<span class="m">300 K</span>, בכלי מבודד עם בוכנה. מתפשט מ-<span class="m">10.0 L</span> ל-<span class="m">15.0 L</span> נגד <span class="m">1.00 atm</span> קבוע, ותפס עוצר את הבוכנה ב-<span class="m">15.0 L</span>. <span class="m">1 L atm = 101.325 J</span>.</p>
+  <div class="chainstrip zoom tight">
+    <div class="crow"><span class="clab chk">(א)</span><span class="cmath">W, Q, ΔU</span><span class="cd he"></span></div>
+    <div class="crow"><span class="clab chk">(ב)</span><span class="cmath">T<sub>2</sub></span><span class="cd he">הטמפרטורה הסופית</span></div>
+    <div class="crow"><span class="clab chk">(ג)</span><span class="cmath">p<sub>1</sub>, p<sub>2</sub></span><span class="cd he">הלחץ ההתחלתי והסופי של הגז. למה היה צריך את התפס?</span></div>
+    </div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="תרגול 3 — התוצאות">
+  <div class="eyebrow">חלק ג · תרגול בכיתה · התוצאות</div>
+  <h2>מה יצא</h2>
+  <div class="chainstrip zoom">
+    <div class="crow step" data-ord="1"><span class="clab chk">(א)</span><span class="cmath">W = −p<sub>ex</sub>ΔV = −1.00 × 5.0 = −5.00 L atm = −506.6 J</span><span class="cd he">הגז דוחף את האוויר</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">⇓</span><span class="cmath">Q = 0 ⇒ ΔU = W = −506.6 J</span><span class="cd he">מקרה 1 — בלי לדעת כמה מהר</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">(ב)</span><span class="cmath">ΔT = ΔU/(αnR) = −506.6/(1.5 × 8.314) = −40.6 K ⇒ T<sub>2</sub> = 259.4 K</span><span class="cd he">רק כאן נכנס הגז האידיאלי</span></div>
+    <div class="crow step" data-ord="3"><span class="clab side">(ג)</span><span class="cmath">p<sub>1</sub> = RT<sub>1</sub>/V<sub>1</sub> = 2.46 atm,  p<sub>2</sub> = RT<sub>2</sub>/V<sub>2</sub> = 1.42 atm</span><span class="cd he"><span class="m">R = 0.082057 L atm mol⁻¹ K⁻¹</span></span></div>
+    </div>
+  <div class="box key step" data-ord="4"><b class="tag">התפס</b>ב-<span class="m">15.0 L</span> הגז עדיין ב-<span class="m">1.42 atm</span> — יותר מהאוויר. בלי תפס הוא היה ממשיך להתפשט. התפס הוא מה שמגדיר מצב סופי. ושימו לב: <span class="m">p<sub>2</sub> ≠ p<sub>ex</sub></span>, ולכן כאן אין <span class="m">Q = ΔH</span> — אבל גם לא צריך. חוברת, תרגיל 3.</div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="3/2 או 5/2?">
+  <div class="eyebrow">חלק ג · תרגול בכיתה 3 · טעות נפוצה</div>
+  <h2>לחץ חיצוני קבוע — אז למה <span class="m">α = 3/2</span> ולא <span class="m">5/2</span>?</h2>
+  <p class="lead">הגז התפשט נגד <span class="m">1.00 atm</span> קבוע, ובכל זאת הצבנו את <span class="m">α = 3/2</span>. טעינו?</p>
+  <div class="box mistake step" data-ord="1"><b class="tag">״לחץ חיצוני קבוע״ אינו ״לחץ קבוע״</b>הלחץ של הגז עצמו ירד מ-<span class="m">2.46 atm</span> ל-<span class="m">1.42 atm</span>. רק <span class="m">p<sub>ex</sub></span> היה קבוע. התהליך לא איזוברי בכלל — הוא אדיאבטי ובלתי הפיך.</div>
+  <div class="chainstrip zoom tight step" data-ord="2">
+    <div class="crow"><span class="clab fin">תמיד</span><span class="cmath">ΔU = αnR ΔT</span><span class="cd he">לגז אידיאלי, בכל תהליך — <span class="m">U</span> תלוי רק ב-<span class="m">T</span></span></div>
+    <div class="crow"><span class="clab side">רק</span><span class="cmath">Q = C<sub>p</sub> ΔT</span><span class="cd he">רק לחום, ורק כשהלחץ של הגז עצמו קבוע</span></div>
+    <div class="crow"><span class="clab chk">כאן</span><span class="cmath">Q = 0</span><span class="cd he">אין חום בכלל, ולכן החשבון עובר דרך <span class="m">ΔU</span></span></div>
+  </div>
+  <div class="box warn step" data-ord="3"><b class="tag">מי שמציב 5/2</b><span class="m">ΔT = −506.6 / (2.5 × 8.314) = −24.4 K</span>, ומקבל <span class="m">T<sub>2</sub> = 275.6 K</span> במקום <span class="m">259.4 K</span>. תשובה שגויה.</div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="חנק דרך ברז">
+  <div class="eyebrow">חלק ג · ממבחן עבר · 6 דקות</div>
+  <h2>חנק דרך ברז</h2>
+  <div class="cols">
+    <div class="txt">
+      <p class="lead">חומר, נוזל או גז, בכלי בלחץ <span class="m">p<sub>1</sub></span>, עובר כולו דרך ברז צר לכלי שני בלחץ נמוך יותר <span class="m">p<sub>2</sub></span>. נפח הכלי הראשון יורד מ-<span class="m">V<sub>1</sub></span> לאפס, ונפח השני עולה מאפס ל-<span class="m">V<sub>2</sub></span>. הכול מבודד.</p>
+      <div class="chainstrip zoom tight">
+        <div class="crow"><span class="clab chk">(א)</span><span class="cmath">W, ΔU</span><span class="cd he">העבודה על החומר, והשינוי באנרגיה הפנימית</span></div>
+        <div class="crow"><span class="clab chk">(ב)</span><span class="cmath">ΔH = 0</span><span class="cd he">הוכיחו</span></div>
+        <div class="crow"><span class="clab chk">(ג)</span><span class="cmath">ΔT = 0</span><span class="cd he">הוכיחו, לגז אידיאלי</span></div>
+      </div>
+      <div class="box stop step" data-ord="2"><b class="tag">לפני שפותרים</b>מי עושה עבודה על מי? יש כאן <b>שתי</b> בוכנות, ולכן שתי עבודות.</div>
+    </div>
+    <div class="fig"><svg viewBox="0 0 680 330" role="img" aria-label="המערכת לפני ואחרי"><defs><marker id="ah1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" style="fill:#1c2733"/></marker></defs><text x="610" y="22" text-anchor="end" style="font-size:16px;font-weight:800;fill:#1F4E79">לפני</text><text x="340" y="22" text-anchor="middle" style="font-size:14px;fill:#5a6a7a">ברז צר</text><g>
+<rect x="58" y="30" width="564" height="104" rx="8" style="fill:none;stroke:#5a6a7a;stroke-width:1.2;stroke-dasharray:6 5"/>
+<rect x="180" y="43" width="150" height="78" style="fill:#F6E3DC"/>
+<circle cx="190" cy="55" r="3.2" style="fill:#C0553A"/>
+<circle cx="215" cy="60" r="3.2" style="fill:#C0553A"/>
+<circle cx="240" cy="55" r="3.2" style="fill:#C0553A"/>
+<circle cx="265" cy="60" r="3.2" style="fill:#C0553A"/>
+<circle cx="290" cy="55" r="3.2" style="fill:#C0553A"/>
+<circle cx="315" cy="60" r="3.2" style="fill:#C0553A"/>
+<circle cx="195" cy="109" r="3.2" style="fill:#C0553A"/>
+<circle cx="220" cy="104" r="3.2" style="fill:#C0553A"/>
+<circle cx="245" cy="109" r="3.2" style="fill:#C0553A"/>
+<circle cx="270" cy="104" r="3.2" style="fill:#C0553A"/>
+<circle cx="295" cy="109" r="3.2" style="fill:#C0553A"/>
+<circle cx="320" cy="104" r="3.2" style="fill:#C0553A"/>
+<line x1="70" y1="42" x2="610" y2="42" style="stroke:#1F4E79;stroke-width:3"/>
+<line x1="70" y1="122" x2="610" y2="122" style="stroke:#1F4E79;stroke-width:3"/>
+<rect x="171" y="44" width="9" height="76" style="fill:#9AA3AE"/>
+<rect x="352" y="44" width="9" height="76" style="fill:#9AA3AE"/>
+<rect x="330" y="42" width="20" height="33" style="fill:#9AA3AE"/>
+<rect x="330" y="89" width="20" height="33" style="fill:#9AA3AE"/>
+<text x="255" y="88" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#1c2733">V<tspan baseline-shift="sub" font-size="72%">1</tspan>, p<tspan baseline-shift="sub" font-size="72%">1</tspan>, T<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+<line x1="18" y1="82" x2="168" y2="82" marker-end="url(#ah1)" style="stroke:#1c2733;stroke-width:2.2"/>
+<text x="22" y="72" style="font-size:17px;font-weight:800;fill:#1F4E79">p<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+<line x1="662" y1="82" x2="364" y2="82" marker-end="url(#ah1)" style="stroke:#1c2733;stroke-width:2.2"/>
+<text x="640" y="72" style="font-size:17px;font-weight:800;fill:#1F4E79">p<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+</g><g class="step" data-ord="1"><text x="610" y="190" text-anchor="end" style="font-size:16px;font-weight:800;fill:#1F4E79">אחרי</text></g><g class="step" data-ord="1">
+<rect x="58" y="200" width="564" height="104" rx="8" style="fill:none;stroke:#5a6a7a;stroke-width:1.2;stroke-dasharray:6 5"/>
+<rect x="350" y="213" width="240" height="78" style="fill:#F6E3DC"/>
+<circle cx="365" cy="225" r="3.2" style="fill:#C0553A"/>
+<circle cx="405" cy="230" r="3.2" style="fill:#C0553A"/>
+<circle cx="445" cy="225" r="3.2" style="fill:#C0553A"/>
+<circle cx="485" cy="230" r="3.2" style="fill:#C0553A"/>
+<circle cx="525" cy="225" r="3.2" style="fill:#C0553A"/>
+<circle cx="565" cy="230" r="3.2" style="fill:#C0553A"/>
+<circle cx="370" cy="279" r="3.2" style="fill:#C0553A"/>
+<circle cx="410" cy="274" r="3.2" style="fill:#C0553A"/>
+<circle cx="450" cy="279" r="3.2" style="fill:#C0553A"/>
+<circle cx="490" cy="274" r="3.2" style="fill:#C0553A"/>
+<circle cx="530" cy="279" r="3.2" style="fill:#C0553A"/>
+<circle cx="570" cy="274" r="3.2" style="fill:#C0553A"/>
+<line x1="70" y1="212" x2="610" y2="212" style="stroke:#1F4E79;stroke-width:3"/>
+<line x1="70" y1="292" x2="610" y2="292" style="stroke:#1F4E79;stroke-width:3"/>
+<rect x="321" y="214" width="9" height="76" style="fill:#9AA3AE"/>
+<rect x="590" y="214" width="9" height="76" style="fill:#9AA3AE"/>
+<rect x="330" y="212" width="20" height="33" style="fill:#9AA3AE"/>
+<rect x="330" y="259" width="20" height="33" style="fill:#9AA3AE"/>
+<text x="470" y="258" text-anchor="middle" style="font-size:16px;font-weight:700;fill:#1c2733">V<tspan baseline-shift="sub" font-size="72%">2</tspan>, p<tspan baseline-shift="sub" font-size="72%">2</tspan>, T<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+<line x1="18" y1="252" x2="318" y2="252" marker-end="url(#ah1)" style="stroke:#1c2733;stroke-width:2.2"/>
+<text x="22" y="242" style="font-size:17px;font-weight:800;fill:#1F4E79">p<tspan baseline-shift="sub" font-size="72%">1</tspan></text>
+<line x1="662" y1="252" x2="602" y2="252" marker-end="url(#ah1)" style="stroke:#1c2733;stroke-width:2.2"/>
+<text x="640" y="242" style="font-size:17px;font-weight:800;fill:#1F4E79">p<tspan baseline-shift="sub" font-size="72%">2</tspan></text>
+</g></svg></div>
+  </div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="חנק — הפתרון">
+  <div class="eyebrow">חלק ג · ממבחן עבר · הפתרון</div>
+  <h2>חנק דרך ברז — שתי בוכנות, שתי עבודות</h2>
+  <p class="lead">משמאל הסביבה דוחפת את החומר בלחץ <span class="m">p<sub>1</sub></span>; מימין החומר דוחף את הבוכנה החוצה נגד <span class="m">p<sub>2</sub></span>.</p>
+  <div class="chainstrip zoom">
+    <div class="crow step" data-ord="1"><span class="clab chk">(א)</span><span class="cmath">W = p<sub>1</sub>V<sub>1</sub> − p<sub>2</sub>V<sub>2</sub></span><span class="cd he">הבוכנה מאחור דוחפת פנימה <span class="m">p<sub>1</sub>V<sub>1</sub></span>; החומר דוחף החוצה <span class="m">p<sub>2</sub>V<sub>2</sub></span></span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">⇓</span><span class="cmath">Q = 0 ⇒ ΔU = p<sub>1</sub>V<sub>1</sub> − p<sub>2</sub>V<sub>2</sub></span><span class="cd he">מבודד</span></div>
+    <div class="crow step" data-ord="3"><span class="clab fin">(ב)</span><span class="cmath">U<sub>2</sub> + p<sub>2</sub>V<sub>2</sub> = U<sub>1</sub> + p<sub>1</sub>V<sub>1</sub> ⇒ ΔH = 0</span><span class="cd he">מעבירים אגפים</span></div>
+    <div class="crow step" data-ord="4"><span class="clab side">(ג)</span><span class="cmath">H = (α + 1)nRT ⇒ ΔT = 0</span><span class="cd he">בגז אידיאלי <span class="m">H</span> תלוי רק ב-<span class="m">T</span>. בגז אמיתי גם בלחץ — כך מנזילים אוויר · חוברת, תרגיל 4</span></div>
+    </div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="איך עובד הברז">
+  <div class="eyebrow">חלק ג · הצצה · לא לבחינה</div>
+  <h2>איך עובד הברז — נגד לזרימה</h2>
+  <div class="cols">
+    <div class="txt">
+      <table class="rules step" data-ord="1" style="font-size:clamp(14px,1.45vw,17px)">
+        <tr><th class="he">מעגל חשמלי</th><th class="he">חנק דרך ברז</th></tr>
+        <tr><td class="he">מתח</td><td class="he">לחץ</td></tr>
+        <tr><td class="he">זרם</td><td class="he">כמות החומר שעוברת בשנייה</td></tr>
+        <tr><td class="he">נגד</td><td class="he">הברז הצר</td></tr>
+        <tr><td class="he">חוטים עבים</td><td class="he">התאים הרחבים</td></tr>
+        <tr><td class="he">חום בנגד</td><td class="he">חיכוך בזרימה דרך הברז</td></tr>
+      </table>
+      <div class="box key step" data-ord="2"><b class="tag">למה כל הלחץ ״נופל״ בברז</b>הפתח צר, ולכן החומר עובר לאט והבוכנות זוחלות. בתא רחב כל הפרעה בלחץ מתאזנת במהירות הקול — כל תא יושב בדיוק בלחץ של הבוכנה שלו. כל הירידה: בתוך הברז.</div>
+
+    </div>
+    <div class="fig"><div class="step" data-ord="2" style="width:100%"><svg viewBox="0 0 560 270" role="img" aria-label="הלחץ לאורך הצינור"><defs><marker id="ah2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" style="fill:#1c2733"/></marker></defs><rect x="262" y="18" width="30" height="190" style="fill:#9AA3AE;opacity:.35"/><line x1="60" y1="208" x2="540" y2="208" marker-end="url(#ah2)" style="stroke:#1F4E79;stroke-width:2.4"/><line x1="60" y1="208" x2="60" y2="14" marker-end="url(#ah2)" style="stroke:#1F4E79;stroke-width:2.4"/><text x="40" y="26" text-anchor="middle" style="font-size:17px;font-weight:800;fill:#1F4E79">p</text><line x1="60" y1="160" x2="262" y2="160" style="stroke:#9aa7b4;stroke-width:1.4;stroke-dasharray:6 5"/><path d="M66 70 L262 70 C277 70 277 160 292 160 L524 160" style="fill:none;stroke:#C0553A;stroke-width:4;stroke-linecap:round"/><text x="40" y="76" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#1F4E79">p<tspan baseline-shift="sub" font-size="72%">1</tspan></text><text x="40" y="166" text-anchor="middle" style="font-size:16px;font-weight:800;fill:#1F4E79">p<tspan baseline-shift="sub" font-size="72%">2</tspan></text><text x="160" y="234" text-anchor="middle" style="font-size:14.5px;fill:#5a6a7a">תא שמאל</text><text x="160" y="254" text-anchor="middle" style="font-size:14.5px;fill:#5a6a7a">לחץ אחיד</text><text x="277" y="234" text-anchor="middle" style="font-size:14.5px;fill:#5a6a7a">ברז</text><text x="408" y="234" text-anchor="middle" style="font-size:14.5px;fill:#5a6a7a">תא ימין</text><text x="408" y="254" text-anchor="middle" style="font-size:14.5px;fill:#5a6a7a">לחץ אחיד</text></svg></div><div class="box chem step" data-ord="3"><b class="tag">מי מחזיק את ההפרש</b>את הלחצים קובעת הסביבה, דרך הבוכנות. הברז רק מאפשר להחזיק אותם לאורך זמן — כמו סכר עם חור קטן.</div></div>
+  </div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="ההנחה הנסתרת">
+  <div class="eyebrow">חלק ג · הצצה · לא לבחינה</div>
+  <h2>ההנחה הנסתרת: הזרימה איטית</h2>
+  <div class="box peek"><b class="tag">ומה אם הפתח רחב?</b>כוח נטו מאיץ את כל העמודה: סילון, מערבולות, אנרגיה קינטית — ובחשבון שלנו אין אנרגיה קינטית. הברז הצר שומר על זרימה איטית, ורק אז <span class="m">ΔH = 0</span>.</div>
+  <div class="box key step" data-ord="1"><b class="tag">בגז אמיתי</b><span class="m">H</span> תלוי גם בלחץ, ולכן בחנק הטמפרטורה כן משתנה. רוב הגזים בטמפרטורת החדר מתקררים: כך מנזילים אוויר, וכך עובד הצינור הצר במקרר.</div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="לאן הולכת האנרגיה">
+  <div class="eyebrow">חלק ג · הצצה · לא לבחינה</div>
+  <h2>לאן הולכת האנרגיה</h2>
+  <p class="lead">הפרש מתח על נגד לא עושה עבודה מועילה — הוא הופך לחום. בברז זה אותו דבר: החיכוך ״שורף״ את הפרש הלחצים, והאנרגיה נשארת בחומר, כי הכול מבודד.</p>
+  <div class="chainstrip zoom tight">
+    <div class="crow step" data-ord="1"><span class="clab chk">גז אידיאלי</span><span class="cmath">p<sub>1</sub>V<sub>1</sub> = p<sub>2</sub>V<sub>2</sub> = nRT ⇒ W = 0, ΔU = 0</span><span class="cd he">אין עבודה נטו, ושום דבר לא השתנה?</span></div>
+    <div class="crow step" data-ord="2"><span class="clab side">מה אבד</span><span class="cmath">nRT ln <span class="frac"><span class="nu">p<sub>1</sub></span><span class="de">p<sub>2</sub></span></span></span><span class="cd he">מה שאותו גז היה נותן בהתפשטות איזותרמית הפיכה. הברז מבזבז את כולו</span></div>
+    <div class="crow step" data-ord="3"><span class="clab fin">יחידה 6</span><span class="cmath">ΔS = nR ln <span class="frac"><span class="nu">p<sub>1</sub></span><span class="de">p<sub>2</sub></span></span> &gt; 0</span><span class="cd he">לאי-ההפיכות יהיה שם: עלייה באנטרופיה</span></div>
+  </div>
+</section>
+
+<section class="slide" data-part="חלק ג" data-title="הסטודנט והבוכנה">
+  <div class="eyebrow">חלק ג · עצרו וחשבו</div>
+  <h2>הסטודנט והבוכנה</h2>
+  <div class="box stop"><b class="tag">עצרו וחשבו</b>״דחפתי בבת אחת את הבוכנה של מבחנה עם גז אידיאלי, עד חצי מהנפח, וקיבעתי אותה. המבחנה במגע תרמי עם החדר. <span class="m">ΔH</span> של הגז שווה לחום, ומ-<span class="m">ΔU</span> ו-<span class="m">Q</span> אמצא את העבודה.״ הוא צודק?</div>
+  <div class="box mistake step" data-ord="1"><b class="tag">לא</b>הגז חוזר לטמפרטורת החדר: <span class="m">ΔU = 0</span> וגם <span class="m">ΔH = 0</span>. אבל <span class="m">Q = ΔH</span> רק במקרה 3 — וכאן הלחץ הסופי כפול מההתחלתי, והכוח על הבוכנה לא ידוע לאורך הדחיסה. מה שכן ידוע: <span class="m">Q = −W</span>, ואת <span class="m">W</span> קובעת היד.</div>
+  <a class="simbanner step" data-ord="2" href="https://omrym13.github.io/odyssey-thermo/sim_energy.html#b" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשונית ב, ״מה ידוע מהקצוות?״</b><span>חומר × אילוץ, מהר מול לאט — ירוק לכל גודל שלא השתנה, אדום לכל גודל שהשתנה</span></span><span class="go">פתחו</span></a>
+</section>
+
+<section class="slide divider" style="--accent:var(--gold)" data-part="חלק ד" data-title="שער חלק ד">
+  <div class="big-num">ד</div>
+  <h1>קיבולי חום כלליים</h1>
+  <div class="sub">והקלורימטר כמד אנטרופיה · 22 דקות</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="קיבול חום">
+  <div class="eyebrow">חלק ד · ההגדרה</div>
+  <h2>קיבול חום — תמיד לאורך מסלול</h2>
+  <div class="box idea"><b class="tag">לכל מסלול — קיבול משלו</b><span class="mline big">C<sub><bdi>מסלול</bdi></sub> = <span class="frac"><span class="nu">đQ</span><span class="de">dT</span></span></span>יש קיבול חום לכל מסלול, ולא אחד.</div>
+  <div class="box key step" data-ord="1"><b class="tag">שני מסלולים מיוחדים — בזכות חלק ג</b><span class="mline big">C<sub>V</sub> ≡ <span class="bp">(</span><span class="frac"><span class="nu">∂U</span><span class="de">∂T</span></span><span class="bp">)</span><sub>V</sub>&#8195;&#8195;C<sub>p</sub> ≡ <span class="bp">(</span><span class="frac"><span class="nu">∂H</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub></span>בנפח קבוע <span class="m">đQ = dU</span>, ובלחץ קבוע <span class="m">đQ = dH</span>. הנגזרות בנויות מפונקציות מצב בלבד — ולכן יש להן ערך אחד לכל חומר בכל מצב, והן נכנסות לטבלאות.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="הקלורימטר">
+  <div class="eyebrow">חלק ד · דוגמה פתורה</div>
+  <h2>הקלורימטר מודד אנטרופיה</h2>
+  <div class="chainstrip zoom tight">
+    <div class="crow"><span class="clab chk">יחידה 1</span><span class="cmath">dU = T dS − p dV + μ dn</span><span class="cd he">המשוואה היסודית, חומר טהור</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">V, n קבועים</span><span class="cmath">dU = T dS ⇒ C<sub>V</sub> = T <span class="bp">(</span><span class="frac"><span class="nu">∂S</span><span class="de">∂T</span></span><span class="bp">)</span><sub>V</sub></span><span class="cd he">מחלקים ב-<span class="m">dT</span></span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">H = U + pV</span><span class="cmath">dH = dU + p dV + V dp = T dS + V dp + μ dn</span><span class="cd he">כלל המכפלה; <span class="m">−p dV</span> ו-<span class="m">+p dV</span> מצטמצמים</span></div>
+    <div class="crow step" data-ord="3"><span class="clab chk">p קבוע</span><span class="cmath">C<sub>p</sub> = T <span class="bp">(</span><span class="frac"><span class="nu">∂S</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub></span><span class="cd he"></span></div>
+    <div class="crow step" data-ord="4"><span class="clab fin">⇓</span><span class="cmath">ΔS = ∫ <span class="frac"><span class="nu">C<sub>p</sub>(T)</span><span class="de">T</span></span> dT</span><span class="cd he">מסכמים לאורך חימום בלחץ קבוע</span></div>
+    </div>
+  <div class="box key step" data-ord="5"><b class="tag">המשמעות</b>מודדים חום בכלי, ומקבלים אנטרופיה. <span class="m">ΔS = nC̄<sub>p</sub> ln(T<sub>2</sub>/T<sub>1</sub>)</span> מהרצאה 4 יוצאת כאן בשתי שורות.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="הלחץ הפנימי">
+  <div class="eyebrow">חלק ד · U(T,V) לכל חומר</div>
+  <h2>הלחץ הפנימי</h2>
+  <span class="mline big">dU = <span class="bp">(</span><span class="frac"><span class="nu">∂U</span><span class="de">∂T</span></span><span class="bp">)</span><sub>V</sub> dT + <span class="bp">(</span><span class="frac"><span class="nu">∂U</span><span class="de">∂V</span></span><span class="bp">)</span><sub>T</sub> dV = C<sub>V</sub> dT + π<sub>T</sub> dV</span>
+  <p class="lead"><span class="m">π<sub>T</sub> ≡ (∂U/∂V)<sub>T</sub></span> — <b>הלחץ הפנימי</b>: כמה אנרגיה עולה להרחיק את המולקולות זו מזו בטמפרטורה קבועה.</p>
+  <div class="tblwrap step" data-ord="1"><table class="rules big">
+    <tr><th class="he">חומר</th><th>U</th><th>π<sub>T</sub></th><th class="he">למה</th></tr>
+    <tr><td class="he">גז אידיאלי</td><td>αnRT</td><td>0</td><td class="he">אין כוחות בין המולקולות</td></tr>
+    <tr><td class="he">גז ואן דר ואלס</td><td>C<sub>V</sub>T − an²/V</td><td>an²/V²</td><td class="he">המשיכה</td></tr>
+    <tr><td class="he">גז פוטונים</td><td>aVT⁴</td><td>aT⁴ = 3p</td><td class="he">כל נפח חדש מתמלא בקרינה</td></tr>
+    <tr><td class="he">מים, <span class="m">25 °C</span></td><td>—</td><td>1700 bar</td><td class="he">קשרי מימן · חוברת, תרגיל 10</td></tr>
+  </table></div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="ההפרש בין הקיבולים">
+  <div class="eyebrow">חלק ד · דוגמה פתורה</div>
+  <h2><span class="m">C<sub>p</sub> − C<sub>V</sub></span> לכל חומר</h2>
+  <div class="chainstrip zoom tight">
+    <div class="crow"><span class="clab chk">הגדרה</span><span class="cmath">C<sub>p</sub> = <span class="bp">(</span><span class="frac"><span class="nu">∂H</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub> = <span class="bp">(</span><span class="frac"><span class="nu">∂U</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub> + p <span class="bp">(</span><span class="frac"><span class="nu">∂V</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub></span><span class="cd he">מציבים <span class="m">H = U + pV</span>; <span class="m">p</span> קבוע יוצא מהנגזרת</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">שרשרת</span><span class="cmath"><span class="bp">(</span><span class="frac"><span class="nu">∂U</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub> = C<sub>V</sub> + π<sub>T</sub> <span class="bp">(</span><span class="frac"><span class="nu">∂V</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub></span><span class="cd he">מחלקים את <span class="m">dU</span> ב-<span class="m">dT</span> בלחץ קבוע — הנפח זז</span></div>
+    <div class="crow step" data-ord="2"><span class="clab fin">⇓</span><span class="cmath">C<sub>p</sub> − C<sub>V</sub> = [p + π<sub>T</sub>] <span class="bp">(</span><span class="frac"><span class="nu">∂V</span><span class="de">∂T</span></span><span class="bp">)</span><sub>p</sub></span><span class="cd he">מציבים ומעבירים אגף</span></div>
+    </div>
+  <div class="cols step" data-ord="3"><div class="txt"><div class="box chem"><b class="tag">שני חשבונות</b><span class="m">p</span> — העבודה שהחומר עושה על הסביבה כשהוא מתרחב. <span class="m">π<sub>T</sub></span> — האנרגיה שעולה לו להרחיק את המולקולות של עצמו.</div></div><div class="txt"><div class="box lomda"><b class="tag">הכדורים הקשים בלומדה</b>שם הוכחתם את <span class="m">π<sub>T</sub> = 0</span>: <span class="m">C<sub>p</sub> − C<sub>V</sub> = p(∂V/∂T)<sub>p</sub></span>. היום נוסף החשבון השני.</div></div></div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="כדורים קשים">
+  <div class="eyebrow">חלק ד · ממבחן עבר · 6 דקות</div>
+  <h2>גז של כדורים קשים</h2>
+  <span class="mline big">p = <span class="frac"><span class="nu">nRT</span><span class="de">V − nb</span></span>&#8195;&#8195;U = <span class="frac"><span class="nu">3</span><span class="de">2</span></span> nRT</span>
+  <p class="lead">(א) <span class="m">C<sub>V</sub></span> · (ב) <span class="m">H(T, p, n)</span> · (ג) <span class="m">C<sub>p</sub></span>, ומה <span class="m">C<sub>p</sub> − C<sub>V</sub></span>? בדקו מול הנוסחה הכללית.</p>
+  <div class="chainstrip zoom tight">
+    <div class="crow step" data-ord="1"><span class="clab chk">(א)</span><span class="cmath">C<sub>V</sub> = (∂U/∂T)<sub>V</sub> = 3nR/2</span><span class="cd he"></span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">(ב)</span><span class="cmath">V = nRT/p + nb ⇒ H = U + pV = 5nRT/2 + nbp</span><span class="cd he">קודם מבטאים את <span class="m">V</span> דרך <span class="m">p</span></span></div>
+    <div class="crow step" data-ord="3"><span class="clab chk">(ג)</span><span class="cmath">C<sub>p</sub> = (∂H/∂T)<sub>p</sub> = 5nR/2 ⇒ C<sub>p</sub> − C<sub>V</sub> = nR</span><span class="cd he"></span></div>
+    <div class="crow step" data-ord="4"><span class="clab fin">בדיקה</span><span class="cmath">π<sub>T</sub> = 0,  (∂V/∂T)<sub>p</sub> = nR/p ⇒ [p + 0] · nR/p = nR</span><span class="cd he">מסכים</span></div>
+    </div>
+  <div class="box think step" data-ord="5"><b class="tag">אז למה התשובה של גז אידיאלי?</b><span class="m">U</span> לא תלויה בנפח — הכדורים רק דוחים במגע, בלי משיכה. <span class="m">b</span> משנה את <span class="m">V</span>, אבל לא את השיפוע <span class="m">(∂V/∂T)<sub>p</sub></span>. חוברת, תרגיל 5.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="גז יונים">
+  <div class="eyebrow">חלק ד · ממבחן עבר · 6 דקות</div>
+  <h2>גז יונים — דבאי והיקל</h2>
+  <span class="mline big">U = <span class="frac"><span class="nu">3</span><span class="de">2</span></span> nRT − u<sub>0</sub> <span class="frac"><span class="nu">n<sup>3/2</sup></span><span class="de">V<sup>1/2</sup> T<sup>1/2</sup></span></span>,&#8195;u<sub>0</sub> &gt; 0</span>
+  <p class="lead">יוני <span class="m">Na⁺</span> ו-<span class="m">Cl⁻</span> בכלי בנפח <span class="m">V</span>, במגע עם אמבט. (א) <span class="m">C<sub>V</sub></span> — גדול או קטן מזה של גז חד אטומי? (ב) <span class="m">π<sub>T</sub></span>: <span class="m">U</span> עולה או יורדת בהתפשטות איזותרמית? מה זה אומר על הכוחות?</p>
+  <div class="chainstrip zoom tight">
+    <div class="crow step" data-ord="1"><span class="clab chk">(א)</span><span class="cmath">C<sub>V</sub> = 3nR/2 + (1/2) u<sub>0</sub> n<sup>3/2</sup> V<sup>−1/2</sup> T<sup>−3/2</sup></span><span class="cd he">גדול מגז חד אטומי: חימום גם מפרק את ענני היונים</span></div>
+    <div class="crow step" data-ord="2"><span class="clab fin">(ב)</span><span class="cmath">π<sub>T</sub> = (1/2) u<sub>0</sub> n<sup>3/2</sup> V<sup>−3/2</sup> T<sup>−1/2</sup> &gt; 0</span><span class="cd he">בהתפשטות <span class="m">U</span> עולה</span></div>
+    </div>
+  <div class="box key step" data-ord="3"><b class="tag">מה זה אומר</b><span class="m">π<sub>T</sub> &gt; 0</span>: עולה אנרגיה להרחיק את היונים זה מזה — המשיכה בין מטענים הפוכים גוברת, כמו <span class="m">a</span> בוואן דר ואלס. חוברת, תרגיל 6.</div>
+</section>
+
+<section class="slide" data-part="חלק ד" data-title="קיבול חום שלילי">
+  <div class="eyebrow">חלק ד · <span class="sr">לקריאה עצמית</span></div>
+  <h2>קיבול חום שלילי</h2>
+  <div class="box selfread"><b class="tag">לאורך pV<sup>k</sup> = const</b>גז אידיאלי, <span class="m">k</span> קבוע:<span class="mline">C = n (C̄<sub>V</sub> − <span class="frac"><span class="nu">R</span><span class="de">k − 1</span></span>)</span>לארגון ו-<span class="m">k = 1.2</span>: <span class="m">C = −3.5 nR</span>. נדחס — החום יוצא ממנו, והטמפרטורה בכל זאת עולה.</div>
+  <div class="box key step" data-ord="1"><b class="tag">המסקנה</b>קיבול חום אינו תכונה של חומר. רק <span class="m">C<sub>V</sub></span> ו-<span class="m">C<sub>p</sub></span> הם — כי רק שם <span class="m">đQ</span> הוא דיפרנציאל של פונקציית מצב. חוברת, תרגיל 12 ★.</div>
+  <a class="simbanner step" data-ord="2" href="https://omrym13.github.io/odyssey-thermo/sim_energy.html#c" target="_blank" rel="noopener"><span class="ic">🧪</span><span class="tx"><b>הסימולציה · לשוניות ג ו-ד</b><span>שני החשבונות, p dV מול π<sub>T</sub> dV, לארבעה חומרים — ומד אנטרופיה: השטח מתחת ל-C<sub>p</sub>/T</span></span><span class="go">פתחו</span></a>
+</section>
+
+<section class="slide divider" style="--accent:var(--navy)" data-part="חלק ה" data-title="שער חלק ה">
+  <div class="big-num">ה</div>
+  <h1>שתי תמונות של dU</h1>
+  <div class="sub">המשוואה היסודית מול החוק הראשון · 10 דקות</div>
+</section>
+
+<section class="slide" data-part="חלק ה" data-title="שתי תמונות">
+  <div class="eyebrow">חלק ה · אותו dU, שתי משוואות</div>
+  <h2>מתמטיקה של מצבים, חשבונאות של תהליכים</h2>
+  <div class="tblwrap"><table class="rules big">
+    <tr><th></th><th class="he">המשוואה היסודית</th><th class="he">החוק הראשון</th></tr>
+    <tr><td class="he">מה כתוב</td><td>dU = T dS − p dV + μ dn</td><td>dU = đQ + đW</td></tr>
+    <tr class="step" data-ord="1"><td class="he">על מה היא מדברת</td><td class="he">הפונקציה <span class="m">U(S,V,n)</span> — מצבי שיווי משקל</td><td class="he">מה עבר דרך הגבול בתהליך אמיתי</td></tr>
+    <tr class="step" data-ord="2"><td class="he">מתי נכונה</td><td class="he">בין כל שני מצבי שיווי משקל סמוכים</td><td class="he">תמיד</td></tr>
+  </table></div>
+  <div class="box key step" data-ord="3"><b class="tag">הזיהוי איבר מול איבר — רק בתהליך הפיך</b><span class="mline">đW = −p dV&#8195;&#8195;đQ = T dS</span>בכל תהליך: <span class="m">đW = −p<sub>ex</sub> dV</span> — כוח כפול דרך. ולחום: <span class="m">đQ ≤ T dS</span>, ושוויון רק בהפיך. את אי השוויון נוכיח ביחידה 6. לקריאה עצמית: חוברת, תרגיל 11.</div>
+</section>
+
+<section class="slide" data-part="חלק ה" data-title="תרגול בכיתה 7">
+  <div class="eyebrow">חלק ה · ממבחן עבר · 6 דקות</div>
+  <h2>דחיסה בטמפרטורה ובלחץ קבועים</h2>
+  <p class="lead">דוחסים חומר בדרך הפיכה מ-<span class="m">1.0 m³</span> ל-<span class="m">0.9 m³</span>, ב-<span class="m">300 K</span> וב-<span class="m">1.0 bar</span> קבועים. יוצאים <span class="m">8.0 kJ</span> חום. (א) <span class="m">W, ΔU, ΔH</span> · (ב) <span class="m">ΔS</span> · (ג) חומר טהור שנדחס ב-<span class="m">T</span> וב-<span class="m">p</span> קבועים — מה קורה לו?</p>
+  <div class="chainstrip zoom">
+    <div class="crow step" data-ord="1"><span class="clab chk">(א)</span><span class="cmath">W = −pΔV = −10⁵ × (−0.1) = +10 kJ</span><span class="cd he">דוחסים — עבודה על החומר</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">⇓</span><span class="cmath">Q = −8.0 kJ ⇒ ΔU = +2.0 kJ,  ΔH = Q = −8.0 kJ</span><span class="cd he">מקרה 3</span></div>
+    <div class="crow step" data-ord="3"><span class="clab chk">(ב)</span><span class="cmath">ΔS = Q<sub><bdi>הפיך</bdi></sub>/T = −8000/300 = −26.7 J K⁻¹</span><span class="cd he">הפיך — כאן מותר</span></div>
+    <div class="crow step" data-ord="4"><span class="clab fin">(ג)</span><span class="cmath">ΔT = 0,  Δp = 0,  ΔV ≠ 0</span><span class="cd he">בחומר טהור זה אפשרי רק במעבר פאזה — עיבוי או קפיאה</span></div>
+    </div>
+  <p class="lead step" data-ord="5"><span class="m">ΔU &gt; 0</span> אף שיצא חום: העבודה שהשקענו גדולה מהחום שיצא. חוברת, תרגיל 7.</p>
+</section>
+
+<section class="slide" data-part="חלק ה" data-title="הפרדוקס של המיקרוסקופ">
+  <div class="eyebrow">חלק ה · הצצה</div>
+  <h2>מי משלם? הפרדוקס של המיקרוסקופ</h2>
+  <div class="box peek"><b class="tag">הניסוי המחשבתי</b>גז בכלי מבודד עם בוכנה, ומיקרוסקופ מושלם. אני מחכה לרגע שבו ליד הבוכנה יש שכבה ריקה ממולקולות, ורק אז מזיז את הבוכנה פנימה. בוואקום אין לחץ — לא עשיתי עבודה. ושוב, ושוב. בסוף הגז דחוס.</div>
+  <div class="box mistake step" data-ord="1"><b class="tag">החוק הראשון בסדר — האנטרופיה לא</b><span class="m">W = 0</span>, <span class="m">Q = 0</span>, <span class="m">T</span> לא השתנתה, ובגז אידיאלי גם <span class="m">U</span>. אבל גז דחוס בלי שום מחיר — בדיוק מה שהחוק השני אוסר.</div>
+  <div class="box key step" data-ord="2"><b class="tag">הפתרון, מהמאה ה-20</b>המידע עולה. כדי לזכור מה ראיתי ולמחוק את הזיכרון לפני הצעד הבא — לפחות <span class="m">k<sub>B</sub>T ln 2</span> לכל ביט. מדדו את זה במעבדה ב-2012. ביחידה 6 נבין למה <span class="m">ln 2</span>.</div>
+</section>
+
+<section class="slide" data-part="סיכום" data-title="טעויות קלאסיות">
+  <div class="eyebrow">טעויות קלאסיות · 4 דקות</div>
+  <h2>חמש טענות שנשמעות נכון</h2>
+  <div class="box mistake"><b class="tag">הטמפרטורה עלתה, ולכן נכנס חום</b>בבוחש <span class="m">Q = 0</span>. עלייה ב-<span class="m">T</span> מעידה על <span class="m">ΔU &gt; 0</span>.</div>
+  <div class="box mistake step" data-ord="1"><b class="tag">באיזותרמי <span class="m">ΔU = 0</span> תמיד</b>רק כש-<span class="m">π<sub>T</sub> = 0</span>.</div>
+  <div class="box mistake step" data-ord="2"><b class="tag"><span class="m">C<sub>p</sub> − C<sub>V</sub> = nR</span> לכל חומר</b><span class="m">[p + π<sub>T</sub>](∂V/∂T)<sub>p</sub></span>. למים עשירית מ-<span class="m">R</span>, לגז פוטונים אינסוף.</div>
+</section>
+
+<section class="slide" data-part="סיכום" data-title="טעויות קלאסיות 2">
+  <div class="eyebrow">טעויות קלאסיות · המשך</div>
+  <h2>ועוד שתיים</h2>
+  <div class="box mistake"><b class="tag"><span class="m">Q = ΔH</span> רק בתהליך הפיך</b>לא. בכל תהליך בלחץ חיצוני קבוע, כשהמערכת רגועה באותו לחץ בקצוות.</div>
+  <div class="box mistake step" data-ord="1"><b class="tag"><span class="m">đQ = T dS</span> תמיד, ולכן <span class="m">ΔS = Q/T</span></b>רק בהפיך. אחרת <span class="m">Q &lt; TΔS</span>, ו-<span class="m">ΔS</span> מחשבים בדרך הפיכה מדומיינת בין אותם קצוות.</div>
+</section>
+
+<section class="slide" data-part="סיכום" data-title="מה לקחת">
+  <div class="eyebrow">סיכום · 4 דקות</div>
+  <h2>מה לקחת מהמפגש</h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">0</span><span class="cmath">A ~ C,  B ~ C ⇒ A ~ B</span><span class="cd he">חוק האפס: יש טמפרטורה ויש מדחום</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">1</span><span class="cmath">ΔU = W + Q,  ΔU ≡ W<sub><bdi>אדיאבטי</bdi></sub></span><span class="cd he">U פונקציית מצב; חום מוגדר דרך עבודות</span></div>
+    <div class="crow step" data-ord="2"><span class="clab chk">3</span><span class="cmath">מבודד W = ΔU · קשיח Q = ΔU · p<sub>ex</sub> קבוע Q = ΔH</span><span class="cd he">לכל חומר ולכל מהירות</span></div>
+    <div class="crow step" data-ord="3"><span class="clab chk">C</span><span class="cmath">C<sub>V</sub> = T(∂S/∂T)<sub>V</sub>,  C<sub>p</sub> = T(∂S/∂T)<sub>p</sub></span><span class="cd he">הקלורימטר מודד אנטרופיה</span></div>
+    <div class="crow step" data-ord="4"><span class="clab chk">π</span><span class="cmath">dU = C<sub>V</sub> dT + π<sub>T</sub> dV,  C<sub>p</sub> − C<sub>V</sub> = [p + π<sub>T</sub>](∂V/∂T)<sub>p</sub></span><span class="cd he">לכל חומר</span></div>
+    <div class="crow step" data-ord="5"><span class="clab fin">⇄</span><span class="cmath">đW = −p dV, đQ = T dS — רק בהפיך</span><span class="cd he">תמיד đW = −p<sub>ex</sub> dV, ו-đQ ≤ T dS</span></div>
+    </div>
+</section>
+
+<section class="slide" data-part="מטלת האהבה" data-title="שאלות על המטלה">
+  <div class="eyebrow">שאלות על מטלת האהבה · 6 דקות</div>
+  <h2>מטלת האהבה — מה עוד פתוח?</h2>
+  <div class="box key"><b class="tag">הגשה</b><b>מחר, חמישי 17.12, עד 23:59.</b> הנתונים מהמשחק — מודבקים בתיבת הטקסט של המטלה במודל, והפתרון בקובץ סרוק אחד.</div>
+  <div class="box think step" data-ord="1"><b class="tag">שלוש בדיקות לפני ההגשה</b><b>סימנים:</b> <span class="m">W</span> — על הגז. בכל מעגל <span class="m">ΔU = 0</span>, ולכן <span class="m">Q<sub><bdi>נטו</bdi></sub> = −W<sub><bdi>נטו</bdi></sub></span>. <br><b>לפני <span class="m">Q = ΔH</span>:</b> בדקו שזה מקרה 3. <br><b>נצילות:</b> קראו שוב מה מחלקים במה.</div>
+  <p class="lead step" data-ord="2">מה שלא נספיק — בפורום.</p>
+</section>
+
+<section class="slide divider srdiv" style="--accent:var(--gold)" data-part="לקריאה עצמית" data-title="שער — לקריאה עצמית">
+  <div class="big-num">✎</div>
+  <h1>לקריאה עצמית</h1>
+  <div class="sub">לא נלמד בכיתה — אבל חלק מהחומר, וגם הוא בבוחן.<br>הפתרונות המלאים בחוברת הפתרונות של יחידה 3.</div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="מים על להבה">
+  <div class="eyebrow">לקריאה עצמית · מחלק ג</div>
+  <h2>מול מים, מ-<span class="m">25 °C</span> ל-<span class="m">75 °C</span>, על להבה חזקה בכוס פתוחה</h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">מקרה 3</span><span class="cmath">Q = ΔH = nC̄<sub>p</sub>ΔT = 1.000 × 75.3 × 50 = 3765 J</span><span class="cd he">לחץ האוויר קבוע, והמים רגועים בקצוות — מהירות החימום לא משנה</span></div>
+    <div class="crow step" data-ord="1"><span class="clab chk">W</span><span class="cmath">W = −pΔV = −0.042 J</span><span class="cd he">המים מתרחבים ב-<span class="m">0.412 mL</span> בלבד</span></div>
+    <div class="crow step" data-ord="2"><span class="clab fin">ΔU</span><span class="cmath">ΔU = 3764.96 J ≈ ΔH</span><span class="cd he">בנוזלים ובמוצקים <span class="m">ΔU ≈ ΔH</span>; בגזים לא</span></div>
+    </div>
+  <div class="box selfread step" data-ord="3"><b class="tag">ובכלי קשיח מלא</b>מקרה 2: <span class="m">Q = ΔU</span>. אבל הלחץ מזנק: <span class="m">(∂p/∂T)<sub>V</sub> = α/κ<sub>T</sub> = 5.69 bar K⁻¹</span>, כמעט <span class="m">284 bar</span> — ו-<span class="m">ΔH ≈ 4239 J</span>. חוברת, תרגיל 9.</div>
+</section>
+
+<section class="slide" data-part="לקריאה עצמית" data-title="רשימת התרגילים">
+  <div class="eyebrow">לקריאה עצמית · חוברת יחידה 3</div>
+  <h2>מה לא פתרנו בכיתה</h2>
+  <div class="chainstrip zoom">
+    <div class="crow"><span class="clab chk">8</span><span class="cmath">T<sub>f</sub> = 79.48 °C</span><span class="cd he">המדחום ״גונב״ חצי מעלה — חוק האפס והחוק הראשון יחד</span></div>
+    <div class="crow"><span class="clab chk">9</span><span class="cmath">Q = ΔH = 3765 J;  קשיח: Δp ≈ 284 bar</span><span class="cd he">מים על להבה, בכוס פתוחה ובכלי קשיח מלא</span></div>
+    <div class="crow"><span class="clab chk">10</span><span class="cmath">π<sub>T</sub> = 1700 bar,  ΔS = 11.7 J K⁻¹</span><span class="cd he">הלחץ הפנימי של מים, מ-<span class="m">C̄<sub>p</sub> − C̄<sub>V</sub> = 0.79</span></span></div>
+    <div class="crow"><span class="clab chk">11</span><span class="cmath">Q = 1247.1 J &lt; TΔS = 1728.8 J</span><span class="cd he">אותם קצוות, בצעד אחד ובדרך ההפיכה</span></div>
+    <div class="crow"><span class="clab fin">12 ★</span><span class="cmath">C = n(C̄<sub>V</sub> − R/(k − 1))</span><span class="cd he">קיבול חום לאורך <span class="m">pV<sup>k</sup> = const</span> — אתגר</span></div>
+    </div>
+</section>
+
+</div>
+<footer id="foot">
+  <button id="prevb">◀ אחורה</button>
+  <button id="nextb">קדימה ▶</button>
+  <span class="cnt" id="cnt">1 / 1</span>
+  <span id="prog"><div></div></span>
+  <span class="hint">רווח או חץ שמאלה — צעד קדימה · חץ ימינה — אחורה</span>
+</footer>
+</div>
+<div id="toc"><div class="card"><h3>מפת השקפים</h3><div id="toclist"></div></div></div>
+<script>
+/* ============ מנוע המצגת ============ */
+const slides=[...document.querySelectorAll(".slide")];
+let cur=0;
+const chip=document.getElementById("partchip"),
+      cnt=document.getElementById("cnt"),
+      prog=document.querySelector("#prog>div");
+
+function stepsOf(s){ return [...s.querySelectorAll(".step")]; }
+/* שלבים עם אותו data-ord נחשפים יחד — כך עקומה בגרף מופיעה
+   באותה לחיצה עם השורה בטקסט שמדברת עליה                     */
+function groupsOf(s){
+  const els=stepsOf(s), map=new Map(), groups=[];
+  els.forEach((e,i)=>{
+    const k=(e.dataset.ord!==undefined)?("o"+e.dataset.ord):("i"+i);
+    if(!map.has(k)){ const g=[]; map.set(k,g); groups.push(g); }
+    map.get(k).push(e);
+  });
+  return groups;
+}
+function show(i, fromEnd=false){
+  slides[cur].classList.remove("on");
+  cur=Math.max(0,Math.min(slides.length-1,i));
+  const s=slides[cur];
+  s.classList.add("on"); s.scrollTop=0;
+  stepsOf(s).forEach(e=>e.classList.toggle("on", fromEnd));
+  chip.textContent=s.dataset.part||"";
+  cnt.textContent=(cur+1)+" / "+slides.length;
+  prog.style.width=(100*(cur+1)/slides.length)+"%";
+}
+function next(){
+  const g=groupsOf(slides[cur]).find(g=>g.some(e=>!e.classList.contains("on")));
+  if(g){ g.forEach(e=>e.classList.add("on"));
+    g[0].scrollIntoView({block:"nearest",behavior:"smooth"}); return; }
+  if(cur<slides.length-1) show(cur+1);
+}
+function prev(){
+  const g=[...groupsOf(slides[cur])].reverse().find(g=>g.some(e=>e.classList.contains("on")));
+  if(g){ g.forEach(e=>e.classList.remove("on")); return; }
+  if(cur>0) show(cur-1, true);
+}
+document.getElementById("nextb").onclick=next;
+document.getElementById("prevb").onclick=prev;
+document.getElementById("stage").addEventListener("click", e=>{
+  if(e.target.closest("a,button")) return; next();
+});
+addEventListener("keydown", e=>{
+  if(e.key===" "||e.key==="Enter"||e.key==="ArrowLeft"||e.key==="ArrowDown"||e.key==="PageDown"){e.preventDefault(); next();}
+  else if(e.key==="ArrowRight"||e.key==="ArrowUp"||e.key==="PageUp"){e.preventDefault(); prev();}
+  else if(e.key==="Home"){show(0)} else if(e.key==="End"){show(slides.length-1,true)}
+});
+/* מפת שקפים */
+const toc=document.getElementById("toc");
+document.getElementById("tocbtn").onclick=()=>toc.classList.add("on");
+toc.addEventListener("click",e=>{ if(e.target===toc) toc.classList.remove("on"); });
+const groups={};
+slides.forEach((s,i)=>{ const p=s.dataset.part||"שער";
+  (groups[p]=groups[p]||[]).push({i, t:s.dataset.title||("שקף "+(i+1))}); });
+document.getElementById("toclist").innerHTML=Object.entries(groups).map(([p,arr])=>
+  `<div class="grp"><b>${p}</b>`+arr.map(o=>
+    `<button class="jump" data-i="${o.i}">${o.t}</button>`).join("")+`</div>`).join("");
+document.querySelectorAll("#toc .jump").forEach(b=>b.onclick=()=>{ toc.classList.remove("on"); show(+b.dataset.i); });
+show(0);
+</script>
+<script>
+/* הסימולציה ארוזה בתוך המצגת: הקישורים נפתחים גם בלי אינטרנט ובלי האתר */
+const SIMS={"sim_energy.html":"PCFET0NUWVBFIGh0bWw+CjxodG1sIGxhbmc9ImhlIiBkaXI9InJ0bCI+CjxoZWFkPgo8bWV0YSBjaGFyc2V0PSJ1dGYtOCI+CjxtZXRhIG5hbWU9InZpZXdwb3J0IiBjb250ZW50PSJ3aWR0aD1kZXZpY2Utd2lkdGgsIGluaXRpYWwtc2NhbGU9MSwgdmlld3BvcnQtZml0PWNvdmVyIj4KPHRpdGxlPtee15DXltefINeU15DXoNeo15LXmdeUIMK3INeZ15fXmdeT15QgMzwvdGl0bGU+CjxzdHlsZT4KOnJvb3R7CiAgLS1iZzojRkJGOEYxOyAtLXBhbmVsOiNGRkZGRkY7IC0tcHJpbWFyeTojMUY0RTc5OyAtLWFjY2VudDojMkE5RDhGOyAtLWFjY2VudGRrOiMxRTdBNkU7CiAgLS1nb2xkOiNEOUE0NDE7IC0tZ29sZHR4OiM4QTY0MTQ7IC0td2FybjojQzA1NTNBOyAtLXNreTojN0I5QUNDOyAtLWdyZWVuOiMyRTZGNDA7CiAgLS1pbms6IzFBMUExQTsgLS1tdXRlZDojNkI3MjgwOyAtLWxpbmU6I0RERTNFQzsgLS1zb2Z0OiNFRUYyRkE7Cn0KW2RhdGEtdGhlbWU9ImRhcmsiXXsKICAtLWJnOiMxMjE4MWY7IC0tcGFuZWw6IzE4MjAyOTsgLS1wcmltYXJ5OiM4RkMxRTg7IC0tYWNjZW50OiM1RkQwQzA7IC0tYWNjZW50ZGs6IzdGRTBEMDsKICAtLWdvbGQ6I0U3QzQ1NTsgLS1nb2xkdHg6I0U3QzQ1NTsgLS13YXJuOiNFODg4NkI7IC0tc2t5OiM5REI2RTA7IC0tZ3JlZW46IzZGQkY4MzsKICAtLWluazojRTlFRUY0OyAtLW11dGVkOiM5QUE3QjQ7IC0tbGluZTojMkIzNjQ0OyAtLXNvZnQ6IzFlMjgzMzsKfQoqe2JveC1zaXppbmc6Ym9yZGVyLWJveH0KaHRtbCxib2R5e21hcmdpbjowOyBwYWRkaW5nOjB9CmJvZHl7YmFja2dyb3VuZDp2YXIoLS1iZyk7IGNvbG9yOnZhcigtLWluayk7IGZvbnQ6MTVweC8xLjYgIkhlZWJvIixzeXN0ZW0tdWksLWFwcGxlLXN5c3RlbSxzYW5zLXNlcmlmOwogIHBhZGRpbmc6MTJweCBjbGFtcCgxMHB4LDIuNXZ3LDI4cHgpIDQwcHg7IC13ZWJraXQtdGV4dC1zaXplLWFkanVzdDoxMDAlOwogIHBhZGRpbmctYm90dG9tOmNhbGMoNDBweCArIGVudihzYWZlLWFyZWEtaW5zZXQtYm90dG9tKSl9CmhlYWRlci50b3B7ZGlzcGxheTpmbGV4OyBhbGlnbi1pdGVtczpjZW50ZXI7IGdhcDoxMHB4OyBmbGV4LXdyYXA6d3JhcDsgbWFyZ2luLWJvdHRvbToxMHB4fQpoZWFkZXIudG9wIGgxe2ZvbnQtc2l6ZTpjbGFtcCgxOHB4LDIuNHZ3LDI1cHgpOyBtYXJnaW46MDsgY29sb3I6dmFyKC0tcHJpbWFyeSk7IGZvbnQtd2VpZ2h0OjkwMH0KaGVhZGVyLnRvcCAuc3Vie2NvbG9yOnZhcigtLW11dGVkKTsgZm9udC1zaXplOjEzLjVweH0KaGVhZGVyLnRvcCAuc3B7ZmxleDoxfQpidXR0b257Zm9udDppbmhlcml0OyBjdXJzb3I6cG9pbnRlcn0KLmdob3N0e2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBjb2xvcjp2YXIoLS1pbmspOyBib3JkZXI6MS41cHggc29saWQgdmFyKC0tbGluZSk7CiAgYm9yZGVyLXJhZGl1czo5cHg7IHBhZGRpbmc6N3B4IDEzcHg7IGZvbnQtd2VpZ2h0OjcwMDsgbWluLWhlaWdodDozOHB4fQouZ2hvc3Q6aG92ZXJ7Ym9yZGVyLWNvbG9yOnZhcigtLXByaW1hcnkpfQoudGFic3tkaXNwbGF5OmZsZXg7IGdhcDo2cHg7IGZsZXgtd3JhcDp3cmFwOyBtYXJnaW4tYm90dG9tOjEycHg7IGJvcmRlci1ib3R0b206MnB4IHNvbGlkIHZhcigtLWxpbmUpOyBwYWRkaW5nLWJvdHRvbTo4cHh9Ci50YWJzIGJ1dHRvbntiYWNrZ3JvdW5kOnRyYW5zcGFyZW50OyBjb2xvcjp2YXIoLS1tdXRlZCk7IGJvcmRlcjpub25lOyBib3JkZXItYm90dG9tOjNweCBzb2xpZCB0cmFuc3BhcmVudDsKICBwYWRkaW5nOjhweCAxMnB4OyBtaW4taGVpZ2h0OjQ0cHg7IGZvbnQtd2VpZ2h0OjgwMDsgZm9udC1zaXplOjE0cHg7IGJvcmRlci1yYWRpdXM6NnB4IDZweCAwIDB9Ci50YWJzIGJ1dHRvbiAua3tkaXNwbGF5OmlubGluZS1ibG9jazsgYmFja2dyb3VuZDp2YXIoLS1saW5lKTsgY29sb3I6dmFyKC0taW5rKTsgYm9yZGVyLXJhZGl1czo5OTlweDsKICBwYWRkaW5nOjFweCA5cHg7IG1hcmdpbi1pbmxpbmUtZW5kOjZweDsgZm9udC1zaXplOjEyLjVweH0KLnRhYnMgYnV0dG9uW2FyaWEtc2VsZWN0ZWQ9InRydWUiXXtjb2xvcjp2YXIoLS1wcmltYXJ5KTsgYm9yZGVyLWJvdHRvbS1jb2xvcjp2YXIoLS1nb2xkKX0KLnRhYnMgYnV0dG9uW2FyaWEtc2VsZWN0ZWQ9InRydWUiXSAua3tiYWNrZ3JvdW5kOnZhcigtLWdvbGQpOyBjb2xvcjojMmYyNjA3fQoudGFicyBidXR0b24uZ2FtZXtjb2xvcjp2YXIoLS1hY2NlbnRkayl9Ci5wYW5le2Rpc3BsYXk6bm9uZX0KLnBhbmUub257ZGlzcGxheTpibG9ja30KLmZuYmFye2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBib3JkZXI6MS41cHggc29saWQgdmFyKC0tbGluZSk7IGJvcmRlci1yaWdodDo2cHggc29saWQgdmFyKC0tcHJpbWFyeSk7CiAgYm9yZGVyLXJhZGl1czoxNHB4OyBwYWRkaW5nOjExcHggMTZweDsgbWFyZ2luLWJvdHRvbToxMnB4OyBkaXNwbGF5OmZsZXg7IGFsaWduLWl0ZW1zOmNlbnRlcjsgZ2FwOjE0cHg7IGZsZXgtd3JhcDp3cmFwfQouZm5iYXIgLmxhYntmb250LXNpemU6MTNweDsgZm9udC13ZWlnaHQ6ODAwOyBjb2xvcjp2YXIoLS1tdXRlZCk7IHdoaXRlLXNwYWNlOm5vd3JhcH0KLmZuYmFyIC5leHBye2ZsZXg6MTsgdGV4dC1hbGlnbjpjZW50ZXI7IGRpcmVjdGlvbjpsdHI7IHVuaWNvZGUtYmlkaTppc29sYXRlOwogIGZvbnQtZmFtaWx5OiJTVElYIFR3byBNYXRoIiwiQ2FtYnJpYSBNYXRoIixHZW9yZ2lhLHNlcmlmOwogIGZvbnQtc2l6ZTpjbGFtcCgxOHB4LDIuNnZ3LDI3cHgpOyBmb250LXdlaWdodDo3MDA7IGNvbG9yOnZhcigtLXByaW1hcnkpOyBsaW5lLWhlaWdodDoxLjM1fQoud3JhcHtkaXNwbGF5OmdyaWQ7IGdyaWQtdGVtcGxhdGUtY29sdW1uczptaW5tYXgoMCwxLjU1ZnIpIG1pbm1heCgyODVweCwxZnIpOwogIGdhcDpjbGFtcCgxMHB4LDEuOHZ3LDIwcHgpOyBhbGlnbi1pdGVtczpzdGFydH0KQG1lZGlhIChtYXgtd2lkdGg6OTAwcHgpeyAud3JhcHtncmlkLXRlbXBsYXRlLWNvbHVtbnM6MWZyfSB9Ci5jYXJke2JhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBib3JkZXI6MS41cHggc29saWQgdmFyKC0tbGluZSk7IGJvcmRlci1yYWRpdXM6MTRweDsgcGFkZGluZzoxMnB4IDE0cHh9Ci5jYXJkIGgze21hcmdpbjowIDAgOHB4OyBmb250LXNpemU6MTVweDsgY29sb3I6dmFyKC0tcHJpbWFyeSk7IGZvbnQtd2VpZ2h0OjgwMH0KLmNhcmQgaDMgLmhpbnR7Zm9udC13ZWlnaHQ6NjAwOyBjb2xvcjp2YXIoLS1tdXRlZCk7IGZvbnQtc2l6ZToxMi41cHh9Ci8qINeS15XXkdeUINen15HXldeiINeRLUNTUyDigJQg15fXldeR15QuINeR15zXoteT15nXlSDXlNen16DXkdehINee15vXpNeZ15wg15DXqiDXotem157XlSDXkdeb15wg16bXmdeV16gg157Xl9eT16kuICovCmNhbnZhc3t3aWR0aDoxMDAlOyBoZWlnaHQ6Y2xhbXAoMzIwcHgsNTJ2aCw0NjBweCk7IGRpc3BsYXk6YmxvY2s7IGJvcmRlci1yYWRpdXM6MTBweDsgdG91Y2gtYWN0aW9uOm5vbmV9CkBtZWRpYSAobWF4LXdpZHRoOjkwMHB4KXsgY2FudmFze2hlaWdodDpjbGFtcCgzMDBweCw0OHZoLDQwMHB4KX0gfQouY2hpcHN7ZGlzcGxheTpmbGV4OyBmbGV4LXdyYXA6d3JhcDsgZ2FwOjZweDsgbWFyZ2luLWJvdHRvbToxMHB4fQouY2hpcHMgYnV0dG9ue2ZvbnQtd2VpZ2h0OjcwMDsgZm9udC1zaXplOjEzLjVweDsgbWluLWhlaWdodDo0MHB4OyBiYWNrZ3JvdW5kOnZhcigtLXBhbmVsKTsKICBjb2xvcjp2YXIoLS1pbmspOyBib3JkZXI6MS41cHggc29saWQgdmFyKC0tbGluZSk7IGJvcmRlci1yYWRpdXM6OXB4OyBwYWRkaW5nOjZweCAxMXB4OwogIGRpcmVjdGlvbjpsdHI7IGZvbnQtZmFtaWx5OiJTVElYIFR3byBNYXRoIixHZW9yZ2lhLHNlcmlmfQouY2hpcHMgYnV0dG9uW2FyaWEtcHJlc3NlZD0idHJ1ZSJde2JhY2tncm91bmQ6dmFyKC0tcHJpbWFyeSk7IGNvbG9yOiNmZmY7IGJvcmRlci1jb2xvcjp2YXIoLS1wcmltYXJ5KX0KW2RhdGEtdGhlbWU9ImRhcmsiXSAuY2hpcHMgYnV0dG9uW2FyaWEtcHJlc3NlZD0idHJ1ZSJde2NvbG9yOiMxMjE4MWZ9Ci5zZWd7ZGlzcGxheTpmbGV4OyBnYXA6NnB4OyBtYXJnaW4tYm90dG9tOjEwcHg7IGZsZXgtd3JhcDp3cmFwfQouc2VnIGJ1dHRvbntmbGV4OjE7IG1pbi1oZWlnaHQ6NDJweDsgYm9yZGVyLXJhZGl1czo5cHg7IGJvcmRlcjoxLjZweCBzb2xpZCB2YXIoLS1saW5lKTsgYmFja2dyb3VuZDp2YXIoLS1wYW5lbCk7CiAgY29sb3I6dmFyKC0tbXV0ZWQpOyBmb250LXdlaWdodDo4MDA7IGZvbnQtc2l6ZToxMy41cHh9Ci5zZWcgYnV0dG9uW2FyaWEtcHJlc3NlZD0idHJ1ZSJde2JhY2tncm91bmQ6dmFyKC0tYWNjZW50KTsgYm9yZGVyLWNvbG9yOnZhcigtLWFjY2VudCk7IGNvbG9yOiNmZmZ9Ci5jdGx7bWFyZ2luOjEwcHggMH0KLmN0bCBsYWJlbHtkaXNwbGF5OmZsZXg7IGp1c3RpZnktY29udGVudDpzcGFjZS1iZXR3ZWVuOyBhbGlnbi1pdGVtczpiYXNlbGluZTsgZm9udC13ZWlnaHQ6ODAwOyBmb250LXNpemU6MTRweDsgY29sb3I6dmFyKC0tcHJpbWFyeSl9Ci5jdGwgbGFiZWwgLnZ7ZGlyZWN0aW9uOmx0cjsgdW5pY29kZS1iaWRpOmlzb2xhdGU7IGZvbnQtZmFtaWx5OiJTVElYIFR3byBNYXRoIixHZW9yZ2lhLHNlcmlmOyBmb250LXdlaWdodDo3MDA7IGNvbG9yOnZhcigtLXdhcm4pOyBmb250LXNpemU6MTVweH0KLmN0bCBpbnB1dFt0eXBlPXJhbmdlXXt3aWR0aDoxMDAlOyBtYXJnaW4tdG9wOjRweDsgYWNjZW50LWNvbG9yOnZhcigtLXByaW1hcnkpOyBoZWlnaHQ6MzBweH0KLnJlYWRze2Rpc3BsYXk6Z3JpZDsgZ3JpZC10ZW1wbGF0ZS1jb2x1bW5zOjFmciAxZnI7IGdhcDo4cHg7IG1hcmdpbi10b3A6MTBweH0KLnJke2JhY2tncm91bmQ6dmFyKC0tYmcpOyBib3JkZXI6MXB4IHNvbGlkIHZhcigtLWxpbmUpOyBib3JkZXItcmFkaXVzOjEwcHg7IHBhZGRpbmc6N3B4IDEwcHh9Ci5yZCAudHtmb250LXNpemU6MTJweDsgY29sb3I6dmFyKC0tbXV0ZWQpOyBmb250LXdlaWdodDo3MDB9Ci5yZCAubntkaXJlY3Rpb246bHRyOyB1bmljb2RlLWJpZGk6aXNvbGF0ZTsgZm9udC1mYW1pbHk6IlNUSVggVHdvIE1hdGgiLEdlb3JnaWEsc2VyaWY7IGZvbnQtc2l6ZTpjbGFtcCgxNnB4LDEuOXZ3LDIxcHgpOyBmb250LXdlaWdodDo4MDA7IGNvbG9yOnZhcigtLXByaW1hcnkpOyBsaW5lLWhlaWdodDoxLjN9Ci5yZC5nb2xke2JhY2tncm91bmQ6Y29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWdvbGQpIDE2JSwgdmFyKC0tcGFuZWwpKTsgYm9yZGVyLWNvbG9yOnZhcigtLWdvbGQpfQoucmQuZ29sZCAubntjb2xvcjp2YXIoLS1nb2xkdHgpfQoucmQud2FybiAubntjb2xvcjp2YXIoLS13YXJuKX0gLnJkLmdyZWVuIC5ue2NvbG9yOnZhcigtLWdyZWVuKX0gLnJkLmFjYyAubntjb2xvcjp2YXIoLS1hY2NlbnRkayl9Ci5yZC53aWRle2dyaWQtY29sdW1uOjEgLyAtMX0KLmJpZ2J0bnt3aWR0aDoxMDAlOyBtYXJnaW4tdG9wOjlweDsgbWluLWhlaWdodDo0NnB4OyBib3JkZXItcmFkaXVzOjExcHg7IGZvbnQtd2VpZ2h0OjgwMDsKICBmb250LXNpemU6MTVweDsgYm9yZGVyOjJweCBzb2xpZCB2YXIoLS1nb2xkKTsgYmFja2dyb3VuZDp2YXIoLS1nb2xkKTsgY29sb3I6IzNhMmYwOH0KLnJlc2V0Ynt3aWR0aDoxMDAlOyBtYXJnaW4tdG9wOjdweDsgbWluLWhlaWdodDo0MHB4OyBib3JkZXItcmFkaXVzOjEwcHg7IGZvbnQtd2VpZ2h0OjcwMDsKICBib3JkZXI6MS41cHggZGFzaGVkIHZhcigtLWxpbmUpOyBiYWNrZ3JvdW5kOnRyYW5zcGFyZW50OyBjb2xvcjp2YXIoLS1tdXRlZCl9Ci5ub3Rle21hcmdpbi10b3A6MTFweDsgYmFja2dyb3VuZDpjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tcHJpbWFyeSkgNiUsIHZhcigtLXBhbmVsKSk7CiAgYm9yZGVyLXJpZ2h0OjRweCBzb2xpZCB2YXIoLS1wcmltYXJ5KTsgYm9yZGVyLXJhZGl1czo5cHg7IHBhZGRpbmc6OXB4IDEycHg7IGZvbnQtc2l6ZToxMy41cHg7CiAgbGluZS1oZWlnaHQ6MS42NTsgbWluLWhlaWdodDo3MHB4fQoubm90ZSBie2NvbG9yOnZhcigtLXByaW1hcnkpfQoubm90ZSAubSwgLm17ZGlyZWN0aW9uOmx0cjsgdW5pY29kZS1iaWRpOmlzb2xhdGU7IGRpc3BsYXk6aW5saW5lLWJsb2NrOyBmb250LWZhbWlseToiU1RJWCBUd28gTWF0aCIsR2VvcmdpYSxzZXJpZjsgZm9udC1zaXplOjEuMDZlbX0KLnZlcmRpY3R7bWFyZ2luLXRvcDo4cHg7IGJvcmRlci1yYWRpdXM6MTBweDsgcGFkZGluZzo5cHggMTJweDsgZm9udC13ZWlnaHQ6ODAwOyB0ZXh0LWFsaWduOmNlbnRlcjsgZm9udC1zaXplOjE1cHh9Ci52ZXJkaWN0Lm9re2JhY2tncm91bmQ6Y29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWdyZWVuKSAxNCUsIHZhcigtLXBhbmVsKSk7IGNvbG9yOnZhcigtLWdyZWVuKTsgYm9yZGVyOjEuNXB4IHNvbGlkIHZhcigtLWdyZWVuKX0KLnZlcmRpY3QuYmFke2JhY2tncm91bmQ6Y29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLXdhcm4pIDEyJSwgdmFyKC0tcGFuZWwpKTsgY29sb3I6dmFyKC0td2Fybik7IGJvcmRlcjoxLjVweCBzb2xpZCB2YXIoLS13YXJuKX0KLmxlZ2VuZHtkaXNwbGF5OmZsZXg7IGdhcDoxMnB4OyBmbGV4LXdyYXA6d3JhcDsgbWFyZ2luLXRvcDo4cHg7IGZvbnQtc2l6ZToxMi41cHg7IGNvbG9yOnZhcigtLW11dGVkKX0KLmxlZ2VuZCBpe2Rpc3BsYXk6aW5saW5lLWJsb2NrOyB3aWR0aDoxNXB4OyBoZWlnaHQ6OXB4OyBib3JkZXItcmFkaXVzOjJweDsgdmVydGljYWwtYWxpZ246bWlkZGxlOyBtYXJnaW4taW5saW5lLWVuZDo1cHh9Ci5mb290e21hcmdpbi10b3A6MTRweDsgZm9udC1zaXplOjEyLjVweDsgY29sb3I6dmFyKC0tbXV0ZWQpOyB0ZXh0LWFsaWduOmNlbnRlcn0KLm51bXtkaXNwbGF5OmZsZXg7IGFsaWduLWl0ZW1zOmNlbnRlcjsgZ2FwOjEwcHg7IG1hcmdpbjo2cHggMCAxMHB4fQoubnVtIGlucHV0e3dpZHRoOjkwcHg7IGZvbnQ6aW5oZXJpdDsgZm9udC1zaXplOjE4cHg7IGZvbnQtd2VpZ2h0OjgwMDsgcGFkZGluZzo2cHggMTBweDsgYm9yZGVyOjJweCBzb2xpZCB2YXIoLS1wcmltYXJ5KTsKICBib3JkZXItcmFkaXVzOjlweDsgZGlyZWN0aW9uOmx0cjsgdGV4dC1hbGlnbjpjZW50ZXI7IGJhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBjb2xvcjp2YXIoLS1pbmspfQoubnVtIGxhYmVse2ZvbnQtd2VpZ2h0OjgwMDsgY29sb3I6dmFyKC0tcHJpbWFyeSl9CnRleHRhcmVhe3dpZHRoOjEwMCU7IG1pbi1oZWlnaHQ6MTUwcHg7IGZvbnQ6MTNweC8xLjUgdWktbW9ub3NwYWNlLE1lbmxvLENvbnNvbGFzLG1vbm9zcGFjZTsgZGlyZWN0aW9uOmx0cjsKICBib3JkZXI6MS41cHggc29saWQgdmFyKC0tbGluZSk7IGJvcmRlci1yYWRpdXM6MTBweDsgcGFkZGluZzo4cHg7IGJhY2tncm91bmQ6dmFyKC0tYmcpOyBjb2xvcjp2YXIoLS1pbmspOyBtYXJnaW4tdG9wOjhweH0KLnN0YXRpb257ZGlzcGxheTpub25lfSAuc3RhdGlvbi5vbntkaXNwbGF5OmJsb2NrfQoucGlsbHtkaXNwbGF5OmlubGluZS1ibG9jazsgYmFja2dyb3VuZDp2YXIoLS1zb2Z0KTsgY29sb3I6dmFyKC0tcHJpbWFyeSk7IGJvcmRlci1yYWRpdXM6OTk5cHg7IHBhZGRpbmc6MnB4IDEwcHg7IGZvbnQtd2VpZ2h0OjgwMDsgZm9udC1zaXplOjEyLjVweH0KLmJpZ2J0bi5hbHR7YmFja2dyb3VuZDp2YXIoLS1hY2NlbnQpOyBib3JkZXItY29sb3I6dmFyKC0tYWNjZW50KTsgY29sb3I6I2ZmZn0KLmhpbnQye2ZvbnQtc2l6ZToxMi41cHg7IGNvbG9yOnZhcigtLW11dGVkKTsgZm9udC13ZWlnaHQ6NzAwOyBtYXJnaW4tdG9wOjEwcHh9Ci5yZCAudCBzdWJ7Zm9udC1zaXplOjAuNzVlbX0KLmdsb2d7bWF4LWhlaWdodDoxNTBweDsgb3ZlcmZsb3c6YXV0bzsgYmFja2dyb3VuZDp2YXIoLS1iZyk7IGJvcmRlcjoxcHggc29saWQgdmFyKC0tbGluZSk7IGJvcmRlci1yYWRpdXM6OXB4OyBwYWRkaW5nOjZweCA5cHg7IG1hcmdpbi10b3A6NnB4OyBmb250LXNpemU6MTMuNXB4OyB0ZXh0LWFsaWduOmxlZnR9Ci5nbG9nIC5te2Rpc3BsYXk6YmxvY2t9Ci50c2V0e2Rpc3BsYXk6ZmxleDsgZ2FwOjZweDsgYWxpZ24taXRlbXM6Y2VudGVyOyBmbGV4LXdyYXA6d3JhcDsgbWFyZ2luOi0ycHggMCA2cHh9Ci50c2V0IGJ1dHRvbnttaW4taGVpZ2h0OjM2cHg7IGJvcmRlci1yYWRpdXM6OHB4OyBib3JkZXI6MS41cHggc29saWQgdmFyKC0tbGluZSk7IGJhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBjb2xvcjp2YXIoLS1wcmltYXJ5KTsgZm9udC13ZWlnaHQ6ODAwOyBwYWRkaW5nOjRweCAxMHB4OyBkaXJlY3Rpb246bHRyfQoudHNldCBpbnB1dHt3aWR0aDo4NHB4OyBmb250OmluaGVyaXQ7IGZvbnQtd2VpZ2h0OjgwMDsgcGFkZGluZzo1cHggOHB4OyBib3JkZXI6MS41cHggc29saWQgdmFyKC0tcHJpbWFyeSk7IGJvcmRlci1yYWRpdXM6OHB4OyBkaXJlY3Rpb246bHRyOyB0ZXh0LWFsaWduOmNlbnRlcjsgYmFja2dyb3VuZDp2YXIoLS1wYW5lbCk7IGNvbG9yOnZhcigtLWluayl9Ci5jaGt7ZGlzcGxheTpmbGV4OyBnYXA6OHB4OyBhbGlnbi1pdGVtczpjZW50ZXI7IGZsZXgtd3JhcDp3cmFwOyBtYXJnaW4tdG9wOjZweH0KLmNoayBsYWJlbHtkaXNwbGF5OmZsZXg7IGFsaWduLWl0ZW1zOmNlbnRlcjsgZ2FwOjVweDsgZm9udC13ZWlnaHQ6ODAwOyBjb2xvcjp2YXIoLS1wcmltYXJ5KTsgZGlyZWN0aW9uOmx0cn0KLmNoayBpbnB1dHt3aWR0aDoxMTBweDsgZm9udDppbmhlcml0OyBwYWRkaW5nOjZweCA4cHg7IGJvcmRlcjoxLjVweCBzb2xpZCB2YXIoLS1saW5lKTsgYm9yZGVyLXJhZGl1czo4cHg7IGRpcmVjdGlvbjpsdHI7IGJhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBjb2xvcjp2YXIoLS1pbmspfQouY2hrIGJ1dHRvbnttaW4taGVpZ2h0OjM4cHg7IGJvcmRlci1yYWRpdXM6OXB4OyBib3JkZXI6MDsgYmFja2dyb3VuZDp2YXIoLS1wcmltYXJ5KTsgY29sb3I6I2ZmZjsgZm9udC13ZWlnaHQ6ODAwOyBwYWRkaW5nOjZweCAxNHB4fQoKCmJ1dHRvbi5tb2Rle3dpZHRoOjEwMCU7IG1pbi1oZWlnaHQ6NDZweDsgbWFyZ2luLXRvcDo4cHg7IGJvcmRlci1yYWRpdXM6MTFweDsgZm9udC13ZWlnaHQ6ODAwOyBmb250LXNpemU6MTQuNXB4OwogIGJvcmRlcjoycHggc29saWQgdmFyKC0tcHJpbWFyeSk7IGJhY2tncm91bmQ6dHJhbnNwYXJlbnQ7IGNvbG9yOnZhcigtLXByaW1hcnkpfQpidXR0b24ubW9kZVthcmlhLXByZXNzZWQ9InRydWUiXXtiYWNrZ3JvdW5kOnZhcigtLXByaW1hcnkpOyBjb2xvcjojZmZmfQpbZGF0YS10aGVtZT0iZGFyayJdIGJ1dHRvbi5tb2RlW2FyaWEtcHJlc3NlZD0idHJ1ZSJde2NvbG9yOiMxMjE4MWZ9Ci50Ymx3cmFwe292ZXJmbG93LXg6YXV0bzsgbWFyZ2luOjEwcHggMCA0cHh9CnRhYmxlLmNtcHt3aWR0aDoxMDAlOyBib3JkZXItY29sbGFwc2U6Y29sbGFwc2U7IGZvbnQtc2l6ZToxNHB4fQp0YWJsZS5jbXAgdGh7YmFja2dyb3VuZDp2YXIoLS1zb2Z0KTsgY29sb3I6dmFyKC0tcHJpbWFyeSk7IHBhZGRpbmc6NnB4IDhweDsgZm9udC13ZWlnaHQ6ODAwfQp0YWJsZS5jbXAgdGR7cGFkZGluZzo1cHggOHB4OyBib3JkZXItdG9wOjFweCBzb2xpZCB2YXIoLS1saW5lKTsgdGV4dC1hbGlnbjpjZW50ZXI7IGRpcmVjdGlvbjpsdHI7IGZvbnQtZmFtaWx5OiJTVElYIFR3byBNYXRoIixHZW9yZ2lhLHNlcmlmOyBmb250LXdlaWdodDo3MDB9CnRhYmxlLmNtcCB0ZC5oZXtkaXJlY3Rpb246cnRsOyB0ZXh0LWFsaWduOnJpZ2h0OyBmb250LWZhbWlseTppbmhlcml0OyBmb250LXNpemU6MTNweDsgY29sb3I6dmFyKC0tbXV0ZWQpfQp0YWJsZS5jbXAgdHIuc2FtZSB0ZDpub3QoLmhlKXtjb2xvcjp2YXIoLS1ncmVlbik7IGJhY2tncm91bmQ6Y29sb3ItbWl4KGluIHNyZ2IsIHZhcigtLWdyZWVuKSA5JSwgdHJhbnNwYXJlbnQpfQp0YWJsZS5jbXAgdHIuZGlmZiB0ZDpub3QoLmhlKXtjb2xvcjp2YXIoLS13YXJuKTsgYmFja2dyb3VuZDpjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0td2FybikgOSUsIHRyYW5zcGFyZW50KX0KLmNoZWNrc3tkaXNwbGF5OmZsZXg7IGZsZXgtd3JhcDp3cmFwOyBnYXA6NnB4OyBtYXJnaW4tdG9wOjZweH0KLmNre2JvcmRlci1yYWRpdXM6OTk5cHg7IHBhZGRpbmc6M3B4IDExcHg7IGZvbnQtd2VpZ2h0OjgwMDsgZm9udC1zaXplOjEzcHg7IGJvcmRlcjoxLjVweCBzb2xpZCB2YXIoLS1saW5lKX0KLmNrLm9re2NvbG9yOnZhcigtLWdyZWVuKTsgYm9yZGVyLWNvbG9yOnZhcigtLWdyZWVuKX0gLmNrLm5ve2NvbG9yOnZhcigtLW11dGVkKX0gLmNrLmhhbGZ7Y29sb3I6dmFyKC0td2Fybik7IGJvcmRlci1jb2xvcjp2YXIoLS13YXJuKX0KLndyYXAub25le2dyaWQtdGVtcGxhdGUtY29sdW1uczoxZnI7IG1heC13aWR0aDo4NjBweH0KLmdxe2JvcmRlcjoxLjVweCBzb2xpZCB2YXIoLS1saW5lKTsgYm9yZGVyLXJhZGl1czoxMnB4OyBwYWRkaW5nOjEwcHggMTRweDsgbWFyZ2luOjEwcHggMDsgYmFja2dyb3VuZDp2YXIoLS1wYW5lbCl9Ci5ncS5zdGFye2JvcmRlci1jb2xvcjp2YXIoLS1nb2xkKTsgYmFja2dyb3VuZDpjb2xvci1taXgoaW4gc3JnYiwgdmFyKC0tZ29sZCkgOCUsIHZhcigtLXBhbmVsKSl9Ci5ncSAuZ3R7bGluZS1oZWlnaHQ6MS43NX0KLmdhe2Rpc3BsYXk6ZmxleDsgZ2FwOjhweDsgYWxpZ24taXRlbXM6Y2VudGVyOyBmbGV4LXdyYXA6d3JhcDsgbWFyZ2luLXRvcDo4cHh9Ci5nYSBpbnB1dHt3aWR0aDoxMzBweDsgZm9udDppbmhlcml0OyBmb250LXNpemU6MTdweDsgZm9udC13ZWlnaHQ6ODAwOyBwYWRkaW5nOjZweCAxMHB4OyBib3JkZXI6MnB4IHNvbGlkIHZhcigtLXByaW1hcnkpOyBib3JkZXItcmFkaXVzOjlweDsgZGlyZWN0aW9uOmx0cjsgdGV4dC1hbGlnbjpjZW50ZXI7IGJhY2tncm91bmQ6dmFyKC0tcGFuZWwpOyBjb2xvcjp2YXIoLS1pbmspfQouY2hrYnRue21pbi1oZWlnaHQ6NDJweDsgYm9yZGVyLXJhZGl1czo5cHg7IGJvcmRlcjowOyBiYWNrZ3JvdW5kOnZhcigtLXByaW1hcnkpOyBjb2xvcjojZmZmOyBmb250LXdlaWdodDo4MDA7IHBhZGRpbmc6NnB4IDE2cHh9CltkYXRhLXRoZW1lPSJkYXJrIl0gLmNoa2J0bntjb2xvcjojMTIxODFmfQouZ3Z7Zm9udC13ZWlnaHQ6ODAwfSAuZ3Yub2t7Y29sb3I6dmFyKC0tZ3JlZW4pfSAuZ3YuYmFke2NvbG9yOnZhcigtLXdhcm4pfQojY3YtY3toZWlnaHQ6Y2xhbXAoMzAwcHgsNDB2aCwzMzBweCl9Cjwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CjxoZWFkZXIgY2xhc3M9InRvcCI+CiAgPGgxPtee15DXltefINeU15DXoNeo15LXmdeUPC9oMT4KICA8c3BhbiBjbGFzcz0ic3ViIj7XmdeX15nXk9eUIDMgwrcg16LXkdeV15PXlCDXldeX15XXnSwg157XlCDXmdeT15XXoiDXnteU16fXpteV15XXqiwg16nXoNeZINeU15fXqdeR15XXoNeV16osINeV157XkyDXkNeg15jXqNeV16TXmdeUPC9zcGFuPgogIDxzcGFuIGNsYXNzPSJzcCI+PC9zcGFuPgogIDxidXR0b24gY2xhc3M9Imdob3N0IiBpZD0idGhlbWViIj7Xntem15Eg15vXlNeUPC9idXR0b24+CjwvaGVhZGVyPgoKPGRpdiBjbGFzcz0idGFicyIgcm9sZT0idGFibGlzdCI+CiAgPGJ1dHRvbiByb2xlPSJ0YWIiIGRhdGEtdGFiPSJhIiBhcmlhLXNlbGVjdGVkPSJ0cnVlIj48c3BhbiBjbGFzcz0iayI+15A8L3NwYW4+15TXoNeZ16HXldeZINep15wg15LXs9eV15w8L2J1dHRvbj4KICA8YnV0dG9uIHJvbGU9InRhYiIgZGF0YS10YWI9ImIiIGFyaWEtc2VsZWN0ZWQ9ImZhbHNlIj48c3BhbiBjbGFzcz0iayI+15E8L3NwYW4+157XlCDXmdeT15XXoiDXnteU16fXpteV15XXqj88L2J1dHRvbj4KICA8YnV0dG9uIHJvbGU9InRhYiIgZGF0YS10YWI9ImMiIGFyaWEtc2VsZWN0ZWQ9ImZhbHNlIj48c3BhbiBjbGFzcz0iayI+15I8L3NwYW4+16nXoNeZINeU15fXqdeR15XXoNeV16o8L2J1dHRvbj4KICA8YnV0dG9uIHJvbGU9InRhYiIgZGF0YS10YWI9ImQiIGFyaWEtc2VsZWN0ZWQ9ImZhbHNlIj48c3BhbiBjbGFzcz0iayI+15M8L3NwYW4+157XkyDXkNeg15jXqNeV16TXmdeUPC9idXR0b24+CiAgPGJ1dHRvbiByb2xlPSJ0YWIiIGRhdGEtdGFiPSJnYW1lIiBjbGFzcz0iZ2FtZSIgYXJpYS1zZWxlY3RlZD0iZmFsc2UiPjxzcGFuIGNsYXNzPSJrIj7imIU8L3NwYW4+16rXqNeS15XXnCDXkNeZ16nXmTwvYnV0dG9uPgo8L2Rpdj4KCjwhLS0gPT09PT09PT09PT09INeQID09PT09PT09PT09PSAtLT4KPGRpdiBjbGFzcz0icGFuZSBvbiIgaWQ9InBhbmUtYSI+CiAgPGRpdiBjbGFzcz0iZm5iYXIiPjxzcGFuIGNsYXNzPSJsYWIiPteQ15XXqteVINee16bXkSDXodeV16TXmSwg16nXnNeV16kg15PXqNeb15nXnTwvc3Bhbj48c3BhbiBjbGFzcz0iZXhwciI+zpRVID0gVyArIFE8L3NwYW4+PC9kaXY+CiAgPGRpdiBjbGFzcz0id3JhcCI+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIj4KICAgICAgPGgzPten15nXnNeV15LXqNedINee15nXnSDXkdeb15zXmSDXp9ep15nXlyA8c3BhbiBjbGFzcz0iaGludCI+wrcg15TXp9eVINeU157Xp9eV15XXp9eVOiDXkteR15XXnCDXlNee16LXqNeb16o8L3NwYW4+PC9oMz4KICAgICAgPGNhbnZhcyBpZD0iY3YtYSIgYXJpYS1sYWJlbD0i15vXnNeZINee15nXnSwg15DXntem16LXmSDXlNeX15nXnteV150sINeV16LXnteV15PXldeqINeU16LXkdeV15PXlCDXldeU15fXldedIj48L2NhbnZhcz4KICAgICAgPGRpdiBjbGFzcz0ibGVnZW5kIj48c3Bhbj48aSBzdHlsZT0iYmFja2dyb3VuZDojMUY0RTc5Ij48L2k+16LXkdeV15PXlCBXPC9zcGFuPjxzcGFuPjxpIHN0eWxlPSJiYWNrZ3JvdW5kOiNDMDU1M0EiPjwvaT7Xl9eV150gUTwvc3Bhbj48c3Bhbj48aSBzdHlsZT0iYmFja2dyb3VuZDojRDlBNDQxIj48L2k+zpRVPC9zcGFuPjwvZGl2PgogICAgPC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIj4KICAgICAgPGgzPteQ15nXmiDXnteX157XnteZ1508L2gzPgogICAgICA8ZGl2IGNsYXNzPSJzZWciIGlkPSJhLW1ldGgiPjxidXR0b24gZGF0YS12PSJ3IiBhcmlhLXByZXNzZWQ9InRydWUiPtee16nXp9eV15zXqiDXldeR15XXl9epPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9InIiIGFyaWEtcHJlc3NlZD0iZmFsc2UiPteg15LXkyDXl9ep157XnNeZPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9InAiIGFyaWEtcHJlc3NlZD0iZmFsc2UiPtek15zXmNeUINeX157XlDwvYnV0dG9uPjwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJjdGwiPjxsYWJlbD48c3BhbiBpZD0iYS1zbGFiIj7Xnteh16TXqCDXlNeZ16jXmdeT15XXqjwvc3Bhbj48c3BhbiBjbGFzcz0idiIgaWQ9ImEtc3YiPjwvc3Bhbj48L2xhYmVsPjxpbnB1dCB0eXBlPSJyYW5nZSIgaWQ9ImEtcyIgbWluPSIwIiBtYXg9IjIwIiBzdGVwPSIxIiB2YWx1ZT0iMjAiPjwvZGl2PgogICAgICA8YnV0dG9uIGNsYXNzPSJtb2RlIiBpZD0iYS1ib3VuZCIgYXJpYS1wcmVzc2VkPSJ0cnVlIj7XkNeZ16TXlCDXlNeS15HXldecPyDXlNeg15LXkyDXkdeq15XXmiDXlNee16LXqNeb16og4pyTPC9idXR0b24+CiAgICAgIDxkaXYgY2xhc3M9InJlYWRzIj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCI+PGRpdiBjbGFzcz0idCI+VyBbSl08L2Rpdj48ZGl2IGNsYXNzPSJuIiBpZD0iYS1XIj48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCB3YXJuIj48ZGl2IGNsYXNzPSJ0Ij5RIFtKXTwvZGl2PjxkaXYgY2xhc3M9Im4iIGlkPSJhLVEiPjwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InJkIGdvbGQiPjxkaXYgY2xhc3M9InQiPs6UVSBbSl08L2Rpdj48ZGl2IGNsYXNzPSJuIiBpZD0iYS1VIj48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCBncmVlbiI+PGRpdiBjbGFzcz0idCI+15jXntek16jXmNeV16jXqiDXlNee15nXnSBbwrBDXTwvZGl2PjxkaXYgY2xhc3M9Im4iIGlkPSJhLVQiPjwvZGl2PjwvZGl2PgogICAgICA8L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ibm90ZSIgaWQ9ImEtbm90ZSI+PC9kaXY+CiAgICA8L2Rpdj4KICA8L2Rpdj4KPC9kaXY+Cgo8IS0tID09PT09PT09PT09PSDXkSA9PT09PT09PT09PT0gLS0+CjxkaXYgY2xhc3M9InBhbmUiIGlkPSJwYW5lLWIiPgogIDxkaXYgY2xhc3M9ImZuYmFyIj48c3BhbiBjbGFzcz0ibGFiIj7XkNeV16rXnSDXp9em15XXldeqLCDXnteU16gg15XXnNeQ15g8L3NwYW4+PHNwYW4gY2xhc3M9ImV4cHIiIGlkPSJiLWV4cHIiPlcgPSDOlFU8L3NwYW4+PC9kaXY+CiAgPGRpdiBjbGFzcz0id3JhcCI+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIj4KICAgICAgPGgzIGlkPSJiLXRpdGxlIj7XnteZ16nXldeoIHDigJNWPC9oMz4KICAgICAgPGNhbnZhcyBpZD0iY3YtYiIgYXJpYS1sYWJlbD0i16nXoNeZINeU157Xodec15XXnNeZ150g15HXnteZ16nXldeoINec15fXpS3XoNek15ciPjwvY2FudmFzPgogICAgICA8ZGl2IGNsYXNzPSJsZWdlbmQiPjxzcGFuPjxpIHN0eWxlPSJiYWNrZ3JvdW5kOiMxRjRFNzkiPjwvaT7XnNeQ15gg4oCUINeU157Xodec15XXnCDXlNeU16TXmdeaPC9zcGFuPjxzcGFuPjxpIHN0eWxlPSJiYWNrZ3JvdW5kOiNDMDU1M0EiPjwvaT7XnteU16gg4oCUINeU15zXl9elINeU15fXmdem15XXoNeZPC9zcGFuPjxzcGFuPjxpIHN0eWxlPSJiYWNrZ3JvdW5kOiNEOUE0NDEiPjwvaT7Xntem15Eg15TXqteX15zXqteZINeV16HXldek15k8L3NwYW4+PC9kaXY+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICA8aDM+15TXl9eV157XqDwvaDM+CiAgICAgIDxkaXYgY2xhc3M9InNlZyIgaWQ9ImItc3ViIj48YnV0dG9uIGRhdGEtdj0iaWciIGFyaWEtcHJlc3NlZD0idHJ1ZSI+15LXliDXkNeZ15PXmdeQ15zXmTwvYnV0dG9uPjxidXR0b24gZGF0YS12PSJ2ZHciIGFyaWEtcHJlc3NlZD0iZmFsc2UiPteV15DXnyDXk9eoINeV15DXnNehPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9InciIGFyaWEtcHJlc3NlZD0iZmFsc2UiPtee15nXnTwvYnV0dG9uPjwvZGl2PgogICAgICA8aDM+15TXkNeZ15zXldelPC9oMz4KICAgICAgPGRpdiBjbGFzcz0ic2VnIiBpZD0iYi1jb24iPjxidXR0b24gZGF0YS12PSJhZCIgYXJpYS1wcmVzc2VkPSJ0cnVlIj7XnteR15XXk9eTPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9InJpZyIgYXJpYS1wcmVzc2VkPSJmYWxzZSI+16fXqdeZ15c8L2J1dHRvbj48YnV0dG9uIGRhdGEtdj0icGV4IiBhcmlhLXByZXNzZWQ9ImZhbHNlIj7XnNeX16Ug15fXmdem15XXoNeZINen15HXldeiPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9ImJhdGgiIGFyaWEtcHJlc3NlZD0iZmFsc2UiPteQ157XkdeYPC9idXR0b24+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9InRibHdyYXAiPjx0YWJsZSBjbGFzcz0iY21wIiBpZD0iYi10YWIiPjwvdGFibGU+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImNoZWNrcyIgaWQ9ImItY2hrIj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0ibm90ZSIgaWQ9ImItbm90ZSI+PC9kaXY+CiAgICA8L2Rpdj4KICA8L2Rpdj4KPC9kaXY+Cgo8IS0tID09PT09PT09PT09PSDXkiA9PT09PT09PT09PT0gLS0+CjxkaXYgY2xhc3M9InBhbmUiIGlkPSJwYW5lLWMiPgogIDxkaXYgY2xhc3M9ImZuYmFyIj48c3BhbiBjbGFzcz0ibGFiIj7XnteX157XnteZ150g157Xotec15Qg15DXl9eqINeR15zXl9elINen15HXldeiPC9zcGFuPjxzcGFuIGNsYXNzPSJleHByIj5DPHN1Yj5wPC9zdWI+IOKIkiBDPHN1Yj5WPC9zdWI+ID0gW3AgKyDPgDxzdWI+VDwvc3ViPl0o4oiCVi/iiIJUKTxzdWI+cDwvc3ViPjwvc3Bhbj48L2Rpdj4KICA8ZGl2IGNsYXNzPSJ3cmFwIj4KICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICA8aDM+16nXoNeZINeX16nXkdeV16DXldeqINec15vXnCDXntei15zXlCA8c3BhbiBjbGFzcz0iaGludCI+wrcg15zXntei15zXlCDXkdeh16fXkNec15Qg15zXldeS16jXmdeq157XmdeqLCDXnNee15jXlCDXp9eZ15HXldecINeU15fXldedINee16TXldeo16c8L3NwYW4+PC9oMz4KICAgICAgPGNhbnZhcyBpZD0iY3YtYyIgYXJpYS1sYWJlbD0i15TXnNeX16Ug15TXl9eZ16bXldeg15kg157XldecINeU15zXl9elINeU16TXoNeZ157XmSwg15XXp9eZ15HXldecINeU15fXldedINeR15zXl9elINen15HXldeiINee16TXldeo16cg15zXqdec15XXqdeUINeX15zXp9eZ150iPjwvY2FudmFzPgogICAgICA8ZGl2IGNsYXNzPSJsZWdlbmQiPjxzcGFuPjxpIHN0eWxlPSJiYWNrZ3JvdW5kOiMxRjRFNzkiPjwvaT5wIOKAlCDXlNeX16nXkdeV158g15zXodeR15nXkdeUPC9zcGFuPjxzcGFuPjxpIHN0eWxlPSJiYWNrZ3JvdW5kOiNDMDU1M0EiPjwvaT7PgDxzdWI+VDwvc3ViPiDigJQg15TXl9ep15HXldefINeU16TXoNeZ157XmTwvc3Bhbj48c3Bhbj48aSBzdHlsZT0iYmFja2dyb3VuZDojOUFBN0I0Ij48L2k+QzxzdWI+Vjwvc3ViPjwvc3Bhbj48L2Rpdj4KICAgIDwvZGl2PgogICAgPGRpdiBjbGFzcz0iY2FyZCI+CiAgICAgIDxoMz7XlNeX15XXnteoPC9oMz4KICAgICAgPGRpdiBjbGFzcz0ic2VnIiBpZD0iYy1zdWIiPjxidXR0b24gZGF0YS12PSJpZyIgYXJpYS1wcmVzc2VkPSJ0cnVlIj7XkteWINeQ15nXk9eZ15DXnNeZPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9InZkdyIgYXJpYS1wcmVzc2VkPSJmYWxzZSI+Q0/igoIg15XXkNefINeT16gg15XXkNec16E8L2J1dHRvbj48YnV0dG9uIGRhdGEtdj0idyIgYXJpYS1wcmVzc2VkPSJmYWxzZSI+157XmdedPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9InBoIiBhcmlhLXByZXNzZWQ9ImZhbHNlIj7XkteWINek15XXmNeV16DXmdedPC9idXR0b24+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImN0bCI+PGxhYmVsPjxzcGFuPlQgW0tdPC9zcGFuPjxzcGFuIGNsYXNzPSJ2IiBpZD0iYy1UdiI+PC9zcGFuPjwvbGFiZWw+PGlucHV0IHR5cGU9InJhbmdlIiBpZD0iYy1UIiBtaW49IjAiIG1heD0iMTAwMCIgc3RlcD0iMSIgdmFsdWU9IjUwMCI+PC9kaXY+CiAgICAgIDxkaXYgY2xhc3M9ImN0bCIgaWQ9ImMtcHdyYXAiPjxsYWJlbD48c3Bhbj5wIFtiYXJdPC9zcGFuPjxzcGFuIGNsYXNzPSJ2IiBpZD0iYy1wdiI+PC9zcGFuPjwvbGFiZWw+PGlucHV0IHR5cGU9InJhbmdlIiBpZD0iYy1wIiBtaW49IjEiIG1heD0iNjAiIHN0ZXA9IjEiIHZhbHVlPSIxIj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0icmVhZHMiPgogICAgICAgIDxkaXYgY2xhc3M9InJkIj48ZGl2IGNsYXNzPSJ0Ij5wIFtiYXJdPC9kaXY+PGRpdiBjbGFzcz0ibiIgaWQ9ImMtcjEiPjwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InJkIHdhcm4iPjxkaXYgY2xhc3M9InQiPs+APHN1Yj5UPC9zdWI+IFtiYXJdPC9kaXY+PGRpdiBjbGFzcz0ibiIgaWQ9ImMtcjIiPjwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InJkIHdpZGUiPjxkaXYgY2xhc3M9InQiPijiiIJWzIQv4oiCVCk8c3ViPnA8L3N1Yj4gW2NtwrMgbW9s4oG7wrkgS+KBu8K5XTwvZGl2PjxkaXYgY2xhc3M9Im4iIGlkPSJjLXIzIj48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCI+PGRpdiBjbGFzcz0idCI+cCjiiIJWzIQv4oiCVCk8c3ViPnA8L3N1Yj4gW0ogbW9s4oG7wrkgS+KBu8K5XTwvZGl2PjxkaXYgY2xhc3M9Im4iIGlkPSJjLXI0Ij48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCB3YXJuIj48ZGl2IGNsYXNzPSJ0Ij7PgDxzdWI+VDwvc3ViPijiiIJWzIQv4oiCVCk8c3ViPnA8L3N1Yj4gW0ogbW9s4oG7wrkgS+KBu8K5XTwvZGl2PjxkaXYgY2xhc3M9Im4iIGlkPSJjLXI1Ij48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCBnb2xkIHdpZGUiPjxkaXYgY2xhc3M9InQiPkPMhDxzdWI+cDwvc3ViPiDiiJIgQ8yEPHN1Yj5WPC9zdWI+IFtKIG1vbOKBu8K5IEvigbvCuV08L2Rpdj48ZGl2IGNsYXNzPSJuIiBpZD0iYy1yNiI+PC9kaXY+PC9kaXY+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJub3RlIiBpZD0iYy1ub3RlIj48L2Rpdj4KICAgIDwvZGl2PgogIDwvZGl2Pgo8L2Rpdj4KCjwhLS0gPT09PT09PT09PT09INeTID09PT09PT09PT09PSAtLT4KPGRpdiBjbGFzcz0icGFuZSIgaWQ9InBhbmUtZCI+CiAgPGRpdiBjbGFzcz0iZm5iYXIiPjxzcGFuIGNsYXNzPSJsYWIiPteU16fXnNeV16jXmdee15jXqCDXnteV15PXkyDXkNeg15jXqNeV16TXmdeUPC9zcGFuPjxzcGFuIGNsYXNzPSJleHByIj7OlFMgPSDiiKsgKEM8c3ViPnA8L3N1Yj4vVCkgZFQ8L3NwYW4+PC9kaXY+CiAgPGRpdiBjbGFzcz0id3JhcCI+CiAgICA8ZGl2IGNsYXNzPSJjYXJkIj4KICAgICAgPGgzPkPMhDxzdWI+cDwvc3ViPi9UINeb16DXkteTIFQgPHNwYW4gY2xhc3M9ImhpbnQiPsK3INeU16nXmNeXINeU16bXkdeV16Ig15TXldeQIM6UUzwvc3Bhbj48L2gzPgogICAgICA8Y2FudmFzIGlkPSJjdi1kIiBhcmlhLWxhYmVsPSLXp9eZ15HXldecINeU15fXldedINeX15zXp9eZINeU15jXntek16jXmNeV16jXlCDXm9ek15XXoNen16bXmdeUINep15wg15TXmNee16TXqNeY15XXqNeULCDXldeU16nXmNeXINee16rXl9eq15nXlSI+PC9jYW52YXM+CiAgICA8L2Rpdj4KICAgIDxkaXYgY2xhc3M9ImNhcmQiPgogICAgICA8aDM+157XlCDXnteX157XnteZ1508L2gzPgogICAgICA8ZGl2IGNsYXNzPSJzZWciIGlkPSJkLXN1YiI+PGJ1dHRvbiBkYXRhLXY9InciIGFyaWEtcHJlc3NlZD0idHJ1ZSI+157XmdedINeg15XXltec15nXmdedPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9ImlnIiBhcmlhLXByZXNzZWQ9ImZhbHNlIj7XkNeo15LXldefLCDXkteWPC9idXR0b24+PGJ1dHRvbiBkYXRhLXY9ImFsIiBhcmlhLXByZXNzZWQ9ImZhbHNlIj7XkNec15XXnteZ16DXmdeV150g157Xp9eV16g8L2J1dHRvbj48L2Rpdj4KICAgICAgPGRpdiBjbGFzcz0iY3RsIj48bGFiZWw+PHNwYW4+15TXmNee16TXqNeY15XXqNeUINei15vXqdeZ15UgW0tdPC9zcGFuPjxzcGFuIGNsYXNzPSJ2IiBpZD0iZC1UdiI+PC9zcGFuPjwvbGFiZWw+PGlucHV0IHR5cGU9InJhbmdlIiBpZD0iZC1UIiBtaW49IjAiIG1heD0iMTAwMCIgc3RlcD0iMSIgdmFsdWU9IjEwMDAiPjwvZGl2PgogICAgICA8YnV0dG9uIGNsYXNzPSJiaWdidG4iIGlkPSJkLWdvIj7Xl9ee157XlSDXnteU15TXqteX15zXlDwvYnV0dG9uPgogICAgICA8ZGl2IGNsYXNzPSJyZWFkcyI+CiAgICAgICAgPGRpdiBjbGFzcz0icmQgd2FybiI+PGRpdiBjbGFzcz0idCI+15TXl9eV150g16nXoNeb16DXoSwgUSA9IM6USCBbSiBtb2zigbvCuV08L2Rpdj48ZGl2IGNsYXNzPSJuIiBpZD0iZC1RIj48L2Rpdj48L2Rpdj4KICAgICAgICA8ZGl2IGNsYXNzPSJyZCBnb2xkIj48ZGl2IGNsYXNzPSJ0Ij7OlFMgW0ogbW9s4oG7wrkgS+KBu8K5XTwvZGl2PjxkaXYgY2xhc3M9Im4iIGlkPSJkLVMiPjwvZGl2PjwvZGl2PgogICAgICAgIDxkaXYgY2xhc3M9InJkIHdpZGUiPjxkaXYgY2xhc3M9InQiPlEvVDxzdWI+YXZnPC9zdWI+IOKAlCDXkNedINeU15nXmdeq150g157Xl9ec16fXmdedINeR15jXntek16jXmNeV16jXlCDXntee15XXptei16og15DXl9eqIFtKIG1vbOKBu8K5IEvigbvCuV08L2Rpdj48ZGl2IGNsYXNzPSJuIiBpZD0iZC1TMiI+PC9kaXY+PC9kaXY+CiAgICAgIDwvZGl2PgogICAgICA8ZGl2IGNsYXNzPSJub3RlIiBpZD0iZC1ub3RlIj48L2Rpdj4KICAgIDwvZGl2PgogIDwvZGl2Pgo8L2Rpdj4KCjwhLS0gPT09PT09PT09PT09IOKYhSA9PT09PT09PT09PT0gLS0+CjxkaXYgY2xhc3M9InBhbmUiIGlkPSJwYW5lLWdhbWUiPgogIDxkaXYgY2xhc3M9ImZuYmFyIj48c3BhbiBjbGFzcz0ibGFiIj7XqdepINep15DXnNeV16og15DXmdep15nXldeqIOKAlCDXlNeQ15fXqNeV16DXlCDXkNeq15LXqDwvc3Bhbj48c3BhbiBjbGFzcz0iZXhwciI+zpRVID0gVyArIFE8L3NwYW4+PC9kaXY+CiAgPGRpdiBjbGFzcz0id3JhcCBvbmUiPgogICAgPGRpdiBjbGFzcz0iY2FyZCI+CiAgICAgIDxkaXYgY2xhc3M9Im51bSI+PGxhYmVsIGZvcj0iZy1udW0iPtee16HXpNeoINeU16rXnNee15nXkyAoMSDXoteTIDUwKTo8L2xhYmVsPjxpbnB1dCB0eXBlPSJudW1iZXIiIGlkPSJnLW51bSIgbWluPSIxIiBtYXg9IjUwIiBzdGVwPSIxIiBwbGFjZWhvbGRlcj0i4oCUIj48YnV0dG9uIGNsYXNzPSJjaGtidG4iIGlkPSJnLXN0YXJ0Ij7Xp9eR15zXlSDXqdeQ15zXldeqPC9idXR0b24+PC9kaXY+CiAgICAgIDxkaXYgaWQ9ImctcXMiPjwvZGl2PgogICAgICA8YnV0dG9uIGNsYXNzPSJiaWdidG4gYWx0IiBpZD0iZy1leHBvcnQiPteZ15nXpteV15Ag15TXqtep15XXkdeV16og16nXnNeZPC9idXR0b24+CiAgICAgIDx0ZXh0YXJlYSBpZD0iZy1vdXQiIHJlYWRvbmx5IHBsYWNlaG9sZGVyPSLXm9eQ158g15nXldek15nXoiDXodeZ15vXldedINeU16rXqdeV15HXldeqIOKAlCDXnNeU16LXqten15QiPjwvdGV4dGFyZWE+CiAgICAgIDxkaXYgY2xhc3M9ImhpbnQyIj7XlNeq16nXldeR15XXqiDXnNeQINeg16nXnteo15XXqiDXkdeT16TXk9ek158uINec16TXoNeZINep16HXldeS16jXmdedIOKAlCDXmdeZ16bXldeQINeV15TXoteq16fXlC48L2Rpdj4KICAgIDwvZGl2PgogIDwvZGl2Pgo8L2Rpdj4KCjxkaXYgY2xhc3M9ImZvb3QiPteq16jXnteV15PXmdeg157Xmden15Qg15zXm9eZ157XkNeZ150gwrcg15nXl9eZ15PXlCAzIMK3INeT17TXqCDXoteV157XqNeZINee15XXqNeSIMK3INeU16HXmdee15XXnNem15nXlCDXoteV15HXk9eqINeS150g15HXnNeZINeQ15nXoNeY16jXoNeYPC9kaXY+Cgo8c2NyaXB0PgovKiA9PT09PSDXpNeZ15bXmden15Qg4oCUINeZ15fXmdeT15XXqiBTSSDXnNee15XXnCDXkNeX15M6IFYgW23Cs10sIHAgW1BhXSwgVSBbSl0sIFMgW0ovS10gPT09PT0gKi8KY29uc3QgUiA9IDguMzE0OyAgIC8vINeb157XlSDXkdeX15XXkdeo16oKY29uc3QgU1VCID0gewogIGlnOiB7IG5hbWU6J9eS15Yg15DXmdeT15nXkNec15kg15fXkyDXkNeY15XXnteZJywgQ3Y6MS41KlIsCiAgICAgICAgcDooVCxWKT0+UipUL1YsIFU6KFQsVik9PjEuNSpSKlQsIFM6KFQsVik9PjEuNSpSKk1hdGgubG9nKFQpK1IqTWF0aC5sb2coViksCiAgICAgICAgVDE6MzAwLCBWMToyLjBlLTMgfSwKICB2ZHc6eyBuYW1lOifXkNeo15LXldefLCDXldeQ158g15PXqCDXldeQ15zXoScsIEN2OjEuNSpSLCBhOjAuMTM1NSwgYjozLjIwZS01LAogICAgICAgIHAoVCxWKXsgcmV0dXJuIFIqVC8oVi10aGlzLmIpLXRoaXMuYS8oVipWKTsgfSwKICAgICAgICBVKFQsVil7IHJldHVybiAxLjUqUipULXRoaXMuYS9WOyB9LAogICAgICAgIFMoVCxWKXsgcmV0dXJuIDEuNSpSKk1hdGgubG9nKFQpK1IqTWF0aC5sb2coVi10aGlzLmIpOyB9LAogICAgICAgIFQxOjMwMCwgVjE6Mi4wZS0zIH0sCiAgLyog157XmdedINeg15XXltec15nXmdedOiBWID0gVjBbMSArIM6xKFQg4oiSIFQwKSDiiJIgzroocCDiiJIgcDApXSwgQ19WINen15HXldeiLiBVINeVLVMg16DXkdeg15Ug15vXmiDXqS0o4oiCVS/iiIJWKV9UID0gVCjiiIJwL+KIglQpX1Yg4oiSIHAgKi8KICB3OiAgeyBuYW1lOifXnteZ150g16DXldeW15zXmdeZ150nLCBDdjo3NC40NDcsIFQwOjI5OC4xNSwgcDA6MWU1LCBWMDoxOC4wN2UtNiwgYWw6Mi41N2UtNCwga2E6NC41MmUtMTAsCiAgICAgICAgcChULFYpeyByZXR1cm4gdGhpcy5wMCsodGhpcy5hbCooVC10aGlzLlQwKS0oVi90aGlzLlYwLTEpKS90aGlzLmthOyB9LAogICAgICAgIFUoVCxWKXsgY29uc3QgZD1WLXRoaXMuVjA7IHJldHVybiB0aGlzLkN2KihULXRoaXMuVDApKyhUKnRoaXMuYWwvdGhpcy5rYS10aGlzLnAwLXRoaXMuYWwqKFQtdGhpcy5UMCkvdGhpcy5rYSkqZCtkKmQvKDIqdGhpcy5rYSp0aGlzLlYwKTsgfSwKICAgICAgICBTKFQsVil7IHJldHVybiB0aGlzLkN2Kk1hdGgubG9nKFQvdGhpcy5UMCkrdGhpcy5hbC90aGlzLmthKihWLXRoaXMuVjApOyB9LAogICAgICAgIFQxOjI5OC4xNSwgVjE6MTguMDdlLTYgfQp9Owpjb25zdCBIID0gKHMsVCxWKT0+cy5VKFQsVikrcy5wKFQsVikqVjsKZnVuY3Rpb24gYmlzZWN0KGYsYSxiLG4peyBsZXQgZmE9ZihhKTsgZm9yKGxldCBpPTA7aTwobnx8MjAwKTtpKyspeyBjb25zdCBtPShhK2IpLzIsIGZtPWYobSk7IGlmKChmbT4wKT09PShmYT4wKSl7YT1tO2ZhPWZtO30gZWxzZSBiPW07IH0gcmV0dXJuIChhK2IpLzI7IH0KZnVuY3Rpb24gVmZyb20ocyxULHAsVmxvLFZoaSl7IHJldHVybiBiaXNlY3QoVj0+cy5wKFQsViktcCwgVmxvLCBWaGkpOyB9CmZ1bmN0aW9uIHNpbXBzb24oZixhLGIsbil7IG49bnx8NDAwOyBjb25zdCBoPShiLWEpL247IGxldCBzdW09ZihhKStmKGIpOyBmb3IobGV0IGk9MTtpPG47aSsrKSBzdW0rPWYoYStpKmgpKihpJTI/NDoyKTsgcmV0dXJuIHN1bSpoLzM7IH0KCi8qINeb15wg16rXqNeX15nXqTog157XpteRIDEsINee16bXkSAyLCDXldep16DXmSDXnteh15zXldec15nXnSDXkdeZ16DXmdeU150uINee15fXlteZ16gg157Xodek16jXmdedICsg16DXp9eV15PXldeqINec16bXmdeV16ggKi8KZnVuY3Rpb24gc2NlbmFyaW8oa2V5LCBjb24pewogIGNvbnN0IHM9U1VCW2tleV0sIFQxPXMuVDEsIFYxPXMuVjEsIHAxPXMucChUMSxWMSk7CiAgY29uc3QgaXNXID0ga2V5PT09J3cnOwogIGNvbnN0IHZyID0gaXNXID8gW3MuVjAqMC45LCBzLlYwKjEuMV0gOiBbKHMuYnx8MCkqMS4wNSsxZS03LCAxXTsKICBsZXQgVDIsVjIsIGZhc3Q9e30sIHNsb3c9e30sIHBhdGg9W10sIGZhc3RQZXg9bnVsbCwgZXh0cmE9W107CiAgY29uc3QgUzE9cy5TKFQxLFYxKSwgVTE9cy5VKFQxLFYxKSwgSDE9SChzLFQxLFYxKTsKICBpZihjb249PT0ncmlnJyl7CiAgICBWMj1WMTsgVDI9aXNXPyBUMSs1MCA6IFQxKzEwMDsKICAgIGZhc3Q9e1c6MCwgV3Y6MH07IHNsb3c9e1c6MCwgV3Y6MH07CiAgICBjb25zdCBkVT1zLlUoVDIsVjIpLVUxLCBkUz1zLlMoVDIsVjIpLVMxOwogICAgZmFzdC5RPWRVOyBmYXN0LlNnPWRTLWRVL1QyOyAgICAgICAgICAgIC8vINek15zXmNeUINeQ15fXqiDXkdeY157XpNeo15jXldeo15Qg15TXodeV16TXmdeqCiAgICBzbG93LlE9ZFU7IHNsb3cuU2c9MDsKICAgIGZvcihsZXQgaT0wO2k8PTQwO2krKyl7IGNvbnN0IFQ9VDErKFQyLVQxKSppLzQwOyBwYXRoLnB1c2goW1YxLHMucChULFYxKV0pOyB9CiAgfSBlbHNlIGlmKGNvbj09PSdhZCcpewogICAgY29uc3QgcGV4ID0gaXNXID8gMTAwMGU1IDogMi4yKnAxOyAgICAgICAgICAvLyDXk9eV15fXpNeZ150g15HXkdeqINeQ15fXqiDXkdec15fXpSDXp9eR15XXogogICAgLy8g157XlNeoOiDOlFUgPSDiiJJwX2V4KFYyIOKIkiBWMSkg15UtcChUMixWMikgPSBwX2V4CiAgICBjb25zdCBnID0gVj0+eyBjb25zdCBXPS1wZXgqKFYtVjEpOyBjb25zdCBUPWJpc2VjdChUPT5zLlUoVCxWKS1VMS1XLCAxLCA1MDAwKTsgcmV0dXJuIHMucChULFYpLXBleDsgfTsKICAgIFYyID0gYmlzZWN0KGcsIGlzVz8gcy5WMCowLjkgOiBWMSowLjIsIFYxKjAuOTk5OTkpOwogICAgVDIgPSBiaXNlY3QoVD0+cy5VKFQsVjIpLVUxK3BleCooVjItVjEpLCAxLCA1MDAwKTsKICAgIGZhc3RQZXg9cGV4OwogICAgZmFzdD17VzotcGV4KihWMi1WMSksIFd2Oi1wZXgqKFYyLVYxKSwgUTowfTsKICAgIC8vINec15DXmDog15PXl9eZ16HXlCDXlNek15nXm9eUINei15MgVjIsINeV15DXliDXoteo15HXldeRINeR16DXpNeXINen15HXldeiINei15MgVDIKICAgIGNvbnN0IFRyID0gYmlzZWN0KFQ9PnMuUyhULFYyKS1TMSwgMSwgNTAwMCk7CiAgICBjb25zdCBXcmV2ID0gcy5VKFRyLFYyKS1VMTsgICAgICAgICAgICAgICAvLyDXkdeQ15PXmdeQ15HXmNeZINeU16TXmdeaIFcgPSDOlFUKICAgIGNvbnN0IFdzdGlyID0gcy5VKFQyLFYyKS1zLlUoVHIsVjIpOwogICAgc2xvdz17VzpXcmV2K1dzdGlyLCBXdjpXcmV2LCBROjB9OwogICAgY29uc3QgZFM9cy5TKFQyLFYyKS1TMTsgZmFzdC5TZz1kUzsgc2xvdy5TZz1kUzsKICAgIGZvcihsZXQgaT0wO2k8PTYwO2krKyl7IGNvbnN0IFY9VjErKFYyLVYxKSppLzYwOyBjb25zdCBUPWJpc2VjdChUPT5zLlMoVCxWKS1TMSwxLDUwMDApOyBwYXRoLnB1c2goW1Yscy5wKFQsVildKTsgfQogICAgZm9yKGxldCBpPTE7aTw9MjA7aSsrKXsgY29uc3QgVD1UcisoVDItVHIpKmkvMjA7IHBhdGgucHVzaChbVjIscy5wKFQsVjIpXSk7IH0KICAgIGV4dHJhPVt7VHJ9XTsKICB9IGVsc2UgaWYoY29uPT09J3BleCcpewogICAgVDIgPSBpc1c/IFQxKzUwIDogVDErMTAwOyBWMiA9IFZmcm9tKHMsVDIscDEsdnJbMF0sdnJbMV0pOwogICAgZmFzdFBleD1wMTsKICAgIGNvbnN0IFc9LXAxKihWMi1WMSksIGRVPXMuVShUMixWMiktVTEsIGRTPXMuUyhUMixWMiktUzE7CiAgICBmYXN0PXtXLCBXdjpXLCBROmRVLVcsIFNnOmRTLShkVS1XKS9UMn07CiAgICBzbG93PXtXLCBXdjpXLCBROmRVLVcsIFNnOjB9OwogICAgZm9yKGxldCBpPTA7aTw9NDA7aSsrKXsgY29uc3QgVD1UMSsoVDItVDEpKmkvNDA7IHBhdGgucHVzaChbVmZyb20ocyxULHAxLHZyWzBdLHZyWzFdKSxwMV0pOyB9CiAgfSBlbHNlIHsgLy8gYmF0aCDigJQg15DXnteR15gg15HXmNee16TXqNeY15XXqNeUIFQxCiAgICBUMj1UMTsgVjIgPSBpc1cgPyBWZnJvbShzLFQxLDEwMDBlNSx2clswXSx2clsxXSkgOiAyKlYxOwogICAgY29uc3QgcDI9cy5wKFQyLFYyKTsgZmFzdFBleD1wMjsKICAgIGNvbnN0IGRVPXMuVShUMixWMiktVTEsIGRTPXMuUyhUMixWMiktUzE7CiAgICBjb25zdCBXZj0tcDIqKFYyLVYxKTsgZmFzdD17VzpXZiwgV3Y6V2YsIFE6ZFUtV2YsIFNnOmRTLShkVS1XZikvVDF9OwogICAgY29uc3QgV3M9LXNpbXBzb24oVj0+cy5wKFQxLFYpLCBWMSwgVjIpOyBzbG93PXtXOldzLCBXdjpXcywgUTpkVS1XcywgU2c6ZFMtKGRVLVdzKS9UMX07CiAgICBmb3IobGV0IGk9MDtpPD02MDtpKyspeyBjb25zdCBWPVYxKyhWMi1WMSkqaS82MDsgcGF0aC5wdXNoKFtWLHMucChUMSxWKV0pOyB9CiAgfQogIGNvbnN0IGRVPXMuVShUMixWMiktVTEsIGRIPUgocyxUMixWMiktSDEsIGRTPXMuUyhUMixWMiktUzE7CiAgZm9yKGNvbnN0IHIgb2YgW2Zhc3Qsc2xvd10peyByLmRVPWRVOyByLmRIPWRIOyByLmRTPWRTOyB9CiAgcmV0dXJuIHtzLCBrZXksIGNvbiwgVDEsVjEscDEsIFQyLFYyLHAyOnMucChUMixWMiksIGZhc3QsIHNsb3csIHBhdGgsIGZhc3RQZXgsIGV4dHJhfTsKfQoKLyogPT09PT0g15zXqdeV16DXmdeqINeSIOKAlCDXntei15zXlCDXkNeX16og15HXnNeX16Ug16fXkdeV16IgPT09PT0gKi8KY29uc3QgQ08yID0geyBhOjAuMzY0MCwgYjo0LjI2N2UtNSwgQ3Y6MjguOCB9OyAgIC8vIGEgW1BhIG3igbYgbW9s4oG7wrJdLCBiIFttwrMgbW9s4oG7wrldCmNvbnN0IFBIT1RfYSA9IDcuNTY1N2UtMTY7ICAgICAgICAgICAgICAgICAgICAgICAvLyBKIG3igbvCsyBL4oG74oG0CmZ1bmN0aW9uIHR3b0FjY291bnRzKGtleSxULHBiYXIpewogIGNvbnN0IHA9cGJhcioxZTU7CiAgaWYoa2V5PT09J2lnJyl7IGNvbnN0IFY9UipUL3A7IHJldHVybiB7cCwgcGk6MCwgZFZkVDpSL3AsIEN2OjEuNSpSLCBWfTsgfQogIGlmKGtleT09PSd2ZHcnKXsgY29uc3Qge2EsYn09Q08yOwogICAgLy8g15TXoNek15cg15TXkteT15XXnCDXnteR15nXnyDXqdeV16jXqdeZINeV15DXnyDXk9eoINeV15DXnNehIOKAlCDXlNeS15YKICAgIGNvbnN0IGY9Vj0+UipULyhWLWIpLWEvKFYqViktcDsKICAgIGxldCBWPVIqVC9wK2I7IGZvcihsZXQgaT0wO2k8MjAwO2krKyl7IGNvbnN0IGQ9LVIqVC8oKFYtYikqKFYtYikpKzIqYS8oVipWKlYpOyBjb25zdCBuVj1WLWYoVikvZDsgaWYoIShuVj5iKSkgYnJlYWs7IGlmKE1hdGguYWJzKG5WLVYpPDFlLTE0KXtWPW5WO2JyZWFrO30gVj1uVjsgfQogICAgY29uc3QgZHBkVD1SLyhWLWIpLCBkcGRWPS1SKlQvKChWLWIpKihWLWIpKSsyKmEvKFYqVipWKTsKICAgIGNvbnN0IHN0YWJsZSA9IGRwZFY8MDsKICAgIHJldHVybiB7cCwgcGk6YS8oVipWKSwgZFZkVDotZHBkVC9kcGRWLCBDdjpDTzIuQ3YsIFYsIHN0YWJsZX07CiAgfQogIGlmKGtleT09PSd3Jyl7IGNvbnN0IHM9U1VCLnc7IGNvbnN0IFY9cy5WMCooMStzLmFsKihULXMuVDApLXMua2EqKHAtcy5wMCkpOwogICAgcmV0dXJuIHtwLCBwaTpUKnMuYWwvcy5rYS1wLCBkVmRUOnMuYWwqcy5WMCwgQ3Y6cy5DdiwgVn07IH0KICAvLyDXkteWINek15XXmNeV16DXmdedOiBwID0gYVTigbQvMyDXnNeQINeq15zXldeZINeR16DXpNeXIOKAlCDXkdec15fXpSDXp9eR15XXoiDXkNeZINeQ16TXqdeoINec16nXoNeV16og15DXqiBUCiAgY29uc3QgcHA9UEhPVF9hKlQqKjQvMzsgcmV0dXJuIHtwOnBwLCBwaTozKnBwLCBkVmRUOkluZmluaXR5LCBDdjpudWxsLCBWOm51bGx9Owp9CgovKiA9PT09PSDXnNep15XXoNeZ16og15Mg4oCUIENfcChUKSA9PT09PSAqLwpmdW5jdGlvbiBkZWJ5ZUN2KFQsdGgpeyBpZihUPD0wKSByZXR1cm4gMDsgY29uc3QgeDA9dGgvVDsKICBjb25zdCBmPXg9PiB4PDFlLTY/IHgqeCA6IHgqKjQqTWF0aC5leHAoeCkvKChNYXRoLmV4cCh4KS0xKSoqMik7CiAgcmV0dXJuIDkqUiooMS94MCkqKjMqc2ltcHNvbihmLDFlLTkseDAsNjAwKTsgfQpjb25zdCBEU1VCID0gewogIHc6ICB7VGxvOjI5OC4xNSwgVGhpOjM0OC4xNSwgQ3A6VD0+NzUuMywgbmFtZTon157XmdedINeg15XXltec15nXmdedJ30sCiAgaWc6IHtUbG86MzAwLCBUaGk6NjAwLCBDcDpUPT4yLjUqUiwgbmFtZTon15DXqNeS15XXnyd9LAogIGFsOiB7VGxvOjEwLCBUaGk6Mjk4LjE1LCBDcDpUPT5kZWJ5ZUN2KFQsNDI4KSwgbmFtZTon15DXnNeV157Xmdeg15nXldedJ30KfTsKCgondXNlIHN0cmljdCc7CmNvbnN0ICQgPSBpZCA9PiBkb2N1bWVudC5nZXRFbGVtZW50QnlJZChpZCk7CmNvbnN0IGNzcyA9IHYgPT4gZ2V0Q29tcHV0ZWRTdHlsZShkb2N1bWVudC5kb2N1bWVudEVsZW1lbnQpLmdldFByb3BlcnR5VmFsdWUodikudHJpbSgpOwpmdW5jdGlvbiBzZXR1cENhbnZhcyhjYW52YXMpewogIGNvbnN0IGRwciA9IE1hdGgubWF4KDEsIE1hdGgubWluKDMsIHdpbmRvdy5kZXZpY2VQaXhlbFJhdGlvIHx8IDEpKTsKICBjb25zdCByZWN0ID0gY2FudmFzLmdldEJvdW5kaW5nQ2xpZW50UmVjdCgpOwogIGlmKHJlY3Qud2lkdGggPCAyIHx8IHJlY3QuaGVpZ2h0IDwgMikgcmV0dXJuIG51bGw7ICAgICAgICAgIC8qINec16nXldeg15nXqiDXnteV16HXqteo16ogKi8KICBjb25zdCBjc3NXID0gTWF0aC5mbG9vcihyZWN0LndpZHRoKSwgY3NzSCA9IE1hdGguZmxvb3IocmVjdC5oZWlnaHQpOwogIGlmKGNhbnZhcy53aWR0aCAhPT0gTWF0aC5yb3VuZChjc3NXKmRwcikgfHwgY2FudmFzLmhlaWdodCAhPT0gTWF0aC5yb3VuZChjc3NIKmRwcikpewogICAgY2FudmFzLndpZHRoID0gTWF0aC5yb3VuZChjc3NXKmRwcik7IGNhbnZhcy5oZWlnaHQgPSBNYXRoLnJvdW5kKGNzc0gqZHByKTsgfQogIGNvbnN0IGN0eCA9IGNhbnZhcy5nZXRDb250ZXh0KCcyZCcpOwogIGN0eC5zZXRUcmFuc2Zvcm0oZHByLDAsMCxkcHIsMCwwKTsgY3R4LmNsZWFyUmVjdCgwLDAsY3NzVyxjc3NIKTsKICByZXR1cm4geyBjdHgsIHc6Y3NzVywgaDpjc3NIIH07Cn0KLyog16LXkdeo15nXqiDXldee16HXpNeo15nXnSDXnNei15XXnNedINec15Ag15HXkNeV16rXlCDXnteX16jXldeW16o7INeU15vXmdeV15XXnyDXoNen15HXoiDXkdee16TXldeo16kg15HXm9ecIGZpbGxUZXh0ICovCmZ1bmN0aW9uIGhlVChjdHgsdCx4LHksYSl7IGN0eC5zYXZlKCk7IGN0eC5kaXJlY3Rpb249J3J0bCc7IGN0eC50ZXh0QWxpZ249YXx8J2NlbnRlcic7IGN0eC5maWxsVGV4dCh0LHgseSk7IGN0eC5yZXN0b3JlKCk7IH0KZnVuY3Rpb24gbHRyVChjdHgsdCx4LHksYSl7IGN0eC5zYXZlKCk7IGN0eC5kaXJlY3Rpb249J2x0cic7IGN0eC50ZXh0QWxpZ249YXx8J2NlbnRlcic7IGN0eC5maWxsVGV4dCh0LHgseSk7IGN0eC5yZXN0b3JlKCk7IH0KY29uc3QgRk9OVCA9IHcgPT4gKHd8fDcwMCkrJyAxMnB4IEhlZWJvLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWYnOwpmdW5jdGlvbiBmbXRTKHYsZCl7IGlmKCFOdW1iZXIuaXNGaW5pdGUodikpIHJldHVybiAn4oCUJzsgY29uc3Qgcz1NYXRoLmFicyh2KS50b0ZpeGVkKGQ9PT11bmRlZmluZWQ/MTpkKTsgcmV0dXJuICh2PDAgJiYgK3MhPT0wPyctJzonJykrczsgfQpmdW5jdGlvbiBmbXRFKHYpeyBpZih2PT09MCkgcmV0dXJuICcwJzsgaWYoIU51bWJlci5pc0Zpbml0ZSh2KSkgcmV0dXJuICfiiJ4nOyBjb25zdCBlPU1hdGguZmxvb3IoTWF0aC5sb2cxMChNYXRoLmFicyh2KSkpOwogIGlmKGU+PS0yICYmIGU8NSkgcmV0dXJuIGZtdFModiwgTWF0aC5tYXgoMCwgMi1lKSk7IGNvbnN0IG09di8xMCoqZTsgcmV0dXJuIG0udG9GaXhlZCgyKSsnw5cxMCcrc3VwKGUpOyB9CmZ1bmN0aW9uIHN1cChuKXsgY29uc3QgbT17Jy0nOifigbsnLCcwJzon4oGwJywnMSc6J8K5JywnMic6J8KyJywnMyc6J8KzJywnNCc6J+KBtCcsJzUnOifigbUnLCc2Jzon4oG2JywnNyc6J+KBtycsJzgnOifigbgnLCc5Jzon4oG5J307IHJldHVybiBTdHJpbmcobikuc3BsaXQoJycpLm1hcChjPT5tW2NdKS5qb2luKCcnKTsgfQpmdW5jdGlvbiBuaWNlVGlja3MoYSxiLHB4LHBlcil7CiAgY29uc3Qgbj1NYXRoLm1heCgyLCBNYXRoLmZsb29yKHB4L3BlcikpOyBjb25zdCByYXc9KGItYSkvbjsKICBjb25zdCBwPU1hdGgucG93KDEwLE1hdGguZmxvb3IoTWF0aC5sb2cxMChyYXcpKSk7IGNvbnN0IG09cmF3L3A7CiAgY29uc3Qgc3RlcD0obTwxLjU/MTptPDMuNT8yOm08Ny41PzU6MTApKnA7CiAgY29uc3Qgb3V0PVtdOyBmb3IobGV0IHQ9TWF0aC5jZWlsKGEvc3RlcC0xZS05KSpzdGVwOyB0PD1iKzFlLTk7IHQrPXN0ZXApIG91dC5wdXNoKCt0LnRvRml4ZWQoMTApKTsKICByZXR1cm4gb3V0Owp9CmZ1bmN0aW9uIHRpY2tTdHIodCl7IGNvbnN0IHM9U3RyaW5nKCt0LnRvUHJlY2lzaW9uKDYpKTsgcmV0dXJuIHMucmVwbGFjZSgnLScsJy0nKTsgfQovKiDXntei16jXm9eqINem15nXqNeZ1506INeb15XXqteo16og16LXkdeo15nXqiDXkdep15XXqNeUINeQ15fXqiwg15nXl9eZ15PXlCDXkdep15XXqNeUINee16rXl9eqICovCmZ1bmN0aW9uIGF4ZXMoY3R4LHcsaCx4cix5cix4dCx4dSx5dCx5dSxvcHQpewogIG9wdD1vcHR8fHt9OwogIGNvbnN0IFA9e3gwOjY4LCB4MTp3LTE2LCB5MTozOCwgeTA6aC01NH07CiAgY29uc3QgWD12PT5QLngwKyh2LXhyWzBdKS8oeHJbMV0teHJbMF0pKihQLngxLVAueDApLCBZPXY9PlAueTAtKHYteXJbMF0pLyh5clsxXS15clswXSkqKFAueTAtUC55MSk7CiAgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS1saW5lJyk7IGN0eC5saW5lV2lkdGg9MTsKICBjb25zdCB4cz1uaWNlVGlja3MoeHJbMF0seHJbMV0sUC54MS1QLngwLDg1KSwgeXM9bmljZVRpY2tzKHlyWzBdLHlyWzFdLFAueTAtUC55MSw1Mik7CiAgY3R4LmZvbnQ9Rk9OVCg2MDApOyBjdHguZmlsbFN0eWxlPWNzcygnLS1tdXRlZCcpOwogIGZvcihjb25zdCB0IG9mIHhzKXsgY29uc3QgeD1YKHQpOyBjdHguYmVnaW5QYXRoKCk7IGN0eC5tb3ZlVG8oeCxQLnkxKTsgY3R4LmxpbmVUbyh4LFAueTApOyBjdHguc3Ryb2tlKCk7IGx0clQoY3R4LHRpY2tTdHIodCkseCxQLnkwKzE2KTsgfQogIGZvcihjb25zdCB0IG9mIHlzKXsgY29uc3QgeT1ZKHQpOyBjdHguYmVnaW5QYXRoKCk7IGN0eC5tb3ZlVG8oUC54MCx5KTsgY3R4LmxpbmVUbyhQLngxLHkpOyBjdHguc3Ryb2tlKCk7IGx0clQoY3R4LHRpY2tTdHIodCksUC54MC03LHkrNCwncmlnaHQnKTsgfQogIGN0eC5zdHJva2VTdHlsZT1jc3MoJy0tcHJpbWFyeScpOyBjdHgubGluZVdpZHRoPTEuNjsgY3R4LmJlZ2luUGF0aCgpOyBjdHgubW92ZVRvKFAueDAsUC55MSk7IGN0eC5saW5lVG8oUC54MCxQLnkwKTsgY3R4LmxpbmVUbyhQLngxLFAueTApOyBjdHguc3Ryb2tlKCk7CiAgY3R4LmZpbGxTdHlsZT1jc3MoJy0tcHJpbWFyeScpOyBjdHguZm9udD1GT05UKDgwMCk7CiAgaGVUKGN0eCx4dCwoUC54MCtQLngxKS8yLGgtMjQpOyBsdHJUKGN0eCwnWycreHUrJ10nLChQLngwK1AueDEpLzIsaC02KTsKICBoZVQoY3R4LHl0LDgsMTMsJ2xlZnQnKTsgbHRyVChjdHgsJ1snK3l1KyddJyw4LDMxLCdsZWZ0Jyk7CiAgcmV0dXJuIHtQLFgsWX07Cn0KCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PSDXkCDigJQg15TXoNeZ16HXldeZINep15wg15LXs9eV15wgPT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCmNvbnN0IFNBPXttZXRoOid3JywgbjoyMCwgaW5zaWRlOnRydWV9Owpjb25zdCBEUk9QID0gMTAuMCo5LjgxKjIuMDA7ICAgLy8gMTk2LjIgSiDXnNeb15wg15nXqNeZ15PXlApmdW5jdGlvbiBhTnVtYmVycygpewogIGNvbnN0IEUgPSBTQS5uKkRST1A7ICAgICAgICAgICAgICAgICAgICAvLyDXkNeV16rXlCDXkNeg16jXkteZ15Qg15HXm9ecINeU15PXqNeb15nXnQogIGxldCBXPTAsUT0wOwogIGlmKFNBLm1ldGg9PT0ndycpIFc9RTsgZWxzZSBpZihTQS5tZXRoPT09J3AnKSBRPUU7IGVsc2UgeyBpZihTQS5pbnNpZGUpIFc9RTsgZWxzZSBRPUU7IH0KICByZXR1cm4ge0UsVyxRLGRVOlcrUSxUOjIwKyhXK1EpLygxMDAwKjQuMTg0KX07Cn0KZnVuY3Rpb24gZHJhd0EoKXsKICBjb25zdCBjPXNldHVwQ2FudmFzKCQoJ2N2LWEnKSk7IGlmKCFjKSByZXR1cm47IGNvbnN0IHtjdHgsdyxofT1jOwogIGNvbnN0IHI9YU51bWJlcnMoKTsKICBjb25zdCBuYXJyb3cgPSB3PDU2MDsKICAvLyAtLS0tINeU15vXnNeZIC0tLS0KICBjb25zdCB2dyA9IG5hcnJvdz8gdyowLjUgOiB3KjAuNDIsIHZ4ID0gdy12dy00Niwgdnk9NzAsIHZoPWgtMTUwOwogIGNvbnN0IHQ9KHIuVC0yMCkvMS4wOyAvLyAwLi5+MC45NAogIGNvbnN0IGNvbGQ9WzcwLDEzMCwyMDBdLCBob3Q9WzIwMCw4NSw2MF07IGNvbnN0IG1peD1pPT5NYXRoLnJvdW5kKGNvbGRbaV0rKGhvdFtpXS1jb2xkW2ldKSpNYXRoLm1pbigxLHQpKTsKICBjdHguZmlsbFN0eWxlPWByZ2JhKCR7bWl4KDApfSwke21peCgxKX0sJHttaXgoMil9LDAuNTUpYDsgY3R4LmZpbGxSZWN0KHZ4LHZ5KzE4LHZ3LHZoLTE4KTsKICBjdHguc3Ryb2tlU3R5bGU9Y3NzKCctLWluaycpOyBjdHgubGluZVdpZHRoPTM7IGN0eC5zdHJva2VSZWN0KHZ4LHZ5LHZ3LHZoKTsKICBjdHgubGluZVdpZHRoPTU7IGN0eC5iZWdpblBhdGgoKTsgY3R4Lm1vdmVUbyh2eC02LHZ5KTsgY3R4LmxpbmVUbyh2eCt2dys2LHZ5KTsgY3R4LnN0cm9rZSgpOyAgIC8vINee15vXodeUIOKAlCDXm9ec15kg16fXqdeZ15cKICBjb25zdCBjeD12eCt2dy8yOwogIGlmKFNBLm1ldGg9PT0ndycpewogICAgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS1wcmltYXJ5Jyk7IGN0eC5saW5lV2lkdGg9MzsKICAgIGN0eC5iZWdpblBhdGgoKTsgY3R4Lm1vdmVUbyhjeCx2eS00MCk7IGN0eC5saW5lVG8oY3gsdnkrdmgtMzApOyBjdHguc3Ryb2tlKCk7CiAgICBmb3IoY29uc3QgZHkgb2YgW3ZoKjAuNDUsIHZoKjAuNzJdKXsgY3R4LmZpbGxTdHlsZT1jc3MoJy0tcHJpbWFyeScpOyBjdHguZmlsbFJlY3QoY3gtdncqMC4yOCx2eStkeSx2dyowLjU2LDcpOyB9CiAgICBjdHguYmVnaW5QYXRoKCk7IGN0eC5hcmMoY3gsdnktNDAsMTQsMCxNYXRoLlBJKjIpOyBjdHguc3Ryb2tlKCk7CiAgICBjb25zdCB3eD1NYXRoLm1pbih2eCt2dysyNix3LTE2KTsKICAgIGN0eC5iZWdpblBhdGgoKTsgY3R4Lm1vdmVUbyhjeCsxNCx2eS00MCk7IGN0eC5saW5lVG8od3gsdnktNDApOyBjdHguc3Ryb2tlKCk7IGNvbnN0IGZyYWM9KFNBLm4lMj09PTApPzAuMTU6MC44NTsKICAgIGN0eC5iZWdpblBhdGgoKTsgY3R4Lm1vdmVUbyh3eCx2eS00MCk7IGN0eC5saW5lVG8od3gsdnktNDArMjArZnJhYyoodmgtNDApKTsgY3R4LnN0cm9rZSgpOwogICAgY3R4LmZpbGxTdHlsZT1jc3MoJy0tZ29sZCcpOyBjdHguZmlsbFJlY3Qod3gtMTEsdnktMjArZnJhYyoodmgtNDApLDIyLDI2KTsKICB9IGVsc2UgaWYoU0EubWV0aD09PSdyJyl7CiAgICBjdHguc3Ryb2tlU3R5bGU9Y3NzKCctLXdhcm4nKTsgY3R4LmxpbmVXaWR0aD0zOyBjdHguYmVnaW5QYXRoKCk7CiAgICBjb25zdCByeT12eSt2aCowLjYyOyBmb3IobGV0IGk9MDtpPD0xMDtpKyspeyBjb25zdCB4PWN4LXZ3KjAuMytpKnZ3KjAuMDY7IGN0eC5saW5lVG8oeCwgcnkrKGklMj8tMTI6MTIpKTsgfSBjdHguc3Ryb2tlKCk7CiAgICBjdHguc3Ryb2tlU3R5bGU9Y3NzKCctLWluaycpOyBjdHgubGluZVdpZHRoPTI7CiAgICBjdHguYmVnaW5QYXRoKCk7IGN0eC5tb3ZlVG8oY3gtdncqMC4zLHJ5KTsgY3R4LmxpbmVUbyhjeC12dyowLjMsdnktMzQpOyBjdHgubGluZVRvKGN4LTE4LHZ5LTM0KTsgY3R4LnN0cm9rZSgpOwogICAgY3R4LmJlZ2luUGF0aCgpOyBjdHgubW92ZVRvKGN4K3Z3KjAuMyxyeSk7IGN0eC5saW5lVG8oY3grdncqMC4zLHZ5LTM0KTsgY3R4LmxpbmVUbyhjeCsxOCx2eS0zNCk7IGN0eC5zdHJva2UoKTsKICAgIGN0eC5saW5lV2lkdGg9MzsgY3R4LmJlZ2luUGF0aCgpOyBjdHgubW92ZVRvKGN4LTYsdnktNDgpOyBjdHgubGluZVRvKGN4LTYsdnktMjApOyBjdHgubW92ZVRvKGN4KzYsdnktNDIpOyBjdHgubGluZVRvKGN4KzYsdnktMjYpOyBjdHguc3Ryb2tlKCk7CiAgfSBlbHNlIHsKICAgIGN0eC5maWxsU3R5bGU9Y3NzKCctLXdhcm4nKTsgY3R4LmZpbGxSZWN0KHZ4LTEwLHZ5K3ZoKzYsdncrMjAsMTQpOwogICAgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS13YXJuJyk7IGN0eC5saW5lV2lkdGg9MjsKICAgIGZvcihsZXQgaT0wO2k8NTtpKyspeyBjb25zdCB4PXZ4K3Z3KigwLjE1KzAuMTc1KmkpOyBjdHguYmVnaW5QYXRoKCk7IGN0eC5tb3ZlVG8oeCx2eSt2aCs0KTsgY3R4LnF1YWRyYXRpY0N1cnZlVG8oeCs2LHZ5K3ZoLTgseCx2eSt2aC0xOCk7IGN0eC5zdHJva2UoKTsgfQogIH0KICAvLyAtLS0tINeS15HXldecINeU157Xoteo15vXqiAtLS0tCiAgY3R4LnNldExpbmVEYXNoKFs3LDZdKTsgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS1nb2xkJyk7IGN0eC5saW5lV2lkdGg9Mi4yOwogIGlmKFNBLm1ldGg9PT0ncicgJiYgU0EuaW5zaWRlKXsgY3R4LnN0cm9rZVJlY3QodngtMTQsdnktNTgsdncrMjgsdmgrNzIpOyB9CiAgZWxzZSBjdHguc3Ryb2tlUmVjdCh2eCs1LHZ5KzIyLHZ3LTEwLHZoLTI4KTsKICBjdHguc2V0TGluZURhc2goW10pOwogIGN0eC5mb250PUZPTlQoODAwKTsgY3R4LmZpbGxTdHlsZT1jc3MoJy0tZ29sZHR4Jyk7CiAgaGVUKGN0eCwn15LXkdeV15wg15TXntei16jXm9eqJywgdngrdncvMiwgdnkrdmgrKFNBLm1ldGg9PT0ncCc/NDA6MjQpKTsKICAvLyAtLS0tINei157XldeT15XXqiAtLS0tCiAgY29uc3QgYngwPTE0LCBieDE9dngtMzA7IGNvbnN0IGJ3PU1hdGgubWF4KDE2LE1hdGgubWluKDcwLChieDEtYngwKS80LjYpKTsKICBjb25zdCBiYXNlPWgtNDAsIHRvcD02MCwgbWF4RT0yMCpEUk9QOwogIGNvbnN0IFliYXI9dj0+YmFzZS0odi9tYXhFKSooYmFzZS10b3ApOwogIGNvbnN0IGJhcnM9W1snVycsci5XLGNzcygnLS1wcmltYXJ5JyldLFsnUScsci5RLGNzcygnLS13YXJuJyldLFsnzpRVJyxyLmRVLGNzcygnLS1nb2xkJyldXTsKICBjdHguc3Ryb2tlU3R5bGU9Y3NzKCctLWxpbmUnKTsgY3R4LmJlZ2luUGF0aCgpOyBjdHgubW92ZVRvKGJ4MCxiYXNlKTsgY3R4LmxpbmVUbyhieDEsYmFzZSk7IGN0eC5zdHJva2UoKTsKICBiYXJzLmZvckVhY2goKFtsYWIsdixjb2xdLGkpPT57CiAgICBjb25zdCB4PWJ4MS0oaSsxKSooYncqMS40NSk7CiAgICBjdHguZmlsbFN0eWxlPWNvbDsgY3R4LmZpbGxSZWN0KHgsWWJhcih2KSxidyxiYXNlLVliYXIodikpOwogICAgY3R4LmZpbGxTdHlsZT1jc3MoJy0taW5rJyk7IGN0eC5mb250PUZPTlQoODAwKTsKICAgIGx0clQoY3R4LGxhYix4K2J3LzIsYmFzZSsxNik7IGx0clQoY3R4LGZtdFModiwwKSx4K2J3LzIsWWJhcih2KS02KTsKICB9KTsKICBjdHguZmlsbFN0eWxlPWNzcygnLS1wcmltYXJ5Jyk7IGN0eC5mb250PUZPTlQoODAwKTsKICBoZVQoY3R4LCBuYXJyb3c/ICfXkNeg16jXkteZ15QnIDogJ9eQ16DXqNeS15nXlCDXqdeg15vXoNeh15Qg15zXnteZ150nLCAoYngwK2J4MSkvMiwgMjIpOyBsdHJUKGN0eCwnW0pdJywoYngwK2J4MSkvMiwzOCk7Cn0KZnVuY3Rpb24gdXBkQSgpewogIGNvbnN0IHI9YU51bWJlcnMoKTsKICBjb25zdCBsYWI9e3c6J9ee16HXpNeoINeU15nXqNeZ15PXldeqJyxyOifXltee158g15TXlteo150nLHA6J9eW157XnyDXotecINeU16TXnNeY15QnfVtTQS5tZXRoXTsKICAkKCdhLXNsYWInKS50ZXh0Q29udGVudD1sYWI7CiAgJCgnYS1zdicpLnRleHRDb250ZW50PSBTQS5tZXRoPT09J3cnPyBTdHJpbmcoU0EubikgOiAoU0EubioxMCkrJyBzJzsKICAkKCdhLVcnKS50ZXh0Q29udGVudD1mbXRTKHIuVywwKTsgJCgnYS1RJykudGV4dENvbnRlbnQ9Zm10UyhyLlEsMCk7ICQoJ2EtVScpLnRleHRDb250ZW50PWZtdFMoci5kVSwwKTsKICAkKCdhLVQnKS50ZXh0Q29udGVudD1yLlQudG9GaXhlZCgyKTsKICBjb25zdCBiPSQoJ2EtYm91bmQnKTsgYi5zdHlsZS5kaXNwbGF5PSBTQS5tZXRoPT09J3InPycnOidub25lJzsKICBiLnNldEF0dHJpYnV0ZSgnYXJpYS1wcmVzc2VkJywgU3RyaW5nKFNBLmluc2lkZSkpOwogIGIudGV4dENvbnRlbnQgPSBTQS5pbnNpZGU/ICfXkNeZ16TXlCDXlNeS15HXldecPyDXlNeg15LXkyDXkdeq15XXmiDXlNee16LXqNeb16og4pyTJyA6ICfXkNeZ16TXlCDXlNeS15HXldecPyDXlNeg15LXkyDXkdeh15HXmdeR15Qg4pyVJzsKICBjb25zdCBub3Rlcz17CiAgICB3OifXntep16fXldec16og16nXnCA8c3BhbiBjbGFzcz0ibSI+MTAuMCBrZzwvc3Bhbj4g15nXldeo15PXqiA8c3BhbiBjbGFzcz0ibSI+Mi4wMCBtPC9zcGFuPiDXkdeb15wg16TXotedOiA8c3BhbiBjbGFzcz0ibSI+bWdoID0gMTk2LjIgSjwvc3Bhbj4uINeU15vXnNeZINee15HXldeT15MsINeV15zXm9efIDxzcGFuIGNsYXNzPSJtIj5RID0gMDwvc3Bhbj4g4oCUIDxiPteU15jXntek16jXmNeV16jXlCDXoteV15zXlCDXkdec15kg16nXoNeb16DXoSDXl9eV150uPC9iPiDXm9ee15Ug15HXk9eV15LXnteUINep15wg15TXntek15LXqTogMjAg15nXqNeZ15PXldeqLCA8c3BhbiBjbGFzcz0ibSI+zpRUID0gMC45MzggSzwvc3Bhbj4uJywKICAgIHI6IFNBLmluc2lkZT8gJ9eU16DXkteTINeR16rXldeaINeU157Xoteo15vXqjog157XlCDXqdeX15XXpteUINeQ16og15TXkteR15XXnCDXlNeV15Ag15bXqNedINeX16nXntec15kg4oCUIDxiPtei15HXldeT15Q8L2I+LiA8c3BhbiBjbGFzcz0ibSI+USA9IDA8L3NwYW4+LiAo15DXqiDXp9eZ15HXldecINeU15fXldedINep15wg15TXoNeS15Mg16LXptee15Ug15TXlteg15fXoNeVLikg15zXl9em15Ug16LXnCDXlNee16rXki4nIDogJ9eQ15XXqteVINeg15LXkywg15DXldeq15Ug15bXqNedIOKAlCDXkNeR15wg16LXm9ep15nXlSDXlNeS15HXldecINeh15HXmdeRINeU157XmdedINeR15zXkdeTLiDXlNeg15LXkyDXl9edINeZ15XXqteoINee15TXnteZ150g15XXntei15HXmdeoINec15TXnSDXkNeg16jXkteZ15Qg15HXlNeq16DXktep15XXmdeV16og16nXnCDXnteV15zXp9eV15zXldeqOiA8Yj7Xl9eV1508L2I+LiDXkNeV16rXlCDXkNeg16jXkteZ15Qg16LXkdeo15Qg157Xotee15XXk9eUINec16LXnteV15PXlC4nLAogICAgcDon16LXnCDXpNec15jXlCDXl9ee15Qg15DXmdefINep15XXnSDXk9eR16gg15LXk9eV15wg16nXlteWOiA8c3BhbiBjbGFzcz0ibSI+VyA9IDA8L3NwYW4+LCDXldeb15wg15TXkNeg16jXkteZ15Qg16DXm9eg16HXqiDXmzxiPteX15XXnTwvYj4uINeQ15XXqteVINee16bXkSDXodeV16TXmSDXm9ee15Ug16LXnSDXlNee16nXp9eV15zXqiDigJQg15XXnNeb158g15DXldeq15UgPHNwYW4gY2xhc3M9Im0iPs6UVTwvc3Bhbj4uJwogIH07CiAgJCgnYS1ub3RlJykuaW5uZXJIVE1MPW5vdGVzW1NBLm1ldGhdKycgPGJyPjxiPtee15Qg15zXkCDXntep16rXoNeUINeR15nXnyDXlNeT16jXm9eZ1506PC9iPiDXlNeY157XpNeo15jXldeo15Qg15TXodeV16TXmdeqINeV15TXodeb15XXnSA8c3BhbiBjbGFzcz0ibSI+VyArIFE8L3NwYW4+Lic7CiAgZHJhd0EoKTsKfQoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09INeRIOKAlCDXnteUINeZ15PXldeiINee15TXp9em15XXldeqID09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwpjb25zdCBTQj17c3ViOidpZycsIGNvbjonYWQnfTsKY29uc3QgQ09OX1RYVD17CiAgYWQ6e2V4cHI6J1EgPSAwICDih5IgIFcgPSDOlFUnLCBmYXN0OifXk9eX15nXpNeUINeR15HXqiDXkNeX16og15HXnNeX16Ug15fXmdem15XXoNeZINen15HXldeiJywgc2xvdzon15PXl9eZ16HXlCDXlNek15nXm9eULCDXldeQ15Yg16LXqNeR15XXkSDXkdeg16TXlyDXp9eR15XXoiDXoteTINeQ15XXqteUINeY157XpNeo15jXldeo15QnfSwKICByaWc6e2V4cHI6J1cgPSAwICDih5IgIFEgPSDOlFUnLCBmYXN0OifXpNec15jXlCDXkNeX16osINeX157XlCDXm9ee15Ug15TXmNee16TXqNeY15XXqNeUINeU16HXldek15nXqicsIHNsb3c6J9eh15PXqNeUINep15wg15DXnteR15jXmdedLCDXm9ecINeQ15fXkyDXl9edINeR16fXpteqJ30sCiAgcGV4OntleHByOidw4oKBID0gcOKCgiA9IHDigpHigpMgIOKHkiAgUSA9IM6USCcsIGZhc3Q6J9ek15zXmNeUINeQ15fXqiDXl9ee15QsINeU15HXldeb16DXlCDXl9eV16TXqdeZ16og157XldecINec15fXpSDXp9eR15XXoicsIHNsb3c6J9eX15nXnteV150g15TXk9eo15LXqteZLCDXlNeR15XXm9eg15Qg15fXldek16nXmdeqINee15XXnCDXkNeV16rXlSDXnNeX16UnfSwKICBiYXRoOntleHByOidXIOKJoCDOlFUsICBRIOKJoCDOlFUsICBRIOKJoCDOlEgnLCBmYXN0OifXlNeq16TXqdeY15XXqiDXkdeR16og15DXl9eqINee15XXnCDXlNec15fXpSDXlNeh15XXpNeZJywgc2xvdzon15TXqtek16nXmNeV16og15TXpNeZ15vXlCd9Cn07CmZ1bmN0aW9uIGJTY2FsZShrZXkpeyByZXR1cm4ga2V5PT09J3cnPyB7djoxZTYsIHZ1OidjbcKzJ30gOiB7djoxZTMsIHZ1OidMJ307IH0KZnVuY3Rpb24gZHJhd0IoKXsKICBjb25zdCBjPXNldHVwQ2FudmFzKCQoJ2N2LWInKSk7IGlmKCFjKSByZXR1cm47IGNvbnN0IHtjdHgsdyxofT1jOwogIGNvbnN0IHI9c2NlbmFyaW8oU0Iuc3ViLFNCLmNvbik7IGNvbnN0IHNjPWJTY2FsZShTQi5zdWIpOwogIGNvbnN0IHB0cz1yLnBhdGgubWFwKChbVixwXSk9PltWKnNjLnYscC8xZTVdKTsKICBjb25zdCBWcz1wdHMubWFwKHE9PnFbMF0pLmNvbmNhdChbci5WMSpzYy52LHIuVjIqc2Mudl0pLCBQcz1wdHMubWFwKHE9PnFbMV0pLmNvbmNhdChbci5wMS8xZTUsci5wMi8xZTVdKTsgaWYoci5mYXN0UGV4KSBQcy5wdXNoKHIuZmFzdFBleC8xZTUpOwogIGxldCB2bWluPU1hdGgubWluKC4uLlZzKSwgdm1heD1NYXRoLm1heCguLi5WcyksIHBtaW49MCwgcG1heD1NYXRoLm1heCguLi5Qcyk7CiAgaWYodm1heC12bWluPDFlLTkpeyB2bWluLT0wLjIqTWF0aC5hYnModm1pbil8fDE7IHZtYXgrPTAuMipNYXRoLmFicyh2bWF4KXx8MTsgfQogIGNvbnN0IGR2PSh2bWF4LXZtaW4pKjAuMTI7IHZtaW4tPWR2OyB2bWF4Kz1kdjsgcG1heCo9MS4xNTsKICBpZihTQi5zdWIhPT0ndycpIHZtaW49TWF0aC5tYXgoMCx2bWluKTsKICBjb25zdCBBPWF4ZXMoY3R4LHcsaCxbdm1pbix2bWF4XSxbcG1pbixwbWF4XSwn16DXpNeXJyxzYy52dSwn15zXl9elJywnYmFyJyk7CiAgY29uc3Qge1gsWSxQfT1BOwogIC8vINee15TXqDog15TXnNeX16Ug15TXl9eZ16bXldeg15kg15zXkNeV16jXmiDXqdeZ16DXldeZINeU16DXpNeXCiAgaWYoci5mYXN0UGV4KXsgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS13YXJuJyk7IGN0eC5saW5lV2lkdGg9Mi42OyBjdHguc2V0TGluZURhc2goWzgsNl0pOwogICAgY3R4LmJlZ2luUGF0aCgpOyBjdHgubW92ZVRvKFgoci5WMSpzYy52KSxZKHIuZmFzdFBleC8xZTUpKTsgY3R4LmxpbmVUbyhYKHIuVjIqc2MudiksWShyLmZhc3RQZXgvMWU1KSk7IGN0eC5zdHJva2UoKTsgY3R4LnNldExpbmVEYXNoKFtdKTsKICAgIGN0eC5nbG9iYWxBbHBoYT0wLjEyOyBjdHguZmlsbFN0eWxlPWNzcygnLS13YXJuJyk7CiAgICBjb25zdCB4YT1YKHIuVjEqc2MudiksIHhiPVgoci5WMipzYy52KTsgY3R4LmZpbGxSZWN0KE1hdGgubWluKHhhLHhiKSxZKHIuZmFzdFBleC8xZTUpLE1hdGguYWJzKHhiLXhhKSxZKDApLVkoci5mYXN0UGV4LzFlNSkpOyBjdHguZ2xvYmFsQWxwaGE9MTsgfQogIC8vINec15DXmDog15TXnteh15zXldecINeU15TXpNeZ15oKICBjdHguc3Ryb2tlU3R5bGU9Y3NzKCctLXByaW1hcnknKTsgY3R4LmxpbmVXaWR0aD0zOyBjdHguYmVnaW5QYXRoKCk7CiAgcHRzLmZvckVhY2goKFt2LHBdLGkpPT4gaT8gY3R4LmxpbmVUbyhYKHYpLFkocCkpIDogY3R4Lm1vdmVUbyhYKHYpLFkocCkpKTsgY3R4LnN0cm9rZSgpOwogIC8vINeU16fXpteV15XXqgogIGZvcihjb25zdCBbVixwLGxhYl0gb2YgW1tyLlYxLHIucDEsJzEnXSxbci5WMixyLnAyLCcyJ11dKXsKICAgIGNvbnN0IHg9WChWKnNjLnYpLCB5PVkocC8xZTUpOyBjdHguZmlsbFN0eWxlPWNzcygnLS1nb2xkJyk7IGN0eC5iZWdpblBhdGgoKTsgY3R4LmFyYyh4LHksNywwLE1hdGguUEkqMik7IGN0eC5maWxsKCk7CiAgICBjdHguZmlsbFN0eWxlPWNzcygnLS1pbmsnKTsgY3R4LmZvbnQ9Rk9OVCg4MDApOyBsdHJUKGN0eCxsYWIsIHgrKGxhYj09PScxJz8tMTQ6MTQpLCB5LTEwKTsgfQogIGlmKFNCLmNvbj09PSdyaWcnKXsgY3R4LmZpbGxTdHlsZT1jc3MoJy0tbXV0ZWQnKTsgY3R4LmZvbnQ9Rk9OVCg3MDApOwogICAgaGVUKGN0eCwn15DXmdefINep15nXoNeV15kg16DXpNeXIOKAlCDXkNeZ158g16LXkdeV15PXqiDXoNek15cnLCAoUC54MCtQLngxKS8yLCBQLnkxKzE0KTsgfQogIGlmKFNCLmNvbj09PSdhZCcpeyBjdHguZmlsbFN0eWxlPWNzcygnLS1tdXRlZCcpOyBjdHguZm9udD1GT05UKDcwMCk7CiAgICBoZVQoY3R4LCfXlNen15jXoiDXlNeQ16DXm9eZOiDXoteo15HXldeRJywgWChyLlYyKnNjLnYpKyhYKHIuVjIqc2Mudik+UC54MCsxMjA/IC0xMDoxMCksIChZKHIucDIvMWU1KStZKHB0c1s2MF1bMV0pKS8yLCBYKHIuVjIqc2Mudik+UC54MCsxMjA/J3JpZ2h0JzonbGVmdCcpOyB9Cn0KZnVuY3Rpb24gdXBkQigpewogIGNvbnN0IHI9c2NlbmFyaW8oU0Iuc3ViLFNCLmNvbiksIFQ9Q09OX1RYVFtTQi5jb25dOwogICQoJ2ItZXhwcicpLnRleHRDb250ZW50PVQuZXhwcjsKICAkKCdiLXRpdGxlJykudGV4dENvbnRlbnQ9J9ee15nXqdeV16ggcOKAk1YgwrcgJytTVUJbU0Iuc3ViXS5uYW1lOwogIGNvbnN0IHJvd3M9W1snzpRVIFtKXScsJ2RVJ10sWyfOlEggW0pdJywnZEgnXSxbJ86UUyBbSi9LXScsJ2RTJ10sWydXIFtKXScsJ1cnXSxbJ9ee16rXldeb15Qg16LXkdeV15PXqiDXoNek15cgW0pdJywnV3YnXSxbJ1EgW0pdJywnUSddLFsn15DXoNeY16jXldek15nXlCDXqdeg15XXpteo15QgW0ovS10nLCdTZyddXTsKICBsZXQgaHRtbD0nPHRyPjx0aD48L3RoPjx0aD7XnteU16g8L3RoPjx0aD7XnNeQ15g8L3RoPjwvdHI+JzsKICBmb3IoY29uc3QgW2xhYixrXSBvZiByb3dzKXsKICAgIGNvbnN0IGE9ci5mYXN0W2tdLCBiPXIuc2xvd1trXTsgY29uc3Qgc2FtZT1NYXRoLmFicyhhLWIpIDw9IDFlLTYqTWF0aC5tYXgoMSxNYXRoLmFicyhhKSxNYXRoLmFicyhiKSkgKyAoaz09PSdTZyd8fGs9PT0nZFMnPzFlLTY6MWUtMyk7CiAgICBjb25zdCBkID0gaz09PSdTZyd8fGs9PT0nZFMnPyAzIDogKE1hdGgubWF4KE1hdGguYWJzKGEpLE1hdGguYWJzKGIpKTwxMD8zOjEpOwogICAgaHRtbCs9YDx0ciBjbGFzcz0iJHtzYW1lPydzYW1lJzonZGlmZid9Ij48dGQgY2xhc3M9ImhlIj4ke2xhYn08L3RkPjx0ZD4ke2ZtdFMoYSxkKX08L3RkPjx0ZD4ke2ZtdFMoYixkKX08L3RkPjwvdHI+YDsKICB9CiAgJCgnYi10YWInKS5pbm5lckhUTUw9aHRtbDsKICBjb25zdCBlcT0oeCx5KT0+TWF0aC5hYnMoeC15KTw9MWUtMysxZS02Kk1hdGguYWJzKHkpOwogIGNvbnN0IGNoaz1bWydXID0gzpRVJyxmPT5lcShmLlcsZi5kVSldLFsnUSA9IM6UVScsZj0+ZXEoZi5RLGYuZFUpXSxbJ1EgPSDOlEgnLGY9PmVxKGYuUSxmLmRIKV1dOwogICQoJ2ItY2hrJykuaW5uZXJIVE1MPWNoay5tYXAoKFtsYWIsZm5dKT0+eyBjb25zdCBhPWZuKHIuZmFzdCksIGI9Zm4oci5zbG93KTsKICAgIHJldHVybiBgPHNwYW4gY2xhc3M9ImNrICR7YSYmYj8nb2snOihhfHxiPydoYWxmJzonbm8nKX0iPjxzcGFuIGNsYXNzPSJtIj4ke2xhYn08L3NwYW4+ICR7YSYmYj8n4pyTINeR16nXqteZINeU16jXmdem15XXqic6KGF8fGI/J9eo16cg15HXkNeX16onOifinJUnKX08L3NwYW4+YDsgfSkuam9pbignJyk7CiAgY29uc3Qgc3ViTm90ZSA9IFNCLnN1Yj09PSd3Jz8gJyDXkdee15nXnSA8c3BhbiBjbGFzcz0ibSI+zpRWPC9zcGFuPiDXltei15nXqCDigJQg16nXmdee15Ug15zXkSDXnNeZ15fXmdeT15XXqiDXlNeg16TXly4nIDogKFNCLnN1Yj09PSd2ZHcnPyAnINeR15XXldeQ158g15PXqCDXldeQ15zXoSA8c3BhbiBjbGFzcz0ibSI+VTwvc3Bhbj4g16rXnNeV15nXlCDXktedINeR16DXpNeXLCDXldec15vXnyDXktedINeR15DXnteR15ggPHNwYW4gY2xhc3M9Im0iPs6UVSDiiaAgMDwvc3Bhbj4uJyA6ICcnKTsKICBjb25zdCBsZXNzb249ewogICAgYWQ6J9eR15DXk9eZ15DXkdeY15kgPGI+15vXnCDXlNep15XXqNeV16og15nXqNeV16fXldeqINeX15XXpSDXnteQ15fXqjwvYj46INeU16LXkdeV15PXlCDXlNeb15XXnNec16og16DXp9eR16LXqiDXnteU16fXpteV15XXqi4g16jXpyDXlNeX15zXlden15Qg15TXpNeg15nXnteZ16og16nXnNeUIOKAlCDXm9ee15Qg157XlNei15HXldeT15Qg15TXmdeQINei15HXldeT16og16DXpNeXINeV15vXnteUINei16jXkdeV15Eg4oCUINeq15zXldeZ15Qg15HXk9eo15ouJywKICAgIHJpZzon15HXm9ec15kg16fXqdeZ15cgPHNwYW4gY2xhc3M9Im0iPlEgPSDOlFU8L3NwYW4+INeR16nXqteZINeU16jXmdem15XXqiwg15LXnSDXotecINec15TXkdeUINeX15bXp9eULiDXnteUINep15vXnyDXqdeV16DXlCDigJQg15TXkNeg15jXqNeV16TXmdeUINep16DXldem16jXlDog15TXmdeQINeQ16TXoSDXqNenINeR15PXqNeaINeU15TXpNeZ15vXlC4nLAogICAgcGV4OifXnteV15wg15zXl9elINeX15nXpteV16DXmSDXp9eR15XXoiwg15vXqdeU157Xoteo15vXqiDXqNeS15XXoteUINeR15DXldeq15Ug15zXl9elINeR15TXqteX15zXlCDXldeR16HXldejIOKAlCA8c3BhbiBjbGFzcz0ibSI+USA9IM6USDwvc3Bhbj4g15LXnSDXkdeX15nXnteV150g157XlNeZ16guINeQ15nXnyDXpteV16jXmiDXkdeU16TXmdeb15XXqi4nLAogICAgYmF0aDon15HXnNeZINeQ15nXnNeV16Ug157XlNep15zXldep15QsIDxzcGFuIGNsYXNzPSJtIj5XPC9zcGFuPiDXlS08c3BhbiBjbGFzcz0ibSI+UTwvc3Bhbj4gPGI+15DXk9eV157XmdedPC9iPjog16bXqNeZ15og15zXk9ei16og157XlCDXp9eo15Qg15HXk9eo15ouINeQ15HXnCA8c3BhbiBjbGFzcz0ibSI+zpRVPC9zcGFuPiwgPHNwYW4gY2xhc3M9Im0iPs6USDwvc3Bhbj4g15UtPHNwYW4gY2xhc3M9Im0iPs6UUzwvc3Bhbj4g4oCUINeq157XmdeTINeZ16jXlden15nXnS4g15vXnteVINeR16rXqNeS15nXnCAxMSDXkdeX15XXkdeo16ouJwogIH1bU0IuY29uXTsKICBjb25zdCBmYXN0VCA9IChTQi5zdWI9PT0ndycmJlNCLmNvbj09PSdiYXRoJyk/ICfXk9eX15nXodeUINeR15HXqiDXkNeX16og15HXnNeX16Ug15TXodeV16TXmScgOiBULmZhc3QsIHNsb3dUID0gKFNCLnN1Yj09PSd3JyYmU0IuY29uPT09J2JhdGgnKT8gJ9eT15fXmdeh15Qg15TXpNeZ15vXlCcgOiBULnNsb3c7CiAgJCgnYi1ub3RlJykuaW5uZXJIVE1MPWA8Yj7XnteU16g6PC9iPiAke2Zhc3RUfS4gPGI+15zXkNeYOjwvYj4gJHtzbG93VH0uPGJyPiR7bGVzc29ufSR7c3ViTm90ZX1gOwogIGRyYXdCKCk7Cn0KCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PSDXkiDigJQg16nXoNeZINeU15fXqdeR15XXoNeV16ogPT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCmNvbnN0IFNDPXtzdWI6J2lnJywgVDozMDAsIHA6MX07CmNvbnN0IENfUkFOR0U9eyBpZzp7VDpbMTAwLDEwMDBdLHA6WzEsNjBdfSwgdmR3OntUOlszMTAsNjAwXSxwOlsxLDYwXX0sIHc6e1Q6WzI3NSwzNzBdLHA6WzEsMV19LCBwaDp7VDpbMzAwLDNlN10scDpudWxsfSB9OwpmdW5jdGlvbiBjVCgpeyBjb25zdCByPUNfUkFOR0VbU0Muc3ViXS5ULCBzPSskKCdjLVQnKS52YWx1ZS8xMDAwOwogIHJldHVybiBTQy5zdWI9PT0ncGgnPyByWzBdKk1hdGgucG93KHJbMV0vclswXSxzKSA6IHJbMF0rKHJbMV0tclswXSkqczsgfQpmdW5jdGlvbiBkcmF3QygpewogIGNvbnN0IGM9c2V0dXBDYW52YXMoJCgnY3YtYycpKTsgaWYoIWMpIHJldHVybjsgY29uc3Qge2N0eCx3LGh9PWM7CiAgY29uc3QgVD1jVCgpLCBhPXR3b0FjY291bnRzKFNDLnN1YixULFNDLnApOwogIC8vINec157Xotec15Q6IHAg157XldecIM+AX1Qg15HXoden15DXnNeUINec15XXkteo15nXqtee15nXqgogIGNvbnN0IHgwPTExOCwgeDE9dy0yMCwgbG89LTEyLCBoaT01OwogIGNvbnN0IEw9dj0+IHY8PTA/IHgwIDogeDArKE1hdGgubG9nMTAodiktbG8pLyhoaS1sbykqKHgxLXgwKTsKICBjdHguZm9udD1GT05UKDgwMCk7IGN0eC5maWxsU3R5bGU9Y3NzKCctLXByaW1hcnknKTsKICBoZVQoY3R4LCfXnNeX16UnLCAoeDAreDEpLzIsIDE0KTsgbHRyVChjdHgsJ1tiYXJdJywoeDAreDEpLzIsMzIpOwogIGNvbnN0IHRvcD00NDsKICBjdHguc3Ryb2tlU3R5bGU9Y3NzKCctLWxpbmUnKTsgY3R4LmxpbmVXaWR0aD0xOyBjdHguZm9udD1GT05UKDYwMCk7IGN0eC5maWxsU3R5bGU9Y3NzKCctLW11dGVkJyk7CiAgY29uc3Qgc3RlcCA9ICh4MS14MCkgPiA1MjAgPyAyIDogNDsKICBmb3IobGV0IGU9bG87ZTw9aGk7ZSs9MSl7IGNvbnN0IHg9TCgxMCoqZSk7IGN0eC5iZWdpblBhdGgoKTsgY3R4Lm1vdmVUbyh4LHRvcCk7IGN0eC5saW5lVG8oeCx0b3ArOTIpOyBjdHguc3Ryb2tlKCk7IGlmKChlLWxvKSVzdGVwPT09MCkgbHRyVChjdHgsJzEwJytzdXAoZSkseCx0b3ArMTA4KTsgfQogIGNvbnN0IGJhcnM9W1sncCcsYS5wLzFlNSxjc3MoJy0tcHJpbWFyeScpXSxbJ8+AJyxhLnBpLzFlNSxjc3MoJy0td2FybicpXV07CiAgYmFycy5mb3JFYWNoKChbbGFiLHYsY29sXSxpKT0+eyBjb25zdCB5PXRvcCs4K2kqNDI7IGN0eC5maWxsU3R5bGU9Y29sOyBjdHguZmlsbFJlY3QoeDAseSxNYXRoLm1heCgwLEwodikteDApLDMwKTsKICAgIGN0eC5maWxsU3R5bGU9Y3NzKCctLWluaycpOyBjdHguZm9udD1GT05UKDgwMCk7IGx0clQoY3R4LCBsYWI9PT0nz4AnPyfPgFQnOidwJywgeDAtNjAsIHkrMjAsJ2xlZnQnKTsKICAgIGx0clQoY3R4LCB2PjA/IGZtdEUodik6JzAnLCB4MC0xMCwgeSsyMCwncmlnaHQnKTsgfSk7CiAgLy8g15zXnteY15Q6IENfcCDXntek15XXqNenCiAgY29uc3QgYnkwPXRvcCsxMzAsIGJ5MT1oLTQ2OwogIGN0eC5mb250PUZPTlQoODAwKTsgY3R4LmZpbGxTdHlsZT1jc3MoJy0tcHJpbWFyeScpOwogIGhlVChjdHgsJ9en15nXkdeV15wg15TXl9eV150g15HXnNeX16Ug16fXkdeV16IsINee16TXldeo16cnLCAoeDAreDEpLzIsIGJ5MCk7IGx0clQoY3R4LCdbSiBtb2zigbvCuSBL4oG7wrldJywoeDAreDEpLzIsYnkwKzE4KTsKICBjb25zdCB5Yj1ieTArMzQsIGJoPU1hdGgubWluKDQ2LGJ5MS15Yi0zMCk7CiAgaWYoYS5Ddj09PW51bGwpeyBjdHguZmlsbFN0eWxlPWNzcygnLS13YXJuJyk7IGN0eC5mb250PSc4MDAgMTZweCBIZWVibywgc3lzdGVtLXVpLCBzYW5zLXNlcmlmJzsKICAgIGhlVChjdHgsJ9eR15zXl9elINen15HXldeiINeU15jXntek16jXmNeV16jXlCDXnNeQINeZ15vXldec15Qg15zXlteV15YnLCAoeDAreDEpLzIsIHliK2JoLzIrNCk7IGx0clQoY3R4LCdDcCA9IOKInicsKHgwK3gxKS8yLHliK2JoLzIrMjYpOyByZXR1cm47IH0KICBjb25zdCBwYXJ0cz1bW2EuQ3YsJyM5QUE3QjQnLCdDViddLFthLnAqYS5kVmRULGNzcygnLS1wcmltYXJ5JyksJ3DCt2RWL2RUJ10sW2EucGkqYS5kVmRULGNzcygnLS13YXJuJyksJ8+AVMK3ZFYvZFQnXV07CiAgY29uc3QgdG90PXBhcnRzLnJlZHVjZSgocyxxKT0+cytxWzBdLDApLCBzY2FsZT0oeDEteDApL01hdGgubWF4KHRvdCwxZS05KTsKICBsZXQgeD14MDsgZm9yKGNvbnN0IFt2LGNvbF0gb2YgcGFydHMpeyBjb25zdCB3dz12KnNjYWxlOyBjdHguZmlsbFN0eWxlPWNvbDsgY3R4LmZpbGxSZWN0KHgseWIsd3csYmgpOyB4Kz13dzsgfQogIGN0eC5zdHJva2VTdHlsZT1jc3MoJy0taW5rJyk7IGN0eC5saW5lV2lkdGg9MTsgY3R4LnN0cm9rZVJlY3QoeDAseWIseDEteDAsYmgpOwogIGN0eC5maWxsU3R5bGU9Y3NzKCctLWluaycpOyBjdHguZm9udD1GT05UKDgwMCk7IGx0clQoY3R4LCcwJyx4MCx5YitiaCsxNik7IGx0clQoY3R4LGZtdFModG90LDIpLHgxLHliK2JoKzE2LCdyaWdodCcpOwogIGx0clQoY3R4LCdDcCcseDAtNjAseWIrYmgvMis0LCdsZWZ0Jyk7Cn0KZnVuY3Rpb24gdXBkQygpewogIGNvbnN0IFIwPUNfUkFOR0VbU0Muc3ViXTsgJCgnYy1wd3JhcCcpLnN0eWxlLmRpc3BsYXkgPSBSMC5wICYmIFIwLnBbMV0+UjAucFswXSA/ICcnIDogJ25vbmUnOwogIGlmKCFSMC5wIHx8IFIwLnBbMV09PT1SMC5wWzBdKSBTQy5wID0gUjAucD8gUjAucFswXSA6IDE7IGVsc2UgU0MucD0rJCgnYy1wJykudmFsdWU7CiAgY29uc3QgVD1jVCgpOyAkKCdjLVR2JykudGV4dENvbnRlbnQgPSBUPj0xZTQ/IGZtdEUoVCkgOiBULnRvRml4ZWQoMCk7ICQoJ2MtcHYnKS50ZXh0Q29udGVudD1TdHJpbmcoU0MucCk7CiAgY29uc3QgYT10d29BY2NvdW50cyhTQy5zdWIsVCxTQy5wKTsKICAkKCdjLXIxJykudGV4dENvbnRlbnQ9Zm10RShhLnAvMWU1KTsgJCgnYy1yMicpLnRleHRDb250ZW50PWZtdEUoYS5waS8xZTUpOwogICQoJ2MtcjMnKS50ZXh0Q29udGVudD1mbXRFKGEuZFZkVCoxZTYpOyAkKCdjLXI0JykudGV4dENvbnRlbnQ9Zm10RShhLnAqYS5kVmRUKTsgJCgnYy1yNScpLnRleHRDb250ZW50PWZtdEUoYS5waSphLmRWZFQpOwogICQoJ2MtcjYnKS50ZXh0Q29udGVudD1mbXRFKGEucCphLmRWZFQrYS5waSphLmRWZFQpOwogIGNvbnN0IG49ewogICAgaWc6J9eQ15nXnyDXm9eV15fXldeqINeR15nXnyDXlNee15XXnNen15XXnNeV16o6IDxzcGFuIGNsYXNzPSJtIj7PgDxzdWI+VDwvc3ViPiA9IDA8L3NwYW4+LCDXlNei157XldeT15Qg15TXkNeT15XXnteUINeo15nXp9eULCDXldeb15wg15TXlNek16jXqSDXlNeV15AgPHNwYW4gY2xhc3M9Im0iPnAo4oiCVsyEL+KIglQpPHN1Yj5wPC9zdWI+ID0gUjwvc3Bhbj4uINec15Ag157Xqdeg15Qg157XlCDXlNec15fXpSDXldeU15jXntek16jXmNeV16jXlC4nLAogICAgdmR3OifXntei15wg15TXmNee16TXqNeY15XXqNeUINeU16fXqNeZ15jXmdeqLCA8c3BhbiBjbGFzcz0ibSI+MzA0IEs8L3NwYW4+LCDXm9eaINep15DXmdefINeg15XXltecLiDXlNee16nXmdeb15Qg15HXmdefINee15XXnNen15XXnNeV16ogQ0/igoIg16DXldeq16DXqiA8c3BhbiBjbGFzcz0ibSI+z4A8c3ViPlQ8L3N1Yj4gPSBhL1bMhMKyPC9zcGFuPi4g15TXotec15Ug15DXqiDXlNec15fXpTog15TXkteWINem16TXldejINeZ15XXqteoLCDXlNeX16nXkdeV158g15TXpNeg15nXnteZINeS15PXnCwg15XXlNeS15Yg15LXnSDXnteq16jXl9eRINeZ15XXqteoINeR15fXmdee15XXnSDigJQg15TXlNek16jXqSDXoteV15zXlCDXlNeo15HXlCDXntei15wgPHNwYW4gY2xhc3M9Im0iPlI8L3NwYW4+LicsCiAgICB3OifXkdee15nXnSA8c3BhbiBjbGFzcz0ibSI+z4A8c3ViPlQ8L3N1Yj48L3NwYW4+INeR16LXqNeaIDxzcGFuIGNsYXNzPSJtIj4xNzAwIGJhcjwvc3Bhbj4g4oCUINen16nXqNeZINeU157Xmdee158uINeQ15HXnCDXlNee15nXnSDXm9ee16LXmCDXnNeQINee16rXqNeX15HXmdedLCDXldec15vXnyDXqdeg15kg15TXl9ep15HXldeg15XXqiDXmdeX15Mg16jXpyA8c3BhbiBjbGFzcz0ibSI+MC43OSBKIG1vbOKBu8K5IEvigbvCuTwvc3Bhbj4sINek15fXldeqINee16LXqdeZ16jXmdeqINeeLTxzcGFuIGNsYXNzPSJtIj5SPC9zcGFuPi4g15fXldeR16jXqiwg16rXqNeS15nXnCAxMC4g157XqteX16og15wtPHNwYW4gY2xhc3M9Im0iPjQgwrBDPC9zcGFuPiDXlNee15XXk9ecINeb15DXnyDXnNeQINee15PXldeZ16cg4oCUINee15nXnSDXnteq15vXldeV16bXmdedINep150g15HXl9eZ157XldedLicsCiAgICBwaDon15HXkteWINek15XXmNeV16DXmdedIDxzcGFuIGNsYXNzPSJtIj5wID0gYVTigbQvMzwvc3Bhbj4g4oCUINeU15zXl9elINeq15zXldeZINeo16cg15HXmNee16TXqNeY15XXqNeULiDXkdec15fXpSDXp9eR15XXoiDXkNeZINeQ16TXqdeoINec15fXntedOiDXm9ecINeU15fXldedINeU15XXnNeaINec15nXmdem16gg16LXldeTINen16jXmdeg15Qg15HXoNek15cg15LXk9ecLiA8c3BhbiBjbGFzcz0ibSI+QzxzdWI+cDwvc3ViPiA9IOKInjwvc3Bhbj4sINeVLTxzcGFuIGNsYXNzPSJtIj7PgDxzdWI+VDwvc3ViPiA9IDNwPC9zcGFuPi4g15LXqNeo15Ug15DXqiA8c3BhbiBjbGFzcz0ibSI+VDwvc3Bhbj4g16LXkyDXpNeg15nXnSDXqdecINeb15XXm9eRLicKICB9W1NDLnN1Yl07CiAgJCgnYy1ub3RlJykuaW5uZXJIVE1MPW47IGRyYXdDKCk7Cn0KCi8qID09PT09PT09PT09PT09PT09PT09PT09PT09PSDXkyDigJQg157XkyDXkNeg15jXqNeV16TXmdeUID09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwpjb25zdCBTRD17c3ViOid3JywgczoxMDAwLCBhbmltOm51bGx9Owpjb25zdCBEQ0FDSEU9e307CmZ1bmN0aW9uIGRDdXJ2ZShrZXkpeyBpZihEQ0FDSEVba2V5XSkgcmV0dXJuIERDQUNIRVtrZXldOyBjb25zdCBkPURTVUJba2V5XTsgY29uc3QgTj0yMjAsIG91dD1bXTsKICBmb3IobGV0IGk9MDtpPD1OO2krKyl7IGNvbnN0IFQ9ZC5UbG8rKGQuVGhpLWQuVGxvKSppL047IG91dC5wdXNoKFtULGQuQ3AoVCkvVCxkLkNwKFQpXSk7IH0KICByZXR1cm4gRENBQ0hFW2tleV09b3V0OyB9CmZ1bmN0aW9uIGRJbnRlZ3JhbHMoa2V5LFRuKXsgY29uc3QgY3VyPWRDdXJ2ZShrZXkpOyBsZXQgUz0wLFE9MDsKICBmb3IobGV0IGk9MTtpPGN1ci5sZW5ndGg7aSsrKXsgY29uc3QgW1RhLHlhLGNhXT1jdXJbaS0xXSwgW1RiLHliLGNiXT1jdXJbaV07IGlmKFRhPj1UbikgYnJlYWs7IGNvbnN0IFRlPU1hdGgubWluKFRiLFRuKSwgZj0oVGUtVGEpLyhUYi1UYSk7CiAgICBTKz0oVGUtVGEpKih5YSsoeWErKHliLXlhKSpmKSkvMjsgUSs9KFRlLVRhKSooY2ErKGNhKyhjYi1jYSkqZikpLzI7IH0gcmV0dXJuIHtTLFF9OyB9CmZ1bmN0aW9uIGRUbm93KCl7IGNvbnN0IGQ9RFNVQltTRC5zdWJdOyByZXR1cm4gZC5UbG8rKGQuVGhpLWQuVGxvKSpTRC5zLzEwMDA7IH0KZnVuY3Rpb24gZHJhd0QoKXsKICBjb25zdCBjPXNldHVwQ2FudmFzKCQoJ2N2LWQnKSk7IGlmKCFjKSByZXR1cm47IGNvbnN0IHtjdHgsdyxofT1jOwogIGNvbnN0IGQ9RFNVQltTRC5zdWJdLCBjdXI9ZEN1cnZlKFNELnN1YiksIFRuPWRUbm93KCk7CiAgY29uc3QgeW1heD1NYXRoLm1heCguLi5jdXIubWFwKHE9PnFbMV0pKSoxLjE4OwogIGNvbnN0IHtYLFksUH09YXhlcyhjdHgsdyxoLFtkLlRsbyxkLlRoaV0sWzAseW1heF0sJ9eY157XpNeo15jXldeo15QnLCdLJywn16fXmdeR15XXnCDXl9eV150g15fXnNen15kg15TXmNee16TXqNeY15XXqNeUJywnSiBtb2zigbvCuSBL4oG7wrInKTsKICBjdHguZmlsbFN0eWxlPWNzcygnLS1nb2xkJyk7IGN0eC5nbG9iYWxBbHBoYT0wLjQ1OyBjdHguYmVnaW5QYXRoKCk7IGN0eC5tb3ZlVG8oWChkLlRsbyksWSgwKSk7CiAgZm9yKGNvbnN0IFtULHldIG9mIGN1cil7IGlmKFQ+VG4pIGJyZWFrOyBjdHgubGluZVRvKFgoVCksWSh5KSk7IH0KICBjb25zdCB5bj1kLkNwKFRuKS9UbjsgY3R4LmxpbmVUbyhYKFRuKSxZKHluKSk7IGN0eC5saW5lVG8oWChUbiksWSgwKSk7IGN0eC5jbG9zZVBhdGgoKTsgY3R4LmZpbGwoKTsgY3R4Lmdsb2JhbEFscGhhPTE7CiAgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS1wcmltYXJ5Jyk7IGN0eC5saW5lV2lkdGg9MzsgY3R4LmJlZ2luUGF0aCgpOyBjdXIuZm9yRWFjaCgoW1QseV0saSk9PiBpPyBjdHgubGluZVRvKFgoVCksWSh5KSkgOiBjdHgubW92ZVRvKFgoVCksWSh5KSkpOyBjdHguc3Ryb2tlKCk7CiAgY3R4LnN0cm9rZVN0eWxlPWNzcygnLS13YXJuJyk7IGN0eC5saW5lV2lkdGg9MjsgY3R4LmJlZ2luUGF0aCgpOyBjdHgubW92ZVRvKFgoVG4pLFkoMCkpOyBjdHgubGluZVRvKFgoVG4pLFAueTEpOyBjdHguc3Ryb2tlKCk7CiAgY29uc3Qge1N9PWRJbnRlZ3JhbHMoU0Quc3ViLFRuKTsKICBjdHguZm9udD1GT05UKDgwMCk7IGN0eC5maWxsU3R5bGU9Y3NzKCctLWdvbGR0eCcpOwogIGNvbnN0IGx4ID0gWChUbikgPiAoUC54MCtQLngxKS8yID8gWChUbiktMTAgOiBYKFRuKSsxMCwgYWwgPSBYKFRuKSA+IChQLngwK1AueDEpLzIgPyAncmlnaHQnOidsZWZ0JzsKICBoZVQoY3R4LCfXlNep15jXlyDXlNem15HXldeiJywgbHgsIFAueTErMTgsIGFsPT09J3JpZ2h0Jz8ncmlnaHQnOidsZWZ0Jyk7IGx0clQoY3R4LCfOlFMgPSAnK1MudG9GaXhlZCgyKSsnIEovSycsIGx4LCBQLnkxKzM0LCBhbCk7Cn0KZnVuY3Rpb24gdXBkRCgpewogIGNvbnN0IGQ9RFNVQltTRC5zdWJdLCBUbj1kVG5vdygpLCB7UyxRfT1kSW50ZWdyYWxzKFNELnN1YixUbik7CiAgJCgnZC1UdicpLnRleHRDb250ZW50PVRuLnRvRml4ZWQoMSk7CiAgJCgnZC1RJykudGV4dENvbnRlbnQ9Zm10UyhRLDApOyAkKCdkLVMnKS50ZXh0Q29udGVudD1TLnRvRml4ZWQoMik7CiAgY29uc3QgVGF2PShkLlRsbytUbikvMjsgJCgnZC1TMicpLnRleHRDb250ZW50PSBUbj5kLlRsbysxZS02PyAoUS9UYXYpLnRvRml4ZWQoMikgOiAn4oCUJzsKICAkKCdkLW5vdGUnKS5pbm5lckhUTUw9ewogICAgdzon157XldecINee15nXnSDXni08c3BhbiBjbGFzcz0ibSI+MjUgwrBDPC9zcGFuPiDXnC08c3BhbiBjbGFzcz0ibSI+NzUgwrBDPC9zcGFuPiwgPHNwYW4gY2xhc3M9Im0iPkPMhDxzdWI+cDwvc3ViPiA9IDc1LjMgSiBtb2zigbvCuSBL4oG7wrk8L3NwYW4+OiDXkdeh15XXoyA8c3BhbiBjbGFzcz0ibSI+USA9IDM3NjUgSjwvc3Bhbj4g15UtPHNwYW4gY2xhc3M9Im0iPs6UUyA9IDExLjY3IEogS+KBu8K5PC9zcGFuPiDigJQg15TXnteh16TXqNeZ150g16nXnCDXqteo15LXmdec15nXnSA5INeVLTEwLiDXm9eQ158gPHNwYW4gY2xhc3M9Im0iPkPMhDxzdWI+cDwvc3ViPi9UPC9zcGFuPiDXm9ee16LXmCDXmdep16gsINeV15zXm9efINeX15zXlden15Qg15HXmNee16TXqNeY15XXqNeUINee157Xldem16LXqiDXm9ee16LXmCDXnNeQINeY15XXoteULicsCiAgICBpZzon15DXqNeS15XXnywgPHNwYW4gY2xhc3M9Im0iPkPMhDxzdWI+cDwvc3ViPiA9IDVSLzI8L3NwYW4+INen15HXldeiLCDXni08c3BhbiBjbGFzcz0ibSI+MzAwIEs8L3NwYW4+INecLTxzcGFuIGNsYXNzPSJtIj42MDAgSzwvc3Bhbj46IDxzcGFuIGNsYXNzPSJtIj7OlFMgPSAoNVIvMikgbG4gMiA9IDE0LjQxIEogbW9s4oG7wrkgS+KBu8K5PC9zcGFuPi4g15vXqdeU15jXntek16jXmNeV16jXlCDXnteV15vXpNec16osINeX15zXlden15Qg15HXntee15XXpteiINeb15HXqCDXmNeV16LXlCDXkdeb157XlCDXkNeX15XXlteZ150g4oCUINeo16cg15TXkNeZ16DXmNeS16jXnCDXnteT15XXmdenLicsCiAgICBhbDon15DXnNeV157Xmdeg15nXldedINeeLTxzcGFuIGNsYXNzPSJtIj4xMCBLPC9zcGFuPiDXnNeY157XpNeo15jXldeo16og15TXl9eT16gsINeR157XldeT15wg15PXkdeQ15kgKDxzcGFuIGNsYXNzPSJtIj7OuDxzdWI+RDwvc3ViPiA9IDQyOCBLPC9zcGFuPikuINeR16fXldeoIDxzcGFuIGNsYXNzPSJtIj5DPHN1Yj5wPC9zdWI+PC9zcGFuPiDXm9ee16LXmCDXkNek16EsINeQ15fXqCDXm9eaINei15XXnNeUINeV157XqteZ15nXpteRINec15nXkyA8c3BhbiBjbGFzcz0ibSI+M1I8L3NwYW4+LiDXm9eaINeR15XXoNeZ150g15DXqiDXmNeR15zXkNeV16og15TXkNeg15jXqNeV16TXmdeUOiDXnteX157XnteZ150g157XntepINee16fXqNeV15Eg15zXkNek16EsINeV157XldeT15PXmdedINeQ16og15TXqdeY15cuINeX15zXlden15Qg15HXmNee16TXqNeY15XXqNeUINee157Xldem16LXqiDXm9eQ158g15jXldei15Qg15HXlNeo15HXlC4nCiAgfVtTRC5zdWJdOwogIGRyYXdEKCk7Cn0KZnVuY3Rpb24gZEdvKCl7CiAgaWYoU0QuYW5pbSl7IGNhbmNlbEFuaW1hdGlvbkZyYW1lKFNELmFuaW0pOyBTRC5hbmltPW51bGw7ICQoJ2QtZ28nKS50ZXh0Q29udGVudD0n15fXntee15Ug157XlNeU16rXl9ec15QnOyByZXR1cm47IH0KICBTRC5zPTA7ICQoJ2QtZ28nKS50ZXh0Q29udGVudD0n16LXpteo15UnOwogIGNvbnN0IHQwPXBlcmZvcm1hbmNlLm5vdygpOwogIGNvbnN0IHN0ZXA9dD0+eyBTRC5zPU1hdGgubWluKDEwMDAsKHQtdDApLzQpOyAkKCdkLVQnKS52YWx1ZT1TRC5zOyB1cGREKCk7CiAgICBpZihTRC5zPDEwMDApIFNELmFuaW09cmVxdWVzdEFuaW1hdGlvbkZyYW1lKHN0ZXApOyBlbHNlIHsgU0QuYW5pbT1udWxsOyAkKCdkLWdvJykudGV4dENvbnRlbnQ9J9eX157XnteVINee15TXlNeq15fXnNeUJzsgfSB9OwogIFNELmFuaW09cmVxdWVzdEFuaW1hdGlvbkZyYW1lKHN0ZXApOwp9CgovKiA9PT09PT09PT09PT09PT09PT09PT09PT09PT0g4piFIOKAlCDXqteo15LXldecINeQ15nXqdeZID09PT09PT09PT09PT09PT09PT09PT09PT09PSAqLwpmdW5jdGlvbiBybmcoc2VlZCl7IGxldCBhPXNlZWQ+Pj4wOyByZXR1cm4gKCk9PnsgYT0oYSsweDZEMkI3OUY1KT4+PjA7IGxldCB0PWE7IHQ9TWF0aC5pbXVsKHRedD4+PjE1LHR8MSk7IHRePXQrTWF0aC5pbXVsKHRedD4+PjcsdHw2MSk7IHJldHVybiAoKHRedD4+PjE0KT4+PjApLzQyOTQ5NjcyOTY7IH07IH0KY29uc3QgRz17bjpudWxsLCBxczpbXSwgbG9nOltdfTsKZnVuY3Rpb24gbWFrZVFzKG4pewogIGNvbnN0IHI9cm5nKG4qNzkxOSsxMyksIHBpY2s9KGEsYixkKT0+KyhhKyhiLWEpKnIoKSkudG9GaXhlZChkKSwgY2hvb3NlPWFycj0+YXJyW01hdGguZmxvb3IocigpKmFyci5sZW5ndGgpXTsKICBjb25zdCBxcz1bXTsKICB7IGNvbnN0IG09cGljayg4LDE1LDEpLCBoaD1waWNrKDEuNSwyLjUsMiksIE49Y2hvb3NlKFsxMCwxNSwyMCwyNSwzMF0pLCBtdz1waWNrKDAuNSwyLDIpOwogICAgY29uc3QgYW5zPU4qbSo5LjgxKmhoLyhtdyoxMDAwKjQuMTg0KTsKICAgIHFzLnB1c2goe3Q6YNeU15HXldeX16kg16nXnCDXktez15XXnDog157Xqden15XXnNeqINep15wgPHNwYW4gY2xhc3M9Im0iPiR7bX0ga2c8L3NwYW4+INeZ15XXqNeT16ogPHNwYW4gY2xhc3M9Im0iPiR7aGh9IG08L3NwYW4+LCA8c3BhbiBjbGFzcz0ibSI+JHtOfTwvc3Bhbj4g16TXotee15nXnSwg15XXnteh15XXkdeR16og15HXldeX16kg15HXqteV15ogPHNwYW4gY2xhc3M9Im0iPiR7bXd9IGtnPC9zcGFuPiDXnteZ150g15HXm9ec15kg157XkdeV15PXkyDXlden16nXmdeXLiA8c3BhbiBjbGFzcz0ibSI+ZyA9IDkuODEgbSBz4oG7wrI8L3NwYW4+LCA8c3BhbiBjbGFzcz0ibSI+YyA9IDQuMTg0IEogZ+KBu8K5IEvigbvCuTwvc3Bhbj4uINeR15vXnteUINee16LXnNeV16og15TXqteX157XnteVINeU157XmdedP2AsIHU6J0snLCBhbnN9KTsgfQogIHsgY29uc3QgUTE9Y2hvb3NlKFs2MCw3MCw4MCw5MCwxMDBdKSwgVzE9Y2hvb3NlKFsyMCwyNSwzMCwzNV0pLCBXMj1jaG9vc2UoWzUsMTAsMTVdKTsKICAgIGNvbnN0IGFucz0oUTEtVzEpK1cyOwogICAgcXMucHVzaCh7dDpg15zXkNeV16jXmiDXlNee16HXnNeV15wgPHNwYW4gY2xhc3M9Im0iPmEg4oaSIGMg4oaSIGI8L3NwYW4+INeg15vXoNeh15nXnSDXnNee16LXqNeb16ogPHNwYW4gY2xhc3M9Im0iPiR7UTF9IEo8L3NwYW4+INeX15XXnSwg15XXlNeZ15Ag157Xkdem16LXqiA8c3BhbiBjbGFzcz0ibSI+JHtXMX0gSjwvc3Bhbj4g16LXkdeV15PXlCDXotecINeU16HXkdeZ15HXlC4g15vXnteUINeX15XXnSDXoNeb16DXoSDXnNeQ15XXqNeaINeU157Xodec15XXnCA8c3BhbiBjbGFzcz0ibSI+YSDihpIgZCDihpIgYjwvc3Bhbj4sINep15HXlSDXlNee16LXqNeb16og157Xkdem16LXqiA8c3BhbiBjbGFzcz0ibSI+JHtXMn0gSjwvc3Bhbj4g16LXkdeV15PXlD9gLCB1OidKJywgYW5zfSk7IH0KICB7IGNvbnN0IFQxPWNob29zZShbMzAwLDMyMCwzNTAsNDAwXSksIFYxPWNob29zZShbOCwxMCwxMl0pLCBWMj1WMStjaG9vc2UoWzMsNCw1LDZdKTsKICAgIGNvbnN0IFc9LTEuMCooVjItVjEpKjEwMS4zMjUsIGFucz1UMStXLygxLjUqOC4zMTQpOwogICAgcXMucHVzaCh7dDpg157XldecINeS15Yg15DXmdeT15nXkNec15kg15fXkyDXkNeY15XXnteZINeRLTxzcGFuIGNsYXNzPSJtIj4ke1QxfSBLPC9zcGFuPiwg15HXm9ec15kg157XkdeV15PXkywg157Xqtek16nXmCDXni08c3BhbiBjbGFzcz0ibSI+JHtWMX0uMCBMPC9zcGFuPiDXnC08c3BhbiBjbGFzcz0ibSI+JHtWMn0uMCBMPC9zcGFuPiDXoNeS15Mg15zXl9elINeX15nXpteV16DXmSDXp9eR15XXoiDXqdecIDxzcGFuIGNsYXNzPSJtIj4xLjAwIGF0bTwvc3Bhbj4sINeV16rXpNehINei15XXpteoINeQ16og15TXkdeV15vXoNeULiA8c3BhbiBjbGFzcz0ibSI+MSBMIGF0bSA9IDEwMS4zMjUgSjwvc3Bhbj4sIDxzcGFuIGNsYXNzPSJtIj5SID0gOC4zMTQ8L3NwYW4+LiDXnteUINeU15jXntek16jXmNeV16jXlCDXlNeh15XXpNeZ16o/YCwgdTonSycsIGFuc30pOyB9CiAgeyBjb25zdCBubj1waWNrKDAuNSwyLjUsMiksIGRUPWNob29zZShbMjAsMzAsNDAsNTAsNjBdKTsKICAgIGNvbnN0IGFucz0zLjUqbm4qOC4zMTQqZFQ7CiAgICBxcy5wdXNoKHt0OmA8c3BhbiBjbGFzcz0ibSI+JHtubn0gbW9sPC9zcGFuPiDXkteWINeQ15nXk9eZ15DXnNeZINeT15Ug15DXmNeV157XmSwgPHNwYW4gY2xhc3M9Im0iPs6xID0gNS8yPC9zcGFuPiwg157Xl9eV157XnteZ150g15HXkdeqINeQ15fXqiDXotecINec15TXkdeUINeeLTxzcGFuIGNsYXNzPSJtIj4zMDAgSzwvc3Bhbj4g15wtPHNwYW4gY2xhc3M9Im0iPiR7MzAwK2RUfSBLPC9zcGFuPiwg15HXkdeV15vXoNeUINeX15XXpNep15nXqiDXnteV15wg15zXl9elINeU15DXldeV15nXqCDXlNen15HXldeiLiDXm9ee15Qg15fXldedINeg15vXoNehPyA8c3BhbiBjbGFzcz0ibSI+UiA9IDguMzE0PC9zcGFuPi5gLCB1OidKJywgYW5zfSk7IH0KICB7IGNvbnN0IFY9Y2hvb3NlKFswLjUsMS4wLDIuMCw1LjBdKSwgYW5zPTMuNjQwLyhWKlYpOwogICAgcXMucHVzaCh7dDpg16TXl9ee158g15PXlSDXl9ee16bXoNeZINeb15LXliDXldeQ158g15PXqCDXldeQ15zXoSwgPHNwYW4gY2xhc3M9Im0iPmEgPSAzLjY0MCBMwrIgYmFyIG1vbOKBu8KyPC9zcGFuPiwg15HXoNek15cg157Xldec16jXmSDXqdecIDxzcGFuIGNsYXNzPSJtIj4ke1YudG9GaXhlZCgxKX0gTCBtb2zigbvCuTwvc3Bhbj4uINee15TXlSDXlNec15fXpSDXlNek16DXmdee15kgPHNwYW4gY2xhc3M9Im0iPs+APHN1Yj5UPC9zdWI+PC9zcGFuPj9gLCB1OidiYXInLCBhbnN9KTsgfQogIHsgY29uc3Qgaz1jaG9vc2UoWzEuMSwxLjIsMS4yNSwxLjNdKSwgYW5zPTEuNS0xLyhrLTEpOwogICAgcXMucHVzaCh7dDpgPGI+15DXqteS16guPC9iPiDXkNeo15LXldefLCDXkteWINeQ15nXk9eZ15DXnNeZLCDXoteV15HXqCDXqteU15zXmdeaINec15DXldeo15ogPHNwYW4gY2xhc3M9Im0iPnBWPHN1cD5rPC9zdXA+ID0gY29uc3Q8L3NwYW4+INei150gPHNwYW4gY2xhc3M9Im0iPmsgPSAke2t9PC9zcGFuPi4g157XlNeVINen15nXkdeV15wg15TXl9eV150g15zXkNeV16jXmiDXlNee16HXnNeV15wsINeR15nXl9eZ15PXldeqINep15wgPHNwYW4gY2xhc3M9Im0iPm5SPC9zcGFuPj9gLCB1OiduUicsIGFucywgc3Rhcjp0cnVlfSk7IH0KICByZXR1cm4gcXM7Cn0KZnVuY3Rpb24gZ1JlbmRlcigpewogICQoJ2ctcXMnKS5pbm5lckhUTUw9Ry5xcy5tYXAoKHEsaSk9PmA8ZGl2IGNsYXNzPSJncSR7cS5zdGFyPycgc3Rhcic6Jyd9Ij48ZGl2IGNsYXNzPSJndCI+PGI+JHtpKzF9LjwvYj4gJHtxLnR9PC9kaXY+CiAgICA8ZGl2IGNsYXNzPSJnYSI+PGlucHV0IHR5cGU9InRleHQiIGlucHV0bW9kZT0iZGVjaW1hbCIgaWQ9ImdhLSR7aX0iIGFyaWEtbGFiZWw9Iteq16nXldeR15Qg15zXqdeQ15zXlCAke2krMX0iPjxzcGFuIGNsYXNzPSJtIj4ke3EudX08L3NwYW4+PGJ1dHRvbiBjbGFzcz0iY2hrYnRuIiBkYXRhLWk9IiR7aX0iPteR15PXmden15Q8L2J1dHRvbj48c3BhbiBjbGFzcz0iZ3YiIGlkPSJndi0ke2l9Ij48L3NwYW4+PC9kaXY+PC9kaXY+YCkuam9pbignJyk7CiAgZG9jdW1lbnQucXVlcnlTZWxlY3RvckFsbCgnI2ctcXMgLmNoa2J0bicpLmZvckVhY2goYj0+Yi5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsKCk9PmdDaGVjaygrYi5kYXRhc2V0LmkpKSk7Cn0KZnVuY3Rpb24gbnVtKHMpeyByZXR1cm4gcGFyc2VGbG9hdChTdHJpbmcocykucmVwbGFjZSgv4oiSL2csJy0nKS5yZXBsYWNlKC8sL2csJy4nKS5yZXBsYWNlKC9ccysvZywnJykudHJpbSgpKTsgfQpmdW5jdGlvbiBnQ2hlY2soaSl7CiAgY29uc3QgcT1HLnFzW2ldLCB2PW51bSgkKCdnYS0nK2kpLnZhbHVlKSwgZWw9JCgnZ3YtJytpKTsKICBpZighTnVtYmVyLmlzRmluaXRlKHYpKXsgZWwudGV4dENvbnRlbnQ9J9eU16fXnNeZ15PXlSDXnteh16TXqCc7IGVsLmNsYXNzTmFtZT0nZ3YgYmFkJzsgcmV0dXJuOyB9CiAgY29uc3Qgb2s9TWF0aC5hYnModi1xLmFucyk8PTAuMDEqTWF0aC5hYnMocS5hbnMpKzFlLTk7CiAgcS50cmllcz0ocS50cmllc3x8MCkrMTsgcS5sYXN0PVN0cmluZygkKCdnYS0nK2kpLnZhbHVlKS50cmltKCk7IHEub2s9cS5va3x8b2s7CiAgZWwudGV4dENvbnRlbnQ9IG9rPyAn4pyTINeg15vXldefJyA6ICfinJUg16LXldeTINec15Ag4oCUINeR15PXp9eVINeh15nXnteg15nXnSDXldeZ15fXmdeT15XXqic7IGVsLmNsYXNzTmFtZT0nZ3YgJysob2s/J29rJzonYmFkJyk7Cn0KZnVuY3Rpb24gZ0V4cG9ydCgpewogIGlmKCFHLm4peyAkKCdnLW91dCcpLnZhbHVlPSfXp9eV15PXnSDXnteh16TXqCDXqtec157XmdeTLic7IHJldHVybjsgfQogIGNvbnN0IEw9WyfXqteo157XldeT15nXoNee15nXp9eUIMK3INeZ15fXmdeT15QgMyDCtyDXnteQ15bXnyDXlNeQ16DXqNeS15nXlCcsJ9eq15zXnteZ15Mg157Xodek16ggJytHLm4sJyddOwogIEcucXMuZm9yRWFjaCgocSxpKT0+TC5wdXNoKGAke2krMX06ICR7cS5sYXN0PT09dW5kZWZpbmVkPyfigJQnOnEubGFzdH0gJHtxLnV9ICAke3Eub2s/J9eg15vXldefJzon15zXkCDXoNeb15XXnyd9ICDXoNeZ16HXmdeV16DXldeqOiAke3EudHJpZXN8fDB9YCkpOwogIEwucHVzaCgnJywgJ2V4cG9ydGVkOiAnK25ldyBEYXRlKCkudG9Mb2NhbGVTdHJpbmcoJ2VuLUdCJykpOwogICQoJ2ctb3V0JykudmFsdWU9TC5qb2luKCdcbicpOyAkKCdnLW91dCcpLnNlbGVjdCgpOwogIHRyeXsgbmF2aWdhdG9yLmNsaXBib2FyZCAmJiBuYXZpZ2F0b3IuY2xpcGJvYXJkLndyaXRlVGV4dCgkKCdnLW91dCcpLnZhbHVlKTsgfWNhdGNoKGUpe30KfQoKLyogPT09PT09PT09PT09PT09PT09PT09PT09PT09INeX15nXldeV15ggPT09PT09PT09PT09PT09PT09PT09PT09PT09ICovCmNvbnN0IERSQVc9e2E6ZHJhd0EsYjpkcmF3QixjOmRyYXdDLGQ6ZHJhd0QsZ2FtZTooKT0+e319OwpsZXQgVEFCPSdhJzsKZnVuY3Rpb24gcmVkcmF3KCl7IHRyeXsgRFJBV1tUQUJdKCk7IH1jYXRjaChlKXsgY29uc29sZS5lcnJvcigndGFiICcrVEFCLCBlKTsgfSB9CmZ1bmN0aW9uIHNob3dUYWIodCl7IFRBQj10OwogIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy50YWJzIFtyb2xlPXRhYl0nKS5mb3JFYWNoKGI9PmIuc2V0QXR0cmlidXRlKCdhcmlhLXNlbGVjdGVkJywgU3RyaW5nKGIuZGF0YXNldC50YWI9PT10KSkpOwogIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy5wYW5lJykuZm9yRWFjaChwPT5wLmNsYXNzTGlzdC50b2dnbGUoJ29uJywgcC5pZD09PSdwYW5lLScrdCkpOwogIHJlcXVlc3RBbmltYXRpb25GcmFtZShyZWRyYXcpOyB9CmRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJy50YWJzIFtyb2xlPXRhYl0nKS5mb3JFYWNoKGI9PmIuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCgpPT5zaG93VGFiKGIuZGF0YXNldC50YWIpKSk7CmZ1bmN0aW9uIHNlZ1dpcmUoaWQsIG9ucGljayl7IGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJyMnK2lkKycgYnV0dG9uJykuZm9yRWFjaChiPT5iLmFkZEV2ZW50TGlzdGVuZXIoJ2NsaWNrJywoKT0+ewogIGRvY3VtZW50LnF1ZXJ5U2VsZWN0b3JBbGwoJyMnK2lkKycgYnV0dG9uJykuZm9yRWFjaCh4PT54LnNldEF0dHJpYnV0ZSgnYXJpYS1wcmVzc2VkJywgeD09PWI/J3RydWUnOidmYWxzZScpKTsgb25waWNrKGIuZGF0YXNldC52KTsgfSkpOyB9CnNlZ1dpcmUoJ2EtbWV0aCcsIHY9PnsgU0EubWV0aD12OyB1cGRBKCk7IH0pOwokKCdhLXMnKS5hZGRFdmVudExpc3RlbmVyKCdpbnB1dCcsIGU9PnsgU0Eubj0rZS50YXJnZXQudmFsdWU7IHVwZEEoKTsgfSk7CiQoJ2EtYm91bmQnKS5hZGRFdmVudExpc3RlbmVyKCdjbGljaycsICgpPT57IFNBLmluc2lkZT0hU0EuaW5zaWRlOyB1cGRBKCk7IH0pOwpzZWdXaXJlKCdiLXN1YicsIHY9PnsgU0Iuc3ViPXY7IHVwZEIoKTsgfSk7CnNlZ1dpcmUoJ2ItY29uJywgdj0+eyBTQi5jb249djsgdXBkQigpOyB9KTsKc2VnV2lyZSgnYy1zdWInLCB2PT57IFNDLnN1Yj12OyBjb25zdCByPUNfUkFOR0Vbdl07ICQoJ2MtVCcpLnZhbHVlID0gdj09PSd3Jz8gTWF0aC5yb3VuZCgoMjk4LjE1LXIuVFswXSkvKHIuVFsxXS1yLlRbMF0pKjEwMDApIDogKHY9PT0ncGgnPzA6TWF0aC5tYXgoMCxNYXRoLnJvdW5kKCgzMDAtci5UWzBdKS8oci5UWzFdLXIuVFswXSkqMTAwMCkpKTsKICBpZihyLnApeyAkKCdjLXAnKS5taW49ci5wWzBdOyAkKCdjLXAnKS5tYXg9ci5wWzFdOyAkKCdjLXAnKS52YWx1ZSA9IHY9PT0ndmR3Jz8xMDoxOyB9IHVwZEMoKTsgfSk7CiQoJ2MtVCcpLmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgdXBkQyk7ICQoJ2MtcCcpLmFkZEV2ZW50TGlzdGVuZXIoJ2lucHV0JywgdXBkQyk7CnNlZ1dpcmUoJ2Qtc3ViJywgdj0+eyBpZihTRC5hbmltKXsgY2FuY2VsQW5pbWF0aW9uRnJhbWUoU0QuYW5pbSk7IFNELmFuaW09bnVsbDsgJCgnZC1nbycpLnRleHRDb250ZW50PSfXl9ee157XlSDXnteU15TXqteX15zXlCc7IH0gU0Quc3ViPXY7IFNELnM9MTAwMDsgJCgnZC1UJykudmFsdWU9MTAwMDsgdXBkRCgpOyB9KTsKJCgnZC1UJykuYWRkRXZlbnRMaXN0ZW5lcignaW5wdXQnLCBlPT57IFNELnM9K2UudGFyZ2V0LnZhbHVlOyB1cGREKCk7IH0pOwokKCdkLWdvJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBkR28pOwokKCdnLXN0YXJ0JykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCAoKT0+eyBjb25zdCBuPU1hdGgucm91bmQobnVtKCQoJ2ctbnVtJykudmFsdWUpKTsgaWYoIShuPj0xJiZuPD01MCkpeyAkKCdnLW51bScpLmZvY3VzKCk7IHJldHVybjsgfSBHLm49bjsgRy5xcz1tYWtlUXMobik7IGdSZW5kZXIoKTsgfSk7CiQoJ2ctZXhwb3J0JykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBnRXhwb3J0KTsKJCgndGhlbWViJykuYWRkRXZlbnRMaXN0ZW5lcignY2xpY2snLCBmdW5jdGlvbigpeyBjb25zdCBkPWRvY3VtZW50LmRvY3VtZW50RWxlbWVudDsgY29uc3QgZGFyaz1kLmRhdGFzZXQudGhlbWU9PT0nZGFyayc7CiAgZC5kYXRhc2V0LnRoZW1lID0gZGFyaz8gJ2xpZ2h0JzonZGFyayc7IHRoaXMudGV4dENvbnRlbnQgPSBkYXJrPyAn157XpteRINeb15TXlCc6J9ee16bXkSDXkdeU15nXqCc7IHJlZHJhdygpOyB9KTsKbGV0IHJ0OyB3aW5kb3cuYWRkRXZlbnRMaXN0ZW5lcigncmVzaXplJywgKCk9PnsgY2xlYXJUaW1lb3V0KHJ0KTsgcnQ9c2V0VGltZW91dChyZWRyYXcsMTIwKTsgfSk7CmNvbnN0IGgwPShsb2NhdGlvbi5oYXNofHwnJykucmVwbGFjZSgnIycsJycpOwokKCdjLVQnKS52YWx1ZT1NYXRoLnJvdW5kKCgzMDAtMTAwKS85MDAqMTAwMCk7CnVwZEEoKTsgdXBkQigpOyB1cGRDKCk7IHVwZEQoKTsKaWYoRFJBV1toMF0pIHNob3dUYWIoaDApOwoKPC9zY3JpcHQ+CjwvYm9keT4KPC9odG1sPgo="};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]"); if(!a) return;
+  const u=new URL(a.getAttribute("href"),location.href);
+  const b64=SIMS[u.pathname.split("/").pop()]; if(!b64) return;
+  e.preventDefault(); e.stopPropagation();
+  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+  const url=URL.createObjectURL(new Blob([bytes],{type:"text/html;charset=utf-8"}));
+  window.open(url+u.hash,"_blank");
+},true);
+</script>
+</body>
+</html>

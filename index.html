@@ -244,8 +244,48 @@ details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
   table.cal td.c2{white-space:normal; width:84px}
   table.cal td.c1{white-space:normal; width:62px}
 }
+/* ===== משוב ===== */
+.fb-bar{margin-top:34px; display:flex; align-items:center; justify-content:space-between; gap:12px 18px; flex-wrap:wrap; padding:14px 18px; border:1px dashed #B9C6D8; border-radius:var(--radius); background:var(--sky-100)}
+.fb-bar b{display:block; color:var(--primary); font-size:16px}
+.fb-bar span{color:var(--ink-2); font-size:14px}
+.fb-bar .acts2{display:flex; gap:8px; flex-wrap:wrap}
+form.fb{display:grid; gap:14px}
+form.fb fieldset{border:0; padding:0; margin:0; min-width:0}
+form.fb legend, form.fb label.lab{display:block; font-weight:800; color:var(--ink); font-size:15px; margin-bottom:6px; padding:0}
+form.fb .opt{font-weight:400; color:var(--muted); font-size:13.5px}
+.fb-chips{display:flex; flex-wrap:wrap; gap:8px}
+.fb-chips label{position:relative; display:inline-flex; align-items:center; min-height:44px; padding:6px 14px; border:1px solid #C9D2DF; border-radius:12px; background:var(--surface); font-weight:700; font-size:14.5px; color:var(--primary); cursor:pointer}
+.fb-chips input{position:absolute; inset:0; opacity:0; margin:0; cursor:pointer}
+.fb-chips label:has(input:checked){background:var(--primary); border-color:var(--primary); color:#fff}
+.fb-chips label:has(input:focus-visible){outline:3px solid var(--primary); outline-offset:2px}
+form.fb textarea, form.fb input[type=text]{width:100%; font:inherit; font-size:16px; color:var(--ink); background:var(--surface); border:1px solid #AEB9C9; border-radius:12px; padding:10px 12px; direction:rtl; text-align:right}
+form.fb textarea{min-height:132px; resize:vertical; line-height:1.55}
+form.fb textarea:focus, form.fb input[type=text]:focus{outline:3px solid var(--primary); outline-offset:1px; border-color:var(--primary)}
+form.fb .hp{position:absolute; inset-inline-start:-9999px; width:1px; height:1px; overflow:hidden}
+.fb-from{font-size:13.5px; color:var(--ink-2); background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 11px}
+.fb-foot{display:flex; align-items:center; gap:10px 14px; flex-wrap:wrap}
+.fb-note{font-size:13.5px; color:var(--muted); margin:0}
+.fb-msg{margin:0; font-size:14.5px; font-weight:700}
+.fb-msg.err{color:var(--warn)} .fb-msg:empty{display:none}
+.fb-ok{border:1px solid var(--accent); background:var(--accent-100); border-radius:var(--radius); padding:16px 18px}
+.fb-ok b{display:block; color:var(--accent-700); font-size:18px; margin-bottom:4px}
+.fb-ok p{margin:0 0 12px; color:var(--ink-2)}
+dialog.fbd{width:min(560px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; border:0; border-radius:20px; padding:0; box-shadow:0 24px 60px rgba(20,40,70,.35); color:var(--ink); background:var(--surface)}
+dialog.fbd::backdrop{background:rgba(20,34,54,.55)}
+.fbd-in{padding:18px 20px 20px}
+.fbd-head{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:12px}
+.fbd-head h2{margin:0; font-size:21px; font-weight:900; color:var(--primary); line-height:1.25}
+.fbd-x{min-width:44px; min-height:44px; border:1px solid #C9D2DF; border-radius:12px; background:var(--surface); color:var(--primary); font:inherit; font-size:20px; font-weight:700; cursor:pointer; line-height:1}
+.chg{display:grid; gap:10px; list-style:none; padding:0; margin:0}
+.chg li{display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); overflow:hidden}
+.chg .ask,.chg .did{padding:13px 16px}
+.chg .ask{background:var(--bg); border-inline-end:1px solid var(--line); color:var(--ink-2)}
+.chg .did{color:var(--ink)}
+.chg small{display:block; font-size:12.5px; font-weight:800; letter-spacing:.02em; margin-bottom:3px}
+.chg .ask small{color:var(--muted)} .chg .did small{color:var(--accent-700)}
+@media (max-width:640px){ .chg li{grid-template-columns:1fr} .chg .ask{border-inline-end:0; border-bottom:1px solid var(--line)} .fb-bar .acts2,.fb-bar .acts2 .btn{flex:1 1 150px} .fb-foot .btn{flex:1 1 100%} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} .gt:hover{transform:none} .gt::after{display:none} .th-merc{clip-path:inset(0 0 0 calc(100% - var(--lvl)))} }
-@media print{ .nav,.skip{display:none!important} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
+@media print{ .nav,.skip,.fb-bar,dialog.fbd{display:none!important} .tsec,.card,.week{box-shadow:none; break-inside:avoid} details{display:block} details>*{display:block!important} a[href]::after{content:" (" attr(href) ")"; font-size:11px; color:#555; direction:ltr; unicode-bidi:isolate} }
 </style>
 </head>
 <body>
@@ -255,10 +295,14 @@ details.q p{margin:0 0 12px; color:var(--ink-2); font-size:15px}
 </div></header>
 <nav class="nav" id="nav" aria-label="ניווט ראשי"><div class="nav-inner" id="navBar"></div></nav>
 <main class="wrap" id="main" tabindex="-1"></main>
+<dialog class="fbd" id="fbDialog" aria-labelledby="fbdTitle"><div class="fbd-in">
+  <div class="fbd-head"><h2 id="fbdTitle">הערה על העמוד הזה</h2><button type="button" class="fbd-x" id="fbClose" aria-label="סגירה">×</button></div>
+  <div id="fbdBody"></div>
+</div></dialog>
 <footer class="footer"><div class="wrap">
   <b>תרמודינמיקה לכימאים</b> · תוכנית אודיסיאה · בית הספר לכימיה, אוניברסיטת תל אביב<br>
   מרצה הקורס: ד״ר עומרי מורג<br>
-  <span class="tiny">גרסה <span class="num">1.0.0</span> · בנייה <span class="num">2026-12-17</span> · כל החומרים באתר מיועדים לשימוש הסטודנטים בקורס בלבד.</span>
+  <span class="tiny">גרסה <span class="num">1.1.0</span> · בנייה <span class="num">2026-12-17</span> · כל החומרים באתר מיועדים לשימוש הסטודנטים בקורס בלבד.</span>
 </div></footer>
 
 <script>
@@ -1326,6 +1370,11 @@ const SEM_B = [
 const ANNOUNCEMENTS = [
  {
   "date": "2026-12-17",
+  "title": "חדש: אפשר לכתוב לי הערה מכל עמוד",
+  "body": "בתחתית כל עמוד באתר יש עכשיו כפתור ״לכתוב הערה״. אם משהו חסר, לא ברור או לא עובד, כתבו לי שם. ההערה נשלחת יחד עם שם העמוד, ומגיעה רק אליי. אפשר לכתוב בלי שם.\nמה שמשתנה בעקבות ההערות שלכם מופיע ברשימה ״ביקשתם, שינינו״. מגיעים אליה מהכפתור ״מה כבר שינינו״, גם הוא בתחתית כל עמוד.\nעומרי"
+ },
+ {
+  "date": "2026-12-17",
   "title": "האתר סודר מחדש, וחומרי מפגש 5 בפנים",
   "body": "אמרתם שהאתר מבלבל, וצדקתם. קראתי גם את ההערות שריכזתם. מהיום האתר בנוי אחרת:\n• בעמוד הבית יש כרטיס ״השבוע״: מה מגישים, מה לומדים לבד, מה היה במפגש האחרון ומה המפגש הבא.\n• בלשונית ״נושאים״ כל נושא נפתח לארבעה חלקים קבועים של חובה: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה עם הפתרונות, ותרגיל בית עם הפתרון. אחריהם רשימת ״מה צריך לדעת בסוף היחידה״, ובנפרד ״העשרה וחיזוק״, שהוא רשות.\n• בלשונית ״מטלות״ כל תרגילי הבית וכל הלמידה העצמית ברשימה אחת, עם המועדים. אפשר לסמן לעצמכם מה כבר הגשתם.\nהקבצים עצמם לא השתנו, וקישורים ישנים ממשיכים לעבוד. החומרים של מפגש 5, חוק האפס והחוק הראשון, כבר באתר.\nאם משהו עדיין לא ברור, תגידו לי.\nעומרי"
  },
@@ -1438,6 +1487,43 @@ const STUDY_TIPS = [
   "d": "שעה של תרגול בערב השיעור שווה שלוש שעות שבוע אחר כך."
  }
 ];
+const CHANGES = [
+ {
+  "date": "2026-12-17",
+  "ask": "לא ברור מה חובה ומה תרגול נוסף. שיהיה מקום נפרד להעשרה.",
+  "did": "בכל נושא, ארבעת החלקים הראשונים הם חובה בלבד. אחריהם חלק נפרד, ״העשרה וחיזוק״, שמסומן רשות."
+ },
+ {
+  "date": "2026-12-17",
+  "ask": "שיהיה ברור אילו משימות יש, מתי המועד שלהן, ושאפשר יהיה לסמן מה כבר הוגש.",
+  "did": "לשונית ״מטלות״ מרכזת הכול. לכל משימה כפתור ״הגשתי״ או ״עשיתי״, והמועדים מופיעים גם בלוח השנה."
+ },
+ {
+  "date": "2026-12-17",
+  "ask": "בסוף כל יחידה: רשימה של מה שצריך לדעת.",
+  "did": "לכל יחידה שנלמדה נוספה רשימת ״מה צריך לדעת בסוף היחידה״, עם תיבת ״איך זה נבחן״. זו גרסה ראשונה."
+ },
+ {
+  "date": "2026-12-17",
+  "ask": "לא ברור מה צריך לעשות השבוע.",
+  "did": "בעמוד הבית יש כרטיס ״השבוע״: מה מגישים, מה לומדים לבד, מה היה במפגש האחרון ומה המפגש הבא."
+ },
+ {
+  "date": "2026-12-17",
+  "ask": "יש יותר מדי קבצים בכל יחידה, וקשה למצוא קובץ מסוים.",
+  "did": "כל נושא נפתח לאותם חלקים, באותו סדר: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה, תרגיל בית."
+ }
+];
+const FB = {
+ "url": "https://docs.google.com/forms/d/e/1FAIpQLScI7jFefv57_oOIGqx2hjglrEYDN0u6MW_zGg0rEf7ttx_Vbg/formResponse",
+ "view": "https://docs.google.com/forms/d/e/1FAIpQLScI7jFefv57_oOIGqx2hjglrEYDN0u6MW_zGg0rEf7ttx_Vbg/viewform",
+ "e": {
+  "page": "entry.144449159",
+  "topic": "entry.142247309",
+  "text": "entry.1520689362",
+  "name": "entry.2106707249"
+ }
+};
 
 /* ============================================================
    כלי עזר
@@ -1543,7 +1629,7 @@ function topicWhen(t){
    ============================================================ */
 const PAGES=[
   {id:"home",label:"בית"},{id:"topics",label:"נושאים"},{id:"tasks",label:"מטלות"},{id:"calendar",label:"לוח השנה"},
-  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בוחן ומבחן",more:1},{id:"tools",label:"עזרים",more:1},{id:"faq",label:"שאלות",more:1}];
+  {id:"sims",label:"סימולציות",more:1},{id:"quiz",label:"בוחן ומבחן",more:1},{id:"tools",label:"עזרים",more:1},{id:"faq",label:"שאלות",more:1},{id:"feedback",label:"משוב",hidden:1}];
 const state={page:"home", arg:null, anchor:null, navOpen:null};
 function parseHash(){
   let [pg,a,b]=(location.hash||"").replace(/^#/,"").split("/");
@@ -1558,15 +1644,15 @@ function renderNav(){
   const open = state.navOpen===null ? curMore : state.navOpen;
   document.getElementById("nav").classList.toggle("open", open);
   const b=p=>`<a class="nav-btn ${p.more?"more":""}" href="#${p.id}" ${cur===p.id?'aria-current="page"':""} style="text-decoration:none">${p.label}</a>`;
-  document.getElementById("navBar").innerHTML=PAGES.filter(p=>!p.more).map(b).join("")
+  document.getElementById("navBar").innerHTML=PAGES.filter(p=>!p.more&&!p.hidden).map(b).join("")
     +`<button class="nav-btn nav-toggle" id="navToggle" aria-expanded="${open}">עוד ${open?"▴":"▾"}</button>`
     +PAGES.filter(p=>p.more).map(b).join("");
   document.getElementById("navToggle").onclick=()=>{ state.navOpen=!open; renderNav(); document.getElementById("navToggle").focus(); };
 }
 function render(first){
   Object.assign(state,{arg:null,anchor:null},parseHash()); state.navOpen=null;
-  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,tools:pageTools,faq:pageFaq}[state.page];
-  const main=document.getElementById("main"); main.innerHTML=fn(); renderNav();
+  const fn={home:pageHome,topics:pageTopics,topic:pageTopic,tasks:pageTasks,calendar:pageCalendar,sims:pageSims,quiz:pageQuiz,tools:pageTools,faq:pageFaq,feedback:pageFeedback}[state.page];
+  const main=document.getElementById("main"); main.innerHTML=fn()+(state.page==="feedback"?"":fbBar()); renderNav();
   mountScenes(); doneCount();
   requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".th-merc").forEach(m=>m.classList.add("go"))));
   const h1=main.querySelector("h1"); document.title=(h1?h1.textContent.trim()+" · ":"")+"תרמודינמיקה לכימאים";
@@ -1828,6 +1914,7 @@ function pageTools(){
 function pageFaq(){
   const q=[
   ["איך האתר בנוי?","בעמוד הבית יש כרטיס ״השבוע״: מה מגישים, מה לומדים לבד, מה היה במפגש האחרון ומה המפגש הבא. בלשונית ״נושאים״ כל נושא נפתח לארבעה חלקים קבועים של חובה: מה למדנו בכיתה, לומדים לבד, תרגילי כיתה, תרגיל בית. אחריהם רשימת ״מה צריך לדעת בסוף היחידה״, ובנפרד ״העשרה וחיזוק״, שהוא רשות. בלשונית ״מטלות״ כל תרגילי הבית וכל הלמידה העצמית ברשימה אחת, עם המועדים, ואפשר לסמן לעצמכם מה כבר הגשתם."],
+  ["איך כותבים לעומרי שמשהו חסר או לא ברור?","בתחתית כל עמוד יש כפתור ״לכתוב הערה״. ההערה נשלחת יחד עם שם העמוד, ומגיעה רק לעומרי. אפשר לכתוב בלי שם. מה שמשתנה בעקבות ההערות מופיע ברשימה ״ביקשתם, שינינו״, שאליה מגיעים מהכפתור ״מה כבר שינינו״ בתחתית כל עמוד."],
   ["מה ההבדל בין ״סיכום מפגש״, ״מערך לתלמיד״ ו״דף הסיכום של היחידה״?","סיכום מפגש הוא מה שלמדנו בכיתה בפועל, עם הפתרונות של תרגולי הכיתה. ממנו לומדים. מערך לתלמיד הוא התכנון המלא של היחידה, כולל פריטים שמסומנים ״לקריאה עצמית״. במפגשים שאין להם סיכום נפרד, המערך הוא המסמך שלומדים ממנו. דף הסיכום של היחידה הוא עמוד אחד של הגדרות ונוסחאות, לחזרה מהירה לפני בוחן."],
   ["מה זה ״לומדים לבד״?","חלק מהחומר לומדים בין המפגשים. יש ארבעה סוגים: חבילת למידה עצמית (מפת דרכים, מערך, תרגול עם פתרונות ובוחן עצמי עם קוד סיום), לומדה אינטראקטיבית, המשך של מפגש שלא הספקנו בכיתה, ופריטים שמסומנים ״לקריאה עצמית״ במערך ובתרגילי הכיתה. משימה שמסומנת ״חובה״ נכנסת לבוחן ולמבחן. כל המשימות, עם המועדים, נמצאות בלשונית ״מטלות״ ובעמוד של כל נושא."],
   ["איך מגישים תרגילי בית?","במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״: לכל תרגיל מטלה משלו. מעלים את הפתרון המלא כקובץ סרוק אחד, ואת הטקסט שהסימולציה מייצאת מדביקים בתיבת הטקסט של המטלה. ההגשה ביום חמישי עד 23:59. ביום שישי בשמונה בבוקר המטלה נסגרת והפתרון עולה לאתר."],
@@ -1839,6 +1926,80 @@ function pageFaq(){
   <section class="section"><div class="section-head"><h2>איך לומדים את הקורס הזה</h2></div>
     <div class="grid c3">${STUDY_TIPS.map(t=>`<div class="card"><h2>${esc(t.t)}</h2><p>${mx(t.d)}</p></div>`).join("")}</div></section>
   <section class="section"><div class="card"><h2>על הקורס</h2><p>קורס שנתי בתרמודינמיקה. בסמסטר א׳ בונים את המתמטיקה ואת שני החוקים הראשונים, לאט ובלי לדלג. בסמסטר ב׳: פוטנציאלים, קשרי מקסוול, תערובות, תגובות ומעברי פאזה. בסוף סמסטר א׳ בוחן, ובסוף השנה מבחן מסכם.</p></div></section>`;
+}
+/* ============================================================
+   משוב. ההערות נשלחות לטופס גוגל של המרצה ונכנסות לגיליון פרטי.
+   שם העמוד שממנו נכתבה ההערה מצורף לבד. האתר לא שומר ולא מציג הערות.
+   ============================================================ */
+const FB_TOPICS=["האתר","חומרי הלימוד","תרגילי הבית","אחר"];
+function fbLabel(){
+  if(state.page==="feedback") return "עמוד המשוב";
+  const h=document.querySelector("#main h1");
+  return (state.page==="home"?"עמוד הבית":(h?h.textContent.trim():state.page))+" ["+(location.hash||"#home")+"]";
+}
+function fbBar(){
+  return `<aside class="fb-bar" aria-label="משוב על העמוד"><div><b>משהו חסר או לא ברור בעמוד הזה?</b><span>ההערה מגיעה רק לעומרי. אפשר בלי שם.</span></div>
+    <div class="acts2"><button type="button" class="btn btn-primary" data-fb-open>לכתוב הערה</button><a class="btn btn-ghost" href="#feedback/changes">מה כבר שינינו</a></div></aside>`;
+}
+function fbForm(page, uid){
+  return `<form class="fb" data-fb novalidate>
+    <input type="hidden" name="page" value="${esc(page)}">
+    <div class="fb-from">ההערה תישלח יחד עם שם העמוד: <b>${esc(page.replace(/\s*\[[^\]]*\]$/,""))}</b></div>
+    <fieldset><legend>על מה ההערה? <span class="opt">(לא חובה)</span></legend>
+      <div class="fb-chips">${FB_TOPICS.map(t=>`<label><input type="radio" name="topic" value="${t}">${t}</label>`).join("")}</div></fieldset>
+    <div><label class="lab" for="fbText${uid}">ההערה</label>
+      <textarea id="fbText${uid}" name="text" maxlength="2000" required aria-describedby="fbHelp${uid}"></textarea>
+      <p class="fb-note" id="fbHelp${uid}">מה חסר, מה לא ברור, מה הייתם משנים. כמה שיותר מדויק: איזה קובץ, איזה תרגיל.</p></div>
+    <div><label class="lab" for="fbName${uid}">שם <span class="opt">(לא חובה. מי שרוצה תשובה אישית כותב שם.)</span></label>
+      <input type="text" id="fbName${uid}" name="name" maxlength="60" autocomplete="name"></div>
+    <div class="hp" aria-hidden="true"><label>לא למלא <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+    <div class="fb-foot"><button type="submit" class="btn btn-primary">שליחה</button><p class="fb-msg" role="status" aria-live="polite"></p></div>
+    <p class="fb-note">הטופס לא שומר כתובת מייל ולא מזהה אתכם. בעניין אישי או דחוף פנו לעומרי ישירות.</p>
+  </form>`;
+}
+function fbOk(inDialog){
+  return `<div class="fb-ok" tabindex="-1"><b>ההערה נשלחה. תודה.</b><p>עומרי קורא את ההערות אחת לכמה ימים. מה שמשתנה בעקבותיהן מופיע ברשימה ״ביקשתם, שינינו״.</p>
+    <div class="fb-foot"><button type="button" class="btn btn-ghost" data-fb-again>הערה נוספת</button>${inDialog?`<button type="button" class="btn btn-primary" data-fb-close>סגירה</button>`:`<a class="btn btn-ghost" href="#home">חזרה לעמוד הבית</a>`}</div></div>`;
+}
+let fbOpener=null, fbPage="";
+function fbOpen(btn){
+  const d=document.getElementById("fbDialog"); if(!d || !d.showModal){ location.hash="#feedback"; return; }
+  fbOpener=btn||null; fbPage=fbLabel();
+  document.getElementById("fbdBody").innerHTML=fbForm(fbPage,"D");
+  d.showModal(); const t=d.querySelector("textarea"); if(t) t.focus();
+}
+function fbCloseDialog(){ const d=document.getElementById("fbDialog"); if(d && d.open) d.close(); }
+document.getElementById("fbDialog").addEventListener("close",()=>{ if(fbOpener && document.contains(fbOpener)) fbOpener.focus(); fbOpener=null; });
+document.getElementById("fbDialog").addEventListener("click",e=>{ if(e.target.id==="fbDialog") fbCloseDialog(); });
+document.getElementById("fbClose").addEventListener("click",fbCloseDialog);
+document.addEventListener("click",e=>{
+  const t=e.target.closest&&e.target.closest("[data-fb-open],[data-fb-again],[data-fb-close]"); if(!t) return;
+  if(t.hasAttribute("data-fb-open")) return fbOpen(t);
+  if(t.hasAttribute("data-fb-close")) return fbCloseDialog();
+  const box=t.closest("#fbdBody,#fbPageForm"); if(!box) return;
+  box.innerHTML=fbForm(box.id==="fbdBody"?fbPage:"עמוד המשוב", box.id==="fbdBody"?"D":"P"); const ta=box.querySelector("textarea"); if(ta) ta.focus();
+});
+document.addEventListener("submit",e=>{
+  const f=e.target; if(!f.matches||!f.matches("form[data-fb]")) return; e.preventDefault();
+  const msg=f.querySelector(".fb-msg"), btn=f.querySelector("button[type=submit]"), ta=f.elements.text;
+  const text=ta.value.trim();
+  if(text.length<3){ msg.className="fb-msg err"; msg.textContent="כתבו את ההערה לפני השליחה."; ta.focus(); return; }
+  const box=f.closest("#fbdBody,#fbPageForm"), inDialog=!!(box&&box.id==="fbdBody");
+  const done=()=>{ if(box){ box.innerHTML=fbOk(inDialog); const ok=box.querySelector(".fb-ok"); if(ok) ok.focus(); } };
+  if(f.elements.website.value){ done(); return; }                      /* שדה מלכודת: רובוט */
+  const topic=(f.querySelector("input[name=topic]:checked")||{}).value||"לא סומן";
+  const body=new URLSearchParams(); body.set(FB.e.page,f.elements.page.value); body.set(FB.e.topic,topic); body.set(FB.e.text,text.slice(0,2000)); body.set(FB.e.name,f.elements.name.value.trim().slice(0,60));
+  btn.disabled=true; msg.className="fb-msg"; msg.textContent="שולח…";
+  fetch(FB.url,{method:"POST",mode:"no-cors",body}).then(done).catch(()=>{
+    btn.disabled=false; msg.className="fb-msg err";
+    msg.innerHTML=`השליחה לא הצליחה. ההערה נשארה כאן בתיבה. נסו שוב, או <a href="${FB.view}" target="_blank" rel="noopener">פתחו את הטופס בלשונית חדשה</a>.`;
+  });
+});
+function pageFeedback(){
+  return `<div class="page-head"><h1>משוב</h1><p>האתר והחומרים משתנים לפי מה שאתם כותבים. כל הערה נקראת.</p></div>
+  <section class="section"><div class="card"><div class="section-head"><h2>לכתוב הערה</h2><p>על האתר, על חומרי הלימוד או על תרגילי הבית.</p></div><div id="fbPageForm">${fbForm("עמוד המשוב","P")}</div></div></section>
+  <section class="section" id="changes"><div class="section-head"><h2>ביקשתם, שינינו</h2><p>מה השתנה בעקבות ההערות שלכם.</p></div>
+    <ul class="chg">${CHANGES.map(c=>`<li><div class="ask"><small>ביקשתם · ${dm(c.date)}</small>${esc(c.ask)}</div><div class="did"><small>שינינו</small>${bidi(c.did)}</div></li>`).join("")}</ul></section>`;
 }
 /* ============================================================
    סצנות חיות: לכל נושא ציור קטן, נע, ונאמן לפיזיקה שלו.

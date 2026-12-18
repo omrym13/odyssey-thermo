@@ -26,7 +26,7 @@ header.top .sub{color:var(--muted); font-size:13.5px}
 header.top .sp{flex:1}
 button{font:inherit; cursor:pointer}
 .ghost{background:var(--panel); color:var(--ink); border:1.5px solid var(--line);
-  border-radius:9px; padding:7px 13px; font-weight:700; min-height:38px}
+  border-radius:9px; padding:7px 13px; font-weight:700; min-height:44px}
 .ghost:hover{border-color:var(--primary)}
 .tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; border-bottom:2px solid var(--line); padding-bottom:8px}
 .tabs button{background:transparent; color:var(--muted); border:none; border-bottom:3px solid transparent;
@@ -221,6 +221,10 @@ table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary)
   border:1.6px solid var(--warn); border-radius:14px; padding:12px 16px; margin-bottom:12px; line-height:1.75}
 .lovehead b.big{font-size:17px; color:var(--warn)}
 
+.chips button,.seg button,.resetb,.revbtn,.chk button,.chkbtn{min-height:44px}
+.sol-link[hidden]{display:none!important}
+footer.foot{max-width:1100px; margin:24px auto 0; padding-top:12px; border-top:1.5px solid var(--line); display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:13.5px; color:var(--muted)}
+footer.foot a{color:var(--primary); font-weight:800; min-height:44px; display:inline-flex; align-items:center; padding:0 4px}
 </style>
 </head>
 <body>
@@ -278,8 +282,9 @@ table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary)
       <h3>♥ מטלת האהבה · תרגיל בית 4</h3>
       <p>בשנה שעברה קראנו לזה מטלת הנפצה. אתם כבר שנה ב׳, וההנפצה הפכה לאהבה.</p>
       <p>חמש שאלות. השאלה המרכזית יושבת על לשונית ♥ בלומדה: אתם מקלידים מספר תלמיד ומקבלים מעגל משולש משלכם.</p>
-      <p><b>הגשה:</b> במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״ — <b>עד יום חמישי, 17.12, בשעה 23:59</b>. קובץ סרוק אחד עם הפתרון המלא, ואת ״ייצוא הנתונים שלי״ מדביקים בתיבת הטקסט של המטלה. ביום שישי, 18.12, בשמונה בבוקר, המטלה נסגרת והפתרון עולה לאתר.</p>
+      <p><b>הגשה:</b> במודל, בקורס ״אודיסיאה מדעי שנה ב״, ביחידה ״תרמודינמיקה״ — <b>עד יום חמישי, 17.12, בשעה 23:59</b>. קובץ סרוק אחד עם הפתרון המלא, ואת ״ייצוא הנתונים שלי״ מדביקים בתיבת הטקסט של המטלה. המטלה נסגרה ב-18.12 בשמונה בבוקר. מי שקיבל הארכה מגיש עד 20.12, ולכן הפתרון המלא עולה לאתר ב-21.12 בשמונה בבוקר.</p>
       <a class="simbtn" href="hw04.pdf" target="_blank" rel="noopener">📄 לדף המטלה</a>
+      <a class="simbtn sol-link" href="hw04_solutions.pdf" target="_blank" rel="noopener" hidden>📄 לפתרון המלא</a>
     </div>
     <div class="card">
       <div class="box fence" style="margin-top:0"><span class="bt">מה לא כאן</span>
@@ -440,7 +445,7 @@ table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary)
     <div class="eq">C<sub>p</sub>ΔT = C<sub>V</sub>ΔT + nRΔT &nbsp;&nbsp;⟹&nbsp;&nbsp; C<sub>p</sub> − C<sub>V</sub> = nR</div>
     <p>הבנתם? ההפרש בין שני קיבולי החום הוא העבודה שהגז עושה כשהוא מתפשט. זו לא תכונה של המולקולה, ולכן גם אין בו <span class="m">α</span>. ולכל גז אידיאלי <span class="m">C<sub>p</sub> = (α + 1)nR</span>.</p>
     <div class="box fence"><span class="bt">גדר</span>
-      שהקשר הזה הוא מקרה פרטי של קשר שתקף לכל חומר, גם לנוזל ולמוצק — זה נושא של קשרי מקסוול, בסמסטר ב׳. בבוחן של סמסטר א׳ תצטרכו אותו רק לגז אידיאלי.</div>
+      שהקשר הזה הוא מקרה פרטי של קשר שתקף לכל חומר, גם לנוזל ולמוצק — זה נושא של קשרי מקסוול, בסמסטר ב׳. בסמסטר הזה תצטרכו אותו רק לגז אידיאלי.</div>
   </div>
 
   <div class="fnbar"><span class="lab">איזוברי · <span class="m">p<sub>ex</sub></span> קבוע</span><span class="expr">W = −nRΔT &nbsp;·&nbsp; ΔU = αnRΔT &nbsp;·&nbsp; Q = ΔH = (α+1)nRΔT</span></div>
@@ -815,7 +820,7 @@ table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary)
 <!-- ======================= ♥ מטלת האהבה ======================= -->
 <div class="pane" id="pane-g">
   <div class="lovehead">
-    <b class="big">♥ מטלת האהבה · תרגיל בית 4</b> · הגשה עד יום חמישי, 17.12, 23:59, במודל.
+    <b class="big">♥ מטלת האהבה · תרגיל בית 4</b> · ההגשה במודל נסגרה. הפתרון המלא עולה לאתר ב-21.12. <a class="sol-link" href="hw04_solutions.pdf" target="_blank" rel="noopener" hidden>לפתרון המלא</a>
     <br>הקלידו את מספר התלמיד וקבלו מעגל משולש משלכם: <span class="m">1→2</span> התפשטות איזותרמית הפיכה, <span class="m">2→3</span> דחיסה איזוברית, <span class="m">3→1</span> חימום איזוכורי. את השאלות עצמן תמצאו בשאלה 4 בדף המטלה. חשבו ביד ורק אחר כך השוו: הקריאות כאן הן התשובה שאתם צריכים להגיע אליה, לא במקומה.
   </div>
   <div class="fnbar"><span class="lab">המעגל שלכם</span><span class="expr" id="g-expr">?</span></div>
@@ -840,6 +845,12 @@ table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary)
 
 <div class="foot">תרמודינמיקה לכימאים · לומדה 5א · ד״ר עומרי מורג · עובדת גם בלי אינטרנט · קישור לתחנה: <span class="m">#A</span> עד <span class="m">#H</span></div>
 
+<footer class="foot">
+  <span>לומדה 5א · עודכן 18.12.2026</span>
+  <a href="index.html#topic/5">לאתר הקורס · תהליכים בגז אידיאלי</a>
+  <a href="index.html#formulas/u5">נוסחאות ופיתוחים</a>
+  <a href="index.html#feedback">משהו לא ברור? כתבו לי הערה</a>
+</footer>
 <script>
 'use strict';
 /* ============================================================
@@ -1519,6 +1530,8 @@ $('themeb').addEventListener('click', function(){
 addEventListener('resize', drawCur);
 document.addEventListener('visibilitychange', ()=>{ if(document.hidden) stopAnims(); });
 drawA(); fromHash(); drawCur();
+/* הפתרון של מטלת האהבה: מוצג מ-21.12 בשמונה בבוקר, אחרי ההארכות */
+if(Date.now() >= new Date('2026-12-21T08:00:00+02:00').getTime()) document.querySelectorAll('.sol-link').forEach(a=>a.hidden=false);
 /* בדיקה עצמית: המספרים של הדוגמאות במערך = המספרים שהסימולציה מחשבת */
 (function selfcheck(){
   const near=(a,b,tol)=>Math.abs(a-b)<=(tol||0.06);

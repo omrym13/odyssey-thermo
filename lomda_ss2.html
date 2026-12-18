@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>תרמוכימיה · לומדה ללמידה עצמית 2</title>
+<style>
+:root{
+  --bg:#FBF8F1; --panel:#FFFFFF; --primary:#1F4E79; --accent:#2A9D8F; --accentdk:#1E7A6E;
+  --gold:#D9A441; --goldtx:#8A6414; --warn:#C0553A; --sky:#7B9ACC; --green:#2E6F40;
+  --ink:#1A1A1A; --muted:#6B7280; --line:#DDE3EC; --soft:#EEF2FA;
+}
+[data-theme="dark"]{
+  --bg:#12181f; --panel:#182029; --primary:#8FC1E8; --accent:#5FD0C0; --accentdk:#7FE0D0;
+  --gold:#E7C455; --goldtx:#E7C455; --warn:#E8886B; --sky:#9DB6E0; --green:#6FBF83;
+  --ink:#E9EEF4; --muted:#9AA7B4; --line:#2B3644; --soft:#1e2833;
+}
+*{box-sizing:border-box}
+html,body{margin:0; padding:0}
+body{background:var(--bg); color:var(--ink); font:15px/1.6 "Heebo",system-ui,-apple-system,sans-serif;
+  padding:12px clamp(10px,2.5vw,28px) 40px; -webkit-text-size-adjust:100%;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header.top{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:10px}
+header.top h1{font-size:clamp(18px,2.4vw,25px); margin:0; color:var(--primary); font-weight:900}
+header.top .sub{color:var(--muted); font-size:13.5px}
+header.top .sp{flex:1}
+button{font:inherit; cursor:pointer}
+.ghost{background:var(--panel); color:var(--ink); border:1.5px solid var(--line);
+  border-radius:9px; padding:7px 13px; font-weight:700; min-height:38px}
+.ghost:hover{border-color:var(--primary)}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; border-bottom:2px solid var(--line); padding-bottom:8px}
+.tabs button{background:transparent; color:var(--muted); border:none; border-bottom:3px solid transparent;
+  padding:8px 12px; min-height:44px; font-weight:800; font-size:14px; border-radius:6px 6px 0 0}
+.tabs button .k{display:inline-block; background:var(--line); color:var(--ink); border-radius:999px;
+  padding:1px 9px; margin-inline-end:6px; font-size:12.5px}
+.tabs button[aria-selected="true"]{color:var(--primary); border-bottom-color:var(--gold)}
+.tabs button[aria-selected="true"] .k{background:var(--gold); color:#2f2607}
+.tabs button.game{color:var(--accentdk)}
+.pane{display:none}
+.pane.on{display:block}
+.fnbar{background:var(--panel); border:1.5px solid var(--line); border-right:6px solid var(--primary);
+  border-radius:14px; padding:11px 16px; margin-bottom:12px; display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.fnbar .lab{font-size:13px; font-weight:800; color:var(--muted); white-space:nowrap}
+.fnbar .expr{flex:1; text-align:center; direction:ltr; unicode-bidi:isolate;
+  font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(18px,2.6vw,27px); font-weight:700; color:var(--primary); line-height:1.35}
+.wrap{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr);
+  gap:clamp(10px,1.8vw,20px); align-items:start}
+@media (max-width:900px){ .wrap{grid-template-columns:1fr} }
+.card{background:var(--panel); border:1.5px solid var(--line); border-radius:14px; padding:12px 14px}
+.card h3{margin:0 0 8px; font-size:15px; color:var(--primary); font-weight:800}
+.card h3 .hint{font-weight:600; color:var(--muted); font-size:12.5px}
+/* גובה קבוע ב-CSS — חובה. בלעדיו הקנבס מכפיל את עצמו בכל ציור מחדש. */
+canvas{width:100%; height:clamp(320px,52vh,460px); display:block; border-radius:10px; touch-action:none}
+@media (max-width:900px){ canvas{height:clamp(300px,48vh,400px)} }
+.chips{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.chips button{font-weight:700; font-size:13.5px; min-height:40px; background:var(--panel);
+  color:var(--ink); border:1.5px solid var(--line); border-radius:9px; padding:6px 11px;
+  direction:ltr; font-family:"STIX Two Math",Georgia,serif}
+.chips button[aria-pressed="true"]{background:var(--primary); color:#fff; border-color:var(--primary)}
+[data-theme="dark"] .chips button[aria-pressed="true"]{color:#12181f}
+.seg{display:flex; gap:6px; margin-bottom:10px; flex-wrap:wrap}
+.seg button{flex:1; min-height:42px; border-radius:9px; border:1.6px solid var(--line); background:var(--panel);
+  color:var(--muted); font-weight:800; font-size:13.5px}
+.seg button[aria-pressed="true"]{background:var(--accent); border-color:var(--accent); color:#fff}
+.ctl{margin:10px 0}
+.ctl label{display:flex; justify-content:space-between; align-items:baseline; font-weight:800; font-size:14px; color:var(--primary)}
+.ctl label .v{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-weight:700; color:var(--warn); font-size:15px}
+.ctl input[type=range]{width:100%; margin-top:4px; accent-color:var(--primary); height:30px}
+.reads{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.rd{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:7px 10px}
+.rd .t{font-size:12px; color:var(--muted); font-weight:700}
+.rd .n{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-size:clamp(16px,1.9vw,21px); font-weight:800; color:var(--primary); line-height:1.3}
+.rd.gold{background:color-mix(in srgb, var(--gold) 16%, var(--panel)); border-color:var(--gold)}
+.rd.gold .n{color:var(--goldtx)}
+.rd.warn .n{color:var(--warn)} .rd.green .n{color:var(--green)} .rd.acc .n{color:var(--accentdk)}
+.rd.wide{grid-column:1 / -1}
+.bigbtn{width:100%; margin-top:9px; min-height:46px; border-radius:11px; font-weight:800;
+  font-size:15px; border:2px solid var(--gold); background:var(--gold); color:#3a2f08}
+.resetb{width:100%; margin-top:7px; min-height:40px; border-radius:10px; font-weight:700;
+  border:1.5px dashed var(--line); background:transparent; color:var(--muted)}
+.note{margin-top:11px; background:color-mix(in srgb, var(--primary) 6%, var(--panel));
+  border-right:4px solid var(--primary); border-radius:9px; padding:9px 12px; font-size:13.5px;
+  line-height:1.65; min-height:70px}
+.note b{color:var(--primary)}
+.note .m, .m{direction:ltr; unicode-bidi:isolate; display:inline-block; font-family:"STIX Two Math",Georgia,serif; font-size:1.06em}
+.verdict{margin-top:8px; border-radius:10px; padding:9px 12px; font-weight:800; text-align:center; font-size:15px}
+.verdict.ok{background:color-mix(in srgb, var(--green) 14%, var(--panel)); color:var(--green); border:1.5px solid var(--green)}
+.verdict.bad{background:color-mix(in srgb, var(--warn) 12%, var(--panel)); color:var(--warn); border:1.5px solid var(--warn)}
+.legend{display:flex; gap:12px; flex-wrap:wrap; margin-top:8px; font-size:12.5px; color:var(--muted)}
+.legend i{display:inline-block; width:15px; height:9px; border-radius:2px; vertical-align:middle; margin-inline-end:5px}
+.foot{margin-top:14px; font-size:12.5px; color:var(--muted); text-align:center}
+.num{display:flex; align-items:center; gap:10px; margin:6px 0 10px}
+.num input{width:90px; font:inherit; font-size:18px; font-weight:800; padding:6px 10px; border:2px solid var(--primary);
+  border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.num label{font-weight:800; color:var(--primary)}
+textarea{width:100%; min-height:150px; font:13px/1.5 ui-monospace,Menlo,Consolas,monospace; direction:ltr;
+  border:1.5px solid var(--line); border-radius:10px; padding:8px; background:var(--bg); color:var(--ink); margin-top:8px}
+.station{display:none} .station.on{display:block}
+.pill{display:inline-block; background:var(--soft); color:var(--primary); border-radius:999px; padding:2px 10px; font-weight:800; font-size:12.5px}
+.bigbtn.alt{background:var(--accent); border-color:var(--accent); color:#fff}
+.hint2{font-size:12.5px; color:var(--muted); font-weight:700; margin-top:10px}
+.rd .t sub{font-size:0.75em}
+.glog{max-height:150px; overflow:auto; background:var(--bg); border:1px solid var(--line); border-radius:9px; padding:6px 9px; margin-top:6px; font-size:13.5px; text-align:left}
+.glog .m{display:block}
+.tset{display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin:-2px 0 6px}
+.tset button{min-height:36px; border-radius:8px; border:1.5px solid var(--line); background:var(--panel); color:var(--primary); font-weight:800; padding:4px 10px; direction:ltr}
+.tset input{width:84px; font:inherit; font-weight:800; padding:5px 8px; border:1.5px solid var(--primary); border-radius:8px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.chk{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:6px}
+.chk label{display:flex; align-items:center; gap:5px; font-weight:800; color:var(--primary); direction:ltr}
+.chk input{width:110px; font:inherit; padding:6px 8px; border:1.5px solid var(--line); border-radius:8px; direction:ltr; background:var(--panel); color:var(--ink)}
+.chk button{min-height:38px; border-radius:9px; border:0; background:var(--primary); color:#fff; font-weight:800; padding:6px 14px}
+
+
+button.mode{width:100%; min-height:46px; margin-top:8px; border-radius:11px; font-weight:800; font-size:14.5px;
+  border:2px solid var(--primary); background:transparent; color:var(--primary)}
+button.mode[aria-pressed="true"]{background:var(--primary); color:#fff}
+[data-theme="dark"] button.mode[aria-pressed="true"]{color:#12181f}
+.tblwrap{overflow-x:auto; margin:10px 0 4px}
+table.cmp{width:100%; border-collapse:collapse; font-size:14px}
+table.cmp th{background:var(--soft); color:var(--primary); padding:6px 8px; font-weight:800}
+table.cmp td{padding:5px 8px; border-top:1px solid var(--line); text-align:center; direction:ltr; font-family:"STIX Two Math",Georgia,serif; font-weight:700}
+table.cmp td.he{direction:rtl; text-align:right; font-family:inherit; font-size:13px; color:var(--muted)}
+table.cmp tr.same td:not(.he){color:var(--green); background:color-mix(in srgb, var(--green) 9%, transparent)}
+table.cmp tr.diff td:not(.he){color:var(--warn); background:color-mix(in srgb, var(--warn) 9%, transparent)}
+.checks{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+.ck{border-radius:999px; padding:3px 11px; font-weight:800; font-size:13px; border:1.5px solid var(--line)}
+.ck.ok{color:var(--green); border-color:var(--green)} .ck.no{color:var(--muted)} .ck.half{color:var(--warn); border-color:var(--warn)}
+.wrap.one{grid-template-columns:1fr; max-width:860px}
+.gq{border:1.5px solid var(--line); border-radius:12px; padding:10px 14px; margin:10px 0; background:var(--panel)}
+.gq.star{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 8%, var(--panel))}
+.gq .gt{line-height:1.75}
+.ga{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px}
+.ga input{width:130px; font:inherit; font-size:17px; font-weight:800; padding:6px 10px; border:2px solid var(--primary); border-radius:9px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.chkbtn{min-height:42px; border-radius:9px; border:0; background:var(--primary); color:#fff; font-weight:800; padding:6px 16px}
+[data-theme="dark"] .chkbtn{color:#12181f}
+.gv{font-weight:800} .gv.ok{color:var(--green)} .gv.bad{color:var(--warn)}
+#cv-c{height:clamp(300px,40vh,330px)}
+
+.seg.col{flex-direction:column; align-items:stretch} .seg.col button{width:100%; text-align:right}
+.eqbox{margin:10px 0; padding:8px 12px; border-radius:10px; background:var(--soft); line-height:1.9}
+.eqbox .lt{direction:ltr; unicode-bidi:isolate; text-align:center; font-family:"STIX Two Math",Georgia,serif; font-weight:700; font-size:15px; color:var(--ink)}
+.eqbox .he{font-size:13px; color:var(--muted); font-weight:800}
+.codebox{margin:14px 0; padding:12px; border:2px solid var(--gold); border-radius:12px; text-align:center; background:color-mix(in srgb, var(--gold) 12%, var(--panel)); font-weight:800}
+.codebox .code{direction:ltr; font-size:clamp(26px,6vw,38px); letter-spacing:3px; color:var(--primary); margin:6px 0}
+#cv-a,#cv-b{height:clamp(380px,58vh,520px)}
+#cv-c{height:clamp(360px,52vh,460px)}
+#cv-d{height:clamp(360px,56vh,500px)}
+button.mode:disabled{cursor:not-allowed}
+.intro{display:grid; grid-template-columns:1fr 1fr; gap:12px; max-width:1100px}
+@media (max-width:900px){ .intro{grid-template-columns:1fr} }
+.intro p{margin:0 0 8px; line-height:1.7}
+.tiny{font-size:13px; color:var(--muted)}
+.steps{margin:4px 0 6px; padding-inline-start:20px; line-height:1.75}
+.steps li{margin-bottom:5px}
+.card.gold{border-color:var(--gold); background:color-mix(in srgb, var(--gold) 9%, var(--panel))}
+/* ---------- תוספות הלומדה ---------- */
+.frac{display:inline-flex; flex-direction:column; vertical-align:middle; text-align:center; direction:ltr; margin:0 2px; line-height:1.15}
+.frac > .nu{border-bottom:1.4px solid currentColor; padding:0 .3em 1px}
+.frac > .de{padding:1px .3em 0}
+.sqrt{display:inline-flex; align-items:stretch; direction:ltr}
+.sqrt::before{content:'√'; padding-inline-end:1px}
+.sqrt > .rad{border-top:1.4px solid currentColor; padding:0 .15em}
+.intg{display:inline-flex; align-items:center; direction:ltr}
+.intg .sg{font-size:1.45em; line-height:1}
+.intg .lim{display:inline-flex; flex-direction:column; justify-content:space-between; font-size:.68em; line-height:1.05; align-self:stretch; padding:1px 2px 0 1px}
+.eq{direction:ltr; unicode-bidi:isolate; text-align:center; font-family:"STIX Two Math","Cambria Math",Georgia,serif;
+  font-size:clamp(16px,2vw,19px); color:var(--primary); margin:8px 0; line-height:1.8}
+.eq .tag{color:var(--muted); font-size:.78em; margin-inline-start:12px}
+.lesson{max-width:1100px; margin:0 auto 14px}
+.lesson p{margin:0 0 9px; line-height:1.78}
+.lesson h3{font-size:16.5px}
+.lesson h4{margin:14px 0 6px; color:var(--primary); font-size:15px}
+.step{display:flex; gap:10px; align-items:flex-start; margin:8px 0}
+.step .no{flex:none; width:26px; height:26px; border-radius:50%; background:var(--primary); color:#fff; font-weight:800;
+  display:flex; align-items:center; justify-content:center; font-size:13px; margin-top:2px}
+[data-theme="dark"] .step .no{color:#12181f}
+.step .tx{flex:1; min-width:0}
+.box{border-radius:11px; padding:10px 14px; margin:10px 0; line-height:1.72}
+.box .bt{font-weight:800; display:block; margin-bottom:4px}
+.box.bridge{background:color-mix(in srgb, var(--accent) 10%, var(--panel)); border-right:5px solid var(--accent)}
+.box.bridge .bt{color:var(--accentdk)}
+.box.def{background:var(--panel); border:1.6px solid var(--primary)}
+.box.def .bt{color:var(--primary)}
+.box.trap{background:color-mix(in srgb, var(--warn) 9%, var(--panel)); border-right:5px solid var(--warn)}
+.box.trap .bt{color:var(--warn)}
+.box.fence{background:color-mix(in srgb, var(--muted) 9%, var(--panel)); border-right:5px solid var(--muted)}
+.box.fence .bt{color:var(--muted)}
+.box.stop{background:color-mix(in srgb, var(--gold) 13%, var(--panel)); border-right:5px solid var(--gold)}
+.box.stop .bt{color:var(--goldtx)}
+.reveal{display:none; margin-top:8px; background:color-mix(in srgb, var(--green) 9%, var(--panel)); border-right:4px solid var(--green);
+  border-radius:9px; padding:9px 12px; line-height:1.75}
+.reveal.on{display:block}
+.revbtn{background:var(--panel); border:1.6px solid var(--green); color:var(--green); border-radius:9px; padding:7px 14px;
+  font-weight:800; min-height:42px; margin-top:6px; margin-inline-end:6px}
+.revbtn[aria-pressed="true"]{background:var(--green); color:#fff}
+canvas.scene{height:200px}
+@media (max-width:620px){ canvas.scene{height:190px} }
+.ctl input[type=range]{touch-action:pan-y}
+.mode-note{font-size:12.5px; color:var(--muted); font-weight:700; margin:-4px 0 8px}
+.donebar{display:flex; align-items:center; justify-content:center; gap:10px; margin:6px auto 18px; max-width:1100px}
+.donebtn{min-height:46px; border-radius:11px; padding:8px 18px; font-weight:800; border:2px solid var(--accent);
+  background:var(--panel); color:var(--accentdk)}
+.donebtn[aria-pressed="true"]{background:var(--accent); color:#fff}
+.nextbtn{min-height:46px; border-radius:11px; padding:8px 18px; font-weight:800; border:2px solid var(--primary); background:var(--primary); color:#fff}
+[data-theme="dark"] .nextbtn{color:#12181f}
+.prog{display:flex; flex-wrap:wrap; gap:6px; margin-top:8px}
+.prog span{border-radius:999px; padding:3px 11px; font-size:12.5px; font-weight:800; background:var(--soft); color:var(--muted); border:1.4px solid var(--line)}
+.prog span.ok{background:var(--accent); color:#fff; border-color:var(--accent)}
+.tabs button.done .k{background:var(--accent); color:#fff}
+.tabs button.love{color:var(--warn)}
+.plan{width:100%; border-collapse:collapse; font-size:14.5px}
+.plan td,.plan th{border-bottom:1px solid var(--line); padding:7px 8px; text-align:right; vertical-align:top}
+.plan th{color:var(--primary); background:var(--soft)}
+.trans{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:8px}
+@media (max-width:620px){ .trans{grid-template-columns:1fr} }
+.trans .col{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:9px 12px}
+.trans .col h5{margin:0 0 6px; color:var(--primary); font-size:14px}
+.trans .row{display:flex; justify-content:space-between; gap:8px; padding:3px 0; border-bottom:1px dashed var(--line)}
+.trans .row:last-child{border-bottom:none}
+.trans .row .v{direction:ltr; unicode-bidi:isolate; font-family:"STIX Two Math",Georgia,serif; font-weight:800}
+.numin{width:90px; font:inherit; font-weight:800; padding:5px 8px; border:1.6px solid var(--line); border-radius:8px; direction:ltr; text-align:center; background:var(--panel); color:var(--ink)}
+.pq{margin-bottom:12px}
+.pq .qh{display:flex; gap:8px; align-items:baseline; margin-bottom:6px}
+.pq .qn{flex:none; background:var(--gold); color:#3a2f08; font-weight:900; border-radius:8px; padding:1px 9px; font-size:13.5px}
+.pq .qn.ch{background:var(--warn); color:#fff}
+.pq .qt{font-weight:800; color:var(--primary)}
+.pq p{margin:0 0 6px; line-height:1.75}
+table.vt{border-collapse:collapse; width:100%; font-size:14px; margin-top:8px}
+table.vt th{background:var(--soft); color:var(--primary); font-weight:800; padding:6px; border-bottom:2px solid var(--line)}
+table.vt td{padding:5px 6px; border-bottom:1px solid var(--line); text-align:center}
+table.vt td .m, table.vt th .m{font-size:1em}
+table.vt td.lb{font-weight:800; text-align:right}
+table.vt tr.tot td{font-weight:900; background:color-mix(in srgb, var(--primary) 6%, var(--panel))}
+.swatch{display:inline-block; width:12px; height:12px; border-radius:3px; vertical-align:middle; margin-inline-end:5px}
+.chk{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px}
+.chk button{min-height:40px; border-radius:9px; border:1.6px solid var(--line); background:var(--panel); font-weight:800; font-size:13.5px; padding:6px 11px; color:var(--muted)}
+.chk button[aria-pressed="true"]{color:#fff}
+.lovehead{background:linear-gradient(90deg, color-mix(in srgb, var(--warn) 14%, var(--panel)), color-mix(in srgb, var(--gold) 14%, var(--panel)));
+  border:1.6px solid var(--warn); border-radius:14px; padding:12px 16px; margin-bottom:12px; line-height:1.75}
+.lovehead b.big{font-size:17px; color:var(--warn)}
+
+.tblwrap{overflow-x:auto}
+.simbtn{display:inline-block; margin-top:4px; background:var(--primary); color:#fff; font-weight:800; text-decoration:none; border-radius:10px; padding:11px 16px; min-height:44px}
+[data-theme="dark"] .simbtn{color:#12181f}
+/* ---------- תוספות לומדה למידה עצמית 2 (18.12.2026) ---------- */
+.lesson .hint{font-size:13px; color:var(--muted); font-weight:700}
+.tagm{display:inline-block; border-radius:999px; padding:1px 10px; font-size:12.5px; font-weight:900; margin-inline-end:6px; vertical-align:middle}
+.tagm.must{background:var(--primary); color:#fff}
+[data-theme="dark"] .tagm.must{color:#12181f}
+.tagm.opt{background:var(--soft); color:var(--muted); border:1.4px solid var(--line)}
+.ph{max-width:1100px; margin:18px auto 8px; color:var(--primary); font-size:16.5px}
+.pq.card, .checkq{max-width:1100px; margin-inline:auto; margin-bottom:12px}
+.pq .lvl{margin-inline-start:auto; font-size:12.5px; font-weight:800; color:var(--muted)}
+ol.sub{margin:4px 0 8px; padding-inline-start:22px; line-height:1.75; list-style-type:hebrew}
+ol.qlist{padding-inline-start:22px; line-height:1.8}
+ol.qlist li{margin-bottom:6px}
+.boxed{border:1.6px solid currentColor; border-radius:6px; padding:2px 10px}
+.knowlist{list-style:none; padding:0; margin:6px 0}
+.knowlist li.kn{border:1.4px solid var(--line); border-radius:11px; padding:8px 12px; margin-bottom:8px; background:var(--panel)}
+.knowlist label{display:flex; align-items:center; gap:10px; min-height:44px; cursor:pointer; font-weight:800}
+.knowlist input{width:22px; height:22px; flex:none; accent-color:var(--accent)}
+.knowlist .kt{flex:1}
+.knowlist .kk{font-size:12.5px; font-weight:900; border-radius:999px; padding:2px 10px}
+.kk.k-mem{background:var(--primary); color:#fff} [data-theme="dark"] .kk.k-mem{color:#12181f}
+.kk.k-der{background:var(--accent); color:#fff} [data-theme="dark"] .kk.k-der{color:#12181f}
+.kk.k-giv{background:var(--soft); color:var(--muted); border:1.4px solid var(--line)}
+.knowlist .eq{margin:4px 0}
+.knowlist .tiny{margin:2px 0 0}
+details.datacard{max-width:1100px; margin:0 auto 12px}
+details.datacard summary{cursor:pointer; font-weight:800; color:var(--primary); min-height:44px; display:flex; align-items:center}
+.pane > .wrap{max-width:1100px; margin-inline:auto}
+.pane > .fnbar{max-width:1100px; margin-inline:auto; margin-bottom:12px}
+.simhead{max-width:1100px; margin:14px auto 8px; color:var(--accentdk); font-size:16px}
+footer.foot{max-width:1100px; margin:24px auto 0; padding-top:12px; border-top:1.5px solid var(--line); display:flex; flex-wrap:wrap; gap:10px; align-items:center; font-size:13.5px; color:var(--muted)}
+footer.foot a{color:var(--primary); font-weight:800; min-height:44px; display:inline-flex; align-items:center; padding:0 4px}
+.ghost{min-height:44px}
+.revbtn,.chk button,.seg button,.chkbtn{min-height:44px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>תרמוכימיה</h1>
+  <span class="sub">לומדה ללמידה עצמית 2 · יחידה 4 · חוק הס, חומי יצירה, ΔU מול ΔH, מים במקפיא · תרמודינמיקה לכימאים</span>
+  <span class="sp"></span>
+  <button class="ghost" id="themeb">מצב כהה</button>
+</header>
+
+<div class="tabs" role="tablist">
+  <button role="tab" data-tab="o" aria-selected="true"><span class="k">0</span>מפת הדרכים</button>
+  <button role="tab" data-tab="a" aria-selected="false"><span class="k">א</span>חוק הס</button>
+  <button role="tab" data-tab="b" aria-selected="false"><span class="k">ב</span>חומי יצירה</button>
+  <button role="tab" data-tab="c" aria-selected="false"><span class="k">ג</span>ΔU מול ΔH</button>
+  <button role="tab" data-tab="d" aria-selected="false"><span class="k">ד</span>המים במקפיא</button>
+  <button role="tab" data-tab="e" aria-selected="false"><span class="k">ה</span>סיכום ומה צריך לדעת</button>
+  <button role="tab" data-tab="x" aria-selected="false"><span class="k">✚</span>העשרה · רשות</button>
+  <button role="tab" data-tab="game" class="game" aria-selected="false"><span class="k">★</span>בוחן עצמי וקוד סיום</button>
+</div>
+
+<div class="pane on" id="pane-o">
+
+<div class="intro">
+  <div class="card">
+    <h3>מה לומדים כאן</h3>
+    <p>בכימיה כללית 1 חישבתם חום תגובה מטבלה, וחיברתם תגובות לפי חוק הס. במפגש 5 ראינו שבלחץ חיצוני קבוע החום שווה לשינוי באנתלפיה, <span class="m">Q<sub>p</sub> = ΔH</span>. כאן מחברים את שני הדברים: חוק הס הוא לא חוק נפרד. הוא החוק הראשון, כשמסתכלים עליו מזווית של תגובה כימית.</p>
+    <p><b>בסוף הלומדה תדעו:</b></p>
+    <ol class="steps">
+      <li>להסביר למה חום התגובה לא תלוי במסלול, ולבנות מחזור הס לכל תגובה.</li>
+      <li>לחשב חום תגובה סטנדרטי מחומי יצירה, ולהוכיח למה הנוסחה ״תוצרים פחות מגיבים״ נכונה.</li>
+      <li>לעבור בין <span class="m">ΔH</span> ל-<span class="m">ΔU</span> של תגובה, ולדעת מתי מותר להזניח את ההבדל.</li>
+      <li>לחשב את החום כשמים קופאים במקפיא, ולהכליל: איך חום תגובה תלוי בטמפרטורה.</li>
+    </ol>
+    <p class="tiny">בערך ארבעה ערבים של שעה. יש לכם שבועיים, מ-23.12 עד 6.1.</p>
+  </div>
+  <div class="card">
+    <h3>סדר העבודה</h3>
+    <table class="plan">
+      <tr><th>מתי</th><th>חלק</th><th>תרגול בתוך החלק</th></tr>
+      <tr><td>ערב 1</td><td>א׳ · חום תגובה וחוק הס</td><td>תרגילים 1, 4, 5</td></tr>
+      <tr><td>ערב 2</td><td>ב׳ · חומי יצירה ומצב סטנדרטי</td><td>תרגילים 2, 6</td></tr>
+      <tr><td>ערב 3</td><td>ג׳ · ΔU מול ΔH בתגובה</td><td>תרגילים 3, 7, 8</td></tr>
+      <tr><td>ערב 4</td><td>ד׳ · מים במקפיא, ותלות בטמפרטורה · ה׳ · סיכום · ★</td><td>תרגילים 9, 10</td></tr>
+    </table>
+    <p class="tiny" style="margin-top:8px">בכל חלק: קודם ההסבר, אחר כך הסימולציה, אחר כך ״בדקו את עצמכם״, ובסוף התרגול עם פתרון מלא. כשסיימתם חלק, סמנו אותו. הסימון נשמר רק בדפדפן שלכם.</p>
+    <div class="prog" id="o-prog"></div>
+  </div>
+  <div class="card gold">
+    <h3>מה חובה, ועד מתי</h3>
+    <p><span class="tagm must">חובה</span> ארבעת החלקים, א׳ עד ד׳, עם התרגול שבתוכם.</p>
+    <p><span class="tagm must">חובה · ההגשה</span> <b>הבוחן העצמי, בלשונית ★</b>. שמונה שאלות עם מספרים אישיים לפי מספר התלמיד, ובדיקה מיידית. כשכל השאלות נכונות מופיע קוד סיום. שולחים לי אותו <b>עד יום רביעי, 6.1</b>.</p>
+    <p><span class="tagm opt">רשות</span> לשונית ✚, העשרה: מחזור בורן-הבר וטמפרטורת להבה. למי שרוצה עוד.</p>
+    <p class="tiny">ושאלה אחת על החומר הזה תהיה בתרגיל בית 6, שמוגש ב-7.1.</p>
+  </div>
+  <div class="card">
+    <div class="box bridge"><span class="bt">כשנתקעים</span>(1) ההסבר בכל חלק כתוב צעד אחר צעד, וכל ״בדקו את עצמכם״ פתור במלואו. (2) בסימולציה בונים את המחזור בעצמכם, ורואים שהסכום לא תלוי במסלול. (3) לשונית ה׳, הסיכום. (4) כתבו לי. שאלה טובה שנשאלת מוקדם חוסכת ערב שלם.</div>
+    <div class="box fence"><span class="bt">מה לא כאן</span>כל התגובות כאן הן בגזים אידיאליים, בנוזלים ובמוצקים, ובלחץ של בר אחד. מה קורה כשהלחץ משתנה, ולמה תגובה הולכת דווקא לכיוון אחד, אלה נושאים של סמסטר ב׳.</div>
+    <button class="nextbtn" data-go="a">מתחילים · לחלק א׳</button>
+  </div>
+</div>
+
+</div>
+
+<div class="pane" id="pane-a">
+
+<div class="card lesson">
+  <h3>א׳ · חום תגובה וחוק הס <span class="hint">· ערב 1, בערך 60 דקות</span></h3>
+  <div class="box bridge"><span class="bt">ממפגש 5</span>כשהלחץ החיצוני קבוע, והמערכת מתחילה ומסיימת בלחץ הזה, העבודה היא <span class="m">W = −p<sub>ex</sub> ΔV</span>, ומהחוק הראשון:<div class="eq">Q = ΔU − W = ΔU + p<sub>ex</sub> ΔV = Δ(U + pV) = ΔH</div>המעבר האחרון אפשרי רק בגלל ש-<span class="m">p = p<sub>ex</sub></span> גם בהתחלה וגם בסוף. <b>שימו לב למה שלא דרשנו:</b> לא דרשנו שהתהליך יהיה איטי, הפיך, או בשיווי משקל באמצע. תגובה כימית במבחנה פתוחה היא תהליך סוער. רתיחה, בעבוע, טמפרטורה שקופצת. ובכל זאת, החום שעבר בסוף שווה בדיוק להפרש האנתלפיה.</div>
+  <div class="box def"><span class="bt">חום תגובה</span>תגובה כימית היא תהליך תרמודינמי: המצב ההתחלתי הוא המגיבים, והמצב הסופי הוא התוצרים, <b>באותה טמפרטורה ובאותו לחץ</b>. חום התגובה הוא<div class="eq">Δ<sub>r</sub>H = H<sub><bdi>תוצרים</bdi></sub> − H<sub><bdi>מגיבים</bdi></sub> = Q<sub>p</sub></div><span class="m">Δ<sub>r</sub>H &lt; 0</span>: חום יוצא מהמערכת, <b>תגובה אקזותרמית</b>. <span class="m">Δ<sub>r</sub>H &gt; 0</span>: חום נכנס, <b>תגובה אנדותרמית</b>. הסימן הוא בדיוק המוסכמה של <span class="m">Q</span> מהחוק הראשון: חיובי כשנכנס למערכת.</div>
+  <p><b>למה ״באותה טמפרטורה״?</b> כי <span class="m">H</span> תלויה בטמפרטורה. אם התוצרים יוצאים חמים יותר מהמגיבים, חלק מ״חום התגובה״ עדיין יושב בתוכם. מגדירים את חום התגובה ככל החום שעובר <b>עד שהתוצרים חוזרים לטמפרטורה ההתחלתית</b>. זה בדיוק מה שקלורימטר מודד.</p>
+  <div class="box def"><span class="bt">חוק הס</span>חום התגובה תלוי רק במצב ההתחלתי ובמצב הסופי, ולא במסלול. אם <span class="m">A + B → C + D</span> עם <span class="m">ΔH<sub>1</sub></span>, ו-<span class="m">C → E</span> עם <span class="m">ΔH<sub>2</sub></span>, אז לתגובה הכוללת <span class="m">A + B → D + E</span>:<div class="eq">ΔH<sub>3</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub></div></div>
+  <p><b>למה זה נכון?</b> כי <span class="m">H</span> היא פונקציית מצב. יש לה ערך מוגדר בכל מצב, ולכן ההפרש בין שני מצבים הוא מספר אחד, לא משנה איך עברנו ביניהם. זה אותו טיעון שראינו ביחידה 0 על דיפרנציאל שלם, <span class="m">∮ dH = 0</span>, רק שהמצבים כאן הם ״אוסף חומרים״ ולא נקודה במישור. <b>חוק הס הוא לא חוק חדש:</b> הוא ״קיימת פונקציית מצב <span class="m">U</span>״ מהחוק הראשון, ועוד ההגדרה <span class="m">H = U + pV</span>.</p>
+  <div class="box def"><span class="bt">שלושה כללי חשבון למשוואות תרמוכימיות</span>כל אחד מהם הוא ״<span class="m">H</span> פונקציית מצב״ בתחפושת.<ol class="steps"><li><b>הופכים תגובה, הופכים סימן.</b> הלוך וחזור מחזירים לאותו מצב, ולכן <span class="m">ΔH<sub><bdi>הלוך</bdi></sub> + ΔH<sub><bdi>חזור</bdi></sub> = 0</span>.</li><li><b>מכפילים תגובה, מכפילים את <span class="m">Δ<sub>r</sub>H</span>.</b> <span class="m">H</span> גודל אקסטנסיבי: פי שניים חומר, פי שניים אנתלפיה.</li><li><b>מחברים תגובות, מחברים את <span class="m">Δ<sub>r</sub>H</span>.</b> חומרים שמופיעים משני הצדדים מצטמצמים, בדיוק כמו באלגברה.</li></ol></div>
+  <h4>דוגמה פתורה · פחמן חד-חמצני, תגובה שאי אפשר למדוד ישירות</h4>
+  <p>רוצים את <span class="m">Δ<sub>r</sub>H</span> של <span class="m">C(s) + ½O<sub>2</sub>(g) → CO(g)</span>. בקלורימטר זה לא עובד: כששורפים פחמן בחמצן, חלק ממנו נשרף עד הסוף ל-<span class="m">CO<sub>2</sub></span>, ואי אפשר לעצור בדיוק ב-<span class="m">CO</span>. אבל שתי בעירות שלמות קל למדוד:</p>
+  <div class="eq">C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)&nbsp;&nbsp;&nbsp;Δ<sub>r</sub>H = −393.5&nbsp;kJ&nbsp;mol<sup>−1</sup><span class="tag">(1)</span></div>
+  <div class="eq">CO(g) + ½O<sub>2</sub>(g) → CO<sub>2</sub>(g)&nbsp;&nbsp;&nbsp;Δ<sub>r</sub>H = −283.0&nbsp;kJ&nbsp;mol<sup>−1</sup><span class="tag">(2)</span></div>
+  <div class="step"><span class="no">1</span><div class="tx">רוצים <span class="m">CO</span> בצד התוצרים, ולכן הופכים את (2) ומחליפים סימן:<div class="eq">CO<sub>2</sub>(g) → CO(g) + ½O<sub>2</sub>(g)&nbsp;&nbsp;&nbsp;Δ<sub>r</sub>H = +283.0&nbsp;kJ&nbsp;mol<sup>−1</sup><span class="tag">(3)</span></div></div></div>
+  <div class="step"><span class="no">2</span><div class="tx">מחברים את (3) עם (1). <span class="m">CO<sub>2</sub></span> מופיע פעם כתוצר ופעם כמגיב, ומצטמצם. מהחמצן נשאר חצי מול בצד המגיבים:<div class="eq">C(s) + ½O<sub>2</sub>(g) → CO(g)&nbsp;&nbsp;&nbsp;Δ<sub>r</sub>H = −393.5 + 283.0 = −110.5&nbsp;kJ&nbsp;mol<sup>−1</sup></div></div></div>
+  <p><b>בדיקה:</b> הבעירה ל-<span class="m">CO</span> משחררת פחות חום מהבעירה ל-<span class="m">CO<sub>2</sub></span>. הגיוני, כי ב-<span class="m">CO</span> נשאר עוד ״דלק״: אפשר לשרוף אותו ולקבל עוד 283.</p>
+  <div class="box stop"><span class="bt">עצרו וחשבו</span>ה-<span class="m">kJ mol<sup>−1</sup></span>: ״למול״ של מה? של פחמן, של חמצן, או של <span class="m">CO</span>?<br><button class="revbtn" data-rev="rv1" aria-pressed="false">הצג תשובה</button><div class="reveal" id="rv1">למול <b>תגובה, כפי שהיא כתובה</b>. ״מול תגובה״ פירושו שכל חומר הגיב או נוצר בכמות של המקדם שלו במשוואה. כאן זה מול פחמן, חצי מול חמצן ומול <span class="m">CO</span>. אם כופלים את המשוואה פי 2, <span class="m">Δ<sub>r</sub>H</span> הופך ל-<span class="m">−221.0&nbsp;kJ&nbsp;mol<sup>−1</sup></span>, ועכשיו ״למול״ פירושו לשני מולים של <span class="m">CO</span>. לכן <b>תמיד כותבים את המשוואה ליד המספר.</b></div></div>
+  <p><b>המחזור כתמונה.</b> כדאי לצייר כל חישוב כזה כ״סולם אנתלפיה״: קו לכל מצב, גובה הקו הוא <span class="m">H</span>, וחץ לכל תגובה. המסלול הישיר יורד 393.5. המסלול העקיף יורד 110.5 ואחר כך עוד 283.0. אותה נקודת התחלה, אותה נקודת סיום, אותו הפרש גבהים. <b>עכשיו בסימולציה למטה</b> בונים את הסולם הזה בעצמכם.</p>
+</div>
+
+<h3 class="simhead">הסימולציה</h3>
+
+  <div class="fnbar"><span class="lab">הסימולציה של חלק א׳ · H פונקציית מצב</span><span class="expr">ΔH<sub><bdi>ישיר</bdi></sub> = ΣΔH<sub><bdi>עקיף</bdi></sub></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>סולם האנתלפיה <span class="hint">· גובה כל קו הוא H של המצב; החצים הכחולים ידועים, החץ הכתום הוא הנעלם</span></h3>
+      <canvas id="cv-a" aria-label="סולם אנתלפיה עם שני מסלולים בין אותם מצבים"></canvas>
+      <div class="legend"><span><i style="background:#1F4E79"></i>תגובה ידועה, נמדדה</span><span><i style="background:#C0553A"></i>התגובה שרוצים</span></div>
+    </div>
+    <div class="card">
+      <h3>התגובה</h3>
+      <div class="seg col" id="a-case">
+        <button data-v="co" aria-pressed="true">פחמן חד-חמצני מפחמן</button>
+        <button data-v="c2h2" aria-pressed="false">אצטילן מהיסודות</button>
+        <button data-v="wc" aria-pressed="false">טונגסטן קרביד מהיסודות</button>
+        <button data-v="c3" aria-pressed="false">פרופין ומימן לפרופן</button>
+      </div>
+      <div class="eqbox" id="a-eq"></div>
+      <div class="ga"><span>הניחוש שלכם:</span><input type="text" inputmode="decimal" id="a-guess" aria-label="ניחוש לחום התגובה"><span class="m" id="a-unit"></span><button class="chkbtn" id="a-chk">בדיקה</button><span class="gv" id="a-gv"></span></div>
+      <button class="mode" id="a-show" aria-pressed="false">הראו את הפתרון על הסולם</button>
+      <div class="note" id="a-note"></div>
+    </div>
+  </div>
+
+<div class="card checkq"><h3>בדקו את עצמכם</h3><p class="tiny">פותרים לבד במחברת, ורק אז פותחים את התשובה.</p><ol class="qlist"><li>נתון <span class="m">H<sub>2</sub>(g) + ½O<sub>2</sub>(g) → H<sub>2</sub>O(l)</span> עם <span class="m">Δ<sub>r</sub>H = −285.8&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. מהו <span class="m">Δ<sub>r</sub>H</span> של <span class="m">2H<sub>2</sub>O(l) → 2H<sub>2</sub>(g) + O<sub>2</sub>(g)</span>?</li><li>חומי בעירה שלמה: פחמן <span class="m">−393.5</span>, מימן <span class="m">−285.8</span>, ואצטילן <span class="m">−1299.6&nbsp;kJ&nbsp;mol<sup>−1</sup></span>, כשבעירת האצטילן היא <span class="m">C<sub>2</sub>H<sub>2</sub>(g) + 5/2 O<sub>2</sub> → 2CO<sub>2</sub> + H<sub>2</sub>O(l)</span>. מהו <span class="m">Δ<sub>r</sub>H</span> של <span class="m">2C(s) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>2</sub>(g)</span>?</li><li>האם אפשר להשתמש בחוק הס גם ל-<span class="m">ΔU</span> של תגובה? ול-<span class="m">Q</span> של תגובה שמתרחשת בכלי סגור וקשיח?</li></ol><button class="revbtn" data-rev="rv2" aria-pressed="false">הצג תשובות מלאות</button><div class="reveal" id="rv2"><p><b>(1)</b> הופכים, והסימן מתהפך. מכפילים ב-2:</p><div class="eq">Δ<sub>r</sub>H = 2 × (+285.8) = +571.6&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>אלקטרוליזה של מים צורכת אנרגיה. הגיוני.</p><p><b>(2)</b> רוצים <span class="m">C<sub>2</sub>H<sub>2</sub></span> כתוצר: הופכים את בעירת האצטילן, <span class="m">+1299.6</span>. כדי ש-<span class="m">CO<sub>2</sub></span> והמים יצטמצמו, לוקחים שתי בעירות של פחמן ובעירה אחת של מימן:</p><div class="eq">Δ<sub>r</sub>H = 2(−393.5) + (−285.8) + 1299.6 = +226.8&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>חיובי: אצטילן ״עשיר באנרגיה״ ביחס ליסודות שלו, ולכן הלהבה שלו חמה כל כך בריתוך.</p><p><b>(3)</b> כן לשתיהן. <span class="m">U</span> היא פונקציית מצב, ולכן גם <span class="m">ΔU</span> אדיטיבי. בכלי סגור וקשיח <span class="m">W = 0</span>, ולכן <span class="m">Q<sub>V</sub> = ΔU</span>, וגם הוא לא תלוי במסלול. מה ש<b>לא</b> אדיטיבי הוא <span class="m">Q</span> של תהליך כללי, שבו הלחץ והנפח משתנים בדרך כלשהי.</p></div></div>
+<h3 class="ph">התרגול של חלק א׳</h3>
+<details class="card datacard"><summary>נתונים לכל התרגילים · חומי יצירה, קיבולי חום וקבועים</summary>
+<div class="tblwrap"><table class="vt">
+<tr><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th></tr>
+<tr><td><span class="m">CO<sub>2</sub>(g)</span></td><td><span class="m">−393.5</span></td><td><span class="m">H<sub>2</sub>O(l)</span></td><td><span class="m">−285.8</span></td><td><span class="m">H<sub>2</sub>O(g)</span></td><td><span class="m">−241.8</span></td></tr>
+<tr><td><span class="m">CH<sub>4</sub>(g)</span></td><td><span class="m">−74.8</span></td><td><span class="m">NH<sub>3</sub>(g)</span></td><td><span class="m">−45.9</span></td><td><span class="m">H<sub>2</sub>O<sub>2</sub>(l)</span></td><td><span class="m">−187.8</span></td></tr>
+<tr><td><span class="m">NaCl(s)</span></td><td><span class="m">−411.2</span></td><td><span class="m">CO(g)</span></td><td><span class="m">−110.5</span></td><td><span class="m">NO(g)</span></td><td><span class="m">+91.3</span></td></tr>
+</table></div>
+<p class="tiny">חומי יצירה ב-<span class="m">kJ mol<sup>−1</sup></span>, ב-<span class="m">298.15 K</span> ובבר אחד.</p>
+<div class="tblwrap"><table class="vt">
+<tr><th><span class="m">C̄<sub>p</sub></span></th><th><span class="m">N<sub>2</sub></span></th><th><span class="m">H<sub>2</sub></span></th><th><span class="m">O<sub>2</sub></span></th><th><span class="m">CO<sub>2</sub></span></th><th><span class="m">H<sub>2</sub>O(g)</span></th><th><span class="m">NH<sub>3</sub></span></th><th><span class="m">H<sub>2</sub>O(l)</span></th></tr>
+<tr><td class="lb"><span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span></td><td>29.1</td><td>28.8</td><td>29.4</td><td>37.1</td><td>33.6</td><td>35.1</td><td>75.3</td></tr>
+</table></div>
+<p class="tiny"><span class="m">R = 8.314 J mol<sup>−1</sup> K<sup>−1</sup></span> · ב-<span class="m">298.15 K</span>: <span class="m">RT = 2.479&nbsp;kJ&nbsp;mol<sup>−1</sup></span> · <span class="m">1 cal = 4.184 J</span> · מסות מולריות, <span class="m">g mol<sup>−1</sup></span>: מתאן 16.04, מים 18.02, מי חמצן 34.01, נפתלין 128.17.</p>
+</details>
+<div class="pq card"><div class="qh"><span class="qn">1</span><span class="qt">כללי החשבון</span><span class="lvl">חימום</span></div><p>נתון <span class="m">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</span>, <span class="m">Δ<sub>r</sub>H° = −91.8&nbsp;kJ&nbsp;mol<sup>−1</sup></span>.</p><ol class="sub"><li>מהו <span class="m">Δ<sub>r</sub>H°</span> של <span class="m">NH<sub>3</sub>(g) → ½N<sub>2</sub>(g) + 3/2 H<sub>2</sub>(g)</span>?</li><li>כמה חום משתחרר כשנוצרים <span class="m">34.0 g</span> אמוניה בלחץ קבוע? <span class="m">M<sub>w</sub>(NH<sub>3</sub>) = 17.03 g mol<sup>−1</sup></span>.</li><li>האם המספר בסעיף ב׳ תלוי בשאלה אם האמוניה נוצרה בתגובה ישירה או דרך תרכובת ביניים?</li></ol><button class="revbtn" data-rev="rv3" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv3"><p><b>(א)</b> הופכים, והסימן מתהפך. מחלקים בשתיים, ו-<span class="m">Δ<sub>r</sub>H</span> מתחלק:</p><div class="eq">Δ<sub>r</sub>H° = +91.8 / 2 = +45.9&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>זה בדיוק <span class="m">−Δ<sub>f</sub>H°(NH<sub>3</sub>)</span>, כי זה פירוק של מול אמוניה ליסודות.</p><p><b>(ב)</b> מספר המולים:</p><div class="eq">34.0 / 17.03 = 1.997 mol</div><p>״מול תגובה״ כפי שכתובה מייצר שני מולים של אמוניה, ולכן זה 0.998 מול תגובה:</p><div class="eq">Q = 0.998 × (−91.8) = −91.6 kJ</div><p>משתחררים <span class="m">91.6 kJ</span>.</p><p><b>(ג)</b> לא. <span class="m">Q<sub>p</sub> = ΔH</span>, ו-<span class="m">H</span> פונקציית מצב. המצב ההתחלתי, חנקן ומימן, והמצב הסופי, אמוניה, באותם <span class="m">T</span> ו-<span class="m">p</span>, קובעים את התשובה.</p></div></div><div class="pq card"><div class="qh"><span class="qn">4</span><span class="qt">טונגסטן קרביד</span><span class="lvl">בסיס</span></div><p>טונגסטן קרביד, <span class="m">WC</span>, הוא אחד החומרים הקשים ביותר, ומשמש לכלי חיתוך. את חום היצירה שלו אי אפשר למדוד ישירות: התגובה בין טונגסטן לפחמן מתרחשת רק ב-<span class="m">1400 °C</span>. נתונות שלוש בעירות, בקילוקלוריות למול:</p><div class="eq">C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)&nbsp;&nbsp;&nbsp;ΔH = −94.05 kcal mol<sup>−1</sup></div><div class="eq">WC(s) + 5/2 O<sub>2</sub>(g) → WO<sub>3</sub>(s) + CO<sub>2</sub>(g)&nbsp;&nbsp;&nbsp;ΔH = −285.80 kcal mol<sup>−1</sup></div><div class="eq">W(s) + 3/2 O<sub>2</sub>(g) → WO<sub>3</sub>(s)&nbsp;&nbsp;&nbsp;ΔH = −200.16 kcal mol<sup>−1</sup></div><ol class="sub"><li>חשבו את <span class="m">Δ<sub>f</sub>H°(WC)</span> בקילוקלוריות ובקילוג׳אול למול.</li><li>ציירו את סולם האנתלפיה של המחזור.</li></ol><p class="tiny">את המקרה הזה אפשר לבדוק גם בסימולציה, בבחירה ״טונגסטן קרביד מהיסודות״.</p><button class="revbtn" data-rev="rv4" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv4"><p><b>(א)</b> רוצים <span class="m">W(s) + C(s) → WC(s)</span>. <span class="m">WC</span> צריך להיות תוצר, ולכן הופכים את הבעירה שלו: <span class="m">+285.80</span>. מוסיפים את שתי הבעירות של היסודות. בדיקת צמצום: <span class="m">WO<sub>3</sub></span> ו-<span class="m">CO<sub>2</sub></span> מופיעים פעם בכל צד. חמצן: 1 ועוד 3/2, שזה 5/2, במגיבים, ו-5/2 בתוצרים. מצטמצם.</p><div class="eq">Δ<sub>f</sub>H°(WC) = −94.05 − 200.16 + 285.80 = −8.41 kcal mol<sup>−1</sup></div><div class="eq">−8.41 × 4.184 = −35.2&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(ב)</b> מלמעלה: <span class="m">W + C + 5/2 O<sub>2</sub></span> באפס. <span class="m">WC + 5/2 O<sub>2</sub></span> ב-<span class="m">−8.41</span>. למטה, <span class="m">WO<sub>3</sub> + CO<sub>2</sub></span> ב-<span class="m">−294.21</span>. מהיסודות יורדים 294.21 בשני השלבים של הבעירות, או 8.41 ואחר כך 285.80. אותו הפרש.</p><p>שימו לב כמה ״עדין״ המספר: הפרש של שלושה אחוזים בין שני מספרים גדולים. שגיאה של חצי אחוז בבעירה של <span class="m">WC</span> משנה את <span class="m">Δ<sub>f</sub>H°</span> ב-17%.</p></div></div><div class="pq card"><div class="qh"><span class="qn">5</span><span class="qt">הידרוגנציה של פרופין</span><span class="lvl">בסיס</span></div><p>חשבו את <span class="m">Δ<sub>r</sub>H</span> של <span class="m">C<sub>3</sub>H<sub>4</sub>(g) + 2H<sub>2</sub>(g) → C<sub>3</sub>H<sub>8</sub>(g)</span> מהנתונים:</p><div class="eq">H<sub>2</sub>(g) + ½O<sub>2</sub>(g) → H<sub>2</sub>O(l)&nbsp;&nbsp;&nbsp;ΔH = −285.5&nbsp;kJ&nbsp;mol<sup>−1</sup></div><div class="eq">C<sub>3</sub>H<sub>4</sub>(g) + 4O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)&nbsp;&nbsp;&nbsp;ΔH = −1937.0&nbsp;kJ&nbsp;mol<sup>−1</sup></div><div class="eq">C<sub>3</sub>H<sub>8</sub>(g) + 5O<sub>2</sub>(g) → 3CO<sub>2</sub>(g) + 4H<sub>2</sub>O(l)&nbsp;&nbsp;&nbsp;ΔH = −2219.1&nbsp;kJ&nbsp;mol<sup>−1</sup></div><button class="revbtn" data-rev="rv5" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv5"><p><span class="m">C<sub>3</sub>H<sub>4</sub></span> מגיב: את הבעירה שלו לוקחים כמו שהיא. <span class="m">C<sub>3</sub>H<sub>8</sub></span> תוצר: הופכים את הבעירה שלו, <span class="m">+2219.1</span>. צריך שני מולים של מימן: מכפילים את הבעירה שלו ב-2, <span class="m">−571.0</span>.</p><p>בדיקת צמצום: <span class="m">CO<sub>2</sub></span> 3 ו-3. מים: 2 ועוד 2, מול 4. חמצן: 4 ועוד 1, מול 5. ✓</p><div class="eq">Δ<sub>r</sub>H = −1937.0 − 571.0 + 2219.1 = −288.9&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>זה בדיוק ״חומי בעירה: מגיבים פחות תוצרים״. תגובה אקזותרמית: הוספת מימן לקשר משולש משחררת חום.</p></div></div>
+<div class="donebar"><button class="donebtn" data-done="a">סיימתי את חלק א׳</button><button class="nextbtn" data-go="b">לחלק ב׳ · חומי יצירה</button></div>
+</div>
+
+<div class="pane" id="pane-b">
+
+<div class="card lesson">
+  <h3>ב׳ · חומי יצירה ומצב סטנדרטי <span class="hint">· ערב 2, בערך 60 דקות</span></h3>
+  <p>חוק הס מאפשר לבנות כל תגובה מתגובות אחרות. אבל כדי להשתמש בו צריך מאגר של תגובות ידועות, ולא נבנה טבלה נפרדת לכל זוג חומרים. הפתרון: <b>לבחור נקודת ייחוס אחת לכולם</b>.</p>
+  <div class="box def"><span class="bt">מצב סטנדרטי וחום יצירה</span><b>מצב סטנדרטי</b> של חומר: החומר הטהור, בלחץ של בר אחד, בצורה היציבה שלו בטמפרטורה הנתונה, בדרך כלל <span class="m">298.15 K</span>. מסמנים בעיגול עליון: <span class="m">Δ<sub>r</sub>H°</span>.<br><b>חום היצירה הסטנדרטי</b> של תרכובת, <span class="m">Δ<sub>f</sub>H°</span>, הוא <span class="m">Δ<sub>r</sub>H°</span> של תגובה שבה <b>מול אחד</b> של התרכובת נוצר מן היסודות שלה, כל יסוד במצב הסטנדרטי שלו. דוגמה, המים:<div class="eq">H<sub>2</sub>(g) + ½O<sub>2</sub>(g) → H<sub>2</sub>O(l)&nbsp;&nbsp;&nbsp;Δ<sub>f</sub>H° = −285.8&nbsp;kJ&nbsp;mol<sup>−1</sup></div><b>ליסוד במצב הסטנדרטי שלו, <span class="m">Δ<sub>f</sub>H° = 0</span></b>, כי ״ליצור אותו מעצמו״ זה לא לעשות כלום.</div>
+  <div class="box stop"><span class="bt">עצרו וחשבו</span><span class="m">Δ<sub>f</sub>H°</span> של פחמן בצורת גרפיט הוא אפס. מה עם פחמן בצורת יהלום? ומה עם <span class="m">O<sub>3</sub></span>?<br><button class="revbtn" data-rev="rv6" aria-pressed="false">הצג תשובה</button><div class="reveal" id="rv6">יהלום הוא <b>לא</b> הצורה היציבה של פחמן בתנאים סטנדרטיים, ולכן חום היצירה שלו לא אפס אלא <span class="m">+1.9&nbsp;kJ&nbsp;mol<sup>−1</sup></span>: זה חום התגובה של גרפיט שהופך ליהלום. גם <span class="m">O<sub>3</sub></span> אינו הצורה היציבה של חמצן: <span class="m">Δ<sub>f</sub>H°(O<sub>3</sub>) = +142.7&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. אפס מקבל רק יסוד <b>במצב הייחוס שלו</b>: גרפיט, חמצן כגז דו-אטומי, ברום נוזלי, נתרן מוצק.</div></div>
+  <h4>הנוסחה שכולם זוכרים, ולמה היא נכונה</h4>
+  <p>לכל תגובה, כש-<span class="m">ν</span> הם המקדמים במשוואה:</p>
+  <div class="eq">Δ<sub>r</sub>H° = Σ ν Δ<sub>f</sub>H°(<bdi>תוצרים</bdi>) − Σ ν Δ<sub>f</sub>H°(<bdi>מגיבים</bdi>)</div>
+  <p>ההוכחה היא מסלול דמיוני, בשני שלבים:</p>
+  <div class="step"><span class="no">א</span><div class="tx"><b>מפרקים את המגיבים ליסודות.</b> זה ההפך של יצירתם:<div class="eq">ΔH<sub><bdi>א׳</bdi></sub> = −Σ ν Δ<sub>f</sub>H°(<bdi>מגיבים</bdi>)</div></div></div>
+  <div class="step"><span class="no">ב</span><div class="tx"><b>בונים מהיסודות את התוצרים.</b><div class="eq">ΔH<sub><bdi>ב׳</bdi></sub> = +Σ ν Δ<sub>f</sub>H°(<bdi>תוצרים</bdi>)</div></div></div>
+  <p>היסודות שמתקבלים בשלב א׳ הם בדיוק היסודות שצריך בשלב ב׳, כי אטומים נשמרים בתגובה. לכן המסלול מוביל מהמגיבים לתוצרים, ומחוק הס <span class="m">Δ<sub>r</sub>H° = ΔH<sub><bdi>א׳</bdi></sub> + ΔH<sub><bdi>ב׳</bdi></sub></span>. אף אחד לא מפרק באמת מתאן ליסודות במעבדה. <b>המסלול לא חייב לקרות, הוא רק חייב להיות מוגדר היטב.</b> זה כל הכוח של פונקציית מצב.</p>
+  <h4>דוגמה פתורה · בעירת מתאן</h4>
+  <div class="eq">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</div>
+  <p>מהטבלה: <span class="m">Δ<sub>f</sub>H°(CH<sub>4</sub>) = −74.8</span>, <span class="m">Δ<sub>f</sub>H°(CO<sub>2</sub>) = −393.5</span>, <span class="m">Δ<sub>f</sub>H°(H<sub>2</sub>O, l) = −285.8</span>. לחמצן אפס, כי הוא יסוד.</p>
+  <div class="eq">Δ<sub>r</sub>H° = [−393.5 + 2(−285.8)] − [−74.8 + 2 × 0]</div><div class="eq">Δ<sub>r</sub>H° = −965.1 + 74.8 = −890.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div>
+  <p><b>ואם המים יוצאים כאדים?</b> <span class="m">Δ<sub>f</sub>H°(H<sub>2</sub>O, g) = −241.8</span>, ואז:</p>
+  <div class="eq">Δ<sub>r</sub>H° = −393.5 + 2(−241.8) + 74.8 = −802.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div>
+  <p>ההפרש, 88.0, הוא פעמיים 44.0: חום האידוי של מול מים ב-<span class="m">25 °C</span>. שוב חוק הס: ״שורפים ואז מעבים״ זה אותו מצב סופי כמו ״שורפים לנוזל״. <b>מצב הצבירה הוא חלק מהמצב</b>, ותמיד כותבים אותו. בסימולציה, הכפתור ״המים יוצאים כאדים״ מראה בדיוק את זה.</p>
+  <div class="box trap"><span class="bt">טעות נפוצה · ״תוצרים פחות מגיבים״ גם כשהנתונים הם חומי בעירה</span>כשהנתונים הם חומי <b>בעירה</b> ולא חומי יצירה, הסדר מתהפך:<div class="eq">Δ<sub>r</sub>H = Σ ν Δ<sub>c</sub>H(<bdi>מגיבים</bdi>) − Σ ν Δ<sub>c</sub>H(<bdi>תוצרים</bdi>)</div>למה? כי עכשיו נקודת הייחוס היא ״הכול שרוף״, דו-תחמוצת הפחמן ומים, והיא נמצאת <b>מתחת</b> לכל החומרים, לא מעליהם. במקום לזכור שתי נוסחאות, ציירו את המסלול: מגיבים, אחר כך השרופים, אחר כך התוצרים, כשהחץ השני הפוך לבעירה.</div>
+</div>
+
+<h3 class="simhead">הסימולציה</h3>
+
+  <div class="fnbar"><span class="lab">הסימולציה של חלק ב׳ · מסלול דמיוני דרך היסודות</span><span class="expr">Δ<sub>r</sub>H° = Σν Δ<sub>f</sub>H°(תוצרים) − Σν Δ<sub>f</sub>H°(מגיבים)</span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>מפרקים ליסודות, ובונים מחדש <span class="hint">· היסודות במצב הסטנדרטי הם האפס</span></h3>
+      <canvas id="cv-b" aria-label="מסלול דרך היסודות: פירוק המגיבים ובניית התוצרים"></canvas>
+      <div class="legend"><span><i style="background:#9AA7B4"></i>יסודות, H = 0</span><span><i style="background:#2A9D8F"></i>פירוק המגיבים</span><span><i style="background:#1F4E79"></i>בניית התוצרים</span><span><i style="background:#C0553A"></i>התגובה</span></div>
+    </div>
+    <div class="card">
+      <h3>התגובה</h3>
+      <div class="seg col" id="b-case">
+        <button data-v="ch4" aria-pressed="true">בעירת מתאן</button>
+        <button data-v="etoh" aria-pressed="false">בעירת אתנול</button>
+        <button data-v="nh3" aria-pressed="false">חמצון אמוניה</button>
+        <button data-v="h2o2" aria-pressed="false">פירוק מי חמצן</button>
+        <button data-v="oct" aria-pressed="false">בעירת אוקטן</button>
+      </div>
+      <button class="mode" id="b-gas" aria-pressed="false">המים יוצאים כאדים</button>
+      <div class="eqbox" id="b-eq"></div>
+      <div class="tblwrap"><table class="cmp" id="b-tbl"></table></div>
+      <div class="reads">
+        <div class="rd acc"><div class="t">פירוק המגיבים <span class="m">[kJ]</span></div><div class="n" id="b-r1"></div></div>
+        <div class="rd"><div class="t">בניית התוצרים <span class="m">[kJ]</span></div><div class="n" id="b-r2"></div></div>
+        <div class="rd warn wide"><div class="t">Δ<sub>r</sub>H° [kJ mol⁻¹]</div><div class="n" id="b-r3"></div></div>
+      </div>
+      <div class="note" id="b-note"></div>
+    </div>
+  </div>
+
+<div class="card checkq"><h3>בדקו את עצמכם</h3><p class="tiny">פותרים לבד במחברת, ורק אז פותחים את התשובה.</p><ol class="qlist"><li>חום היצירה של אתנול נוזלי הוא <span class="m">−277.7&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. חשבו את חום הבעירה שלו, <span class="m">C<sub>2</sub>H<sub>5</sub>OH(l) + 3O<sub>2</sub>(g) → 2CO<sub>2</sub>(g) + 3H<sub>2</sub>O(l)</span>.</li><li>חשבו את <span class="m">Δ<sub>r</sub>H°</span> של <span class="m">4NH<sub>3</sub>(g) + 5O<sub>2</sub>(g) → 4NO(g) + 6H<sub>2</sub>O(g)</span>, השלב הראשון בייצור חומצה חנקתית. <span class="m">Δ<sub>f</sub>H°(NH<sub>3</sub>) = −45.9</span>, <span class="m">Δ<sub>f</sub>H°(NO) = +91.3&nbsp;kJ&nbsp;mol<sup>−1</sup></span>.</li><li>בדף נתונים כתוב <span class="m">Δ<sub>f</sub>H°(H<sub>2</sub>O) = −241.8</span> בלי ציון מצב צבירה. איך יודעים לאיזה מצב הכוונה?</li></ol><button class="revbtn" data-rev="rv7" aria-pressed="false">הצג תשובות מלאות</button><div class="reveal" id="rv7"><p><b>(1)</b></p><div class="eq">Δ<sub>r</sub>H° = [2(−393.5) + 3(−285.8)] − [−277.7]</div><div class="eq">Δ<sub>r</sub>H° = −1644.4 + 277.7 = −1366.7&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(2)</b></p><div class="eq">Δ<sub>r</sub>H° = [4(91.3) + 6(−241.8)] − [4(−45.9)]</div><div class="eq">Δ<sub>r</sub>H° = −1085.6 + 183.6 = −902.0&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>אקזותרמית מאוד, אף ש-<span class="m">NO</span> עצמו אנדותרמי ביחס ליסודות. כל החום בא מיצירת המים.</p><p><b>(3)</b> מהמספר: <span class="m">−285.8</span> הוא נוזל, <span class="m">−241.8</span> הוא אדים. ההפרש, 44.0, הוא חום האידוי. אבל המסקנה האמיתית: דף נתונים בלי מצב צבירה הוא דף חסר. כשאתם כותבים, תמיד מציינים.</p></div></div>
+<h3 class="ph">התרגול של חלק ב׳</h3>
+<details class="card datacard"><summary>נתונים לכל התרגילים · חומי יצירה, קיבולי חום וקבועים</summary>
+<div class="tblwrap"><table class="vt">
+<tr><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th></tr>
+<tr><td><span class="m">CO<sub>2</sub>(g)</span></td><td><span class="m">−393.5</span></td><td><span class="m">H<sub>2</sub>O(l)</span></td><td><span class="m">−285.8</span></td><td><span class="m">H<sub>2</sub>O(g)</span></td><td><span class="m">−241.8</span></td></tr>
+<tr><td><span class="m">CH<sub>4</sub>(g)</span></td><td><span class="m">−74.8</span></td><td><span class="m">NH<sub>3</sub>(g)</span></td><td><span class="m">−45.9</span></td><td><span class="m">H<sub>2</sub>O<sub>2</sub>(l)</span></td><td><span class="m">−187.8</span></td></tr>
+<tr><td><span class="m">NaCl(s)</span></td><td><span class="m">−411.2</span></td><td><span class="m">CO(g)</span></td><td><span class="m">−110.5</span></td><td><span class="m">NO(g)</span></td><td><span class="m">+91.3</span></td></tr>
+</table></div>
+<p class="tiny">חומי יצירה ב-<span class="m">kJ mol<sup>−1</sup></span>, ב-<span class="m">298.15 K</span> ובבר אחד.</p>
+<div class="tblwrap"><table class="vt">
+<tr><th><span class="m">C̄<sub>p</sub></span></th><th><span class="m">N<sub>2</sub></span></th><th><span class="m">H<sub>2</sub></span></th><th><span class="m">O<sub>2</sub></span></th><th><span class="m">CO<sub>2</sub></span></th><th><span class="m">H<sub>2</sub>O(g)</span></th><th><span class="m">NH<sub>3</sub></span></th><th><span class="m">H<sub>2</sub>O(l)</span></th></tr>
+<tr><td class="lb"><span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span></td><td>29.1</td><td>28.8</td><td>29.4</td><td>37.1</td><td>33.6</td><td>35.1</td><td>75.3</td></tr>
+</table></div>
+<p class="tiny"><span class="m">R = 8.314 J mol<sup>−1</sup> K<sup>−1</sup></span> · ב-<span class="m">298.15 K</span>: <span class="m">RT = 2.479&nbsp;kJ&nbsp;mol<sup>−1</sup></span> · <span class="m">1 cal = 4.184 J</span> · מסות מולריות, <span class="m">g mol<sup>−1</sup></span>: מתאן 16.04, מים 18.02, מי חמצן 34.01, נפתלין 128.17.</p>
+</details>
+<div class="pq card"><div class="qh"><span class="qn">2</span><span class="qt">מי מקבל אפס?</span><span class="lvl">חימום</span></div><p>לאילו מהחומרים הבאים <span class="m">Δ<sub>f</sub>H° = 0</span> ב-<span class="m">298 K</span>? נמקו במשפט לכל אחד.</p><p><span class="m">O<sub>2</sub>(g)</span>, <span class="m">O<sub>3</sub>(g)</span>, <span class="m">O(g)</span>, פחמן כגרפיט, פחמן כיהלום, <span class="m">Br<sub>2</sub>(l)</span>, <span class="m">Br<sub>2</sub>(g)</span>, <span class="m">H<sub>2</sub>O(l)</span></p><button class="revbtn" data-rev="rv8" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv8"><p>אפס מקבל רק יסוד <b>בצורה היציבה שלו</b> בתנאים הסטנדרטיים: <span class="m">O<sub>2</sub>(g)</span>, גרפיט, ו-<span class="m">Br<sub>2</sub>(l)</span>, ברום נוזלי ב-<span class="m">25 °C</span>.</p><p><span class="m">O<sub>3</sub></span> וחמצן אטומי הם צורות לא יציבות של חמצן, ויצירתן מ-<span class="m">O<sub>2</sub></span> צורכת אנרגיה: <span class="m">Δ<sub>f</sub>H° &gt; 0</span>. יהלום: <span class="m">+1.9&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. ברום גזי: <span class="m">+30.9&nbsp;kJ&nbsp;mol<sup>−1</sup></span>, חום האידוי שלו. מים הם תרכובת, לא יסוד: <span class="m">−285.8</span>.</p></div></div><div class="pq card"><div class="qh"><span class="qn">6</span><span class="qt">גרם אחד של גז בישול</span><span class="lvl">בסיס · חלקים ב׳–ג׳</span></div><p>גרם אחד של מתאן נשרף באופן מלא בלחץ אטמוספירי, ב-<span class="m">25 °C</span>, והמים שנוצרים מתעבים לנוזל.</p><ol class="sub"><li>חשבו מטבלת הנתונים את <span class="m">Δ<sub>r</sub>H°</span> לבעירה של מול מתאן, ואת כמות החום שגרם אחד משחרר.</li><li>כל החום עובר לליטר מים בקומקום. בכמה מעלות עולה הטמפרטורה שלהם? צפיפות המים <span class="m">1.00 g mL<sup>−1</sup></span>.</li><li>מהו <span class="m">Δ<sub>r</sub>U</span> לגרם מתאן? הניחו גזים אידיאליים. <span class="tiny">את הסעיף הזה פותרים אחרי חלק ג׳.</span></li><li>למה התשובות לסעיפים א׳ ו-ג׳ שונות, ומה הייתה מראה מדידה בפצצה קלורימטרית?</li></ol><button class="revbtn" data-rev="rv9" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv9"><p><b>(א)</b></p><div class="eq">Δ<sub>r</sub>H° = [−393.5 + 2(−285.8)] − (−74.8) = −890.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>מספר המולים בגרם, ו-<span class="m">M<sub>w</sub>(CH<sub>4</sub>) = 16.04</span>:</p><div class="eq">1 / 16.04 = 0.06234 mol</div><div class="eq">Q = 0.06234 × (−890.3) = −55.50 kJ</div><p><b>(ב)</b> המים מקבלים <span class="m">+55.50 kJ</span>. בליטר מים:</p><div class="eq">1000 g / 18.02 = 55.49 mol</div><div class="eq">C<sub>p</sub> = 55.49 × 75.3 = 4179 J K<sup>−1</sup></div><div class="eq">ΔT = <span class="frac"><span class="nu">55,500 J</span><span class="de">4179 J K<sup>−1</sup></span></span> = 13.3 K</div><p><b>(ג)</b> <span class="m">Δn<sub><bdi>גז</bdi></sub> = 1 − 3 = −2</span>.</p><div class="eq">Δ<sub>r</sub>U = −890.3 + 2 × 2.479 = −885.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div><div class="eq">0.06234 × (−885.3) = −55.19 kJ</div><p><b>(ד)</b> בלחץ קבוע הנפח קטן, כי שלושה מולי גז הופכים לאחד, והאטמוספירה עושה על המערכת עבודה של <span class="m">2RT</span> למול. העבודה יוצאת כחום נוסף. בפצצה, בנפח קבוע, אין עבודה: היא הייתה מודדת <span class="m">Q<sub>V</sub> = ΔU</span>, כלומר <span class="m">55.19 kJ</span> לגרם.</p></div></div>
+<div class="donebar"><button class="donebtn" data-done="b">סיימתי את חלק ב׳</button><button class="nextbtn" data-go="c">לחלק ג׳ · ΔU מול ΔH</button></div>
+</div>
+
+<div class="pane" id="pane-c">
+
+<div class="card lesson">
+  <h3>ג׳ · ΔU מול ΔH בתגובה <span class="hint">· ערב 3, בערך 60 דקות</span></h3>
+  <p>קלורימטר פתוח מודד <span class="m">Δ<sub>r</sub>H</span>. אבל יש גם קלורימטר אחר, ״פצצה״: כלי פלדה סגור וקשיח, שבתוכו שורפים את החומר בעודף חמצן. שם <span class="m">W = 0</span>, ולכן מה שנמדד הוא <span class="m">Q<sub>V</sub> = Δ<sub>r</sub>U</span>. איך עוברים בין השניים?</p>
+  <div class="box def"><span class="bt">הקשר בין <span class="m">Δ<sub>r</sub>U</span> ל-<span class="m">Δ<sub>r</sub>H</span></span>מההגדרה <span class="m">H = U + pV</span>:<div class="eq">Δ<sub>r</sub>U = Δ<sub>r</sub>H − Δ(pV)</div>בלחץ קבוע <span class="m">Δ(pV) = pΔV</span>, ולכן <span class="m">Δ<sub>r</sub>U = Δ<sub>r</sub>H − pΔV</span>.<ul class="steps"><li><b>מוצקים ונוזלים:</b> הנפח כמעט לא משתנה, ו-<span class="m">pΔV</span> זניח. <span class="m">Δ<sub>r</sub>U ≈ Δ<sub>r</sub>H</span>.</li><li><b>גזים אידיאליים בטמפרטורה קבועה:</b> <span class="m">pV = n<sub><bdi>כולל</bdi></sub>RT</span> לכל תערובת, ולכן <span class="m">pΔV = RT Δn<sub><bdi>גז</bdi></sub></span>:</li></ul><div class="eq"><span class="boxed">Δ<sub>r</sub>U = Δ<sub>r</sub>H − RT Δn<sub><bdi>גז</bdi></sub></span></div><span class="m">Δn<sub><bdi>גז</bdi></sub></span>: מולי הגז בתוצרים פחות מולי הגז במגיבים, למול תגובה. נוזלים ומוצקים <b>לא נספרים</b>.</div>
+  <p><b>רגע, התגובה בפצצה לא מתרחשת בלחץ קבוע.</b> נכון, והקשר בכל זאת תקף. שוב פונקציות מצב: <span class="m">ΔU</span> ו-<span class="m">ΔH</span> תלויים רק במצב ההתחלתי ובמצב הסופי. מותר לנו לדמיין מסלול נוח, למשל הפיך ובלחץ קבוע, לחשב עליו את <span class="m">Δ(pV)</span>, ולקבל את אותה תשובה. הנחה אחת כן נכנסה: שהגזים אידיאליים, כלומר ש-<span class="m">U</span> ו-<span class="m">H</span> שלהם לא תלויות בלחץ. אחרת הלחץ השונה בפצצה היה משנה את התמונה.</p>
+  <h4>דוגמה פתורה · כמה זה בכלל משנה? מתאן, ומים שנמסים</h4>
+  <p><b>מתאן ב-<span class="m">298 K</span>:</b> <span class="m">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)</span>. מולי גז: אחד בתוצרים, כי המים נוזל ולא נספרים, ושלושה במגיבים.</p>
+  <div class="eq">Δn<sub><bdi>גז</bdi></sub> = 1 − 3 = −2</div><div class="eq">RT = 8.314 × 298.15 = 2479 J mol<sup>−1</sup> = 2.479&nbsp;kJ&nbsp;mol<sup>−1</sup></div><div class="eq">Δ<sub>r</sub>U = −890.3 − 2.479 × (−2)</div><div class="eq">Δ<sub>r</sub>U = −890.3 + 4.96 = −885.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div>
+  <p>הבדל של 0.6%.</p>
+  <p><b>קרח נמס ב-<span class="m">0 °C</span>:</b> הנפח המולרי יורד מ-19.65 ל-18.02, ביחידות של <span class="m">cm<sup>3</sup> mol<sup>−1</sup></span>.</p>
+  <div class="eq">ΔV̄ = −1.63 × 10<sup>−6</sup> m<sup>3</sup> mol<sup>−1</sup></div><div class="eq">pΔV̄ = 10<sup>5</sup> Pa × (−1.63 × 10<sup>−6</sup> m<sup>3</sup> mol<sup>−1</sup>) = −0.163 J mol<sup>−1</sup></div>
+  <p>מול <span class="m">ΔH̄ = 6010 J mol<sup>−1</sup></span>: שלושה חלקים ממאה אלף. זו הסיבה שבמוצקים ובנוזלים לא טורחים.</p>
+  <div class="box stop"><span class="bt">עצרו וחשבו</span>במתאן יצא <span class="m">Δ<sub>r</sub>U &gt; Δ<sub>r</sub>H</span>, כלומר פחות חום יוצא בפצצה מאשר במבחנה פתוחה. מאיפה בא החום ״הנוסף״ במבחנה הפתוחה?<br><button class="revbtn" data-rev="rv10" aria-pressed="false">הצג תשובה</button><div class="reveal" id="rv10"><p>מהאטמוספירה. במבחנה הפתוחה שלושה מולי גז הופכים לאחד. הנפח קטן, והאטמוספירה ״נופלת פנימה״ ועושה על המערכת עבודה חיובית:</p><div class="eq">W = −pΔV = −RT Δn<sub><bdi>גז</bdi></sub> = +4.96&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>האנרגיה הזאת נכנסת למערכת, ואחר כך יוצאת ממנה כחום:</p><div class="eq">Q<sub>p</sub> = ΔU − W = −885.3 − 4.96 = −890.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>בפצצה אין עבודה, ולכן יוצא רק 885.3. את שני הכלים אחד ליד השני רואים בסימולציה למטה.</p></div></div>
+  <div class="box trap"><span class="bt">שלוש טעויות ב-<span class="m">Δn<sub><bdi>גז</bdi></sub></span></span>(א) סופרים את המים הנוזליים כגז, ואז במתאן יוצא אפס במקום <span class="m">−2</span>. (ב) שוכחים את המקדמים: <span class="m">2O<sub>2</sub></span> הם שני מולים. (ג) מציבים <span class="m">R = 8.314</span> עם <span class="m">Δ<sub>r</sub>H</span> בקילוג׳אול, ומקבלים הבדל פי אלף. בדקו יחידות: <span class="m">RT</span> ב-<span class="m">298 K</span> הוא <span class="m">2.48&nbsp;kJ&nbsp;mol<sup>−1</sup></span>, תמיד.</div>
+</div>
+
+<h3 class="simhead">הסימולציה</h3>
+
+  <div class="fnbar"><span class="lab">הסימולציה של חלק ג׳ · גזים אידיאליים, 298 K</span><span class="expr">Δ<sub>r</sub>U = Δ<sub>r</sub>H − RT Δn<sub><bdi>גז</bdi></sub></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>אותה תגובה, שני כלים <span class="hint">· משמאל בוכנה בלחץ אטמוספירי, מימין פצצה קשיחה</span></h3>
+      <canvas id="cv-c" aria-label="בוכנה בלחץ קבוע מול פצצה קלורימטרית"></canvas>
+    </div>
+    <div class="card">
+      <h3>התגובה</h3>
+      <div class="seg col" id="c-case">
+        <button data-v="ch4" aria-pressed="true">בעירת מתאן, המים נוזל</button>
+        <button data-v="nh3s" aria-pressed="false">סינתזת אמוניה</button>
+        <button data-v="caco3" aria-pressed="false">פירוק גיר</button>
+        <button data-v="h2o2" aria-pressed="false">פירוק מי חמצן</button>
+        <button data-v="glu" aria-pressed="false">בעירת גלוקוז</button>
+        <button data-v="oct" aria-pressed="false">בעירת אוקטן</button>
+      </div>
+      <div class="eqbox" id="c-eq"></div>
+      <div class="reads">
+        <div class="rd"><div class="t">Δn<sub><bdi>גז</bdi></sub></div><div class="n" id="c-dn"></div></div>
+        <div class="rd gold"><div class="t">העבודה בבוכנה, <span class="m">W [kJ]</span></div><div class="n" id="c-W"></div></div>
+        <div class="rd acc"><div class="t">Δ<sub>r</sub>H = Q<sub>p</sub> [kJ]</div><div class="n" id="c-H"></div></div>
+        <div class="rd warn"><div class="t">Δ<sub>r</sub>U = Q<sub>V</sub> [kJ]</div><div class="n" id="c-U"></div></div>
+      </div>
+      <div class="note" id="c-note"></div>
+    </div>
+  </div>
+
+<div class="card checkq"><h3>בדקו את עצמכם</h3><p class="tiny">פותרים לבד במחברת, ורק אז פותחים את התשובה.</p><ol class="qlist"><li>בבעירת גלוקוז, <span class="m">C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) + 6O<sub>2</sub> → 6CO<sub>2</sub> + 6H<sub>2</sub>O(l)</span>, מהו <span class="m">Δn<sub><bdi>גז</bdi></sub></span>? מה הקשר בין <span class="m">Δ<sub>r</sub>U</span> ל-<span class="m">Δ<sub>r</sub>H</span>?</li><li>בפצצה נמדד לאוקטן, <span class="m">C<sub>8</sub>H<sub>18</sub>(l) + 25/2 O<sub>2</sub> → 8CO<sub>2</sub> + 9H<sub>2</sub>O(l)</span>, <span class="m">Δ<sub>r</sub>U = −5458.9&nbsp;kJ&nbsp;mol<sup>−1</sup></span> ב-<span class="m">298 K</span>. מהו <span class="m">Δ<sub>r</sub>H</span>?</li><li>מתי <span class="m">Δ<sub>r</sub>U &lt; Δ<sub>r</sub>H</span>? תנו דוגמה.</li></ol><button class="revbtn" data-rev="rv11" aria-pressed="false">הצג תשובות מלאות</button><div class="reveal" id="rv11"><p><b>(1)</b> <span class="m">Δn<sub><bdi>גז</bdi></sub> = 6 − 6 = 0</span>: <span class="m">Δ<sub>r</sub>U = Δ<sub>r</sub>H</span> בדיוק, במודל של גזים אידיאליים. לכן מדידה בפצצה של מזון נותנת ישר את <span class="m">Δ<sub>r</sub>H</span>.</p><p><b>(2)</b></p><div class="eq">Δn<sub><bdi>גז</bdi></sub> = 8 − 12.5 = −4.5</div><div class="eq">Δ<sub>r</sub>H = Δ<sub>r</sub>U + RT Δn<sub><bdi>גז</bdi></sub></div><div class="eq">Δ<sub>r</sub>H = −5458.9 + 2.479 × (−4.5) = −5458.9 − 11.2 = −5470.1&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(3)</b> כשנוצר גז, <span class="m">Δn<sub><bdi>גז</bdi></sub> &gt; 0</span>. למשל פירוק מי חמצן, <span class="m">2H<sub>2</sub>O<sub>2</sub>(l) → 2H<sub>2</sub>O(l) + O<sub>2</sub>(g)</span>, עם <span class="m">Δn<sub><bdi>גז</bdi></sub> = +1</span>. הגז שנוצר דוחף את האטמוספירה ומשקיע עבודה, ולכן במבחנה הפתוחה יוצא פחות חום מאשר בכלי סגור.</p></div></div>
+<h3 class="ph">התרגול של חלק ג׳</h3>
+<details class="card datacard"><summary>נתונים לכל התרגילים · חומי יצירה, קיבולי חום וקבועים</summary>
+<div class="tblwrap"><table class="vt">
+<tr><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th></tr>
+<tr><td><span class="m">CO<sub>2</sub>(g)</span></td><td><span class="m">−393.5</span></td><td><span class="m">H<sub>2</sub>O(l)</span></td><td><span class="m">−285.8</span></td><td><span class="m">H<sub>2</sub>O(g)</span></td><td><span class="m">−241.8</span></td></tr>
+<tr><td><span class="m">CH<sub>4</sub>(g)</span></td><td><span class="m">−74.8</span></td><td><span class="m">NH<sub>3</sub>(g)</span></td><td><span class="m">−45.9</span></td><td><span class="m">H<sub>2</sub>O<sub>2</sub>(l)</span></td><td><span class="m">−187.8</span></td></tr>
+<tr><td><span class="m">NaCl(s)</span></td><td><span class="m">−411.2</span></td><td><span class="m">CO(g)</span></td><td><span class="m">−110.5</span></td><td><span class="m">NO(g)</span></td><td><span class="m">+91.3</span></td></tr>
+</table></div>
+<p class="tiny">חומי יצירה ב-<span class="m">kJ mol<sup>−1</sup></span>, ב-<span class="m">298.15 K</span> ובבר אחד.</p>
+<div class="tblwrap"><table class="vt">
+<tr><th><span class="m">C̄<sub>p</sub></span></th><th><span class="m">N<sub>2</sub></span></th><th><span class="m">H<sub>2</sub></span></th><th><span class="m">O<sub>2</sub></span></th><th><span class="m">CO<sub>2</sub></span></th><th><span class="m">H<sub>2</sub>O(g)</span></th><th><span class="m">NH<sub>3</sub></span></th><th><span class="m">H<sub>2</sub>O(l)</span></th></tr>
+<tr><td class="lb"><span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span></td><td>29.1</td><td>28.8</td><td>29.4</td><td>37.1</td><td>33.6</td><td>35.1</td><td>75.3</td></tr>
+</table></div>
+<p class="tiny"><span class="m">R = 8.314 J mol<sup>−1</sup> K<sup>−1</sup></span> · ב-<span class="m">298.15 K</span>: <span class="m">RT = 2.479&nbsp;kJ&nbsp;mol<sup>−1</sup></span> · <span class="m">1 cal = 4.184 J</span> · מסות מולריות, <span class="m">g mol<sup>−1</sup></span>: מתאן 16.04, מים 18.02, מי חמצן 34.01, נפתלין 128.17.</p>
+</details>
+<div class="pq card"><div class="qh"><span class="qn">3</span><span class="qt">סופרים מולי גז</span><span class="lvl">חימום</span></div><p>לכל תגובה מצאו את <span class="m">Δn<sub><bdi>גז</bdi></sub></span>, וחשבו את <span class="m">Δ<sub>r</sub>U − Δ<sub>r</sub>H</span> ב-<span class="m">298 K</span>:</p><ol class="sub"><li><span class="m">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</span></li><li><span class="m">CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g)</span></li><li><span class="m">C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)</span></li><li><span class="m">2H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2H<sub>2</sub>O(l)</span></li></ol><button class="revbtn" data-rev="rv12" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv12"><div class="eq">Δ<sub>r</sub>U − Δ<sub>r</sub>H = −RT Δn<sub><bdi>גז</bdi></sub> = −2.479 Δn<sub><bdi>גז</bdi></sub>&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(א)</b> <span class="m">Δn<sub><bdi>גז</bdi></sub> = 2 − 4 = −2</span>: <span class="m">+4.96&nbsp;kJ&nbsp;mol<sup>−1</sup></span>.</p><p><b>(ב)</b> <span class="m">Δn<sub><bdi>גז</bdi></sub> = +1</span>, המוצקים לא נספרים: <span class="m">−2.48&nbsp;kJ&nbsp;mol<sup>−1</sup></span>.</p><p><b>(ג)</b> <span class="m">Δn<sub><bdi>גז</bdi></sub> = 1 − 1 = 0</span>: אפס. הפחמן מוצק.</p><p><b>(ד)</b> <span class="m">Δn<sub><bdi>גז</bdi></sub> = 0 − 3 = −3</span>, המים נוזל: <span class="m">+7.44&nbsp;kJ&nbsp;mol<sup>−1</sup></span>.</p></div></div><div class="pq card"><div class="qh"><span class="qn">7</span><span class="qt">הפצצה הקלורימטרית</span><span class="lvl">בסיס</span></div><p>פצצה קלורימטרית מכיילים בחומצה בנזואית: <span class="m">Δ<sub>c</sub>U = −26.43 kJ g<sup>−1</sup></span>, ובעירה של <span class="m">1.000 g</span> ממנה מעלה את טמפרטורת הפצצה ב-<span class="m">2.641 K</span>. אחר כך שורפים בה <span class="m">0.500 g</span> נפתלין, <span class="m">C<sub>10</sub>H<sub>8</sub>(s)</span>, והטמפרטורה עולה ב-<span class="m">2.008 K</span>.</p><ol class="sub"><li>מהו קיבול החום של הפצצה?</li><li>מהו <span class="m">Δ<sub>c</sub>U</span> למול נפתלין? <span class="m">M<sub>w</sub> = 128.17 g mol<sup>−1</sup></span>.</li><li>כתבו את תגובת הבעירה, ומצאו את <span class="m">Δ<sub>c</sub>H</span> למול נפתלין ב-<span class="m">298 K</span>.</li></ol><button class="revbtn" data-rev="rv13" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv13"><p><b>(א)</b> כל החום מהבעירה נכנס לפצצה:</p><div class="eq">C<sub><bdi>פצצה</bdi></sub> = 26.43 kJ / 2.641 K = 10.008 kJ K<sup>−1</sup></div><p><b>(ב)</b> החום שהפצצה קיבלה, ומספר המולים:</p><div class="eq">10.008 × 2.008 = 20.096 kJ</div><div class="eq">0.500 / 128.17 = 3.9011 × 10<sup>−3</sup> mol</div><p>בנפח קבוע <span class="m">Q<sub>V</sub> = ΔU</span>, והחום יצא מהמערכת:</p><div class="eq">Δ<sub>c</sub>U = −<span class="frac"><span class="nu">20.096 kJ</span><span class="de">3.9011 × 10<sup>−3</sup> mol</span></span> = −5151&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(ג)</b></p><div class="eq">C<sub>10</sub>H<sub>8</sub>(s) + 12O<sub>2</sub>(g) → 10CO<sub>2</sub>(g) + 4H<sub>2</sub>O(l)</div><p>בדיקת איזון: חמצן 24 מול 20 ועוד 4. <span class="m">Δn<sub><bdi>גז</bdi></sub> = 10 − 12 = −2</span>:</p><div class="eq">Δ<sub>c</sub>H = Δ<sub>c</sub>U + RT Δn<sub><bdi>גז</bdi></sub> = −5151 + 2.479 × (−2) = −5156&nbsp;kJ&nbsp;mol<sup>−1</sup></div></div></div><div class="pq card"><div class="qh"><span class="qn">8</span><span class="qt">מי חמצן מהבית</span><span class="lvl">העמקה · חלקים ב׳–ג׳</span></div><p>מי חמצן מתפרקים לאט: <span class="m">2H<sub>2</sub>O<sub>2</sub>(l) → 2H<sub>2</sub>O(l) + O<sub>2</sub>(g)</span>. במגע עם פצע או עם אבקת שמרים הפירוק מהיר. <span class="m">Δ<sub>f</sub>H°(H<sub>2</sub>O<sub>2</sub>, l) = −187.8&nbsp;kJ&nbsp;mol<sup>−1</sup></span>, <span class="m">M<sub>w</sub> = 34.01 g mol<sup>−1</sup></span>.</p><ol class="sub"><li>חשבו את <span class="m">Δ<sub>r</sub>H°</span> ואת <span class="m">Δ<sub>r</sub>U</span> ב-<span class="m">298 K</span>.</li><li>בקבוקון של <span class="m">30 mL</span> תמיסה של 3%, כלומר <span class="m">3 g</span> מי חמצן ב-<span class="m">100 mL</span>, מתפרק כולו בכוס פתוחה. כמה חום משתחרר, ומה נפח החמצן שנוצר ב-<span class="m">25 °C</span> ובבר אחד? הזניחו את חום המיהול.</li><li>כמה עבודה עשה החמצן שנוצר על האטמוספירה?</li></ol><button class="revbtn" data-rev="rv14" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv14"><p><b>(א)</b></p><div class="eq">Δ<sub>r</sub>H° = 2(−285.8) − 2(−187.8) = −196.0&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><span class="m">Δn<sub><bdi>גז</bdi></sub> = +1</span>, ולכן:</p><div class="eq">Δ<sub>r</sub>U = −196.0 − 2.479 = −198.5&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(ב)</b> בבקבוקון <span class="m">0.90 g</span> מי חמצן:</p><div class="eq">0.90 / 34.01 = 0.02646 mol</div><p>כל מול תגובה צורך שני מולים, ולכן זה 0.01323 מול תגובה. החום:</p><div class="eq">0.01323 × 196.0 = 2.59 kJ</div><p>חמצן: <span class="m">0.01323 mol</span>. ובנפח:</p><div class="eq">V = <span class="frac"><span class="nu">nRT</span><span class="de">p</span></span> = <span class="frac"><span class="nu">0.01323 × 8.314 × 298.15</span><span class="de">10<sup>5</sup></span></span> = 3.28 × 10<sup>−4</sup> m<sup>3</sup> = 0.328 L</div><p><b>(ג)</b></p><div class="eq">pΔV = 10<sup>5</sup> × 3.28 × 10<sup>−4</sup> = 32.8 J</div><p>וזה גם <span class="m">RT Δn<sub><bdi>גז</bdi></sub></span> לכמות הזאת: <span class="m">0.01323 × 2479 = 32.8 J</span>. ההפרש בין <span class="m">ΔU</span> ל-<span class="m">ΔH</span> הוא בדיוק העבודה הזאת.</p></div></div>
+<div class="donebar"><button class="donebtn" data-done="c">סיימתי את חלק ג׳</button><button class="nextbtn" data-go="d">לחלק ד׳ · המים במקפיא</button></div>
+</div>
+
+<div class="pane" id="pane-d">
+
+<div class="card lesson">
+  <h3>ד׳ · מים במקפיא, ותלות בטמפרטורה <span class="hint">· ערב 4, בערך 75 דקות</span></h3>
+  <p>עד עכשיו כל התגובות היו ב-<span class="m">298 K</span>. מה קורה בטמפרטורה אחרת? נתחיל מתהליך שכולם עשו: לוקחים כוס עם מול מים, <span class="m">18 g</span>, ב-<span class="m">10 °C</span>, ושמים במקפיא של <span class="m">−10 °C</span>, בלחץ אטמוספירי. כמה חום יוצא מהמים עד שהם הופכים לקרח ב-<span class="m">−10 °C</span>?</p>
+  <div class="box bridge"><span class="bt">הנתונים, לגרם</span>חום סגולי של מים <span class="m">c̄<sub>l</sub> = 1.00 cal g<sup>−1</sup> K<sup>−1</sup></span>, של קרח <span class="m">c̄<sub>s</sub> = 0.50 cal g<sup>−1</sup> K<sup>−1</sup></span>, וחום ההיתוך ב-<span class="m">0 °C</span> הוא <span class="m">80 cal g<sup>−1</sup></span>. מניחים שהחומים הסגוליים לא משתנים בטווח. <span class="m">1 cal = 4.184 J</span>.</div>
+  <p>מה שקורה במקפיא באמת הוא תהליך מסובך: המים מתקררים לא אחיד, יכולים להגיע לקירור-יתר מתחת לאפס, ואז קופאים בבת אחת. <b>לא מעניין אותנו.</b> הלחץ קבוע, ולכן <span class="m">Q = ΔH<sub>12</sub></span>, ו-<span class="m">ΔH</span> תלוי רק במצב 1, מים ב-<span class="m">10 °C</span>, ובמצב 2, קרח ב-<span class="m">−10 °C</span>. בונים מסלול דמיוני דרך שני מצבי ביניים: 3, מים ב-<span class="m">0 °C</span>, ו-4, קרח ב-<span class="m">0 °C</span>.</p>
+  <h4>דוגמה פתורה · המסלול 1 → 3 → 4 → 2</h4>
+  <div class="step"><span class="no">1</span><div class="tx"><b>מקררים מים מ-10 ל-0 מעלות.</b><div class="eq">ΔH<sub>13</sub> = m c̄<sub>l</sub> ΔT = 18 × 1.00 × (0 − 10) = −180 cal</div></div></div>
+  <div class="step"><span class="no">2</span><div class="tx"><b>קופאים ב-0 מעלות.</b> קפיאה היא ההפך של היתוך, ולכן הסימן מתהפך:<div class="eq">ΔH<sub>34</sub> = −m Δh̄<sub><bdi>היתוך</bdi></sub> = −18 × 80 = −1440 cal</div></div></div>
+  <div class="step"><span class="no">3</span><div class="tx"><b>מקררים קרח מ-0 ל-10 מעלות מתחת לאפס.</b><div class="eq">ΔH<sub>42</sub> = m c̄<sub>s</sub> ΔT = 18 × 0.50 × (−10 − 0) = −90 cal</div></div></div>
+  <div class="eq">Q = ΔH<sub>12</sub> = −180 − 1440 − 90 = −1710 cal = −7.15 kJ</div>
+  <p><b>בדיקה:</b> שלושת השלבים שליליים. בכולם המים נותנים חום, הגיוני. והשלב השולט הוא הקפיאה: 1440 מתוך 1710. מעבר פאזה עולה פי שמונה ממה שעולה לקרר באותן עשר מעלות. לכן מזגנים ומקררים עובדים עם מעבר פאזה של נוזל קירור.</p>
+  <div class="box stop"><span class="bt">עצרו וחשבו</span>טבלאות נותנות את חום ההיתוך רק ב-<span class="m">0 °C</span>, שם קרח ומים בשיווי משקל. אבל במקפיא המים קופאים ב-<span class="m">−10 °C</span>, אחרי קירור-יתר. כמה חום משתחרר כשמול מים <b>מקורר-יתר</b>, ב-<span class="m">−10 °C</span>, קופא באותה טמפרטורה? יותר או פחות מ-1440?<br><button class="revbtn" data-rev="rv15" aria-pressed="false">הצג תשובה</button><div class="reveal" id="rv15"><p>אותו טריק. מצב 5: מים נוזליים ב-<span class="m">−10 °C</span>. רוצים <span class="m">ΔH<sub>52</sub></span>, ובונים <span class="m">5 → 3 → 4 → 2</span>: מחממים את המים לאפס, קופאים, ומקררים את הקרח בחזרה.</p><div class="eq">ΔH<sub>53</sub> = 18 × 1.00 × (+10) = +180 cal</div><div class="eq">ΔH<sub>34</sub> = −1440 cal</div><div class="eq">ΔH<sub>42</sub> = 18 × 0.50 × (−10) = −90 cal</div><div class="eq">ΔH<sub>52</sub> = 180 − 1440 − 90 = −1350 cal</div><p>פחות: 1350 במקום 1440. מים ב-<span class="m">−10 °C</span> כבר ״איבדו״ חלק מהאנתלפיה שלהם בקירור, יותר ממה שקרח מאבד באותו קירור, כי החום הסגולי של מים גדול פי שניים. לכן נשאר פחות להפריש בקפיאה.</p></div></div>
+  <div class="box def"><span class="bt">ההכללה · חום תגובה כפונקציה של הטמפרטורה</span>הטריק עובד לכל תגובה. רוצים <span class="m">Δ<sub>r</sub>H(T<sub>2</sub>)</span> ויודעים <span class="m">Δ<sub>r</sub>H(T<sub>1</sub>)</span>: מקררים את המגיבים מ-<span class="m">T<sub>2</sub></span> ל-<span class="m">T<sub>1</sub></span>, מגיבים ב-<span class="m">T<sub>1</sub></span>, ומחממים את התוצרים חזרה ל-<span class="m">T<sub>2</sub></span>. אם קיבולי החום קבועים בטווח:<div class="eq">Δ<sub>r</sub>H(T<sub>2</sub>) = C<sub>p</sub><sup><bdi>מגיבים</bdi></sup>(T<sub>1</sub> − T<sub>2</sub>) + Δ<sub>r</sub>H(T<sub>1</sub>) + C<sub>p</sub><sup><bdi>תוצרים</bdi></sup>(T<sub>2</sub> − T<sub>1</sub>)</div><div class="eq">Δ<sub>r</sub>H(T<sub>2</sub>) = Δ<sub>r</sub>H(T<sub>1</sub>) + ΔC<sub>p</sub> (T<sub>2</sub> − T<sub>1</sub>)</div>כאשר <span class="m">ΔC<sub>p</sub> = C<sub>p</sub><sup><bdi>תוצרים</bdi></sup> − C<sub>p</sub><sup><bdi>מגיבים</bdi></sup></span>. בצורה דיפרנציאלית, <span class="m">d(Δ<sub>r</sub>H)/dT = ΔC<sub>p</sub></span>: <b>חוק קירכהוף</b>.</div>
+  <p><b>בדיקה על הקפיאה:</b> ״המגיבים״ הם <span class="m">18 g</span> מים, עם <span class="m">C<sub>p</sub> = 18 cal K<sup>−1</sup></span>. ״התוצר״ הוא קרח, עם <span class="m">C<sub>p</sub> = 9 cal K<sup>−1</sup></span>. <span class="m">ΔC<sub>p</sub> = −9</span>.</p>
+  <div class="eq">ΔH(−10 °C) = −1440 + (−9) × (−10) = −1350 cal</div>
+  <p>✓ בדיוק מה שקיבלנו מהמסלול. בסימולציה למטה אפשר להזיז את טמפרטורת ההתחלה ואת טמפרטורת המקפיא, ולראות את שלושת השלבים משתנים.</p>
+</div>
+
+<h3 class="simhead">הסימולציה</h3>
+
+  <div class="fnbar"><span class="lab">הסימולציה של חלק ד׳ · מול מים, 18 g, בלחץ אטמוספירי</span><span class="expr">ΔH<sub>12</sub> = ΔH<sub>13</sub> + ΔH<sub>34</sub> + ΔH<sub>42</sub></span></div>
+  <div class="wrap">
+    <div class="card">
+      <h3>אנתלפיה מול טמפרטורה <span class="hint">· האפס: מים נוזליים ב-<span class="m">0 °C</span>; הקו המקווקו — מים מקוררי-יתר</span></h3>
+      <canvas id="cv-d" aria-label="אנתלפיה של מים וקרח כפונקציה של הטמפרטורה, והמסלול הדמיוני"></canvas>
+      <div class="legend"><span><i style="background:#1F4E79"></i>מים נוזליים</span><span><i style="background:#7B9ACC"></i>קרח</span><span><i style="background:#C0553A"></i>המסלול הדמיוני</span><span><i style="background:#D9A441"></i>קפיאה ישירה של מים מקוררי-יתר</span></div>
+    </div>
+    <div class="card">
+      <h3>הכוס והמקפיא</h3>
+      <div class="ctl"><label><span>המים בהתחלה <span class="m">[°C]</span></span><span class="v" id="d-T1v"></span></label><input type="range" id="d-T1" min="0" max="40" step="1" value="10"></div>
+      <div class="ctl"><label><span>המקפיא <span class="m">[°C]</span></span><span class="v" id="d-T2v"></span></label><input type="range" id="d-T2" min="-30" max="-1" step="1" value="-10"></div>
+      <button class="mode" id="d-sc" aria-pressed="false">הראו קפיאה ישירה במקפיא</button>
+      <div class="reads">
+        <div class="rd"><div class="t">ΔH<sub>13</sub>, קירור המים <span class="m">[cal]</span></div><div class="n" id="d-r1"></div></div>
+        <div class="rd acc"><div class="t">ΔH<sub>34</sub>, קפיאה ב-<span class="m">0 °C</span> <span class="m">[cal]</span></div><div class="n" id="d-r2"></div></div>
+        <div class="rd"><div class="t">ΔH<sub>42</sub>, קירור הקרח <span class="m">[cal]</span></div><div class="n" id="d-r3"></div></div>
+        <div class="rd warn"><div class="t">Q = ΔH<sub>12</sub> [cal]</div><div class="n" id="d-r4"></div></div>
+        <div class="rd gold wide"><div class="t">קפיאה ישירה במקפיא <span class="m">[cal]</span></div><div class="n" id="d-r5"></div></div>
+      </div>
+      <div class="note" id="d-note"></div>
+    </div>
+  </div>
+
+<div class="card checkq"><h3>בדקו את עצמכם</h3><p class="tiny">פותרים לבד במחברת, ורק אז פותחים את התשובה.</p><ol class="qlist"><li>מה היה <span class="m">Q</span> אילו המים במקפיא היו מתחילים ב-<span class="m">25 °C</span>?</li><li>חום היצירה של מים נוזליים ב-<span class="m">298 K</span> הוא <span class="m">−285.8&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. קיבולי החום המולריים, ב-<span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span>: מים 75.3, מימן 28.8, חמצן 29.4. מהו חום היצירה ב-<span class="m">348 K</span>?</li><li>בתגובה שבה <span class="m">ΔC<sub>p</sub> = 0</span>, מה אפשר לומר על <span class="m">Δ<sub>r</sub>H(T)</span>?</li></ol><button class="revbtn" data-rev="rv16" aria-pressed="false">הצג תשובות מלאות</button><div class="reveal" id="rv16"><p><b>(1)</b> רק השלב הראשון משתנה:</p><div class="eq">ΔH<sub>13</sub> = 18 × 1.00 × (0 − 25) = −450 cal</div><div class="eq">Q = −450 − 1440 − 90 = −1980 cal = −8.28 kJ</div><p><b>(2)</b> שימו לב לחצי מול החמצן:</p><div class="eq">ΔC<sub>p</sub> = 75.3 − 28.8 − ½ × 29.4 = 31.8 J mol<sup>−1</sup> K<sup>−1</sup></div><p><span class="m">ΔT = 50 K</span>:</p><div class="eq">Δ<sub>f</sub>H°(348 K) = −285.8 + 0.0318 × 50 = −285.8 + 1.59 = −284.2&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>שינוי של חצי אחוז על 50 מעלות. לכן ברוב החישובים מותר להשתמש בערך של <span class="m">298 K</span>. מעבר פאזה, לעומת זאת, משנה הכול.</p><p><b>(3)</b> <span class="m">Δ<sub>r</sub>H</span> לא תלוי בטמפרטורה. בקירוב טוב זה קורה ביצירת מימן כלורי:</p><div class="eq">H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2HCl(g)</div><div class="eq">ΔC<sub>p</sub> = 2(29.1) − 28.8 − 33.9 = −4.5 J mol<sup>−1</sup> K<sup>−1</sup></div><p>על 100 מעלות זה משנה את <span class="m">Δ<sub>r</sub>H</span> רק ב-<span class="m">0.45 kJ</span>, מתוך <span class="m">−184.6</span>.</p></div></div>
+<h3 class="ph">התרגול של חלק ד׳</h3>
+<details class="card datacard"><summary>נתונים לכל התרגילים · חומי יצירה, קיבולי חום וקבועים</summary>
+<div class="tblwrap"><table class="vt">
+<tr><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>חומר</th><th>Δ<sub>f</sub>H°</th></tr>
+<tr><td><span class="m">CO<sub>2</sub>(g)</span></td><td><span class="m">−393.5</span></td><td><span class="m">H<sub>2</sub>O(l)</span></td><td><span class="m">−285.8</span></td><td><span class="m">H<sub>2</sub>O(g)</span></td><td><span class="m">−241.8</span></td></tr>
+<tr><td><span class="m">CH<sub>4</sub>(g)</span></td><td><span class="m">−74.8</span></td><td><span class="m">NH<sub>3</sub>(g)</span></td><td><span class="m">−45.9</span></td><td><span class="m">H<sub>2</sub>O<sub>2</sub>(l)</span></td><td><span class="m">−187.8</span></td></tr>
+<tr><td><span class="m">NaCl(s)</span></td><td><span class="m">−411.2</span></td><td><span class="m">CO(g)</span></td><td><span class="m">−110.5</span></td><td><span class="m">NO(g)</span></td><td><span class="m">+91.3</span></td></tr>
+</table></div>
+<p class="tiny">חומי יצירה ב-<span class="m">kJ mol<sup>−1</sup></span>, ב-<span class="m">298.15 K</span> ובבר אחד.</p>
+<div class="tblwrap"><table class="vt">
+<tr><th><span class="m">C̄<sub>p</sub></span></th><th><span class="m">N<sub>2</sub></span></th><th><span class="m">H<sub>2</sub></span></th><th><span class="m">O<sub>2</sub></span></th><th><span class="m">CO<sub>2</sub></span></th><th><span class="m">H<sub>2</sub>O(g)</span></th><th><span class="m">NH<sub>3</sub></span></th><th><span class="m">H<sub>2</sub>O(l)</span></th></tr>
+<tr><td class="lb"><span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span></td><td>29.1</td><td>28.8</td><td>29.4</td><td>37.1</td><td>33.6</td><td>35.1</td><td>75.3</td></tr>
+</table></div>
+<p class="tiny"><span class="m">R = 8.314 J mol<sup>−1</sup> K<sup>−1</sup></span> · ב-<span class="m">298.15 K</span>: <span class="m">RT = 2.479&nbsp;kJ&nbsp;mol<sup>−1</sup></span> · <span class="m">1 cal = 4.184 J</span> · מסות מולריות, <span class="m">g mol<sup>−1</sup></span>: מתאן 16.04, מים 18.02, מי חמצן 34.01, נפתלין 128.17.</p>
+</details>
+<div class="pq card"><div class="qh"><span class="qn">9</span><span class="qt">מים מקוררי-יתר</span><span class="lvl">העמקה</span></div><p>מים נקיים מאוד אפשר לקרר מתחת לאפס בלי שיקפאו. מול מים, <span class="m">18 g</span>, נמצא ב-<span class="m">−5 °C</span> בכלי מבודד, בלחץ אטמוספירי. מנערים אותו, וחלק מהמים קופא מיד. השתמשו בנתונים של חלק ד׳.</p><ol class="sub"><li>מה הטמפרטורה הסופית? מהו <span class="m">ΔH</span> של התהליך?</li><li>איזה חלק מהמים קופא?</li><li>מאיזו טמפרטורה התחלתית כל המים היו קופאים, לפי המודל? למה המספר הזה חשוד?</li></ol><button class="revbtn" data-rev="rv17" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv17"><p><b>(א)</b> בסוף יש קרח ומים יחד בשיווי משקל, ולכן <span class="m">0 °C</span>. הכלי מבודד והלחץ קבוע:</p><div class="eq">ΔH = Q<sub>p</sub> = 0</div><p><b>(ב)</b> מסלול דמיוני: מחממים את כל המים מ-<span class="m">−5</span> ל-<span class="m">0 °C</span>, ואחר כך מקפיאים חלק <span class="m">x</span> מהם ב-<span class="m">0 °C</span>:</p><div class="eq">0 = 18 × 1.00 × 5 − x × 18 × 80</div><div class="eq">x = <span class="frac"><span class="nu">5</span><span class="de">80</span></span> = 0.0625</div><p>רק 6% קופא. החום שהקפיאה הזאת משחררת מחמם את כל השאר בחזרה לאפס.</p><p><b>(ג)</b> הכול קופא, <span class="m">x = 1</span>, כש-<span class="m">18 × 1.00 × ΔT = 18 × 80</span>, כלומר קירור-יתר של <span class="m">80 K</span>: התחלה ב-<span class="m">−80 °C</span>. חשוד, כי הנחנו שהחום הסגולי של מים קבוע עד שם, ומים נוזליים כמעט לא מגיעים לשם. הם קופאים מעצמם בערך ב-<span class="m">−40 °C</span>.</p></div></div><div class="pq card"><div class="qh"><span class="qn">10</span><span class="qt">אמוניה בכור תעשייתי</span><span class="lvl">העמקה</span></div><p>תהליך הבר-בוש מייצר אמוניה ב-<span class="m">700 K</span>. <span class="m">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) → 2NH<sub>3</sub>(g)</span>, <span class="m">Δ<sub>r</sub>H°(298 K) = −91.8&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. קיבולי החום המולריים, ב-<span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span>: <span class="m">N<sub>2</sub></span> 29.1, <span class="m">H<sub>2</sub></span> 28.8, <span class="m">NH<sub>3</sub></span> 35.1.</p><ol class="sub"><li>חשבו את <span class="m">ΔC<sub>p</sub></span> של התגובה.</li><li>העריכו את <span class="m">Δ<sub>r</sub>H</span> ב-<span class="m">700 K</span>.</li><li>ציירו את המסלול הדמיוני שמאחורי החישוב, ומצאו כמה חום עובר בכל שלב שלו.</li></ol><button class="revbtn" data-rev="rv18" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv18"><p><b>(א)</b></p><div class="eq">ΔC<sub>p</sub> = 2(35.1) − 29.1 − 3(28.8) = 70.2 − 115.5 = −45.3 J mol<sup>−1</sup> K<sup>−1</sup></div><p><b>(ב)</b></p><div class="eq">Δ<sub>r</sub>H(700) = −91.8 + (−45.3 × 10<sup>−3</sup>) × (700 − 298.15)</div><div class="eq">Δ<sub>r</sub>H(700) = −91.8 − 18.2 = −110.0&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>הערך המדויק, עם קיבולי חום שתלויים בטמפרטורה, קרוב ל-<span class="m">−105</span>. הקירוב סביר, אבל על 400 מעלות כבר מרגישים בו.</p><p><b>(ג)</b> מקררים את המגיבים מ-700 ל-<span class="m">298.15 K</span>, עם <span class="m">C<sub>p</sub> = 115.5 J K<sup>−1</sup></span>:</p><div class="eq">ΔH = 115.5 × (−401.85) = −46.4 kJ</div><p>מגיבים ב-<span class="m">298 K</span>: <span class="m">−91.8</span>. מחממים את התוצרים חזרה:</p><div class="eq">70.2 × 401.85 = +28.2 kJ</div><div class="eq">−46.4 − 91.8 + 28.2 = −110.0&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>✓</p></div></div>
+<div class="donebar"><button class="donebtn" data-done="d">סיימתי את חלק ד׳</button><button class="nextbtn" data-go="e">לחלק ה׳ · סיכום</button></div>
+</div>
+
+<div class="pane" id="pane-e">
+
+<div class="card lesson">
+  <h3>ה׳ · מה לקחת מכאן</h3>
+  <div class="box def"><span class="bt">חמש שורות</span><ol class="steps"><li><span class="m">Q<sub>p</sub> = Δ<sub>r</sub>H</span>, גם לתגובה סוערת, כל עוד הלחץ בהתחלה ובסוף שווה ללחץ החיצוני.</li><li>חוק הס הוא ״<span class="m">H</span> פונקציית מצב״. הופכים: הסימן מתהפך. מכפילים: <span class="m">Δ<sub>r</sub>H</span> מוכפל. מחברים: מחברים.</li><li><span class="m">Δ<sub>r</sub>H° = Σ ν Δ<sub>f</sub>H°(<bdi>תוצרים</bdi>) − Σ ν Δ<sub>f</sub>H°(<bdi>מגיבים</bdi>)</span>, כי אפשר לדמיין מסלול דרך היסודות.</li><li><span class="m">Δ<sub>r</sub>U = Δ<sub>r</sub>H − RT Δn<sub><bdi>גז</bdi></sub></span>, לגזים אידיאליים בטמפרטורה קבועה. מוצקים ונוזלים לא נספרים.</li><li>מסלול דמיוני פותר גם שינוי טמפרטורה: <span class="m">Δ<sub>r</sub>H(T<sub>2</sub>) = Δ<sub>r</sub>H(T<sub>1</sub>) + ΔC<sub>p</sub>(T<sub>2</sub> − T<sub>1</sub>)</span>.</li></ol></div>
+  <h4>מה צריך לדעת בסוף הלומדה</h4>
+  <p class="tiny">אותה רשימה כמו בעמוד ״נוסחאות ופיתוחים״ באתר. <b>בעל פה</b>: זוכרים. <b>לדעת לפתח</b>: יודעים להגיע אליה לבד, מההתחלה. <b>ניתן בשאלה</b>: לא צריך לזכור. הסימון שלכם נשמר רק בדפדפן הזה.</p>
+  <ul class="knowlist"><li class="kn"><label><input type="checkbox" data-know="0"><span class="kt">חום תגובה בלחץ קבוע</span><span class="kk k-mem">בעל פה</span></label><div class="eq">Q<sub>p</sub> = Δ<sub>r</sub>H = H<sub><bdi>תוצרים</bdi></sub> − H<sub><bdi>מגיבים</bdi></sub></div><p class="tiny">גם לתגובה סוערת, כל עוד הלחץ בהתחלה ובסוף שווה ללחץ החיצוני.</p></li><li class="kn"><label><input type="checkbox" data-know="1"><span class="kt">חוק הס</span><span class="kk k-mem">בעל פה</span></label><p class="tiny"><span class="m">H</span> היא פונקציית מצב. הופכים תגובה: הסימן מתהפך. מכפילים תגובה: חום התגובה מוכפל. מחברים תגובות: מחברים את חומי התגובה.</p></li><li class="kn"><label><input type="checkbox" data-know="2"><span class="kt">חום תגובה מחומי יצירה</span><span class="kk k-mem">בעל פה</span></label><div class="eq">Δ<sub>r</sub>H° = Σ ν Δ<sub>f</sub>H°(<bdi>תוצרים</bdi>) − Σ ν Δ<sub>f</sub>H°(<bdi>מגיבים</bdi>)</div><p class="tiny">ליסוד בצורתו היציבה חום היצירה הוא אפס. ולמה הנוסחה נכונה: מסלול דמיוני דרך היסודות.</p></li><li class="kn"><label><input type="checkbox" data-know="3"><span class="kt">אנרגיה פנימית מול אנתלפיה של תגובה</span><span class="kk k-der">לדעת לפתח</span></label><div class="eq">Δ<sub>r</sub>U = Δ<sub>r</sub>H − RT Δn<sub><bdi>גז</bdi></sub></div><p class="tiny">מההגדרה <span class="m">H = U + pV</span>, לגזים אידיאליים בטמפרטורה קבועה. סופרים רק מולים של גז.</p></li><li class="kn"><label><input type="checkbox" data-know="4"><span class="kt">חוק קירכהוף</span><span class="kk k-der">לדעת לפתח</span></label><div class="eq">Δ<sub>r</sub>H(T<sub>2</sub>) = Δ<sub>r</sub>H(T<sub>1</sub>) + ΔC<sub>p</sub> (T<sub>2</sub> − T<sub>1</sub>)</div><p class="tiny">מסלול דמיוני: מקררים את המגיבים, מגיבים, ומחממים את התוצרים.</p></li><li class="kn"><label><input type="checkbox" data-know="5"><span class="kt">מסלול דמיוני עם מעבר פאזה</span><span class="kk k-der">לדעת לפתח</span></label><p class="tiny">המים במקפיא: מקררים, קופאים ב-<span class="m">0 °C</span>, ומקררים את הקרח. וכך גם מים מקוררי-יתר.</p></li><li class="kn"><label><input type="checkbox" data-know="6"><span class="kt">נתונים תרמוכימיים</span><span class="kk k-giv">ניתן בשאלה</span></label><p class="tiny">חומי יצירה, חומי בעירה, קיבולי חום וחומי מעבר פאזה. ניתנים בשאלה.</p></li></ul>
+  <div class="box stop"><span class="bt">ועכשיו</span>אם עברתם על הרשימה ואתם יודעים כל פריט בה, עוברים ללשונית ★: שמונה שאלות, וקוד הסיום. אם פריט אחד לא יושב, חוזרים לחלק שלו לפני הבוחן העצמי.</div>
+  <div class="donebar"><button class="donebtn" data-done="e">סיימתי את חלק ה׳</button><button class="nextbtn" data-go="game">לבוחן העצמי · ★</button></div>
+</div>
+
+</div>
+
+<div class="pane" id="pane-x">
+
+<div class="card lesson">
+  <h3>✚ · העשרה וחיזוק <span class="tagm opt">רשות</span></h3>
+  <p>שני תרגילים למי שרוצה עוד: אחד על <span class="m">H</span> כפונקציית מצב בעולם של יונים, ואחד שמחבר את כל ארבעת החלקים. הם לא חלק מההגשה, והפתרון המלא כאן.</p>
+</div>
+<div class="pq card"><div class="qh"><span class="qn ch">11</span><span class="qt">מחזור בורן-הבר</span><span class="lvl">★ · חלקים א׳–ב׳</span></div><p>אנרגיית הסריג של מלח בישול, <span class="m">Δ<sub>r</sub>H</span> של <span class="m">Na<sup>+</sup>(g) + Cl<sup>−</sup>(g) → NaCl(s)</span>, לא נמדדת ישירות: אין דרך לקחת יונים בודדים בגז ולתת להם להתגבש. נתונים, ב-<span class="m">kJ mol<sup>−1</sup></span>:</p><ul class="steps"><li>המראה של נתרן: <span class="m">+107.3</span></li><li>אנרגיית יינון של נתרן: <span class="m">+495.8</span></li><li>פירוק הקשר ב-<span class="m">Cl<sub>2</sub></span>: <span class="m">+243.4</span></li><li>קליטת אלקטרון בכלור, <span class="m">Cl(g) + e<sup>−</sup> → Cl<sup>−</sup>(g)</span>: <span class="m">−348.6</span></li><li><span class="m">Δ<sub>f</sub>H°(NaCl) = −411.2</span></li></ul><ol class="sub"><li>בנו מסלול מהיסודות במצבם הסטנדרטי עד יונים בגז, ומשם לגביש.</li><li>חשבו את אנרגיית הסריג.</li></ol><button class="revbtn" data-rev="rv19" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv19"><p><b>(א)</b> המסלול העקיף, ב-<span class="m">kJ mol<sup>−1</sup></span>:</p><ol class="steps"><li>נתרן מוצק הופך לאטומי נתרן בגז: <span class="m">+107.3</span>.</li><li>יינון של אטום הנתרן: <span class="m">+495.8</span>.</li><li>חצי מול <span class="m">Cl<sub>2</sub></span> מתפרק לאטומי כלור, חצי מאנרגיית הקשר: <span class="m">+121.7</span>.</li><li>אטום הכלור קולט אלקטרון: <span class="m">−348.6</span>.</li><li>היונים בגז מתגבשים: <span class="m">ΔH<sub><bdi>סריג</bdi></sub></span>, הנעלם.</li></ol><p>המסלול הישיר מאותם יסודות לאותו גביש: <span class="m">Δ<sub>f</sub>H°(NaCl) = −411.2</span>.</p><p><b>(ב)</b> חוק הס: שני המסלולים מתחילים ונגמרים באותו מקום.</p><div class="eq">−411.2 = 107.3 + 495.8 + 121.7 − 348.6 + ΔH<sub><bdi>סריג</bdi></sub></div><div class="eq">−411.2 = 376.2 + ΔH<sub><bdi>סריג</bdi></sub></div><div class="eq">ΔH<sub><bdi>סריג</bdi></sub> = −411.2 − 376.2 = −787.4&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p>המספר ענק לעומת <span class="m">Δ<sub>f</sub>H°</span>: יצירת יונים בגז עולה <span class="m">376 kJ</span>, והמשיכה החשמלית בגביש מחזירה פי שניים.</p></div></div><div class="pq card"><div class="qh"><span class="qn ch">12</span><span class="qt">כמה חמה להבה?</span><span class="lvl">אתגר · חלקים ב׳–ד׳</span></div><p>מתאן נשרף באוויר בכמות סטוכיומטרית: לכל מול חמצן באוויר יש 3.76 מול חנקן, שלא מגיב. המגיבים נכנסים ב-<span class="m">298 K</span>, והבעירה מהירה כל כך שאין זמן לחום לצאת. המים נשארים אדים. קיבולי החום המולריים, ב-<span class="m">J mol<sup>−1</sup> K<sup>−1</sup></span>: <span class="m">N<sub>2</sub></span> 29.1, <span class="m">CO<sub>2</sub></span> 37.1, אדי מים 33.6.</p><ol class="sub"><li>כתבו את התגובה עם החנקן. מהו <span class="m">Δ<sub>r</sub>H°</span> ב-<span class="m">298 K</span>?</li><li>הבעירה בלחץ קבוע. בנו מסלול דמיוני של שני שלבים, וחשבו את טמפרטורת הלהבה.</li><li>חזרו על סעיף ב׳ כשהבעירה בחמצן טהור. האם התוצאה סבירה?</li><li>אותה תערובת עם אוויר נשרפת בכלי סגור, קשיח ומבודד. מה הטמפרטורה הסופית?</li></ol><button class="revbtn" data-rev="rv20" aria-pressed="false">הצג פתרון מלא</button><div class="reveal" id="rv20"><p><b>(א)</b> שני מולי חמצן מביאים איתם 7.52 מולים של חנקן:</p><div class="eq">CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) + 7.52N<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2H<sub>2</sub>O(g) + 7.52N<sub>2</sub>(g)</div><p>החנקן מופיע בשני הצדדים ולא תורם:</p><div class="eq">Δ<sub>r</sub>H° = −393.5 + 2(−241.8) + 74.8 = −802.3&nbsp;kJ&nbsp;mol<sup>−1</sup></div><p><b>(ב)</b> הכלי לא מאבד חום והלחץ קבוע, ולכן <span class="m">ΔH = 0</span> בין המגיבים ב-<span class="m">298 K</span> לתוצרים בטמפרטורת הלהבה. מסלול: מגיבים ב-<span class="m">298 K</span>, ואחר כך מחממים את התוצרים. קיבול החום של התוצרים:</p><div class="eq">37.1 + 2(33.6) + 7.52(29.1) = 323.1 J K<sup>−1</sup></div><div class="eq">0 = −802,300 + 323.1 (T − 298.15)</div><div class="eq">T = 298.15 + 2483 = 2781 K</div><p><b>(ג)</b> בלי חנקן קיבול החום הוא <span class="m">37.1 + 67.2 = 104.3 J K<sup>−1</sup></span>:</p><div class="eq">T = 298 + 7692 ≈ 7990 K</div><p>לא סביר: הלהבה האמיתית מגיעה לבערך <span class="m">3000 K</span>. בטמפרטורות כאלה דו-תחמוצת הפחמן והמים מתפרקים חלקית, וקיבולי החום גדלים. החנקן באוויר הוא מה ש״מקרר״ את הלהבה: הוא סופג את רוב החום.</p><p><b>(ד)</b> בכלי קשיח ומבודד <span class="m">ΔU = 0</span>. מולי גז לפני ואחרי: 10.52 בשני הצדדים, <span class="m">Δn<sub><bdi>גז</bdi></sub> = 0</span>, ולכן <span class="m">Δ<sub>r</sub>U = Δ<sub>r</sub>H = −802.3&nbsp;kJ&nbsp;mol<sup>−1</sup></span>. עכשיו מחממים את התוצרים בנפח קבוע. לכל גז אידיאלי <span class="m">C̄<sub>V</sub> = C̄<sub>p</sub> − R</span>, ולתוצרים כולם:</p><div class="eq">C<sub>V</sub> = C<sub>p</sub> − nR = 323.1 − 10.52 × 8.314 = 235.7 J K<sup>−1</sup></div><div class="eq">T = 298.15 + <span class="frac"><span class="nu">802,300</span><span class="de">235.7</span></span> = 3703 K</div><p>חם יותר: בנפח קבוע התוצרים לא משקיעים עבודה בדחיפת הסביבה, וכל האנרגיה נשארת בחימום.</p></div></div>
+</div>
+
+<div class="pane" id="pane-game">
+  <div class="fnbar"><span class="lab">שמונה שאלות אישיות — האחרונה אתגר</span><span class="expr">קוד סיום = ההגשה</span></div>
+  <div class="wrap one">
+    <div class="card">
+      <div class="num"><label for="g-num">מספר התלמיד (1 עד 50):</label><input type="number" id="g-num" min="1" max="50" step="1" placeholder="—"><button class="chkbtn" id="g-start">קבלו שאלות</button></div>
+      <div class="hint2">כל תלמיד מקבל מספרים משלו. תשובה נכונה עד 1%. פתרון מלא במחברת — הבוחן בודק רק את המספר.</div>
+      <div id="g-qs"></div>
+      <div class="codebox" id="g-code" hidden><div>כל השאלות נכונות. קוד הסיום שלכם:</div><div class="code" id="g-codev"></div><div class="hint2">שלחו לי את הקוד יחד עם מספר התלמיד, עד יום רביעי 6.1. לכל מספר קוד אחר.</div></div>
+      <button class="bigbtn alt" id="g-export">ייצוא התשובות שלי</button>
+      <textarea id="g-out" readonly placeholder="כאן יופיע סיכום התשובות"></textarea>
+      <div class="hint2">התשובות לא נשמרות בדפדפן. לפני שסוגרים — ייצוא והעתקה.</div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">תרמודינמיקה לכימאים · למידה עצמית 2 · ד״ר עומרי מורג · הסימולציה עובדת גם בלי אינטרנט</div>
+
+<footer class="foot">
+  <span>לומדה ללמידה עצמית 2 · גרסה 18.12.2026</span>
+  <a href="index.html#topic/4">לאתר הקורס · תרמוכימיה</a>
+  <a href="index.html#formulas/u4">נוסחאות ופיתוחים</a>
+  <a href="index.html#feedback">משהו לא ברור? כתבו לי הערה</a>
+</footer>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function setupCanvas(canvas){
+  const dpr = Math.max(1, Math.min(3, window.devicePixelRatio || 1));
+  const rect = canvas.getBoundingClientRect();
+  if(rect.width < 2 || rect.height < 2) return null;          /* לשונית מוסתרת */
+  const cssW = canvas.clientWidth || Math.floor(rect.width), cssH = canvas.clientHeight || Math.floor(rect.height);
+  if(canvas.width !== Math.round(cssW*dpr) || canvas.height !== Math.round(cssH*dpr)){
+    canvas.width = Math.round(cssW*dpr); canvas.height = Math.round(cssH*dpr); }
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,cssW,cssH);
+  return { ctx, w:cssW, h:cssH };
+}
+/* עברית ומספרים לעולם לא באותה מחרוזת; הכיוון נקבע במפורש בכל fillText */
+function heT(ctx,t,x,y,a){ ctx.save(); ctx.direction='rtl'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+function ltrT(ctx,t,x,y,a){ ctx.save(); ctx.direction='ltr'; ctx.textAlign=a||'center'; ctx.fillText(t,x,y); ctx.restore(); }
+const FONT = w => (w||700)+' 12px Heebo, system-ui, sans-serif';
+function fmtS(v,d){ if(!Number.isFinite(v)) return '—'; const s=Math.abs(v).toFixed(d===undefined?1:d); return (v<0 && +s!==0?'-':'')+s; }
+function fmtE(v){ if(v===0) return '0'; if(!Number.isFinite(v)) return '∞'; const e=Math.floor(Math.log10(Math.abs(v)));
+  if(e>=-2 && e<5) return fmtS(v, Math.max(0, 2-e)); const m=v/10**e; return m.toFixed(2)+'×10'+sup(e); }
+function sup(n){ const m={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return String(n).split('').map(c=>m[c]).join(''); }
+function niceTicks(a,b,px,per){
+  const n=Math.max(2, Math.floor(px/per)); const raw=(b-a)/n;
+  const p=Math.pow(10,Math.floor(Math.log10(raw))); const m=raw/p;
+  const step=(m<1.5?1:m<3.5?2:m<7.5?5:10)*p;
+  const out=[]; for(let t=Math.ceil(a/step-1e-9)*step; t<=b+1e-9; t+=step) out.push(+t.toFixed(10));
+  return out;
+}
+function tickStr(t){ const s=String(+t.toPrecision(6)); return s.replace('-','-'); }
+/* מערכת צירים: כותרת עברית בשורה אחת, יחידה בשורה מתחת */
+function axes(ctx,w,h,xr,yr,xt,xu,yt,yu,opt){
+  opt=opt||{};
+  const P={x0:68, x1:w-16, y1:38, y0:h-54};
+  const X=v=>P.x0+(v-xr[0])/(xr[1]-xr[0])*(P.x1-P.x0), Y=v=>P.y0-(v-yr[0])/(yr[1]-yr[0])*(P.y0-P.y1);
+  ctx.strokeStyle=css('--line'); ctx.lineWidth=1;
+  const xs=niceTicks(xr[0],xr[1],P.x1-P.x0,85), ys=niceTicks(yr[0],yr[1],P.y0-P.y1,52);
+  ctx.font=FONT(600); ctx.fillStyle=css('--muted');
+  for(const t of xs){ const x=X(t); ctx.beginPath(); ctx.moveTo(x,P.y1); ctx.lineTo(x,P.y0); ctx.stroke(); ltrT(ctx,tickStr(t),x,P.y0+16); }
+  for(const t of ys){ const y=Y(t); ctx.beginPath(); ctx.moveTo(P.x0,y); ctx.lineTo(P.x1,y); ctx.stroke(); ltrT(ctx,tickStr(t),P.x0-7,y+4,'right'); }
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=1.6; ctx.beginPath(); ctx.moveTo(P.x0,P.y1); ctx.lineTo(P.x0,P.y0); ctx.lineTo(P.x1,P.y0); ctx.stroke();
+  ctx.fillStyle=css('--primary'); ctx.font=FONT(800);
+  heT(ctx,xt,(P.x0+P.x1)/2,h-24); ltrT(ctx,'['+xu+']',(P.x0+P.x1)/2,h-6);
+  heT(ctx,yt,8,13,'left'); ltrT(ctx,'['+yu+']',8,31,'left');
+  return {P,X,Y};
+}
+
+function rng(seed){ let a=seed>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^t>>>15,t|1); t^=t+Math.imul(t^t>>>7,t|61); return ((t^t>>>14)>>>0)/4294967296; }; }
+const G={n:null, qs:[], log:[]};
+function gRender(){
+  $('g-qs').innerHTML=G.qs.map((q,i)=>`<div class="gq${q.star?' star':''}"><div class="gt"><b>${i+1}.</b> ${q.t}</div>
+    <div class="ga"><input type="text" inputmode="decimal" id="ga-${i}" aria-label="תשובה לשאלה ${i+1}"><span class="m">${q.u}</span><button class="chkbtn" data-i="${i}">בדיקה</button><span class="gv" id="gv-${i}"></span></div></div>`).join('');
+  document.querySelectorAll('#g-qs .chkbtn').forEach(b=>b.addEventListener('click',()=>gCheck(+b.dataset.i)));
+}
+function num(s){ return parseFloat(String(s).replace(/−/g,'-').replace(/,/g,'.').replace(/\s+/g,'').trim()); }
+function gCheck(i){
+  const q=G.qs[i], v=num($('ga-'+i).value), el=$('gv-'+i);
+  if(!Number.isFinite(v)){ el.textContent='הקלידו מספר'; el.className='gv bad'; return; }
+  const ok=Math.abs(v-q.ans)<=0.01*Math.abs(q.ans)+1e-9;
+  q.tries=(q.tries||0)+1; q.last=String($('ga-'+i).value).trim(); q.ok=q.ok||ok;
+  el.textContent= ok? '✓ נכון' : '✕ עוד לא — בדקו סימנים ויחידות'; el.className='gv '+(ok?'ok':'bad');
+}
+function gExport(){
+  if(!G.n){ $('g-out').value='קודם מספר תלמיד.'; return; }
+  const L=[GAME_TITLE,'תלמיד מספר '+G.n,''];
+  G.qs.forEach((q,i)=>L.push(`${i+1}: ${q.last===undefined?'—':q.last} ${q.u}  ${q.ok?'נכון':'לא נכון'}  ניסיונות: ${q.tries||0}`));
+  L.push('', 'exported: '+new Date().toLocaleString('en-GB'));
+  $('g-out').value=L.join('\n'); $('g-out').select();
+  try{ navigator.clipboard && navigator.clipboard.writeText($('g-out').value); }catch(e){}
+}
+
+
+const GAME_TITLE='תרמודינמיקה · למידה עצמית 2 · מסלולי הס';
+const RT=2.4788;                 // kJ/mol ב-298.15 K
+const M=s=>'<span class="m">'+s+'</span>';
+function clampR(r){ return Math.max(2,r); }
+function arrow(ctx,x,y1,y2,col,w,dash){
+  ctx.save(); ctx.strokeStyle=col; ctx.fillStyle=col; ctx.lineWidth=w||3; if(dash) ctx.setLineDash(dash);
+  const dir=y2>y1?1:-1, hl=Math.min(11,Math.abs(y2-y1)*0.4);
+  ctx.beginPath(); ctx.moveTo(x,y1); ctx.lineTo(x,y2-dir*hl*0.6); ctx.stroke(); ctx.setLineDash([]);
+  if(hl>2){ ctx.beginPath(); ctx.moveTo(x,y2); ctx.lineTo(x-hl*0.55,y2-dir*hl); ctx.lineTo(x+hl*0.55,y2-dir*hl); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
+/* מיקום קווי רמה: ליניארי, אבל עם מרווח מינימלי בין רמות שכנות */
+function levelYs(Hs,top,bot,minGap){
+  const hi=Math.max(...Hs), lo=Math.min(...Hs), sp=(hi-lo)||1;
+  let ys=Hs.map(H=>top+(hi-H)/sp*(bot-top));
+  const idx=Hs.map((_,i)=>i).sort((a,b)=>ys[a]-ys[b]); let adj=false;
+  for(let k=1;k<idx.length;k++){ const a=idx[k-1], b=idx[k]; if(ys[b]-ys[a]<minGap){ ys[b]=ys[a]+minGap; adj=true; } }
+  const mx=Math.max(...ys); if(mx>bot){ const s=(bot-top)/(mx-top); ys=ys.map(y=>top+(y-top)*s); }
+  return {ys,adj};
+}
+
+/* =========================== א — סולם האנתלפיה =========================== */
+const ACASES={
+  co:{u:'kJ mol⁻¹', tgt:[0,1], eq:'C(s) + ½O₂(g) → CO(g)',
+      lv:[{f:'C + O₂',H:0},{f:'CO + ½O₂',H:-110.5},{f:'CO₂',H:-393.5}],
+      kn:[{a:0,b:2,eq:'C(s) + O₂(g) → CO₂(g)'},{a:1,b:2,eq:'CO(g) + ½O₂(g) → CO₂(g)'}],
+      note:'את הבעירה של '+M('CO')+' הופכים, '+M('ΔH = +283.0')+', ומוסיפים לבעירה של פחמן. '+M('CO₂')+' מצטמצם.'},
+  c2h2:{u:'kJ mol⁻¹', tgt:[1,0], eq:'2C(s) + H₂(g) → C₂H₂(g)',
+      lv:[{f:'C₂H₂ + 5/2 O₂',H:226.8},{f:'2C + H₂ + 5/2 O₂',H:0},{f:'2CO₂ + H₂O(l)',H:-1072.8}],
+      kn:[{a:1,b:2,eq:'2C + H₂ + 5/2 O₂ → 2CO₂ + H₂O(l)',he:'שתי בעירות של פחמן ואחת של מימן'},{a:0,b:2,eq:'C₂H₂ + 5/2 O₂ → 2CO₂ + H₂O(l)'}],
+      note:'הנעלם עולה למעלה: אצטילן נמצא מעל היסודות שלו, ולכן חום היצירה שלו חיובי.'},
+  wc:{u:'kcal mol⁻¹', tgt:[0,1], eq:'W(s) + C(s) → WC(s)',
+      lv:[{f:'W + C + 5/2 O₂',H:0},{f:'WC + 5/2 O₂',H:-8.41},{f:'WO₃ + CO₂',H:-294.21}],
+      kn:[{a:0,b:2,eq:'W + C + 5/2 O₂ → WO₃ + CO₂',he:'בעירת טונגסטן ובעירת פחמן'},{a:1,b:2,eq:'WC + 5/2 O₂ → WO₃ + CO₂'}],
+      note:'שני מספרים גדולים, הפרש קטן: חצי אחוז שגיאה בבעירה משנה את התשובה ב-'+M('17%')+'.'},
+  c3:{u:'kJ mol⁻¹', tgt:[0,1], eq:'C₃H₄(g) + 2H₂(g) → C₃H₈(g)',
+      lv:[{f:'C₃H₄ + 2H₂ + 5O₂',H:0},{f:'C₃H₈ + 5O₂',H:-288.9},{f:'3CO₂ + 4H₂O(l)',H:-2508.0}],
+      kn:[{a:0,b:2,eq:'C₃H₄ + 2H₂ + 5O₂ → 3CO₂ + 4H₂O(l)',he:'בעירת פרופין ושתי בעירות של מימן'},{a:1,b:2,eq:'C₃H₈ + 5O₂ → 3CO₂ + 4H₂O(l)'}],
+      note:'עם חומי בעירה: מגיבים פחות תוצרים. '+M('−2508.0 − (−2219.1) = −288.9')}
+};
+const SA={c:'co', show:false};
+function aVal(){ const k=ACASES[SA.c]; return k.lv[k.tgt[1]].H-k.lv[k.tgt[0]].H; }
+function drawA(){
+  const c=setupCanvas($('cv-a')); if(!c) return; const {ctx,w,h}=c; const k=ACASES[SA.c];
+  const top=74, bot=h-34, {ys,adj}=levelYs(k.lv.map(l=>l.H),top,bot,58);
+  const x0=Math.min(150,w*0.34), x1=w-14;
+  ctx.font=FONT(800); ctx.fillStyle=css('--primary');
+  heT(ctx,'אנתלפיה',10,16,'left'); ltrT(ctx,'['+k.u.replace(' mol⁻¹','')+']',10,33,'left');
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(x0-12,top-14); ctx.lineTo(x0-12,bot+10); ctx.stroke();
+  k.lv.forEach((l,i)=>{ ctx.strokeStyle=css('--ink'); ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x0,ys[i]); ctx.lineTo(x1,ys[i]); ctx.stroke();
+    ctx.fillStyle=css('--ink'); ctx.font=FONT(800); ltrT(ctx,l.f,x0-18,ys[i]-6,'right');
+    if(SA.show){ ctx.fillStyle=css('--muted'); ctx.font=FONT(600); ltrT(ctx,'H = '+fmtS(l.H,2),x0-18,ys[i]+13,'right'); } });
+  const span=x1-x0, cols=[x0+span*0.22, x0+span*0.5, x0+span*0.78];
+  k.kn.forEach((a,i)=>{ const x=cols[i===0?0:2]; arrow(ctx,x,ys[a.a],ys[a.b],css('--primary'),3.4);
+    const v=k.lv[a.b].H-k.lv[a.a].H; ctx.font=FONT(800); ctx.fillStyle=css('--primary');
+    ltrT(ctx,fmtS(v,2),x+8,(ys[a.a]+ys[a.b])/2+4,'left'); });
+  const [ta,tb]=k.tgt; arrow(ctx,cols[1],ys[ta],ys[tb],css('--warn'),4,SA.show?null:[7,5]);
+  ctx.font=FONT(800); ctx.fillStyle=css('--warn');
+  ltrT(ctx,SA.show?fmtS(aVal(),2):'?',cols[1]+9,(ys[ta]+ys[tb])/2+4,'left');
+  if(adj){ ctx.font=FONT(600); ctx.fillStyle=css('--muted'); heT(ctx,'המרווחים לא בקנה מידה',x1,h-10,'right'); }
+}
+function updA(){ const k=ACASES[SA.c];
+  $('a-eq').innerHTML='<div class="he">רוצים:</div><div class="lt">'+k.eq+'</div><div class="he">ידוע:</div>'+
+    k.kn.map(a=>(a.he?'<div class="he">'+a.he+':</div>':'')+'<div class="lt">'+a.eq+'&nbsp;&nbsp; ΔH = '+fmtS(k.lv[a.b].H-k.lv[a.a].H,2)+'</div>').join('');
+  $('a-unit').textContent=k.u; $('a-gv').textContent=''; $('a-guess').value='';
+  $('a-note').innerHTML=SA.show? k.note : 'שני מסלולים בין אותם קווים חייבים לרדת באותו גובה. מה חסר במסלול העקיף?';
+  drawA(); }
+
+/* =========================== ב — דרך היסודות =========================== */
+const FH={'CO2':[-393.5,'CO₂(g)'],'H2Ol':[-285.8,'H₂O(l)'],'H2Og':[-241.8,'H₂O(g)'],'CH4':[-74.8,'CH₄(g)'],'EtOH':[-277.7,'C₂H₅OH(l)'],
+  'NH3':[-45.9,'NH₃(g)'],'NO':[91.3,'NO(g)'],'H2O2':[-187.8,'H₂O₂(l)'],'Oct':[-250.1,'C₈H₁₈(l)'],'O2':[0,'O₂(g)']};
+const BCASES={ ch4:{R:[[1,'CH4'],[2,'O2']],P:[[1,'CO2'],[2,'W']]}, etoh:{R:[[1,'EtOH'],[3,'O2']],P:[[2,'CO2'],[3,'W']]},
+  nh3:{R:[[4,'NH3'],[5,'O2']],P:[[4,'NO'],[6,'H2Og']]}, h2o2:{R:[[2,'H2O2']],P:[[2,'W'],[1,'O2']]}, oct:{R:[[1,'Oct'],[12.5,'O2']],P:[[8,'CO2'],[9,'W']]} };
+const SB={c:'ch4', gas:false};
+const sp=k=> k==='W'? (SB.gas?'H2Og':'H2Ol') : k;
+const coefS=n=> n===1?'':(n===12.5?'25/2 ':String(n));
+const sideS=L=>L.map(([n,k])=>coefS(n)+FH[sp(k)][1]).join(' + ');
+function bCalc(){ const c=BCASES[SB.c]; const s=L=>L.reduce((a,[n,k])=>a+n*FH[sp(k)][0],0); const R=s(c.R), P=s(c.P); return {R,P,d:P-R}; }
+function drawB(){
+  const c=setupCanvas($('cv-b')); if(!c) return; const {ctx,w,h}=c; const cs=BCASES[SB.c], v=bCalc();
+  const top=56, bot=h-84, {ys,adj}=levelYs([0,v.R,v.P],top,bot,56);
+  const x0=18, x1=w-14, xm=(x0+x1)/2;
+  const segs=[[x0+(x1-x0)*0.04,x0+(x1-x0)*0.30],[x0+(x1-x0)*0.37,x0+(x1-x0)*0.63],[x0+(x1-x0)*0.70,x0+(x1-x0)*0.96]];
+  const yR=ys[1], yE=ys[0], yP=ys[2];
+  ctx.lineWidth=3.2;
+  ctx.strokeStyle=css('--ink'); ctx.beginPath(); ctx.moveTo(segs[0][0],yR); ctx.lineTo(segs[0][1],yR); ctx.stroke();
+  ctx.strokeStyle=css('--muted'); ctx.beginPath(); ctx.moveTo(segs[1][0],yE); ctx.lineTo(segs[1][1],yE); ctx.stroke();
+  ctx.strokeStyle=css('--ink'); ctx.beginPath(); ctx.moveTo(segs[2][0],yP); ctx.lineTo(segs[2][1],yP); ctx.stroke();
+  ctx.font=FONT(800); ctx.fillStyle=css('--ink');
+  ltrT(ctx,sideS(cs.R),(segs[0][0]+segs[0][1])/2,yR-8); ltrT(ctx,sideS(cs.P),(segs[2][0]+segs[2][1])/2,yP-8);
+  ctx.fillStyle=css('--muted'); heT(ctx,'יסודות',(segs[1][0]+segs[1][1])/2,yE-8);
+  ctx.font=FONT(600); ctx.fillStyle=css('--muted');
+  ltrT(ctx,fmtS(v.R,1),(segs[0][0]+segs[0][1])/2,yR+16); ltrT(ctx,'0',(segs[1][0]+segs[1][1])/2,yE+16); ltrT(ctx,fmtS(v.P,1),(segs[2][0]+segs[2][1])/2,yP+16);
+  const xa=(segs[0][1]+segs[1][0])/2, xb=(segs[1][1]+segs[2][0])/2;
+  if(Math.abs(yE-yR)>4) arrow(ctx,xa,yR,yE,css('--accent'),3);
+  if(Math.abs(yP-yE)>4) arrow(ctx,xb,yE,yP,css('--primary'),3);
+  ctx.font=FONT(800); ctx.fillStyle=css('--accentdk'); ltrT(ctx,fmtS(-v.R,1),xa,Math.min(yR,yE)-6);
+  ctx.fillStyle=css('--primary'); ltrT(ctx,fmtS(v.P,1),xb,Math.min(yE,yP)-6);
+  // התגובה עצמה — חץ קשת מהמגיבים לתוצרים, מתחת
+  const yq=Math.max(yR,yP)+50;
+  ctx.save(); ctx.strokeStyle=css('--warn'); ctx.lineWidth=3; ctx.setLineDash([7,5]);
+  const xr=(segs[0][0]+segs[0][1])/2, xp=(segs[2][0]+segs[2][1])/2;
+  ctx.beginPath(); ctx.moveTo(xr,yR+24); ctx.lineTo(xr,yq); ctx.lineTo(xp,yq); ctx.lineTo(xp,yP+26); ctx.stroke(); ctx.setLineDash([]); ctx.restore();
+  arrow(ctx,xp,yq,yP+26,css('--warn'),3);
+  ctx.font=FONT(800); ctx.fillStyle=css('--warn'); ltrT(ctx,'ΔrH° = '+fmtS(v.d,1),xm,yq+18);
+  if(adj){ ctx.font=FONT(600); ctx.fillStyle=css('--muted'); heT(ctx,'המרווחים לא בקנה מידה',x1,14,'right'); }
+}
+function updB(){ const cs=BCASES[SB.c], v=bCalc();
+  const hasW=[...cs.P,...cs.R].some(([n,k])=>k==='W'); $('b-gas').disabled=!hasW; $('b-gas').style.opacity=hasW?1:0.45;
+  $('b-eq').innerHTML='<div class="lt">'+sideS(cs.R)+' → '+sideS(cs.P)+'</div>';
+  const row=(lab,[n,k])=>{ const [H,nm]=FH[sp(k)]; return `<tr><td class="he">${lab}</td><td>${n===12.5?'12.5':n}</td><td>${nm}</td><td>${fmtS(H,1)}</td><td>${fmtS(n*H,1)}</td></tr>`; };
+  $('b-tbl').innerHTML='<tr><th></th><th>ν</th><th>חומר</th><th>Δ<sub>f</sub>H°</th><th>ν·Δ<sub>f</sub>H°</th></tr>'+cs.R.map(x=>row('מגיב',x)).join('')+cs.P.map(x=>row('תוצר',x)).join('');
+  $('b-r1').textContent=fmtS(-v.R,1); $('b-r2').textContent=fmtS(v.P,1); $('b-r3').textContent=fmtS(v.d,1);
+  $('b-note').innerHTML= SB.c==='ch4'? (SB.gas?'עם אדי מים: '+M('−802.3')+'. ההפרש מהנוזל, '+M('88.0')+', הוא פעמיים חום האידוי — '+M('44.0')+' למול מים.':'החמצן הוא יסוד — '+M('Δ<sub>f</sub>H° = 0')+', ולכן הוא לא תורם. נסו את המתג של אדי המים.')
+    : SB.c==='nh3'? M('NO')+' עצמו מעל היסודות, '+M('+91.3')+', ובכל זאת התגובה אקזותרמית מאוד — בגלל יצירת המים.'
+    : SB.c==='h2o2'? 'שני מולי מי חמצן לכל מול תגובה. החמצן שנוצר הוא יסוד, ולכן לא תורם.'
+    : 'המסלול דרך היסודות לא קורה במעבדה — הוא רק חייב להיות מוגדר היטב.';
+  drawB(); }
+
+/* =========================== ג — ΔU מול ΔH =========================== */
+const CCASES={ ch4:{eq:'CH₄(g) + 2O₂(g) → CO₂(g) + 2H₂O(l)',dH:-890.3,nR:3,nP:1},
+  nh3s:{eq:'N₂(g) + 3H₂(g) → 2NH₃(g)',dH:-91.8,nR:4,nP:2},
+  caco3:{eq:'CaCO₃(s) → CaO(s) + CO₂(g)',dH:178.3,nR:0,nP:1},
+  h2o2:{eq:'2H₂O₂(l) → 2H₂O(l) + O₂(g)',dH:-196.0,nR:0,nP:1},
+  glu:{eq:'C₆H₁₂O₆(s) + 6O₂(g) → 6CO₂(g) + 6H₂O(l)',dH:-2802.5,nR:6,nP:6},
+  oct:{eq:'C₈H₁₈(l) + 25/2 O₂(g) → 8CO₂(g) + 9H₂O(l)',dH:-5470.1,nR:12.5,nP:8} };
+const SCc={c:'ch4'};
+function cCalc(){ const k=CCASES[SCc.c], dn=k.nP-k.nR, W=-RT*dn; return {k,dn,W,dU:k.dH-RT*dn}; }
+function drawC(){
+  const c=setupCanvas($('cv-c')); if(!c) return; const {ctx,w,h}=c; const {k,dn,W}=cCalc();
+  const cw=Math.min(150,w*0.28), ch=h-120, by=h-46, gx=[w*0.30-cw/2, w*0.72-cw/2];
+  const nmax=Math.max(k.nR,k.nP,1), hh=n=>14+(ch-40)*n/nmax;
+  // בוכנה
+  const x=gx[0];
+  ctx.strokeStyle=css('--primary'); ctx.lineWidth=3; ctx.beginPath(); ctx.moveTo(x,by-ch); ctx.lineTo(x,by); ctx.lineTo(x+cw,by); ctx.lineTo(x+cw,by-ch); ctx.stroke();
+  const hR=hh(k.nR), hP=hh(k.nP);
+  ctx.fillStyle=css('--sky'); ctx.globalAlpha=0.35; ctx.fillRect(x+2,by-hP,cw-4,hP-1); ctx.globalAlpha=1;
+  ctx.fillStyle=css('--muted'); ctx.fillRect(x+2,by-hP-9,cw-4,9);
+  ctx.save(); ctx.setLineDash([6,5]); ctx.strokeStyle=css('--warn'); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(x-6,by-hR); ctx.lineTo(x+cw+6,by-hR); ctx.stroke(); ctx.restore();
+  if(Math.abs(hR-hP)>14) arrow(ctx,x+cw+18,by-hR,by-hP,css('--gold'),3);
+  for(let i=0;i<3;i++){ const ax=x+cw*(0.2+0.3*i); arrow(ctx,ax,by-ch-34,by-ch-8,css('--muted'),2); }
+  // פצצה
+  const y=gx[1];
+  ctx.strokeStyle=css('--ink'); ctx.lineWidth=7; ctx.strokeRect(y,by-ch*0.75,cw,ch*0.75);
+  ctx.fillStyle=css('--warn'); ctx.globalAlpha=0.18; ctx.fillRect(y+4,by-ch*0.75+4,cw-8,ch*0.75-8); ctx.globalAlpha=1;
+  ctx.font=FONT(800); ctx.fillStyle=css('--ink');
+  heT(ctx,'בוכנה, לחץ קבוע',x+cw/2,by+20); heT(ctx,'פצצה, נפח קבוע',y+cw/2,by+20);
+  ctx.fillStyle=css('--muted'); ctx.font=FONT(600);
+  heT(ctx,'קו מקווקו: לפני',x+cw/2,by+37); heT(ctx,'אין עבודה',y+cw/2,by+37);
+  ctx.font=FONT(800); ctx.fillStyle=css('--gold');
+  ltrT(ctx,'W = '+fmtS(W,2)+' kJ',x+cw/2,by-ch-42);
+  ctx.fillStyle=css('--ink'); ltrT(ctx,'W = 0',y+cw/2,by-ch*0.75-12);
+}
+function updC(){ const {k,dn,W,dU}=cCalc();
+  $('c-eq').innerHTML='<div class="lt">'+k.eq+'</div>';
+  $('c-dn').textContent=fmtS(dn,1); $('c-W').textContent=fmtS(W,2); $('c-H').textContent=fmtS(k.dH,1); $('c-U').textContent=fmtS(dU,1);
+  $('c-note').innerHTML= dn<0? 'הגז מתכווץ, והאטמוספירה עושה עבודה על המערכת. בבוכנה יוצא יותר חום מאשר בפצצה.'
+    : dn>0? 'נוצר גז שדוחף את האטמוספירה ומשקיע עבודה. בבוכנה יוצא פחות חום (או נכנס יותר) מאשר בפצצה.'
+    : 'מספר מולי הגז לא משתנה: אין עבודה גם בבוכנה, ו-'+M('ΔU = ΔH')+'. לכן מדידה בפצצה של מזון נותנת ישר את '+M('ΔH')+'.';
+  drawC(); }
+
+/* =========================== ד — המים במקפיא =========================== */
+const SD={T1:10, T2:-10, sc:false};
+const Hl=T=>18*T, Hs=T=>-1440+9*T;   // cal, אפס: מים ב-0 °C
+function drawD(){
+  const c=setupCanvas($('cv-d')); if(!c) return; const {ctx,w,h}=c;
+  const xr=[-32,42], yr=[-1760,800];
+  const {X,Y,P}=axes(ctx,w,h,xr,yr,'טמפרטורה','°C','אנתלפיה','cal');
+  ctx.save(); ctx.beginPath(); ctx.rect(P.x0,P.y1,P.x1-P.x0,P.y0-P.y1); ctx.clip();
+  const line=(f,a,b,col,wd,dash)=>{ ctx.strokeStyle=col; ctx.lineWidth=wd; ctx.setLineDash(dash||[]); ctx.beginPath(); ctx.moveTo(X(a),Y(f(a))); ctx.lineTo(X(b),Y(f(b))); ctx.stroke(); ctx.setLineDash([]); };
+  line(Hl,0,xr[1],css('--primary'),2.4); line(Hl,xr[0],0,css('--primary'),2,[6,5]);
+  line(Hs,xr[0],0,css('--sky'),2.4);
+  const p1=[SD.T1,Hl(SD.T1)], p3=[0,0], p4=[0,Hs(0)], p2=[SD.T2,Hs(SD.T2)], p5=[SD.T2,Hl(SD.T2)];
+  ctx.strokeStyle=css('--warn'); ctx.lineWidth=4.5; ctx.beginPath(); ctx.moveTo(X(p1[0]),Y(p1[1])); ctx.lineTo(X(0),Y(0)); ctx.stroke();
+  arrow(ctx,X(0),Y(0),Y(p4[1]),css('--warn'),4.5);
+  ctx.strokeStyle=css('--warn'); ctx.lineWidth=4.5; ctx.beginPath(); ctx.moveTo(X(0),Y(p4[1])); ctx.lineTo(X(p2[0]),Y(p2[1])); ctx.stroke();
+  ctx.save(); ctx.strokeStyle=css('--muted'); ctx.lineWidth=1.6; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(X(p1[0]),Y(p1[1])); ctx.lineTo(X(p2[0]),Y(p2[1])); ctx.stroke(); ctx.restore();
+  if(SD.sc) arrow(ctx,X(p5[0]),Y(p5[1]),Y(p2[1]),css('--gold'),4);
+  ctx.restore();
+  const dot=(p,lab,col)=>{ ctx.fillStyle=col; ctx.beginPath(); ctx.arc(X(p[0]),Y(p[1]),clampR(6),0,Math.PI*2); ctx.fill();
+    ctx.font=FONT(800); ctx.fillStyle=css('--ink'); ltrT(ctx,lab,X(p[0])+10,Y(p[1])-8,'left'); };
+  dot(p1,'1',css('--warn')); dot(p3,'3',css('--warn')); dot(p4,'4',css('--warn')); dot(p2,'2',css('--warn'));
+  if(SD.sc) dot(p5,'5',css('--gold'));
+  ctx.font=FONT(800); ctx.fillStyle=css('--warn'); ltrT(ctx,'−1440',X(0)+10,Y(-720),'left');
+}
+function updD(){
+  $('d-T1v').textContent=SD.T1+' °C'; $('d-T2v').textContent=SD.T2.toLocaleString('en-US')+' °C';
+  $('d-T2v').style.direction='ltr';
+  const r1=Hl(0)-Hl(SD.T1), r2=-1440, r3=Hs(SD.T2)-Hs(0), tot=r1+r2+r3, r5=Hs(SD.T2)-Hl(SD.T2);
+  $('d-r1').textContent=fmtS(r1,0); $('d-r2').textContent=fmtS(r2,0); $('d-r3').textContent=fmtS(r3,0);
+  $('d-r4').textContent=fmtS(tot,0)+' = '+fmtS(tot*4.184/1000,2)+' kJ'; $('d-r5').textContent=SD.sc? fmtS(r5,0) : '—';
+  $('d-note').innerHTML= SD.sc? 'קפיאה ישירה במקפיא משחררת פחות מ-'+M('1440 cal')+': המים כבר איבדו יותר אנתלפיה בקירור מאשר הקרח, כי החום הסגולי שלהם כפול. קירכהוף: '+M('−1440 + (−9)·('+SD.T2+') = '+fmtS(r5,0))
+    : 'הקו האפור — התהליך האמיתי, שלא יודעים לחשב. הקו הכתום — מסלול דמיוני עם אותם קצוות. השלב השולט: הקפיאה.';
+  drawD(); }
+
+/* =========================== ★ בוחן עצמי =========================== */
+function codeFor2(N){ const v=(N*5281+1777)%46649; const s=v.toString(36).toUpperCase().padStart(3,'0'); return 'TC2-'+s+'ABCDEFGHJKLMNPQRSTUVWXYZ'[(N*17+5)%24]; }
+function makeQs(n){
+  const r=rng(n*7919+13), choose=a=>a[Math.floor(r()*a.length)], qs=[];
+  { const R=choose([{eq:'N₂(g) + 3H₂(g) → 2NH₃(g)',dH:-91.8},{eq:'2SO₂(g) + O₂(g) → 2SO₃(g)',dH:-197.8},{eq:'H₂(g) + Cl₂(g) → 2HCl(g)',dH:-184.6}]);
+    const kf=choose([[0.5,'חצי'],[2,'פי 2'],[1.5,'פי 1.5'],[3,'פי 3']]);
+    qs.push({t:`נתון ${M(R.eq)} עם ${M('ΔH = '+R.dH+' kJ mol⁻¹')}. מהו ${M('ΔH')} של התגובה ההפוכה, כשכל המקדמים מוכפלים ב${kf[1]}?`,u:'kJ',ans:-kf[0]*R.dH}); }
+  { const m=choose([5,10,14,20,28,35,50]);
+    qs.push({t:`חום הבעירה של פחמן: ${M('−393.5 kJ mol⁻¹')}; חום הבעירה של ${M('CO')}: ${M('−283.0 kJ mol⁻¹')}. מהו ${M('Q')} כשנוצרים ${M(m+' g')} של ${M('CO')} מפחמן וחמצן בלחץ קבוע? ${M('M<sub>w</sub>(CO) = 28.01')}. היזהרו בסימן.`,u:'kJ',ans:-110.5*m/28.01}); }
+  { const R=choose([
+      {t:'C₂H₅OH(l) + 3O₂ → 2CO₂ + 3H₂O(l)',d:'Δ<sub>f</sub>H°: C₂H₅OH(l) −277.7, CO₂ −393.5, H₂O(l) −285.8',a:-1366.7},
+      {t:'C₃H₈(g) + 5O₂ → 3CO₂ + 4H₂O(l)',d:'Δ<sub>f</sub>H°: C₃H₈ −103.8, CO₂ −393.5, H₂O(l) −285.8',a:-2219.9},
+      {t:'CH₄(g) + 2O₂ → CO₂ + 2H₂O(g)',d:'Δ<sub>f</sub>H°: CH₄ −74.8, CO₂ −393.5, H₂O(g) −241.8',a:-802.3},
+      {t:'4NH₃(g) + 5O₂ → 4NO(g) + 6H₂O(g)',d:'Δ<sub>f</sub>H°: NH₃ −45.9, NO +91.3, H₂O(g) −241.8',a:-902.0}]);
+    qs.push({t:`חשבו את ${M('Δ<sub>r</sub>H°')} של ${M(R.t)}. הנתונים, ב-${M('kJ mol⁻¹')}: ${M(R.d)}.`,u:'kJ mol⁻¹',ans:R.a}); }
+  { const R=choose([{k:'nh3s'},{k:'caco3'},{k:'h2o2'},{k:'oct'},{k:'ch4'}]); const C=CCASES[R.k];
+    qs.push({t:`בלחץ קבוע וב-${M('298.15 K')} נמדד ${M('Δ<sub>r</sub>H = '+C.dH+' kJ mol⁻¹')} לתגובה ${M(C.eq)}. מהו ${M('Δ<sub>r</sub>U')}? הניחו גזים אידיאליים.`,u:'kJ mol⁻¹',ans:C.dH-RT*(C.nP-C.nR)}); }
+  { const m=choose([0.5,1,1.5,2,2.5,3]), V=choose([0.5,1,1.5,2]);
+    qs.push({t:`${M(m+' g')} מתאן נשרפים במלואם, המים מתעבים, וכל החום מחמם ${M(V+' L')} מים. בכמה מעלות עולה הטמפרטורה של המים? ${M('Δ<sub>c</sub>H = −890.3 kJ mol⁻¹')}, ${M('M<sub>w</sub>(CH₄) = 16.04')}, ${M('M<sub>w</sub>(H₂O) = 18.02')}, ${M('C̄<sub>p</sub> = 75.3 J mol⁻¹ K⁻¹')}, צפיפות ${M('1.00 g mL⁻¹')}.`,u:'K',ans:(m/16.04*890.3e3)/(V*1000/18.02*75.3)}); }
+  { const T1=choose([5,15,20,25,30]), T2=choose([-5,-8,-12,-15,-20,-25]);
+    qs.push({t:`מול מים, ${M('18 g')}, ב-${M(T1+' °C')}, נכנס למקפיא והופך לקרח ב-${M(T2+' °C')}, בלחץ קבוע. ${M('c̄<sub>l</sub> = 1.00')}, ${M('c̄<sub>s</sub> = 0.50 cal g⁻¹ K⁻¹')}, ${M('Δh̄<sub><bdi>היתוך</bdi></sub> = 80 cal g⁻¹')}. מהו ${M('Q')}?`,u:'cal',ans:-18*T1-1440+9*T2}); }
+  { const Ts=choose([-2,-4,-6,-8,-10,-12,-14,-16]);
+    qs.push({t:`מים מקוררי-יתר ב-${M(Ts+' °C')} בכלי מבודד, בלחץ קבוע, קופאים חלקית עד שיווי משקל. איזה אחוז מהמים קפא? אותם נתונים כמו בשאלה הקודמת.`,u:'%',ans:-Ts/80*100}); }
+  { const lam=choose([1,1.2,1.5,2]);
+    const S=37.1+2*33.6+2*(lam-1)*29.4+7.52*lam*29.1;
+    qs.push({t:`<b>אתגר.</b> מתאן נשרף בלחץ קבוע עם אוויר בכמות של פי ${M(lam)} מהכמות הסטוכיומטרית: לכל מול ${M('O₂')} באוויר ${M('3.76')} מול ${M('N₂')}. המגיבים ב-${M('298.15 K')}, אין איבוד חום, והמים נשארים אדים, ${M('Δ<sub>r</sub>H° = −802.3 kJ mol⁻¹')}. ${M('C̄<sub>p</sub>')} קבועים: ${M('CO₂ 37.1, H₂O(g) 33.6, O₂ 29.4, N₂ 29.1 J mol⁻¹ K⁻¹')}. מהי טמפרטורת הלהבה?`,u:'K',ans:298.15+802300/S,star:true}); }
+  return qs;
+}
+function gDone(){ return G.n && G.qs.length && G.qs.every(q=>q.ok); }
+function gUpdCode(){ const on=gDone(); $('g-code').hidden=!on; if(on) $('g-codev').textContent=codeFor2(G.n); }
+$('g-qs').addEventListener('click', e=>{ if(e.target.classList.contains('chkbtn')) setTimeout(gUpdCode,0); });
+
+/* =========================== חיווט =========================== */
+const DRAW={o:()=>{},a:drawA,b:drawB,c:drawC,d:drawD,e:()=>{},x:()=>{},game:()=>{}};
+let TAB='o';
+function redraw(){ try{ DRAW[TAB](); }catch(e){ console.error('tab '+TAB, e); } }
+function showTab(t){ TAB=t;
+  document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.tab===t)));
+  document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on', p.id==='pane-'+t));
+  requestAnimationFrame(redraw); try{ history.replaceState(null,'','#'+t); }catch(e){} window.scrollTo(0,0); }
+document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function segWire(id, onpick){ document.querySelectorAll('#'+id+' button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('#'+id+' button').forEach(x=>x.setAttribute('aria-pressed', x===b?'true':'false')); onpick(b.dataset.v); })); }
+segWire('a-case', v=>{ SA.c=v; SA.show=false; $('a-show').setAttribute('aria-pressed','false'); $('a-show').textContent='הראו את הפתרון על הסולם'; updA(); });
+$('a-show').addEventListener('click', function(){ SA.show=!SA.show; this.setAttribute('aria-pressed',String(SA.show)); this.textContent=SA.show?'הסתירו את הפתרון':'הראו את הפתרון על הסולם';
+  $('a-note').innerHTML=SA.show? ACASES[SA.c].note : 'שני מסלולים בין אותם קווים חייבים לרדת באותו גובה. מה חסר במסלול העקיף?'; drawA(); });
+$('a-chk').addEventListener('click', ()=>{ const v=num($('a-guess').value), el=$('a-gv'); if(!Number.isFinite(v)){ el.textContent='הקלידו מספר'; el.className='gv bad'; return; }
+  const ok=Math.abs(v-aVal())<=0.006*Math.abs(aVal())+0.02; el.textContent= ok?'✓ נכון':'✕ עוד לא — איזה חץ צריך להפוך?'; el.className='gv '+(ok?'ok':'bad'); });
+segWire('b-case', v=>{ SB.c=v; updB(); });
+$('b-gas').addEventListener('click', function(){ if(this.disabled) return; SB.gas=!SB.gas; this.setAttribute('aria-pressed',String(SB.gas)); this.textContent=SB.gas?'המים יוצאים כאדים — פעיל':'המים יוצאים כאדים'; updB(); });
+segWire('c-case', v=>{ SCc.c=v; updC(); });
+$('d-T1').addEventListener('input', e=>{ SD.T1=+e.target.value; updD(); });
+$('d-T2').addEventListener('input', e=>{ SD.T2=+e.target.value; updD(); });
+$('d-sc').addEventListener('click', function(){ SD.sc=!SD.sc; this.setAttribute('aria-pressed',String(SD.sc)); this.textContent=SD.sc?'קפיאה ישירה במקפיא — מוצגת':'הראו קפיאה ישירה במקפיא'; updD(); });
+$('g-start').addEventListener('click', ()=>{ const n=Math.round(num($('g-num').value)); if(!(n>=1&&n<=50)){ $('g-num').focus(); return; } G.n=n; G.qs=makeQs(n); gRender(); gUpdCode(); });
+$('g-export').addEventListener('click', ()=>{ gExport(); if(gDone()){ $('g-out').value+='\nקוד סיום: '+codeFor2(G.n); } });
+$('themeb').addEventListener('click', function(){ const d=document.documentElement; const dark=d.dataset.theme==='dark';
+  d.dataset.theme = dark? 'light':'dark'; this.textContent = dark? 'מצב כהה':'מצב בהיר'; redraw(); });
+let rt; window.addEventListener('resize', ()=>{ clearTimeout(rt); rt=setTimeout(redraw,120); });
+updA(); updB(); updC(); updD();
+
+/* =========================== שכבת הלומדה =========================== */
+/* חשיפת תשובות */
+document.querySelectorAll('[data-rev]').forEach(b=>b.addEventListener('click',()=>{ const el=$(b.dataset.rev); const on=!el.classList.contains('on');
+  el.classList.toggle('on',on); b.setAttribute('aria-pressed',on?'true':'false'); }));
+/* מעבר בין חלקים */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.go)));
+/* התקדמות: נוחות בלבד, בדפדפן של התלמיד */
+const PARTS=[['a','א'],['b','ב'],['c','ג'],['d','ד'],['e','ה']];
+let DONE={}; try{ DONE=JSON.parse(localStorage.getItem('lomda_ss2_done')||'{}')||{}; }catch(e){ DONE={}; }
+function paintDone(){
+  document.querySelectorAll('[data-done]').forEach(b=>{ const on=!!DONE[b.dataset.done]; b.setAttribute('aria-pressed',on?'true':'false');
+    b.textContent=(on?'✓ סיימתי את חלק ':'סיימתי את חלק ')+PARTS.find(p=>p[0]===b.dataset.done)[1]+'׳'; });
+  document.querySelectorAll('.tabs [role=tab]').forEach(t=>t.classList.toggle('done', !!DONE[t.dataset.tab]));
+  $('o-prog').innerHTML=PARTS.map(p=>'<span class="'+(DONE[p[0]]?'ok':'')+'">'+(DONE[p[0]]?'✓ ':'')+'חלק '+p[1]+'׳</span>').join('');
+}
+document.querySelectorAll('[data-done]').forEach(b=>b.addEventListener('click',()=>{ DONE[b.dataset.done]=!DONE[b.dataset.done];
+  try{ localStorage.setItem('lomda_ss2_done',JSON.stringify(DONE)); }catch(e){} paintDone(); }));
+paintDone();
+/* מה צריך לדעת: סימון אישי */
+let KNOW={}; try{ KNOW=JSON.parse(localStorage.getItem('lomda_ss2_know')||'{}')||{}; }catch(e){ KNOW={}; }
+document.querySelectorAll('[data-know]').forEach(c=>{ c.checked=!!KNOW[c.dataset.know];
+  c.addEventListener('change',()=>{ KNOW[c.dataset.know]=c.checked; try{ localStorage.setItem('lomda_ss2_know',JSON.stringify(KNOW)); }catch(e){} }); });
+/* מספר התלמיד: אותו מספר כמו בלומדה 5א */
+try{ const sv=localStorage.getItem('thermo_student_no'); if(sv && !$('g-num').value) $('g-num').value=sv; }catch(e){}
+$('g-start').addEventListener('click', ()=>{ const v=Math.round(num($('g-num').value)); if(v>=1&&v<=50){ try{ localStorage.setItem('thermo_student_no', String(v)); }catch(e){} } });
+const HASHALIAS={'0':'o','1':'a','2':'b','3':'c','4':'d','5':'e','star':'game','א':'a','ב':'b','ג':'c','ד':'d','ה':'e'};
+function fromHash(){ let h=decodeURIComponent((location.hash||'').replace('#','')); h=HASHALIAS[h]||h; if(DRAW[h] && h!==TAB) showTab(h); }
+addEventListener('hashchange',fromHash); fromHash();
+
+</script>
+</body>
+</html>

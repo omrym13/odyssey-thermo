@@ -129,7 +129,7 @@ TOPICS = [
             "parts": [{"label": "ללומדה 5א", "href": "lomda_5a.html"}]},
            reading("2026-12-23", [{"label": "תרגילי הכיתה: 5ב", "href": "unit05b_exercises.pdf"}, {"label": "הפתרונות המלאים", "href": "unit05b_exercises_solutions.pdf"}, {"label": "מערך מפגש 6, לתלמיד", "href": "unit05b_student.pdf"}])],
   "ex": [{"label": "תרגילי כיתה: 5ב", "q": "unit05b_exercises.pdf", "sol": "unit05b_exercises_solutions.pdf", "note": "תרגילים שמסומנים ״לקריאה עצמית״ לא נפתרים בכיתה. פותרים אותם בבית, והפתרון המלא בחוברת הפתרונות."}],
-  "hw": [{"n": 4, "name": "מטלת האהבה", "on": "על לומדה 5א", "due": "2026-12-17", "href": "hw04.pdf", "sol": None, "aids": [{"label": "ללומדה 5א", "href": "lomda_5a.html"}]},
+  "hw": [{"n": 4, "name": "מטלת האהבה", "on": "על לומדה 5א", "due": "2026-12-17", "href": "hw04.pdf", "sol": "hw04_solutions.pdf", "aids": [{"label": "ללומדה 5א", "href": "lomda_5a.html"}]},
          {"n": 5, "on": "על מפגש 6", "from": "2026-12-23", "due": "2026-12-31", "href": "hw05.pdf", "sol": None}],
   "simx": [{"name": "לומדה 5א: שלושה תהליכים בגז אידיאלי", "label": "לומדה 5א", "href": "lomda_5a.html", "desc": "שמונה תחנות: ארגז כלים, איזוכורי, איזוברי, איזותרמי בצעדים, אטלס, מסלול ישר וגז ואן דר ואלס, ו-17 שאלות תרגול עם פתרונות מלאים"}],
   "more": [card("5ב", "unit05b_summary.pdf"),

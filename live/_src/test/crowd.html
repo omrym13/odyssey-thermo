@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><title>כיתה לבדיקה</title>
-<style>body{margin:0;font:14px Arial;background:#223}#g{display:grid;grid-template-columns:repeat(auto-fill,150px);gap:6px;padding:6px}iframe{width:390px;height:720px;border:0;background:#fff;transform:scale(.385);transform-origin:0 0}div.f{width:150px;height:277px;overflow:hidden}p{color:#fff;margin:6px}</style>
+<style>body{margin:0;font:14px Arial;background:#223}#g{display:grid;grid-template-columns:repeat(auto-fill,150px);gap:6px;padding:6px}iframe{width:390px;height:720px;border:0;background:#fff;transform:scale(.385);transform-origin:0 0}div.f{direction:ltr;width:150px;height:277px;overflow:hidden}p{color:#fff;margin:6px}</style>
 <p id="s">בדיקת עומס: טלפונים אמיתיים מול השרת. כל אחד עונה לבד.</p><div id="g"></div>
 <script>
 const N=+(location.search.match(/n=(\d+)/)||[0,30])[1],F=[];let n=0;const add=()=>{if(n>=N)return;const d=document.createElement('div');d.className='f';d.innerHTML='<iframe src="../../index.html?t='+n+'"></iframe>';g.append(d);F.push(d.firstChild);n++;setTimeout(add,120)};add();

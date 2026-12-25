@@ -8,6 +8,8 @@ const Wfast = -1.0 * (V1 - V0) * 101.325;                   // against 1.00 atm:
 const Tfast = T0 + Wfast / (1.5 * R);                       // 259.4 K
 const T2 = Tslow(V1), Wslow = 1.5 * R * (T2 - T0);          // 228.9 K, -886 J
 
+const BARE = document.body.classList.contains('bare');
+
 /* ---------- small helpers ---------- */
 const $ = s => document.querySelector(s);
 const m = s => `<bdi class="m">${s}</bdi>`;
@@ -57,7 +59,7 @@ class Base {
     const el = document.createElement('div'); el.className = 'lb ' + cls; const L = {el, pos, vis}; this.labels.push(L); return el;
   }
   resize(w, h) {
-    this.camera.aspect = w / h; const k = Math.max(1, this.fit / this.camera.aspect);
+    this.camera.aspect = w / h; const k = Math.max(BARE ? 1.13 : 1, this.fit / this.camera.aspect);
     if (!this.placed || this.k !== k) { this.camera.position.copy(this.home).sub(this.target).multiplyScalar(k).add(this.target); this.placed = true; this.k = k; }
     this.ctl.minDistance = this.home.distanceTo(this.target) * k * .55; this.ctl.maxDistance = this.home.distanceTo(this.target) * k * 1.4;
     this.camera.updateProjectionMatrix(); this.ctl.update();
@@ -73,7 +75,7 @@ function onPlane(ray, cam, p) { cam.getWorldDirection(_n); _pl.setFromNormalAndC
    ============================================================ */
 class Lab extends Base {
   constructor() {
-    super([0, 4.2, 11.4], [0, 2.2, 0], 1.42);
+    super(BARE ? [0, 4.6, 11.4] : [0, 4.2, 11.4], [0, BARE ? 2.62 : 2.2, 0], 1.42);
     const s = this.scene;
     const top = cast(mesh(new THREE.CylinderGeometry(6.2, 6.2, .3, 80), new THREE.MeshStandardMaterial({color: 0x173349, roughness: .38, metalness: .2}), 0, -.15, 0)); s.add(top);
     this.slow = this.rig(-2.0); this.fast = this.rig(2.0);
@@ -385,7 +387,6 @@ function play(scene) {
 
 /* ---------- tabs, pointer, loop ---------- */
 const make = {lab: Lab, land: Land, in: Inside}, made = {}; let cur = null, W = 0, H = 0;
-const BARE = document.body.classList.contains('bare');
 function setHint() { hint.textContent = BARE ? '' : cur.hint(); }
 function show(k) {
   if (!make[k]) k = 'lab'; if (cur) cur.ctl.enabled = false; const fresh = !made[k]; cur = made[k] ||= new make[k](); cur.ctl.enabled = true; labs.replaceChildren(...cur.labels.map(l => l.el));

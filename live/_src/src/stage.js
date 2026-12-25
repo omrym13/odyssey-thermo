@@ -41,7 +41,7 @@ export class Stage {
     const e = h('<div class="scene"><div class="figbox"></div><p class="cap"></p></div>'), box = e.firstElementChild, cap = e.lastElementChild; this.main.append(e); let free, fr;
     if (b.fig === 'lab3d') { if (this.miniMode) box.append(h('<div class="ph3">שתי הבוכנות בתלת-ממד<br>מופיעות על המקרן</div>')); else { box.innerHTML = lab3d(); fr = box.firstElementChild; } }
     if (b.fig === 'free') { free = new Free(); box.append(free.el); free.start(); } if (b.fig === 'jt') box.classList.add('svgf');
-    return {set: (f, jump) => { const s = b.frames[f.s]; const c = rich(s.cap); if (cap.innerHTML !== c) cap.innerHTML = c; if (fr) { if (jump || fr._s !== s.f) driveLab(fr, s.f, jump && f.s > 0); fr._s = s.f; } free?.set(s.f); if (b.fig === 'jt' && box._f !== s.f) { box._f = s.f; box.innerHTML = figJT(s.f); } }};
+    return {set: (f, jump) => { const s = b.frames[f.s]; const c = rich(s.cap); if (cap.innerHTML !== c) cap.innerHTML = c; if (fr) { if (jump || fr._s !== s.f) driveLab(fr, s.f, jump && s.f > 0); fr._s = s.f; } free?.set(s.f); if (b.fig === 'jt' && box._f !== s.f) { box._f = s.f; box.innerHTML = figJT(s.f); } }};
   }
   make_exp(b) {
     const e = h(`<div class="expg"><div class="vq goal">${rich(b.q)}</div><div class="figbox"></div><p class="cap"></p></div>`), [, box, cap] = e.children, tk = this.tickEl('exp'); this.main.append(e); let ke = -1, n = 0;

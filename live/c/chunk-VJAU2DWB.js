@@ -1,1 +1,0 @@
-import{d as o}from"./chunk-R5IYJHXQ.js";var c=r=>{let h=Math.log10(r);for(let t=1;t<o.length;t++)if(r<=o[t][0]){let[a,e]=o[t-1],[l,n]=o[t],g=Math.max(0,(h-Math.log10(a))/(Math.log10(l)-Math.log10(a)));return e+(n-e)*g}return 300};export{c as a};

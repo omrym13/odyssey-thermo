@@ -27,6 +27,9 @@ a=a.replace("function setHint() { hint.textContent = cur.hint(); }","const BARE 
 a=a.replace("if (!fresh) cur.reset(); play(cur); setHint();","if (!fresh) cur.reset(); if (!BARE) play(cur); setHint();")
 a=a.replace("show(location.hash.slice(1) || 'lab'); $('#load').remove();","show(BARE ? 'lab' : location.hash.slice(1) || 'lab'); $('#load').remove(); if (BARE) bare();")
 assert a.count('BARE')==5,a.count('BARE')
+a=a.replace("const k = Math.max(1, this.fit / this.camera.aspect);","const k = Math.max(BARE ? 1.13 : 1, this.fit / this.camera.aspect);").replace("super([0, 4.2, 11.4], [0, 2.2, 0], 1.42);","super(BARE ? [0, 4.6, 11.4] : [0, 4.2, 11.4], [0, BARE ? 2.62 : 2.2, 0], 1.42);")
+assert a.count('BARE')==8,a.count('BARE')
+a=a.replace("const BARE = document.body.classList.contains('bare');\n","").replace("/* ---------- small helpers ---------- */","const BARE = document.body.classList.contains('bare');\n\n/* ---------- small helpers ---------- */")
 a+='''
 /* the lesson moves this scene: 0 start, 1 slow piston up, 2 release, 3 gauge shown, 4 work columns */
 function bare() {

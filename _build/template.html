@@ -433,7 +433,7 @@ function topic(id){ return TOPICS.find(t=>t.id===id); }
 function topicName(t){ return `יחידה ${t.id} · ${t.title}`; }
 function meetingsOf(t){ return lessons.filter(s=>s.unit===t.id); }
 function clsDoc(s){ const t=topic(s.unit); return t ? (t.cls||[]).find(c=>c.m===s.num) : null; }
-function lastMeeting(){ return [...lessons].reverse().find(s=>s.date && parseD(s.date)<=today() && (diffDays(s.date)<0 || NOW.getHours()>=18)) || null; }
+function lastMeeting(){ return [...lessons].reverse().find(s=>s.date && parseD(s.date)<=today() && (diffDays(s.date)<0 || NOW.getHours()>=(s.endH||18))) || null; }
 function nextMeeting(){ const l=lastMeeting(); return lessons.find(s=>s.date && parseD(s.date)>=today() && s!==l) || null; }
 const allHw  = TOPICS.flatMap(t=>(t.hw||[]).map(h=>Object.assign({topic:t},h))).sort((a,b)=>a.n-b.n);
 const allSelf= TOPICS.flatMap(t=>(t.self||[]).map(x=>Object.assign({topic:t},x))).sort((a,b)=>(a.due||a.from).localeCompare(b.due||b.from));
@@ -549,7 +549,7 @@ function weekCard(){
   /* המפגש הבא */
   if(nm){ const t=topic(nm.unit);
     rows.push(`<div class="wk"><div class="wk-lab">המפגש הבא</div><div>
-      <div class="wk-what">מפגש ${nm.num} · ${mx(nm.title)}</div><div class="wk-when">${rel(nm.date)} · ${tm("18:00–19:30")}</div>
+      <div class="wk-what">מפגש ${nm.num} · ${mx(nm.title)}</div><div class="wk-when">${rel(nm.date)} · ${nm.time?bidi(nm.time):tm("18:00–19:30")}</div>
       <div class="acts">${nbtn("לנושא",`topic/${t.id}`)}</div></div></div>`); }
   else rows.push(`<div class="wk"><div class="wk-lab">מה הלאה</div><div><div class="wk-what">המפגשים הרגילים של סמסטר א׳ הסתיימו</div><div class="wk-when">${bidi("ימי ההשלמה מופיעים בלוח השנה. סמסטר ב׳ נפתח ב-1.3.2027.")}</div><div class="acts">${nbtn("ללוח השנה","calendar",true)}${nbtn("בחנים ומבחן","quiz")}</div></div></div>`);
   return `<section class="week" aria-labelledby="wkh"><h1 id="wkh">השבוע</h1>${rows.join("")}
@@ -725,7 +725,7 @@ function pageCalendar(){
   return `<div class="page-head"><h1>לוח השנה</h1><p>${bidi("סמסטר א׳: 19.10.2026 עד 14.1.2027 · חופשת סמסטר: 15.1 עד 28.2 · סמסטר ב׳: 1.3 עד 24.6.2027")}</p></div>
   <section class="section"><div class="section-head"><h2>סמסטר א׳</h2><p>ימי רביעי, ${tm("18:00–19:30")}</p></div>
   <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("א")}</table>
-  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. המפגש הרגיל האחרון ב-13.1, ויש עוד שני ימי השלמה, שהתאריך והתוכן שלהם יעודכנו. בסוף סמסטר א׳ אין בוחן.")}</p></section>
+  <p class="tiny" style="margin-top:10px">${bidi("28.10 בוטל בגלל אירוע באוניברסיטה, ב-2.12 לא נפגשנו (במקומו לומדה 5א), ו-9.12 נפל בחנוכה. ב-23.12 לא נפגשנו, ומפגש 6 עבר ליום שני, 28.12, בצהריים. המפגש הרגיל האחרון ב-13.1, ויש עוד שני ימי השלמה, שהתאריך והתוכן שלהם יעודכנו. בסוף סמסטר א׳ אין בוחן.")}</p></section>
   <section class="section"><div class="section-head"><h2>סמסטר ב׳</h2><p>4 שעות בשבוע · לוח מתוכנן</p></div>
   <table class="cal"><tr><th scope="col">מה</th><th scope="col">מתי</th><th scope="col">נושא</th></tr>${calRows("ב")}</table>
   <p class="tiny" style="margin-top:10px">${bidi("היום והשעות של סמסטר ב׳ יאושרו מול מערכת השעות. חופשת פסח: 18.4 עד 30.4, יום העצמאות 12.5. שני השבועות האחרונים שמורים כימי השלמה. שלושה בחנים קצרים: במרץ, בתחילת מאי ובתחילת יוני; התאריכים יעודכנו.")}</p></section>`;

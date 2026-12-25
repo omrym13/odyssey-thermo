@@ -16,7 +16,9 @@ k=re.sub(r'@font-face\{[^}]*\}',face,k)
 heb='@font-face{font-family:"Heebo Variable";font-weight:100 900;font-display:swap;src:url(fonts/heebo-hebrew-wght-normal.woff2) format("woff2");unicode-range:U+0307-0308,U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}@font-face{font-family:"Heebo Variable";font-weight:100 900;font-display:swap;src:url(fonts/heebo-latin-wght-normal.woff2) format("woff2")}'
 open('web/app.css','w').write(heb+k+open('src/app.css').read())
 T='<!DOCTYPE html>\n<html lang="he" dir="rtl">\n<head>\n<meta charset="utf-8">\n<title>%s</title>\n<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n<meta name="robots" content="noindex">\n<link rel="stylesheet" href="app.css">\n%s</head>\n<body>\n%s\n<script type="module" src="%s"></script>\n</body>\n</html>\n'
-w=lambda f,*a:open('web/'+f,'w').write(T%a)
+import hashlib,glob
+V=hashlib.sha1(b''.join(open(f,'rb').read() for f in sorted(glob.glob('web/main-*.js'))+['web/app.css'])).hexdigest()[:8]
+w=lambda f,*a:open('web/'+f,'w').write((T%a).replace('.js"></script>','.js?v='+V+'"></script>').replace('href="app.css"','href="app.css?v='+V+'"'))
 w('index.html','השיעור החי: תרמודינמיקה','<style>html,body{height:100%}</style>\n','<div id="phone" style="min-height:100%"></div>','main-phone.js')
 w('screen.html','מקרן: תרמודינמיקה','<style>body{background:#0F2E4C;min-height:100vh;display:grid;place-items:center;overflow:hidden}#stage{width:min(100vw,177.78vh)}</style>\n','<div id="stage"></div>','main-screen.js')
 w('teach.html','שליטה: תרמודינמיקה','','<div id="teach"></div>','main-teach.js')

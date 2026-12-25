@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>אדיאבטי בתלת-ממד</title>
+<meta name="claude:search" content="Three small playable 3D scenes in Hebrew that solve one thermodynamics question: a gas expands from 10 to 15 litres, slowly or all at once. A lab bench with two glass pistons and a sand pile, an energy landscape to walk on, and a box of molecules with a piston to pull. Each scene guides the student through a prediction, an action and a calculation with feedback.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F1,#0E1B28);--card:light-dark(#FFFFFF,#16283A);--ink:light-dark(#1B2B3A,#EAF1F7);--mute:light-dark(#556472,#A9BACA);--navy:light-dark(#1F4E79,#9CC5EA);--teal:light-dark(#17695F,#6FD3C5);--red:light-dark(#A5432B,#F0A48F);--line:light-dark(#E3DCCB,#2B4157);--soft:light-dark(#F1ECDF,#1D3348)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Heebo,Assistant,"Arial Hebrew",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #D9A441;outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:18px 16px 32px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<style>
+header{display:grid;gap:4px;margin-bottom:14px}
+h1{font-size:clamp(26px,4vw,38px);font-weight:800;line-height:1.1;color:var(--navy)}
+header p{max-width:66ch;color:var(--mute)}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+nav button{border:2px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;text-align:right;min-height:56px;line-height:1.3}
+nav b{display:block;font-size:18px;font-weight:800;color:var(--navy)}nav span{font-size:14px;color:var(--mute)}
+nav button[aria-selected=true]{background:#1F4E79;border-color:#1F4E79}nav button[aria-selected=true] b{color:#fff}nav button[aria-selected=true] span{color:#DCE9F5}
+@media(max-width:560px){nav button{padding:8px;text-align:center}nav span{display:none}nav b{font-size:16px}}
+</style>
+<header><h1>אותה שאלה, שלוש דרכים לשחק בה</h1>
+<p>מול אחד של גז חד אטומי, בכלי מבודד, ב-<bdi>300 K</bdi>. הוא מתפשט מ-<bdi>10 L</bdi> ל-<bdi>15 L</bdi>. מה קורה לטמפרטורה כשעושים את זה לאט, ומה כשעושים את זה בבת אחת?</p></header>
+<nav role="tablist" aria-label="שלוש האופציות">
+<button role="tab" id="tab-lab" data-k="lab" aria-selected="true"><b>המעבדה</b><span>שתי בוכנות זו ליד זו, ביד שלכם</span></button>
+<button role="tab" id="tab-land" data-k="land" aria-selected="false"><b>נוף האנרגיה</b><span>הולכים על המשטח של האנרגיה הפנימית</span></button>
+<button role="tab" id="tab-in" data-k="in" aria-selected="false"><b>בין המולקולות</b><span>שולפים את הבוכנה ורואים מי מאט</span></button>
+</nav>
+<style>
+main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:14px;align-items:start}
+#stage{position:relative;height:clamp(440px,70vh,680px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2C6391 0%,#173A5B 48%,#0B1D30 100%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;font-size:15px;color:#fff;text-shadow:0 1px 4px #061423,0 0 10px #061423;text-align:center;line-height:1.25;will-change:transform}
+.lb.pill{background:#0B1D30D9;border:1px solid #ffffff40;border-radius:10px;padding:3px 10px;text-shadow:none}
+.lb.gold{color:#FFD98A}.lb.big{font-size:21px;font-weight:800}.lb small{display:block;font-size:13px;font-weight:500;color:#D5E3F0}
+#hint{position:absolute;inset-inline:12px;bottom:10px;text-align:center;color:#E3EDF6;font-size:14px;pointer-events:none;text-shadow:0 1px 4px #061423}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;text-align:center;padding:20px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:min(50vh,430px)}.lb{font-size:13px}.lb.big{font-size:17px}.lb small{font-size:12px}.wd{display:none}}
+</style>
+<main>
+<div id="stage"><div id="load">טוען את הסצנה…</div><div id="labs" aria-hidden="true"></div><div id="hint"></div></div>
+<style>
+#panel{display:grid;gap:8px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.st h3{font-size:17px;font-weight:800;color:var(--navy);display:flex;gap:8px;align-items:baseline}
+.st.next{opacity:.62}.st.next>div,.st.done .ask{display:none}.st.now{border:2px solid #2A9D8F}
+.st.done h3::after{content:"✓";color:var(--teal)}
+.st p{margin-top:6px}.st .q{font-weight:700}
+.ops{display:grid;gap:7px;margin-top:9px}.ops button,.act{min-height:44px;border:1.5px solid var(--line);background:var(--soft);border-radius:11px;padding:8px 12px;text-align:right}
+.ops button:hover,.act:hover{border-color:#2A9D8F}.ops button.bad{border-color:#C0553A;color:var(--mute)}
+.act{background:#1F4E79;border-color:#1F4E79;color:#fff;font-weight:700;text-align:center;margin-top:9px}.act[disabled]{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row .act{flex:1 1 auto}
+.fb{margin-top:9px;padding:9px 12px;border-radius:11px;background:var(--soft)}.fb.no{color:var(--red)}.fb.yes{color:var(--teal);font-weight:500}
+.num{display:flex;gap:8px;align-items:center;margin-top:9px;flex-wrap:wrap}.num input{width:104px;min-height:44px;font:700 18px Heebo,Arial;direction:ltr;text-align:center;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}.num .act{margin:0}
+input[type=range]{width:100%;min-height:36px;accent-color:#2A9D8F}
+.eq{direction:ltr;text-align:center;font:700 18px/1.5 "Latin Modern Math","Cambria Math",Georgia,serif;margin:9px 0 2px;overflow-x:auto}
+.eq sup,.eq sub{font-size:.7em}.link{background:none;border:0;text-decoration:underline;color:var(--navy);padding:8px 0;min-height:44px}
+svg text{font:500 13px Heebo,Arial;fill:var(--ink)}
+.foot{margin-top:14px;color:var(--mute);font-size:14px;max-width:80ch}
+</style>
+<section id="panel" aria-live="polite"></section>
+</main>
+<p class="foot">טעימה לבחירת כיוון, לא הסימולציה המלאה. כל המספרים מחושבים מהמודל של גז אידיאלי חד אטומי, והם אותם מספרים של תרגול 1 במערך.</p>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

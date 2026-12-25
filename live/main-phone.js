@@ -1,0 +1,1 @@
+import{a as t}from"./c/chunk-NZB23CEB.js";import{a as o}from"./c/chunk-FBQDXIHF.js";import{B as n}from"./c/chunk-GCVBHPS7.js";var e=new n;new o(document.querySelector("#phone"),e);t(e);self.__P=e;var i,c=async()=>{try{i=await navigator.wakeLock?.request("screen")}catch{}};c();document.addEventListener("visibilitychange",()=>{document.hidden||c()});

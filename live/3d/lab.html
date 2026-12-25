@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8"><title>שתי בוכנות</title><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="../app.css">
+<style>html,body{height:100%;background:#0B1D30;overflow:hidden}body{display:grid;grid-template-rows:minmax(0,1fr) auto}bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+#stage{position:relative;height:clamp(440px,70vh,680px);border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,#2C6391 0%,#173A5B 48%,#0B1D30 100%);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:none}
+#labs{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font-weight:700;font-size:15px;color:#fff;text-shadow:0 1px 4px #061423,0 0 10px #061423;text-align:center;line-height:1.25;will-change:transform}
+.lb.pill{background:#0B1D30D9;border:1px solid #ffffff40;border-radius:10px;padding:3px 10px;text-shadow:none}
+.lb.gold{color:#FFD98A}.lb.big{font-size:21px;font-weight:800}.lb small{display:block;font-size:13px;font-weight:500;color:#D5E3F0}
+#hint{position:absolute;inset-inline:12px;bottom:10px;text-align:center;color:#E3EDF6;font-size:14px;pointer-events:none;text-shadow:0 1px 4px #061423}
+#load{position:absolute;inset:0;display:grid;place-content:center;color:#fff;text-align:center;padding:20px}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}#stage{height:min(50vh,430px)}.lb{font-size:13px}.lb.big{font-size:17px}.lb small{font-size:12px}.wd{display:none}}
+
+#stage{height:auto!important;border-radius:0}.lb{font-size:clamp(12px,1.75vw,24px)}.lb.big{font-size:clamp(15px,2.5vw,34px)}.lb small{font-size:clamp(11px,1.3vw,17px)}
+.ct{display:none;padding:8px 12px 10px;gap:10px;align-items:center;color:#fff;background:#0F2E4C;font-size:15px}.touch .ct{display:flex}.ct label{flex:1;display:grid}.ct input{width:100%;min-height:30px;accent-color:#D9A441}.ct button{min-height:46px;border:0;border-radius:11px;background:#D9A441;color:#0F2E4C;font-weight:800;padding:6px 14px}</style></head>
+<body class="bare"><div id="stage"><div id="load">טוען את הסצנה…</div><div id="labs" aria-hidden="true"></div><div id="hint"></div></div><section id="panel" hidden></section>
+<div class="ct"><label>להוריד חול<input type="range" id="vol" min="10" max="15" step="0.05" value="10"></label><button id="rel">בבת אחת</button></div>
+<script>if(/touch/.test(location.search))document.body.classList.add('touch')</script><script type="module" src="app.js"></script></body></html>

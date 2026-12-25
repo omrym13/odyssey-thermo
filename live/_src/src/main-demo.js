@@ -1,0 +1,10 @@
+import {Lesson, Phone, localLink, rehearse} from './store.js';
+import {Stage} from './stage.js';
+import {PhoneView} from './phone.js';
+import {Teach, keys} from './teach.js';
+import {curveT} from './curve.js';
+const URL0 = 'https://omrym13.github.io/odyssey-thermo/live/';
+const L = new Lesson({channel: false}); L.net = 'demo'; L.bots = 30; rehearse(L, curveT);
+new Stage(document.querySelector('#stage'), L, {url: URL0});
+const p = new Phone({cid: 'me'}); localLink(L, p); new PhoneView(document.querySelector('#phone'), p); L.here = 1;
+new Teach(document.querySelector('#teach'), L, {url: URL0}); keys(L); L.begin(); self.__L = L; self.__P = p;

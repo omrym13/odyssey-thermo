@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "u5b": {
+      ".read": "auth != null && auth.token.email === 'omrym13@gmail.com' && auth.token.email_verified === true",
+      ".write": "auth != null && auth.token.email === 'omrym13@gmail.com' && auth.token.email_verified === true",
+      "state": {".read": true},
+      "votes": {"$run": {"$q": {"$cid": {
+        ".write": "$cid.length === 20 && root.child('u5b/state/open').val() === $q && ('' + root.child('u5b/state/run').val()) === $run",
+        ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 242"
+      }}}},
+      "exp": {"$run": {"$cid": {"$n": {
+        ".write": "$cid.length === 20 && $n.matches(/^[0-2]$/) && root.child('u5b/state/open').val() === 'exp' && ('' + root.child('u5b/state/run').val()) === $run",
+        ".validate": "newData.hasChildren(['u', 'T'])",
+        "u": {".validate": "newData.isNumber() && newData.val() > 0 && newData.val() < 100000"},
+        "T": {".validate": "newData.isNumber() && newData.val() > 100 && newData.val() < 500"},
+        "$x": {".validate": false}
+      }}}},
+      "here": {"$cid": {
+        ".write": "$cid.length === 20",
+        ".validate": "newData.val() === true"
+      }}
+    }
+  }
+}

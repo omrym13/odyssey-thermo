@@ -1,0 +1,7 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><meta charset="utf-8"><title>כיתה לבדיקה</title>
+<style>body{margin:0;font:14px Arial;background:#223}#g{display:grid;grid-template-columns:repeat(auto-fill,150px);gap:6px;padding:6px}iframe{width:390px;height:720px;border:0;background:#fff;transform:scale(.385);transform-origin:0 0}div.f{width:150px;height:277px;overflow:hidden}p{color:#fff;margin:6px}</style>
+<p id="s">בדיקת עומס: טלפונים אמיתיים מול השרת. כל אחד עונה לבד.</p><div id="g"></div>
+<script>
+const N=+(location.search.match(/n=(\d+)/)||[0,30])[1],F=[];let n=0;const add=()=>{if(n>=N)return;const d=document.createElement('div');d.className='f';d.innerHTML='<iframe src="../../index.html?t='+n+'"></iframe>';g.append(d);F.push(d.firstChild);n++;setTimeout(add,120)};add();
+const done=new WeakMap();setInterval(()=>{let ok=0;F.forEach(f=>{const w=f.contentWindow,P=w&&w.__P;if(!P)return;ok+=P.ok?1:0;const o=P.state&&P.state.mode==='live'&&P.state.open||'',k=o+(P.state||{}).run;if(!o||done.get(f)===k)return;done.set(f,k);setTimeout(()=>{const D=w.document;if(o==='exp'){[...D.querySelectorAll('.rowb .s')][Math.random()*3|0]?.click();return}if(o==='tf'){D.querySelectorAll('.tfb').forEach(t=>t.children[Math.random()*2|0].click());return}const B=[...D.querySelectorAll('.op:not(:disabled)')];B[Math.random()*B.length|0]?.click()},500+Math.random()*4000)});s.textContent='מחוברים '+ok+' מתוך '+N},500);
+</script></html>

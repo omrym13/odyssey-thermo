@@ -10,7 +10,7 @@ export class PhoneView {
   get atHome() { return this.P.state?.mode === 'home'; }
   draw() {
     const s = this.P.state, mode = s?.mode || 'closed';
-    if (mode !== 'live' && mode !== 'home') { if (this.key !== 'wait') { this.key = 'wait'; this.v = null; this.foot(null); this.head.style.display = 'none'; this.main.innerHTML = `<div class="wait"><h2>${LESSON.name}</h2><p>${LESSON.meet}, <bdi>${LESSON.date}</bdi></p><p>אתם בפנים. המסך ייפתח מעצמו כשעומרי יתחיל. אפשר להשאיר את הדף פתוח.</p></div>`; } return; }
+    if (mode !== 'live' && mode !== 'home') { const k = 'wait' + this.P.ok; if (this.key !== k) { this.key = k; this.v = null; this.foot(null); this.head.style.display = 'none'; this.main.innerHTML = `<div class="wait"><h2>${LESSON.name}</h2><p>${LESSON.meet}, <bdi>${LESSON.date}</bdi></p><p>${this.P.ok ? 'אתם בפנים. המסך ייפתח מעצמו כשעומרי יתחיל. אפשר להשאיר את הדף פתוח.' : 'מתחברים לשיעור. אם זה נמשך יותר מכמה שניות, עברו לגלישה סלולרית ורעננו.'}</p></div>`; } return; }
     this.head.style.display = '';
     if (mode === 'home') return this.drawHome();
     this.foot(null); this.show(s, s.b + '/' + s.run + '/live');

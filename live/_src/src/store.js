@@ -27,7 +27,8 @@ export class Lesson extends Emitter {
   tell(m) { try { this.bc?.postMessage(m); } catch (e) {} }
   keep() { if (!this.bc) return; clearTimeout(this._k); this._k = setTimeout(() => mem.set('teach', {state: this.state, votes: this.votes, exp: this.exp}), 150); }
   set(patch, wipe) { this.state = {...this.state, ...patch, ts: Date.now()}; this.state.open = openOf(this.state); if (wipe) { this.votes = {}; this.exp = {}; } this.tell({t: 'state', state: this.state, wipe}); this.keep(); this.push?.(this.state); this.emit(); }
-  move(d) { const s = stepBy(this.state, d); if (s.b !== this.state.b || s.k !== this.state.k) this.set({...s, ...(this.state.t0 || d < 0 || this.state.b ? {} : {t0: Date.now()})}); }
+  move(d) { const s = stepBy(this.state, d); if (s.b !== this.state.b || s.k !== this.state.k) this.set({...s, ...(this.state.t0 || d < 0 ? {} : {t0: Date.now()})}); }
+  next() { const m = this.state.mode; if (m === 'live') this.move(1); else if (m !== 'home') this.begin(); } // at home the big button must not wipe the lesson
   goto(b) { this.set({b, k: 0}); }
   begin() { this.set({mode: 'live', b: 0, k: 0, run: (this.state.run || 1) + 1, t0: 0}, true); }
   vote(q, c, v, heard) { if (!num(v, 0, 242)) return; (this.votes[q] ||= {})[c] = v; if (!heard) this.tell({t: 'vote', q, c, v}); this.keep(); this.emit(); }

@@ -1,5 +1,5 @@
 import {LESSON, PARTS, BEATS, T_SLOW} from './content.js';
-import {h, rich, fit, frames, frame, beat, Lines, LET, COL, figTwo, figPV, figJT, figExp, Free, piston, setPiston, lessonProgress, scroller, whenFonts} from './core.js';
+import {h, rich, fit, frames, frame, beat, Lines, LET, COL, figTwo, figPV, figJT, figExp, Free, piston, setPiston, lessonProgress, scroller, whenFonts, KEYS, centre} from './core.js';
 import {Pull} from './pull.js';
 import {lab3d, driveLab} from './stage.js';
 export class PhoneView {
@@ -10,7 +10,7 @@ export class PhoneView {
   get atHome() { return this.P.state?.mode === 'home'; }
   draw() {
     const s = this.P.state, mode = s?.mode || 'closed';
-    if (mode !== 'live' && mode !== 'home') { const k = 'wait' + this.P.ok; if (this.key !== k) { this.key = k; this.v = null; this.foot(null); this.head.style.display = 'none'; this.main.innerHTML = `<div class="wait"><h2>${LESSON.name}</h2><p>${LESSON.meet}, <bdi>${LESSON.date}</bdi></p><p>${this.P.ok ? 'אתם בפנים. המסך ייפתח מעצמו כשעומרי יתחיל. אפשר להשאיר את הדף פתוח.' : 'מתחברים לשיעור. אם זה נמשך יותר מכמה שניות, עברו לגלישה סלולרית ורעננו.'}</p></div>`; } return; }
+    if (mode !== 'live' && mode !== 'home') { const k = 'wait' + this.P.ok; if (this.key !== k) { this.key = k; this.v = null; this.foot(null); this.head.style.display = 'none'; this.main.innerHTML = `<div class="wait"><h2>${LESSON.name}</h2><p>${LESSON.meet}, <bdi>${LESSON.date}</bdi></p><p>${this.P.ok ? 'אתם בפנים. המסך ייפתח מעצמו כשעומרי יתחיל. אפשר להשאיר את הדף פתוח.' : 'מתחברים לשיעור. אם זה נמשך יותר מכמה שניות, עברו לגלישה סלולרית ורעננו.'}</p></div>`; clearTimeout(this.w8); if (!this.P.ok) this.w8 = setTimeout(() => { if (this.P.ok || this.P.state) return; const x = h('<button class="btn">ללמוד לבד, בלי חיבור</button>'); x.onclick = () => this.P.hear({mode: 'home', b: 0, k: 0, run: 0}); this.main.firstElementChild.append(x); }, 8000); } return; }
     this.head.style.display = '';
     if (mode === 'home') return this.drawHome();
     this.foot(null); this.show(s, s.b + '/' + s.run + '/live');
@@ -20,14 +20,16 @@ export class PhoneView {
     if (fresh) { this.key = key; this.main.innerHTML = ''; this.head.innerHTML = `<div class="pn"><span>${b.type === 'cover' ? LESSON.course : PARTS[b.part]}</span>${this.atHome ? '' : `<span class="net${this.P.ok ? ' on' : ''}">${this.P.ok ? 'מחובר' : 'מתחבר'}</span>`}</div>`; this.head.append(this.prog); if (b.type !== 'cover') this.main.append(h(`<h1>${rich(b.title)}</h1>`)); this.v = this['m_' + b.type](b); scroller(this.main).scrollTop = 0; }
     const n = this.head.querySelector('.net'); if (n) { n.className = 'net' + (this.P.ok ? ' on' : ''); n.textContent = this.P.ok ? 'מחובר' : 'מתחבר'; }
     setPiston(this.prog, this.atHome ? (st.b + 1) / BEATS.length : lessonProgress(st).x); this.v.set?.(f, fresh);
+    const kc = this.main.querySelector(':scope>.keyc'); if (f.key && !kc) { const e = h(`<div class="keyc"><div class="kt">משפט מפתח</div><p class="k1">${rich(b.key.t)}</p><p class="k2">${rich(b.key.s)}</p></div>`); this.main.append(e); centre(e); } else if (!f.key) kc?.remove();
   }
 
   /* ----- home: same material, the student leads ----- */
   drawHome() {
     const H = this.home; if (H.b < 0) { this.key = 'toc'; this.v = null; this.foot(null); this.head.innerHTML = `<div class="pn"><span>${LESSON.course}</span><span>${LESSON.meet}</span></div>`; const wrong = i => { const b = BEATS[i]; if (b.type === 'vote' && !b.predict) { const v = this.P.get(b.id); return v !== undefined && v !== b.ok; } return (b.lines || []).some(l => l.ask && this.P.get(l.ask.id) !== undefined && this.P.get(l.ask.id) !== l.ask.ok); };
-      const skip = new Set(['cover', 'agenda', 'arrow', 'ss2', 'bye']), t = h('<div class="toc"></div>'); this.main.innerHTML = `<h1>${LESSON.name}</h1><p>כל הפיתוחים צעד אחר צעד, וכל השאלות עם פתרון מלא. הסימון של מה שכדאי לחזור עליו נשמר רק בטלפון הזה.</p>`; this.main.append(t);
+      const skip = new Set(['cover', 'agenda', 'arrow', 'bye']), t = h('<div class="toc"></div>'); this.main.innerHTML = `<h1>${LESSON.name}</h1><p>כל הפיתוחים צעד אחר צעד, וכל השאלות עם פתרון מלא. הסימון של מה שכדאי לחזור עליו נשמר רק בטלפון הזה.</p>`; this.main.append(t);
       const item = (i, rev) => { const b = BEATS[i], e = h(`<button${rev ? ' class="rev"' : ''}><span>${rich(b.title)}</span><small>${rev ? 'כדאי לחזור' : b.home ? 'לקריאה עצמית' : {vote: 'שאלה', derive: 'פיתוח', exp: 'ניסוי', scene: 'הדגמה', quick: 'בדיקה', info: 'סיכום'}[b.type]}</small></button>`); e.onclick = () => this.open(i); return e; };
       const rev = BEATS.map((_, i) => i).filter(wrong); if (rev.length) { t.append(h('<h2>כדאי לחזור על אלה</h2>'), ...rev.map(i => item(i, true))); }
+      const ks = h(`<details class="keys"><summary>משפטי המפתח של המפגש <small>${KEYS.length}</small></summary></details>`); KEYS.forEach(i => { const e = h(`<button><span>${rich(BEATS[i].key.t)}</span><small>${rich(BEATS[i].title)}</small></button>`); e.onclick = () => { this.open(i); this.home.k = frames(BEATS[i]).length - 1; this.drawHome(); }; ks.append(e); }); t.append(ks);
       PARTS.forEach((p, k) => { const L = BEATS.map((_, i) => i).filter(i => BEATS[i].part === k && !skip.has(BEATS[i].id)); if (L.length) t.append(h(`<h2>${p}</h2>`), ...L.map(i => item(i))); });
       t.append(h('<h2>לשחק בתלת-ממד</h2>'), h('<a class="lnk" href="3d/index.html" target="_blank" rel="noopener">שלוש סצנות: המעבדה, נוף האנרגיה, בין המולקולות</a>')); return; }
     const F = frames(BEATS[H.b]); this.show({b: H.b, k: H.k, run: 0}, 'home' + H.b); this.foot(H.k < F.length - 1, F.length > 1 && BEATS[H.b].type !== 'exp');
@@ -35,7 +37,7 @@ export class PhoneView {
   open(i) { this.home = {b: i, k: 0}; const b = BEATS[i]; if (b.type === 'vote' && !b.predict && this.P.get(b.id) !== undefined) delete this.P.my[b.id]; this.drawHome(); }
   foot(more, all) {
     this.nav?.remove(); this.nav = null; if (more === null) return; const H = this.home, n = this.nav = h(`<div class="hnav"><button class="btn s" data-a="toc">לרשימה</button>${all ? '<button class="btn s" data-a="all">להציג הכול</button>' : ''}<button class="btn" data-a="next">${more ? 'הצעד הבא' : 'לנושא הבא'}</button></div>`); this.root.append(n);
-    n.onclick = e => { const a = e.target.dataset.a, F = frames(BEATS[H.b]); if (!a) return; if (a === 'toc') this.home = {b: -1, k: 0}; else if (a === 'all') H.k = F.length - 1; else if (H.k < F.length - 1) H.k++; else { const j = BEATS.findIndex((b, i) => i > H.b && !['cover', 'agenda', 'arrow', 'ss2', 'bye'].includes(b.id)); this.home = j < 0 ? {b: -1, k: 0} : {b: j, k: 0}; } this.drawHome(); if (this.home.b < 0) scroller(this.main).scrollTop = 0; };
+    n.onclick = e => { const a = e.target.dataset.a, F = frames(BEATS[H.b]); if (!a) return; if (a === 'toc') this.home = {b: -1, k: 0}; else if (a === 'all') H.k = F.length - 1; else if (H.k < F.length - 1) H.k++; else { const j = BEATS.findIndex((b, i) => i > H.b && !['cover', 'agenda', 'arrow', 'bye'].includes(b.id)); this.home = j < 0 ? {b: -1, k: 0} : {b: j, k: 0}; } this.drawHome(); if (this.home.b < 0) scroller(this.main).scrollTop = 0; };
   }
   /* answering at home gives the reply at once */
   answered(q) { if (!this.atHome) return; const H = this.home, F = frames(BEATS[H.b]); if (F[H.k]?.open === q) { H.k++; if (F[H.k].res && F[H.k + 1]?.ok) H.k++; this.drawHome(); } }
@@ -54,7 +56,7 @@ export class PhoneView {
   }
   m_derive(b) {
     this.main.append(h(`<div class="goal">${rich(b.goal)}</div>`)); if (b.given) this.main.append(h(`<div class="given">${rich(b.given)}</div>`)); let fig, ff = -1; if (b.fig) { fig = h('<div class="figbox"></div>'); this.main.append(fig); } const asks = {}, L = new Lines(b.lines, {page: true, ask: (row, a) => { row.append(h(`<div class="aq">${rich(a.q)}</div>`)); const O = this.ops(a.ops, a.id, a.ok); row.append(O); asks[a.id] = O; }}); this.main.append(L.el);
-    return {set: (f, jump) => { if (f.n !== L.n) L.set(f.n, jump); for (const [id, O] of Object.entries(asks)) O.up(f.open === id, f.open !== id); if (fig) { const k = Math.max(0, ...b.lines.slice(0, f.n).map(l => l.f || 0)); if (k !== ff) { ff = k; fig.innerHTML = figPV(k); } } }};
+    return {set: (f, jump) => { if (f.n !== L.n) L.set(f.n, jump); for (const [id, O] of Object.entries(asks)) O.up(f.open === id, f.open !== id); if (f.ok && f.ok !== this.seenOk) { const m = asks[f.ok]?.lastElementChild; if (m && !m.hidden) centre(m); } this.seenOk = f.ok; if (fig) { const k = Math.max(0, ...b.lines.slice(0, f.n).map(l => l.f || 0)); if (k !== ff) { ff = k; fig.innerHTML = figPV(k); } } }};
   }
   m_scene(b) {
     const box = h(`<div class="figbox${b.fig === 'lab3d' ? ' dark' : ' ' + b.fig}"></div>`), cap = h('<p></p>'); this.main.append(box, cap); if (b.ph && !this.atHome) this.main.append(h(`<div class="msg">${rich(b.ph)}</div>`)); let free, fr; if (b.fig === 'lab3d') { box.innerHTML = lab3d('?touch'); fr = box.firstElementChild; } if (b.fig === 'free') { free = new Free(); box.append(free.el); free.start(); }
@@ -64,7 +66,7 @@ export class PhoneView {
     const q = h(`<div class="vq">${rich(b.q)}</div>`), slot = h('<div class="figbox"></div>'), msg = h('<div class="msg" aria-live="polite"></div>'), rowb = h('<div class="rowb"></div>'), ch = h('<div class="figbox"></div>'); this.main.append(q, slot, msg, rowb, ch); let p, open = true;
     const mine = () => this.P.get('exp') || [], say = t => { msg.innerHTML = rich(t); }, chart = () => { const e = this.f?.e || 0; ch.innerHTML = mine().length || e ? figExp([], this.atHome ? (mine().length ? 2 : 0) : e, mine(), true) : ''; };
     const fresh = () => { p = new Pull(r => { this.P.pull(r); if (this.atHome && mine().length >= 3) { const a = mine(); this.P.put('exp', [...a.slice(-2), r], false); } const t = Math.round(r.T), u = r.u < 10 ? r.u.toFixed(1) : Math.round(r.u); say(`שלפתם במהירות $${u}\\ \\mathrm{m/s}$, והגז נגמר ב-$${t}\\ \\mathrm{K}$. ${mine().length < 3 ? 'נסו שוב, במהירות אחרת לגמרי.' : 'שלוש שליפות. מסתכלים על המקרן.'}`); buttons(); chart(); }); slot.replaceChildren(p.el); p.start(); };
-    const buttons = () => { rowb.innerHTML = ''; if (!open) return; const again = h('<button class="btn">עוד שליפה</button>'); again.onclick = () => { fresh(); buttons(); }; if (p.over && (this.atHome || mine().length < 3)) rowb.append(again); else if (!p.over) for (const [t, u] of [['לאט מאוד', 8], ['בינוני', 90], ['בבת אחת', 1500]]) { const x = h(`<button class="btn s">${t}</button>`); x.onclick = () => { if (!p.over && !p.busy) p.auto = u; }; rowb.append(x); } };
+    const buttons = () => { rowb.innerHTML = ''; if (!open) return; const again = h('<button class="btn">עוד שליפה</button>'); again.onclick = () => { fresh(); buttons(); }; if (p.over && (this.atHome || mine().length < 3)) rowb.append(again); else if (!p.over) for (const [t, u] of [['לאט מאוד', 8], ['בינוני', 90], ['הכי מהר', 1500]]) { const x = h(`<button class="btn s">${t}</button>`); x.onclick = () => { if (!p.over && !p.busy) p.auto = u; }; rowb.append(x); } };
     fresh(); say(mine().length ? 'אפשר לשלוף שוב.' : 'גררו את הידית הזהובה ימינה עד הקו. מהר, לאט, איך שתרצו. הכפתורים שולפים במקומכם.'); buttons(); chart();
     return {set: f => { if (!this.atHome) { open = !!f.open; if (p) p.locked = !open; if (!open) { rowb.innerHTML = ''; if (f.e) say(b.caps[f.e]); } } chart(); }};
   }

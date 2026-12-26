@@ -25,11 +25,13 @@ export function frames(b) {
   else if (b.type === 'exp') F = [{open: 'exp', e: 0}, {e: 1}, {e: 2}];
   else if (b.type === 'quick') F = [{open: b.id}, {ok: 1}];
   else F = [{}];
+  if (b.key) F.push({...F[F.length - 1], open: undefined, key: 1}); // the key sentence closes the beat, on a frame of its own
   return b._f = F;
 }
 export const beat = i => BEATS[clamp(i | 0, 0, BEATS.length - 1)];
 export const frame = st => { const F = frames(beat(st.b)); return F[clamp(st.k | 0, 0, F.length - 1)]; };
 export const openOf = st => st.mode === 'live' ? frame(st).open || '' : '';
+export const KEYS = BEATS.map((b, i) => i).filter(i => BEATS[i].key);
 export const LIVE = BEATS.map((b, i) => i).filter(i => !BEATS[i].opt && !BEATS[i].home);
 export function stepBy(st, d) { // next / previous frame; optional and home beats are skipped
   const F = frames(beat(st.b)); let {b, k} = st; k += d;
@@ -86,9 +88,9 @@ export function figJT(f) {
   const X = t => 60 + (Math.log10(t) - 1.3) / 1.95 * 520, Y = m => 170 - clamp(m, -.22, .62) / .62 * 140, mu = (a, b, cp, t) => (2 * a / (.083145 * t) - b) * 100 / cp, line = (a, b, cp, c) => { let d = ''; for (let l = 1.3; l <= 3.25; l += .02) { const t = 10 ** l, m = mu(a, b, cp, t); if (m > .64) continue; d += (d ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(m).toFixed(1); } return `<path d="${d}" class="cv" stroke="${c}"/>`; };
   return S(600, 262, `${f >= 2 ? `<rect x="60" y="26" width="520" height="144" fill="#3F8FF0" opacity=".10"/><rect x="60" y="170" width="520" height="52" fill="#E2452B" opacity=".10"/>${T(568, 48, 'מתקרר בברז', 'class="fs" text-anchor="start" fill="#1F4E79"')}${T(568, 212, 'מתחמם בברז', 'class="fs" text-anchor="start" fill="#A5432B"')}` : ''}
   <path d="M60 26V222" stroke="#1B2B3A" stroke-width="1.6"/><path d="M60 170H584" stroke="#1B2B3A" stroke-width="1.6"/>${T(52, 175, '0', 'class="ft" text-anchor="end"')}${T(52, Y(.4) + 5, '0.4', 'class="ft" text-anchor="end"')}${[30, 100, 300, 1000].map(t => `<path d="M${X(t)} 166v8" stroke="#1B2B3A"/>${T(X(t), 240, String(t), mid + ' class="ft"')}`).join('')}${T(584, 258, 'T [K]', 'class="ft" text-anchor="end"')}${T(66, 18, 'μ [K/bar]', 'class="ft"')}
-  ${f >= 1 ? line(1.370, .0387, 29.1, '#1F4E79') + T(X(170), Y(.62) + 6, 'חנקן', mid + ' class="fb" fill="#1F4E79" dx="26"') + line(.0346, .0238, 20.79, '#D07B16') + T(X(62), Y(-.045) - 10, 'הליום', mid + ' class="fb" fill="#8F5200" dx="22" dy="44"') : ''}
-  ${f >= 2 ? [[852, '852', '#1F4E79'], [35, '35', '#8F5200']].map(([t, s, c]) => `<circle cx="${X(t)}" cy="170" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>${T(X(t), 158, s, mid + ` class="ft" fill="${c}"`)}`).join('') : ''}
-  ${f >= 3 ? `<circle cx="${X(300)}" cy="${Y(.244)}" r="8" fill="#D9A441" stroke="#1B2B3A" stroke-width="1.5"/>${T(X(300) + 14, Y(.244) - 8, '+0.24', 'class="ft"')}` : ''}`, 'מקדם ג׳ול-תומסון מול הטמפרטורה, לחנקן ולהליום');
+  ${f >= 1 ? line(1.370, .0387, 29.1, '#1F4E79') + T(X(170), Y(.62) + 6, 'חנקן', mid + ' class="fb" fill="#1F4E79" dx="26"') : ''}
+  ${f >= 2 ? [[852, '852', '#1F4E79']].map(([t, s, c]) => `<circle cx="${X(t)}" cy="170" r="7" fill="${c}" stroke="#fff" stroke-width="2"/>${T(X(t), 158, s, mid + ` class="ft" fill="${c}"`)}`).join('') : ''}
+  ${f >= 3 ? `<circle cx="${X(300)}" cy="${Y(.244)}" r="8" fill="#D9A441" stroke="#1B2B3A" stroke-width="1.5"/>${T(X(300) + 14, Y(.244) - 8, '+0.24', 'class="ft"')}` : ''}`, 'מקדם ג׳ול-תומסון מול הטמפרטורה, לחנקן');
 }
 const EX = u => 90 + (Math.log10(clamp(u, 2, 4000)) - .3) / 3.3 * 880, EY = t => 370 - (t - 215) / 95 * 330;
 export const expDot = (p, cls = '') => `<circle cx="${EX(p.u).toFixed(1)}" cy="${EY(clamp(p.T, 215, 310)).toFixed(1)}" r="8.5" class="${cls}" fill="#2A9D8F" stroke="#fff" stroke-width="2"/>`;
@@ -98,7 +100,7 @@ export function figExp(pts, e, mine = [], small) {
   let d = ''; CURVE.forEach(([u, t], i) => d += (i ? 'L' : 'M') + X(u).toFixed(1) + ' ' + Y(t).toFixed(1));
   return S(W, H, `<path d="M90 24V370H972" fill="none" stroke="#1B2B3A" stroke-width="2"/>${[220, 240, 260, 280, 300].map(t => `<path d="M90 ${Y(t)}H972" stroke="#1B2B3A" opacity=".1"/>${T(80, Y(t) + 7, String(t), 'class="f2" text-anchor="end"')}`).join('')}${[10, 100, 1000].map(u => `<path d="M${X(u)} 366v9" stroke="#1B2B3A" stroke-width="2"/>${T(X(u), 398, String(u), mid + ' class="f2"')}`).join('')}
   ${T(530, 424, 'מהירות השליפה, מטר לשנייה', mid + ' class="f2"')}${T(80, 18, 'T [K]', 'class="f2" text-anchor="end"')}
-  ${e >= 1 ? `<path d="M90 ${Y(300)}H972" stroke="#A5432B" stroke-width="3" stroke-dasharray="10 7"/><path d="M90 ${Y(T_SLOW)}H972" stroke="#1F4E79" stroke-width="3" stroke-dasharray="10 7"/>${T(100, Y(300) - 10, '300 K', 'class="f3" fill="#A5432B"')}${T(962, Y(T_SLOW) - 10, e >= 2 ? '228.9 K' : '? K', 'class="f3" text-anchor="end" fill="#1F4E79"')}` : ''}
+  ${e >= 1 ? `<path d="M90 ${Y(300)}H972" stroke="#A5432B" stroke-width="3" stroke-dasharray="10 7"/><path d="M90 ${Y(T_SLOW)}H972" stroke="#1F4E79" stroke-width="3" stroke-dasharray="10 7"/>${T(100, Y(300) - 10, '300 K', 'class="f3" fill="#A5432B"')}${T(962, Y(T_SLOW) - 10, '? K', 'class="f3" text-anchor="end" fill="#1F4E79"')}` : ''}
   ${e >= 2 ? `<path d="${d}" class="cv" stroke="#D9A441" style="stroke-width:6"/>` : ''}
   <g class="pts">${pts.map(p => expDot(p)).join('')}</g>`, 'הטמפרטורה בסוף מול מהירות השליפה');
 }

@@ -411,8 +411,14 @@ self.__demo = () => cur; // used by the automatic check
 /* the lesson moves this scene: 0 start, 1 slow piston up, 2 release, 3 gauge shown, 4 work columns */
 function bare() {
   const vol = $('#vol'), rel = $('#rel');
-  const to = (f, now) => { const S = cur.slow; if (f === 0) cur.reset(); if (f >= 1) { cur.goal = V1; if (now && f >= 1) S.V = V1; } if (f >= 2) { if (!cur.fx) cur.fx = {t: now ? 9 : 0}; } if (f < 2) { cur.fx = null; cur.fast.V = V0; cur.fast.T = T0; cur.pinK = 0; } cur.show = f >= 3; cur.cols.forEach(c => { c.go = f >= 4; if (f < 4) c.k = 0; }); if (vol) vol.value = cur.goal; };
+  const to = (f, now) => { const S = cur.slow; if (f === 0) cur.reset(); if (f >= 1) { cur.goal = V1; if (now && f >= 1) S.V = V1; } if (f >= 2) { if (!cur.fx) cur.fx = {t: now ? 9 : 0}; } if (f < 2) { cur.fx = null; cur.fast.V = V0; cur.fast.T = T0; cur.pinK = 0; } cur.show = f >= 3; cur.cols.forEach(c => { c.go = f >= 4; if (f < 4) c.k = 0; }); if (vol) vol.value = cur.goal; if (/stage/.test(location.search)) document.body.classList.toggle('touch', f < 3); };
   addEventListener('message', e => { if (e.source === parent && e.data && Number.isInteger(e.data.lab)) to(e.data.lab, e.data.instant); });
-  if (vol) { vol.oninput = () => { cur.goal = +vol.value; }; cur.onGoal = () => { vol.value = cur.goal; }; rel.onclick = () => cur.release(); }
+  if (vol) { vol.oninput = () => { cur.goal = +vol.value; }; cur.onGoal = () => { vol.value = cur.goal; }; 
+    // one button, two jobs: release the right-hand piston, then put both back so it can be done again
+    const again = () => { cur.goal = V0; cur.slow.V = cur.fast.V = V0; cur.slow.T = cur.fast.T = T0; cur.fx = null; cur.pour = cur.pinK = 0; vol.value = V0; };
+    rel.onclick = () => cur.fx ? again() : cur.release();
+    const tick = () => { const t = cur.fx ? 'להחזיר להתחלה' : 'לשחרר בבת אחת'; if (rel.textContent !== t) rel.textContent = t; requestAnimationFrame(tick); }; tick();
+    if (parent !== self) addEventListener('pointerup', () => setTimeout(() => { document.activeElement?.blur?.(); parent.focus(); }, 0)); // the arrow keys stay with the lesson
+  }
   parent.postMessage('lab-ready', '*');
 }

@@ -36,9 +36,15 @@ a+='''
 /* the lesson moves this scene: 0 start, 1 slow piston up, 2 release, 3 gauge shown, 4 work columns */
 function bare() {
   const vol = $('#vol'), rel = $('#rel');
-  const to = (f, now) => { const S = cur.slow; if (f === 0) cur.reset(); if (f >= 1) { cur.goal = V1; if (now && f >= 1) S.V = V1; } if (f >= 2) { if (!cur.fx) cur.fx = {t: now ? 9 : 0}; } if (f < 2) { cur.fx = null; cur.fast.V = V0; cur.fast.T = T0; cur.pinK = 0; } cur.show = f >= 3; cur.cols.forEach(c => { c.go = f >= 4; if (f < 4) c.k = 0; }); if (vol) vol.value = cur.goal; };
+  const to = (f, now) => { const S = cur.slow; if (f === 0) cur.reset(); if (f >= 1) { cur.goal = V1; if (now && f >= 1) S.V = V1; } if (f >= 2) { if (!cur.fx) cur.fx = {t: now ? 9 : 0}; } if (f < 2) { cur.fx = null; cur.fast.V = V0; cur.fast.T = T0; cur.pinK = 0; } cur.show = f >= 3; cur.cols.forEach(c => { c.go = f >= 4; if (f < 4) c.k = 0; }); if (vol) vol.value = cur.goal; if (/stage/.test(location.search)) document.body.classList.toggle('touch', f < 3); };
   addEventListener('message', e => { if (e.source === parent && e.data && Number.isInteger(e.data.lab)) to(e.data.lab, e.data.instant); });
-  if (vol) { vol.oninput = () => { cur.goal = +vol.value; }; cur.onGoal = () => { vol.value = cur.goal; }; rel.onclick = () => cur.release(); }
+  if (vol) { vol.oninput = () => { cur.goal = +vol.value; }; cur.onGoal = () => { vol.value = cur.goal; }; 
+    // one button, two jobs: release the right-hand piston, then put both back so it can be done again
+    const again = () => { cur.goal = V0; cur.slow.V = cur.fast.V = V0; cur.slow.T = cur.fast.T = T0; cur.fx = null; cur.pour = cur.pinK = 0; vol.value = V0; };
+    rel.onclick = () => cur.fx ? again() : cur.release();
+    const tick = () => { const t = cur.fx ? 'להחזיר להתחלה' : 'לשחרר בבת אחת'; if (rel.textContent !== t) rel.textContent = t; requestAnimationFrame(tick); }; tick();
+    if (parent !== self) addEventListener('pointerup', () => setTimeout(() => { document.activeElement?.blur?.(); parent.focus(); }, 0)); // the arrow keys stay with the lesson
+  }
   parent.postMessage('lab-ready', '*');
 }
 '''
@@ -52,9 +58,9 @@ open('web/3d/lab.html','w').write('''<!DOCTYPE html>
 <style>html,body{height:100%;background:#0B1D30;overflow:hidden}body{display:grid;grid-template-rows:minmax(0,1fr) auto}bdi,.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 '''+st.replace('</style>','')+'''
 #stage{height:auto!important;border-radius:0}.lb{font-size:clamp(12px,1.75vw,24px)}.lb.big{font-size:clamp(15px,2.5vw,34px)}.lb small{font-size:clamp(11px,1.3vw,17px)}
-.ct{display:none;padding:8px 12px 10px;gap:10px;align-items:center;color:#fff;background:#0F2E4C;font-size:15px}.touch .ct{display:flex}.ct label{flex:1;display:grid}.ct input{width:100%;min-height:30px;accent-color:#D9A441}.ct button{min-height:46px;border:0;border-radius:11px;background:#D9A441;color:#0F2E4C;font-weight:800;padding:6px 14px}</style></head>
+.ct{display:none;padding:8px 12px 10px;gap:10px;align-items:center;color:#fff;background:#0F2E4C;font-size:15px}.ct{direction:ltr}.touch .ct{display:flex}.ct label{flex:1;display:grid;text-align:center;direction:rtl}.ct input{direction:ltr;width:100%;min-height:30px;accent-color:#D9A441}.ct button{flex:none;width:44%;font:inherit;direction:rtl;min-height:46px;border:0;border-radius:11px;background:#D9A441;color:#0F2E4C;font-weight:800;padding:6px 14px}@media(min-width:700px){.ct{padding-inline:22vw;font-size:clamp(15px,1.7vw,26px)}}</style></head>
 <body class="bare"><div id="stage"><div id="load">טוען את הסצנה…</div><div id="labs" aria-hidden="true"></div><div id="hint"></div></div><section id="panel" hidden></section>
-<div class="ct"><label>להוריד חול<input type="range" id="vol" min="10" max="15" step="0.05" value="10"></label><button id="rel">בבת אחת</button></div>
+<div class="ct"><label>להוריד חול לאט<input type="range" id="vol" min="10" max="15" step="0.05" value="10"></label><button id="rel">לשחרר בבת אחת</button></div>
 <script>if(/touch/.test(location.search))document.body.classList.add('touch')</script><script type="module" src="app.js"></script></body></html>''')
 P
 cp ../three/site/three-bundle.js web/3d/

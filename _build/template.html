@@ -409,7 +409,7 @@ function mx(t){
 }
 function sub(h){ return h.replace(/_([a-z]+|[A-Z]|[0-9]+)/g,"<sub>$1</sub>"); }
 function nb(t){ return String(t).replace(/ (\d)/g,"\u00A0$1"); }      /* "מפגש 5" לא נשבר בין שורות */
-function ftype(h){ return /\.pdf$/i.test(h) ? "PDF" : /slides|pv_solution/.test(h) ? "מצגת" : "אינטראקטיבי"; }
+function ftype(h){ return /\.pdf(#|$)/i.test(h) ? "PDF" : /slides|pv_solution/.test(h) ? "מצגת" : "אינטראקטיבי"; }
 function fbtn(label, href, primary){ return `<a class="btn ${primary?"btn-primary":"btn-ghost"}" href="${fh(href)}" target="_blank" rel="noopener">${mx(nb(label))}<span class="ft">${ftype(href)}</span></a>`; }
 function nbtn(label, hash, primary){ return `<a class="btn ${primary?"btn-primary":"btn-ghost"}" href="#${esc(hash)}">${esc(label)}</a>`; }
 function chip(t, cls){ return `<span class="chip ${cls||""}">${t}</span>`; }
@@ -635,7 +635,7 @@ function pageTopic(){
   let s1=ms.map(s=>{ const d=(t.cls||[]).find(c=>c.m===s.num), fut=diffDays(s.date)>0||(diffDays(s.date)===0&&s!==lm);
     const title=`מפגש ${s.num} · ${rel(s.date)}${fut?" "+chip("עוד לא התקיים","soon"):""}`;
     const meta=mx(s.title)+(d&&d.note?`<br>${mx(d.note)}`:"");
-    if(d) return row(title, meta, fbtn(fut&&d.kind!=="summary"?d.label+", להכנה":d.label, d.href, !fut));
+    if(d) return row(title, meta, fbtn(fut&&d.kind!=="summary"?d.label+", להכנה":d.label, d.href, !fut)+(d.href2?fbtn(d.label2,d.href2):""));
     return row(title, meta+(fut?"<br>החומרים יעלו לקראת המפגש.":"<br>הסיכום יעלה בקרוב."), "", "dim"); }).join("");
   if(!ms.length) s1=`<div class="empty">${mx(t.clsNote||"הנושא הזה לא נלמד בכיתה.")}</div>`;
   if((t.decks||[]).length) s1+=`<div class="decks">${t.decks.length>1?"המצגות":"המצגת"}: ${t.decks.map(d=>`<a href="${fh(d.href)}" target="_blank" rel="noopener">${mx(d.label)}</a>`).join(" · ")}</div>`;

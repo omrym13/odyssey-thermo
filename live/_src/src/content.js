@@ -139,7 +139,7 @@ export const BEATS = [
  {m: r`\left(\frac{\partial V}{\partial p}\right)_S=-\frac{1}{\gamma}\,\frac{V}{p}`, why: r`מזהים $c\,p^{-1/\gamma}=V$.`},
  {m: r`\kappa_S=\frac{1}{\gamma p}`, why: r`כופלים ב-$-1/V$.`},
  {m: r`\kappa_T=\frac{1}{p}`, why: r`באיזותרמה $V=nRT/p$, ולכן $(\partial V/\partial p)_T=-V/p$.`},
- {m: r`\frac{\kappa_T}{\kappa_S}=\gamma=\frac{5}{3}`, box: 1, why: r`תמיד גדול מ-$1$. גל קול מהיר מכדי שיזרום חום, ולכן מהירות הקול נקבעת לפי $\kappa_S$.`}]},
+ {m: r`\frac{\kappa_T}{\kappa_S}=\gamma=\frac{5}{3}`, box: 1, why: r`תמיד גדול מ-$1$. בגל קול המרחק בין האזור החם לאזור הקר גדול מכדי שהחום יספיק לעבור, ולכן מהירות הקול נקבעת לפי $\kappa_S$.`}]},
 /* ---------------- חלק ב ---------------- */
 {id: 'd5', key: {t: r`לא כתוב שהגז אידיאלי? פותרים לחומר כלשהו.`, s: r`הכלי שעובד תמיד: $\ud U=C_V\,\ud T+\pi_T\,\ud V$.`}, type: 'derive', part: 2, min: 3.25, title: 'האדיאבט ההפיך, לכל חומר', goal: r`בלי להניח גז אידיאלי. הכלי: $\ud U=C_V\,\ud T+\pi_T\,\ud V$, ממפגש 5.`,
  lines: [

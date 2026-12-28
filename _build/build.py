@@ -142,7 +142,7 @@ TOPICS = [
   "decks": [{"label": "מצגת מפגש 7", "href": "slides_06a.html"}],
   "self": [reading("2026-12-30", [{"label": "תרגילי הכיתה: 6א", "href": "unit06a_exercises.pdf"}, {"label": "הפתרונות המלאים", "href": "unit06a_exercises_solutions.pdf"}])],
   "ex": [{"label": "תרגילי כיתה: 6א", "q": "unit06a_exercises.pdf", "sol": "unit06a_exercises_solutions.pdf", "note": "תרגילים שמסומנים ״לקריאה עצמית״ לא נפתרים בכיתה. פותרים אותם בבית, והפתרון המלא בחוברת הפתרונות."}],
-  "hw": [{"n": 6, "on": "על מפגש 7 ועל למידה עצמית 2", "from": "2026-12-30", "due": "2027-01-14", "href": "hw06.pdf", "sol": None}],
+  "hw": [{"n": 6, "on": "על מפגש 7, על למידה עצמית 2 ועל ג׳ול-תומסון ממפגש 6", "from": "2026-12-30", "due": "2027-01-14", "href": "hw06.pdf", "sol": None}],
   "more": [card("6א", "unit06a_summary.pdf"),
            sim("אנטרופיה", "sim_entropy.html", "הסימולציה של מפגש 7: איך בונים את האנטרופיה, שני גושים שמשתווים, וחץ הזמן, עם תרגול אישי לפי מספר התלמיד")]},
 ]

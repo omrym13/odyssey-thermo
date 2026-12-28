@@ -111,7 +111,7 @@ export const BEATS = [
  {m: r`\gamma=\frac{\bar C_p}{\bar C_V}=\frac{5}{3}`, why: 'גז חד אטומי.'},
  {m: r`\frac{T_2}{T_1}=\frac{252.15\ \mathrm{K}}{400.15\ \mathrm{K}}=0.630`, why: 'הטמפרטורות בקלווין.'},
  {m: r`\left(\frac{V_1}{V_2}\right)^{\gamma-1}=\left(\frac{1.00}{2.00}\right)^{2/3}=0.630`, box: 1, why: 'בדיוק על המסלול ההפיך, ולכן ייתכן שהתהליך היה הפיך. עם החוק השני, במפגש 7, אפשר יהיה לומר אפילו יותר.'},
- {m: r`\Delta U=n\bar C_V\,\Delta T=1\times 3\times\left(-148\right)=-444\ \mathrm{cal}`, why: 'השינוי באנרגיה הפנימית.'},
+ {m: r`\Delta U=n\bar C_V\,\Delta T=1\times 3\times\left(-148\right)=-444\ \mathrm{cal}`, why: r`השינוי באנרגיה הפנימית. אותה נוסחה כמו קודם, כי $\bar C_V=\alpha R$.`},
  {m: r`W=\Delta U=-444\ \mathrm{cal}`, why: r`הכלי מבודד, $Q=0$. הגז עשה עבודה על הסביבה.`},
  {m: r`W=-444\ \mathrm{cal}\times 4.184\ \mathrm{\tfrac{J}{cal}}=-1858\ \mathrm{J}`, why: 'אותה עבודה בג׳אול.'},
  {m: r`\Delta H=n\bar C_p\,\Delta T=1\times 5\times\left(-148\right)=-740\ \mathrm{cal}`, why: 'האנתלפיה ירדה, בלי שום חום.'},
@@ -143,8 +143,9 @@ export const BEATS = [
 /* ---------------- חלק ב ---------------- */
 {id: 'd5', key: {t: r`לא כתוב שהגז אידיאלי? פותרים לחומר כלשהו.`, s: r`הכלי שעובד תמיד: $\ud U=C_V\,\ud T+\pi_T\,\ud V$.`}, type: 'derive', part: 2, min: 3.25, title: 'האדיאבט ההפיך, לכל חומר', goal: r`בלי להניח גז אידיאלי. הכלי: $\ud U=C_V\,\ud T+\pi_T\,\ud V$, ממפגש 5.`,
  lines: [
+ {say: r`<b>תזכורת: $\pi_T$ הוא הלחץ הפנימי.</b> המולקולות נמשכות זו לזו, כמו מגנטים חלשים. כדי להרחיק אותן צריך להשקיע אנרגיה, גם כשהטמפרטורה קבועה. $\pi_T=\left(\partial U/\partial V\right)_T$ אומר כמה אנרגיה, לכל ליטר שנוסף. בגז אידיאלי אין משיכה, ולכן $\pi_T=0$.`},
  {m: r`\ud U=-p\,\ud V`, why: 'מבודד והפיך. עד כאן לא הנחנו דבר על החומר.'},
- {m: r`\h{C_V\,\ud T+\pi_T\,\ud V}=-p\,\ud V`, why: r`מציבים את $\ud U$ של חומר כלשהו.`},
+ {m: r`\h{C_V\,\ud T+\pi_T\,\ud V}=-p\,\ud V`, why: r`מציבים את $\ud U$ של חומר כלשהו. $C_V$ הוא תכונה של החומר, לא תנאי על התהליך. שינוי הנפח נספר ב-$\pi_T\,\ud V$.`},
  {m: r`C_V\,\ud T=-p\,\ud V-\h{\pi_T\,\ud V}`, why: r`מעבירים את $\pi_T\,\ud V$ לאגף ימין.`},
  {m: r`C_V\,\ud T=-\left(\pi_T+p\right)\ud V`, why: r`מוציאים את $\ud V$ כגורם משותף.`},
  {m: r`\frac{\ud T}{\ud V}=-\frac{\pi_T+p}{C_V}`, box: 1, why: r`מחלקים ב-$C_V\,\ud V$.`},

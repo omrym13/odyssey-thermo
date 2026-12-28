@@ -1,6 +1,6 @@
 import qrcode from 'qrcode-generator';
 import {LESSON, PARTS} from './content.js';
-import {h, rich, tex, fit, frames, frame, beat, Lines, LET, COL, figTwo, figPV, figJT, figExp, expDot, whenFonts, Free, piston, setPiston, lessonProgress, KEYS} from './core.js';
+import {h, rich, tex, fit, frames, frame, beat, Lines, LET, COL, figTwo, figPV, figJT, figValve, figExp, expDot, whenFonts, Free, piston, setPiston, lessonProgress, KEYS} from './core.js';
 export function qr(url) { const q = qrcode(0, 'M'); q.addData(url); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" role="img" aria-label="ברקוד לכניסה לשיעור"><path fill="#fff" d="M-2 -2h${n + 4}v${n + 4}h-${n + 4}z"/><path fill="#0F2E4C" d="${d}"/></svg>`; }
 export const lab3d = (extra = '') => `<iframe src="3d/lab.html${extra}" title="שתי בוכנות בתלת-ממד" allow="fullscreen"></iframe>`;
 export function driveLab(fr, f, instant) { const post = () => { try { fr.contentWindow.postMessage({lab: f, instant}, '*'); } catch (e) {} }; fr._f = post; if (fr._ready) post(); if (!fr._h) { fr._h = e => { if (e.source === fr.contentWindow && e.data === 'lab-ready') { fr._ready = 1; fr._f(); } }; addEventListener('message', fr._h); } }
@@ -36,7 +36,7 @@ export class Stage {
   make_derive(b) {
     const e = h(`<div class="der${b.fig ? ' fig' : ''}"><div class="top"><div class="goal">${rich(b.goal)}</div>${b.given ? `<div class="given">${rich(b.given)}</div>` : ''}</div></div>`), asks = {}; const L = new Lines(b.lines, {ask: (row, a) => { row.append(h(`<div class="aq">${rich(a.q)}</div>`)); const O = this.ops(a.ops, a.id, a.ok), t = this.tickEl(a.id); row.append(O, t); asks[a.id] = {O, t}; }});
     e.append(L.el); let fig; if (b.fig) { fig = h('<div class="figbox"></div>'); e.append(fig); } this.main.append(e); let ff = -1;
-    return {re: () => L.set(L.n, true), set: (f, jump) => { if (f.n !== L.n || jump) L.set(f.n, jump); for (const [id, a] of Object.entries(asks)) { const past = f.open !== id; a.O.up(past, past); a.t.up(!past); } if (f.ok || f.open) L.scroll(); if (fig) { const k = Math.max(0, ...b.lines.slice(0, f.n).map(l => l.f || 0)); if (k !== ff) { ff = k; fig.innerHTML = figPV(k); } } }};
+    return {re: () => L.set(L.n, true), set: (f, jump) => { if (f.n !== L.n || jump) L.set(f.n, jump); for (const [id, a] of Object.entries(asks)) { const past = f.open !== id; a.O.up(past, past); a.t.up(!past); } if (f.ok || f.open) L.scroll(); if (fig) { const k = Math.max(0, ...b.lines.slice(0, f.n).map(l => l.f || 0)); if (k !== ff) { ff = k; fig.innerHTML = (b.fig === 'valve' ? figValve : figPV)(k); } } }};
   }
   make_scene(b) {
     const e = h('<div class="scene"><div class="figbox"></div><p class="cap"></p></div>'), box = e.firstElementChild, cap = e.lastElementChild; this.main.append(e); let free, fr;

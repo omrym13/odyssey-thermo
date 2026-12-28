@@ -1,5 +1,5 @@
 import {LESSON, PARTS, BEATS, T_SLOW} from './content.js';
-import {h, rich, fit, frames, frame, beat, Lines, LET, COL, figTwo, figPV, figJT, figExp, Free, piston, setPiston, lessonProgress, scroller, whenFonts, KEYS, centre} from './core.js';
+import {h, rich, fit, frames, frame, beat, Lines, LET, COL, figTwo, figPV, figJT, figValve, figExp, Free, piston, setPiston, lessonProgress, scroller, whenFonts, KEYS, centre} from './core.js';
 import {Pull} from './pull.js';
 import {lab3d, driveLab} from './stage.js';
 export class PhoneView {
@@ -56,7 +56,7 @@ export class PhoneView {
   }
   m_derive(b) {
     this.main.append(h(`<div class="goal">${rich(b.goal)}</div>`)); if (b.given) this.main.append(h(`<div class="given">${rich(b.given)}</div>`)); let fig, ff = -1; if (b.fig) { fig = h('<div class="figbox"></div>'); this.main.append(fig); } const asks = {}, L = new Lines(b.lines, {page: true, ask: (row, a) => { row.append(h(`<div class="aq">${rich(a.q)}</div>`)); const O = this.ops(a.ops, a.id, a.ok); row.append(O); asks[a.id] = O; }}); this.main.append(L.el);
-    return {set: (f, jump) => { if (f.n !== L.n) L.set(f.n, jump); for (const [id, O] of Object.entries(asks)) O.up(f.open === id, f.open !== id); if (f.ok && f.ok !== this.seenOk) { const m = asks[f.ok]?.lastElementChild; if (m && !m.hidden) centre(m); } this.seenOk = f.ok; if (fig) { const k = Math.max(0, ...b.lines.slice(0, f.n).map(l => l.f || 0)); if (k !== ff) { ff = k; fig.innerHTML = figPV(k); } } }};
+    return {set: (f, jump) => { if (f.n !== L.n) L.set(f.n, jump); for (const [id, O] of Object.entries(asks)) O.up(f.open === id, f.open !== id); if (f.ok && f.ok !== this.seenOk) { const m = asks[f.ok]?.lastElementChild; if (m && !m.hidden) centre(m); } this.seenOk = f.ok; if (fig) { const k = Math.max(0, ...b.lines.slice(0, f.n).map(l => l.f || 0)); if (k !== ff) { ff = k; fig.innerHTML = (b.fig === 'valve' ? figValve : figPV)(k); } } }};
   }
   m_scene(b) {
     const box = h(`<div class="figbox${b.fig === 'lab3d' ? ' dark' : ' ' + b.fig}"></div>`), cap = h('<p></p>'); this.main.append(box, cap); if (b.ph && !this.atHome) this.main.append(h(`<div class="msg">${rich(b.ph)}</div>`)); let free, fr; if (b.fig === 'lab3d') { box.innerHTML = lab3d('?touch'); fr = box.firstElementChild; } if (b.fig === 'free') { free = new Free(); box.append(free.el); free.start(); }

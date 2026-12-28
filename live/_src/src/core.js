@@ -84,6 +84,13 @@ export function figPV(f) {
   ${f >= 3 ? `<path d="${path(ad)}" class="cv" stroke="#C0553A"/>${T(X(16), Y(ad(16)) + 24, 'אדיאבט', mid + ' class="fs" fill="#A5432B"')}` : ''}${f >= 4 ? tan(P0 / 6, '#A5432B', 2.4) : ''}
   <circle cx="${X(10)}" cy="${Y(P0)}" r="7" fill="#D9A441" stroke="#1B2B3A" stroke-width="1.5"/>`, 'גרף לחץ מול נפח: האדיאבט תלול מהאיזותרמה');
 }
+export function figValve(f) { // two pistons and a narrow valve, before and after
+  const box = (y, l, r, cap, on) => { const gas = on === 1 ? [l, 204] : [216, r];
+    return `<rect x="22" y="${y - 6}" width="376" height="86" rx="8" fill="none" stroke="#8FA4B5" stroke-width="2" stroke-dasharray="7 6"/><path d="M40 ${y}H380M40 ${y + 74}H380" stroke="#1B2B3A" stroke-width="3"/><rect x="${gas[0]}" y="${y + 2}" width="${gas[1] - gas[0]}" height="70" fill="${on === 1 ? '#D9A441' : '#8DB9E8'}" opacity=".55"/><path d="M210 ${y}v30M210 ${y + 44}v30" stroke="#1B2B3A" stroke-width="9"/><rect x="${l - 9}" y="${y + 2}" width="9" height="70" fill="#1F4E79"/><rect x="${r}" y="${y + 2}" width="9" height="70" fill="#1F4E79"/>${T(on === 1 ? (l + 204) / 2 : (216 + r) / 2, y + 46, on === 1 ? 'V₁' : 'V₂', mid + ' class="fb"')}${T(210, y - 14, cap, mid + ' class="fs"')}`; };
+  const ar = (x, y, d, c, t) => `<path d="M${x} ${y}h${34 * d}m${-11 * d} -8l${11 * d} 8l${-11 * d} 8" fill="none" stroke="${c}" stroke-width="5"/>${T(x + 17 * d, y - 13, t, mid + ` class="fb" fill="${c}"`)}`;
+  const hot = '#A5432B', dim = '#8FA4B5', c1 = f === 1 || f >= 3 ? hot : dim, c2 = f === 2 || f >= 3 ? hot : dim;
+  return S(420, 268, box(36, 128, 216, 'לפני', 1) + ar(76, 80, 1, c1, 'p₁') + ar(268, 80, -1, dim, 'p₂') + box(170, 204, 324, 'אחרי', 2) + ar(154, 214, 1, dim, 'p₁') + ar(376, 214, -1, c2, 'p₂'), 'ברז צר בין שתי בוכנות: לפני, כל הגז משמאל בלחץ גבוה. אחרי, כל הגז מימין בלחץ נמוך ובנפח גדול יותר');
+}
 export function figJT(f) {
   const X = t => 60 + (Math.log10(t) - 1.3) / 1.95 * 520, Y = m => 170 - clamp(m, -.22, .62) / .62 * 140, mu = (a, b, cp, t) => (2 * a / (.083145 * t) - b) * 100 / cp, line = (a, b, cp, c) => { let d = ''; for (let l = 1.3; l <= 3.25; l += .02) { const t = 10 ** l, m = mu(a, b, cp, t); if (m > .64) continue; d += (d ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(m).toFixed(1); } return `<path d="${d}" class="cv" stroke="${c}"/>`; };
   return S(600, 262, `${f >= 2 ? `<rect x="60" y="26" width="520" height="144" fill="#3F8FF0" opacity=".10"/><rect x="60" y="170" width="520" height="52" fill="#E2452B" opacity=".10"/>${T(568, 48, 'מתקרר בברז', 'class="fs" text-anchor="start" fill="#1F4E79"')}${T(568, 212, 'מתחמם בברז', 'class="fs" text-anchor="start" fill="#A5432B"')}` : ''}

@@ -111,3 +111,10 @@ svg [fill="#17695F"]{fill:#17695F}svg text[fill="#A5432B"]{fill:#A5432B}svg text
 .crime canvas{height:min(40vh,290px)}.crime .gauge{direction:rtl;align-items:center;font-size:19px;padding:6px}.crime .gauge b{color:#A5432B;font-size:25px;direction:ltr}.crime label{display:grid;gap:2px;padding:2px 14px 12px;text-align:center;font-weight:600}.crime input{direction:ltr;width:100%;min-height:44px;accent-color:#5B4A2B}
 .lt{border-collapse:collapse;width:100%;background:#fff;font-weight:600}.lt th,.lt td{padding:.45em .7em;text-align:center;border-bottom:1.5px solid var(--line)}.lt td:first-child{text-align:right}.lt .r{color:#A5432B;font-weight:800}.lt .s td{font-weight:800;background:#F1ECDF}.stage .lt{font-size:2.6cqw}.stage .led{display:grid;align-content:center}.phone .lt{font-size:16px;border-radius:12px;overflow:hidden}
 .phone .figtwo.baths svg{max-height:none}.phone .figtwo.baths .fs{font-size:19px}.phone .figtwo.baths .fb{font-size:21px}
+
+.phone .figtwo.pair svg{max-height:200px;padding:4px}.phone .figtwo.isoc svg{max-height:270px}.sum b.ans{font-size:inherit;color:#A5432B}
+
+.rpic svg{display:block;width:100%;margin:8px auto 0}.stage .rpic svg{max-width:52cqw}.phone .rpic svg{max-width:420px}
+.phone .rpic .fb{font-size:27px}
+
+.sc .ct [hidden]{display:none!important}.scene .sc .ct.nat{padding-inline:2cqw;flex-wrap:nowrap}.scene .sc .ct.nat span{white-space:nowrap}
